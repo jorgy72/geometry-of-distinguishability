@@ -69,6 +69,8 @@ def index(output):
 
 def modules():
     paths = sorted((ROOT / "Geometry").glob("*.lean"))
+    if not paths:
+        raise ValueError("The Geometry directory is missing. Use a full checkout.")
     paths.extend([ROOT / "Geometry.lean", ROOT / "Challenge.lean"])
     for path in paths:
         text = path.read_text(encoding="utf-8")
@@ -116,9 +118,14 @@ def main():
                 run(os.getenv("NANODA", "nanoda_bin"), "verification/nanoda.json", stdin=src)
 
     if args.lean4lean:
-        for m in mods:
-            print(f"Rechecking {m} against its imports", flush=True)
-            run(*env, os.getenv("LEAN4LEAN", "lean4lean"), m)
+        # The pinned executable matches module prefixes. Passing the two
+        # roots covers Geometry, every Geometry.* file and Challenge once.
+        # Limit concurrent imports unless the caller explicitly set a value.
+        settings = os.environ.copy()
+        settings.setdefault("LEAN_NUM_THREADS", "2")
+        for root in ("Geometry", "Challenge"):
+            print(f"Rechecking {root} and its submodules against imports", flush=True)
+            run(*env, os.getenv("LEAN4LEAN", "lean4lean"), root, env=settings)
 
     print("All requested checks passed.")
 

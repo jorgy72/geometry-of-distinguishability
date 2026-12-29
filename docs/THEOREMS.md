@@ -59,8 +59,8 @@ Exact identification costs
 - [`Twenty.min_panel_b`](../Geometry/Floor.lean#L98-L106)
 - [`Twenty.fits`](../Geometry/Admissible.lean#L48-L60)
 - [`Twenty.twenty_upper`](../Geometry/Admissible.lean#L64-L68)
-- [`Twenty.twenty_lower`](../Geometry/Scores.lean#L74-L79)
-- [`Twenty.perfect`](../Geometry/Scores.lean#L86-L88)
+- [`Twenty.twenty_lower`](../Geometry/Scores.lean#L92-L97)
+- [`Twenty.perfect`](../Geometry/Scores.lean#L104-L106)
 - [`Twenty.specified`](../Geometry/Million.lean#L29-L38)
 - [`Twenty.result`](../Geometry/Million.lean#L40-L44)
 

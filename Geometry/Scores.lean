@@ -24,28 +24,46 @@ theorem nMinus : #{a | hasMinus a} = 63 := by
   rw [card_filter,Fintype.sum_prod_type,Fintype.sum_option]
   simp [hasMinus,csize]
 
+/-- Reindex with an abstract summand before substituting the indicator.
+This keeps reduction of the concrete million-state table out of the kernel. -/
+private theorem sumByAddress (f : Addr → Option Lab → ℕ) :
+    (∑ w : W, f (address w) (name w)) =
+    ∑ a : Addr, ∑ x : Option Lab, ∑ _z : Bool, f a x := by
+  calc
+    _ = ∑ x : Option Lab, ∑ a : Addr, ∑ _z : Bool, f a x := by
+      rw [← Equiv.sum_comp unpack (fun w => f (address w) (name w)), Fintype.sum_prod_type]
+      refine sum_congr rfl fun x _ => ?_
+      rw [Fintype.sum_prod_type]
+      rfl
+    _ = _ := sum_comm
+
+private theorem poolSlice (p : Palette) (h : p.labels.card=10) (a : Addr) :
+    (∑ x : Option Lab, ∑ _z : Bool, if hasMinus a ∨ Allowed p x then (1:ℕ) else 0) =
+    24 + (if hasMinus a then 1000 else 0) := by
+  by_cases v : hasMinus a
+  · simp [v,lsize]
+  · simp only [v,false_or,if_false,sum_const,card_univ,Fintype.card_bool,smul_eq_mul,
+      ← mul_sum,sum_boole,nGood p h]
+    norm_num
+
+private theorem addSlice {Y : Type} (s : Finset Y) (P : Y → Prop) [DecidablePred P] (u v : ℕ) :
+    (∑ y ∈ s, (u + if P y then v else 0)) = s.card * u + (s.filter P).card * v := by
+  rw [sum_add_distrib, ← sum_filter, sum_const, sum_const, smul_eq_mul, smul_eq_mul]
+
+private theorem sliceNumber (u v : ℕ) (hu : u = 1024) (hv : v = 63) :
+    u * 24 + v * 1000 = 87576 := by
+  rw [hu, hv]
+
+private theorem tallyPool :
+    (∑ a : Addr, (24 + (if hasMinus a then 1000 else 0 : ℕ))) = 87576 := by
+  refine (addSlice univ hasMinus 24 1000).trans ?_
+  have a : (univ : Finset Addr).card = 1024 := card_univ.trans asize
+  exact sliceNumber _ _ a nMinus
+
 theorem nPool (p : Palette) (h : p.labels.card=10) : (pool p).card = 87576 := by
-  have per (a : Addr) :
-      (∑ x : Option Lab, ∑ _z : Bool, if hasMinus a ∨ Allowed p x then (1:ℕ) else 0) =
-      24 + (if hasMinus a then 1000 else 0) := by
-    by_cases v : hasMinus a
-    · simp [v,lsize]
-    · simp only [v,false_or,if_false,sum_const,card_univ,Fintype.card_bool,smul_eq_mul,
-        ← mul_sum,sum_boole,nGood p h]
-      norm_num
   unfold pool
-  rw [card_filter,← Equiv.sum_comp unpack (fun w => if hasMinus (address w) ∨ Allowed p (name w)
-    then (1:ℕ) else 0),Fintype.sum_prod_type]
-  have e (x : Option Lab) :
-      (∑ u : Addr × Bool, if hasMinus (address (unpack (x,u))) ∨ Allowed p (name (unpack (x,u)))
-        then (1:ℕ) else 0) =
-      ∑ a : Addr, ∑ _z : Bool, if hasMinus a ∨ Allowed p x then (1:ℕ) else 0 := by
-    rw [Fintype.sum_prod_type]; rfl
-  simp only [e]
-  rw [sum_comm]
-  simp only [per]
-  rw [sum_add_distrib,← sum_filter,sum_const,sum_const,card_univ,asize,nMinus]
-  norm_num
+  rw [card_filter, sumByAddress (fun a x => if hasMinus a ∨ Allowed p x then 1 else 0)]
+  exact (sum_congr rfl (fun a _ => poolSlice p h a)).trans tallyPool
 
 variable (d : Design)
 
