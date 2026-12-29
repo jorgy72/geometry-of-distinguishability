@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry of Distinguishability · Reading guide</title>
+<style>
+body{margin:0 auto;max-width:47rem;padding:clamp(1.1rem,5vw,4rem);background:#faf8f2;color:#142836;font:1.06rem/1.55 Georgia,serif}
+a{color:#005961;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#8d3726}
+h1,h2{line-height:1.1;font-weight:500}h1{font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.035em;margin:.25em 0}
+h2{font-size:1.7rem;margin:1.5em 0 .5em}ul{padding:0;margin:0}li{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding:.65em 0;border-top:1px solid #ccc5b9}
+li span,aside,footer,nav{font:0.91rem/1.55 system-ui,sans-serif;color:#405161}li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+aside{letter-spacing:.07em;text-transform:uppercase;color:#8d3726;font-weight:bold;font-size:.78rem}
+footer{border-top:2px solid;margin-top:2.2em;padding-top:1em}nav{margin:1.8em 0}nav a{display:inline-block;margin-right:1.2em}
+</style></head><body>
+<header><aside>Michael Jorgensen &nbsp; / &nbsp; Working drafts &nbsp; / &nbsp; v0.1.1</aside>
+<h1>Geometry of Distinguishability</h1>
+<p>Can two experiments agree on every count you see, yet demand different decisions?</p>
+<nav><a href="Brief.pdf">Two-page introduction</a><a href="#I">Collection I</a><a href="#II">Collection II</a></nav></header>
+<main><h2>Where to start</h2>
+<p><strong>Two graphs.</strong> Start with the first four pages of <a href="II/Eleven.pdf">Eleven</a>. Every best four-vertex set in one graph includes vertex 9. Every best seven-vertex set leaves it out. How can another graph match every histogram and avoid that conflict?</p>
+<p><strong>Twenty questions.</strong> <a href="I/Twenty.pdf">Twenty</a> describes two ways of identifying a hidden state. Their pairwise statistics agree. <a href="I/Score.pdf">Score</a> calculates how often the harder experiment succeeds on a budget of twenty questions.</p>
+<p><strong>Seven vertices.</strong> Read <a href="II/Laws.pdf">Laws</a> and try the <a href="https://github.com/jorgy72/geometry-of-distinguishability/blob/v0.1.1/docs/CHALLENGES.md">open question</a>. Can four pairs of nested queries recover the population?</p>
+<p>These 47 drafts include overlapping arguments, empirical reports and work developed with substantial AI assistance. They have not been peer reviewed. See the <a href="https://github.com/jorgy72/geometry-of-distinguishability/blob/v0.1.1/docs/EVIDENCE.md">evidence guide</a> for the scope of the proofs and finite checks.</p>
+<h2 id="I">Collection I</h2><aside>17 drafts &nbsp; / &nbsp; 315 pages</aside><ul>
+<li><a href="I/Alphabet.pdf">How many settings does a recurrent experiment need?</a><span>21 pp.</span></li>
+<li><a href="I/Four.pdf">How many coordinates identify a calibrated response distance?</a><span>29 pp.</span></li>
+<li><a href="I/Lists.pdf">List concentration under matched Boolean marginals</a><span>22 pp.</span></li>
+<li><a href="I/Nine.pdf">Nine settings suffice and eight fail on a trained recurrent benchmark</a><span>28 pp.</span></li>
+<li><a href="I/Panel.pdf">The price of an identifying panel through centered even moments</a><span>12 pp.</span></li>
+<li><a href="I/Price.pdf">The price of hiding a linear identification gap</a><span>21 pp.</span></li>
+<li><a href="I/Probe.pdf">Matched copies and a selected six-probe coincidence</a><span>20 pp.</span></li>
+<li><a href="I/Rank.pdf">The cost of changing a binary experiment without changing distances</a><span>14 pp.</span></li>
+<li><a href="I/Score.pdf">The exact score of twenty questions</a><span>17 pp.</span></li>
+<li><a href="I/Sections.pdf">Prime powers and the cost of a universal integer reconstruction</a><span>15 pp.</span></li>
+<li><a href="I/Slack.pdf">How much can a nearly perfect identifying panel hide?</a><span>18 pp.</span></li>
+<li><a href="I/Square.pdf">How few cases can conceal a failure of nesting?</a><span>21 pp.</span></li>
+<li><a href="I/Switches.pdf">Scale-two Hamming cubes in de Bruijn words</a><span>10 pp.</span></li>
+<li><a href="I/Tensor.pdf">The cost of reconstructing Boolean moments at the ends of the cube</a><span>12 pp.</span></li>
+<li><a href="I/Timing.pdf">When every budget looks the same, who can keep the tests they buy?</a><span>25 pp.</span></li>
+<li><a href="I/Twenty.pdf">Twenty questions with identical pairwise geometry</a><span>14 pp.</span></li>
+<li><a href="I/Width.pdf">How many tests can hide a different cover number?</a><span>16 pp.</span></li></ul>
+<h2 id="II">Collection II</h2><aside>30 drafts &nbsp; / &nbsp; 525 pages</aside><ul>
+<li><a href="II/Alternating.pdf">Changing the required label in all representations of a sum</a><span>20 pp.</span></li>
+<li><a href="II/Blind.pdf">Matched spin statistics and incompatible optimal orders at distance one</a><span>32 pp.</span></li>
+<li><a href="II/Boundary.pdf">How a near-maximal observation budget restores the two-ended cost</a><span>24 pp.</span></li>
+<li><a href="II/Calibration.pdf">Four efficient trajectories for ten real-valued settings</a><span>19 pp.</span></li>
+<li><a href="II/Circuit.pdf">Boolean constraints as incremental coverage</a><span>13 pp.</span></li>
+<li><a href="II/Compatibility.pdf">Programming the compatibility of optimal cardinalities</a><span>11 pp.</span></li>
+<li><a href="II/Dials.pdf">When a bit of precision saves a setting</a><span>13 pp.</span></li>
+<li><a href="II/Dimension.pdf">How many independent probabilities can a graph experiment measure?</a><span>20 pp.</span></li>
+<li><a href="II/Edits.pdf">Editing in pairs and in groups</a><span>15 pp.</span></li>
+<li><a href="II/Eleven.pdf">Two diamonds, eleven vertices and the first transverse Ising distinction</a><span>16 pp.</span></li>
+<li><a href="II/Extras.pdf">Ten extra tests at the rank threshold</a><span>13 pp.</span></li>
+<li><a href="II/Fifth.pdf">Five-row differences invisible to triples in a two-interval experiment</a><span>12 pp.</span></li>
+<li><a href="II/Flags.pdf">When every incomplete record agrees</a><span>12 pp.</span></li>
+<li><a href="II/Horizon.pdf">The two ends of a perfect order. A sharp second-order cost at the rank threshold</a><span>26 pp.</span></li>
+<li><a href="II/Intervals.pdf">What interval experiments reveal from a few rows or a few columns</a><span>12 pp.</span></li>
+<li><a href="II/Laws.pdf">What all the answer histograms can hide</a><span>22 pp.</span></li>
+<li><a href="II/Linear.pdf">Linear obstructions to nesting in regular graphs</a><span>20 pp.</span></li>
+<li><a href="II/Networks.pdf">Minimum recurrent width for interval menus and the price of adding the writes</a><span>20 pp.</span></li>
+<li><a href="II/Orders.pdf">Recognizing edge-isoperimetric orders on regular graphs</a><span>19 pp.</span></li>
+<li><a href="II/Parity.pdf">The case cost of hiding a perfect order</a><span>21 pp.</span></li>
+<li><a href="II/Pooled.pdf">Fifteen real settings suffice and fourteen cannot work</a><span>15 pp.</span></li>
+<li><a href="II/Probe.pdf">Six labels and one off-center probe</a><span>14 pp.</span></li>
+<li><a href="II/Restriction.pdf">A restriction theorem for sparse signed arrays</a><span>15 pp.</span></li>
+<li><a href="II/Scales.pdf">The cost of hiding a large loss at an unknown budget</a><span>21 pp.</span></li>
+<li><a href="II/Sources.pdf">What transfers to finite experiments? Sources and priority risks</a><span>10 pp.</span></li>
+<li><a href="II/Stopper.pdf">The value of randomizing a test order</a><span>12 pp.</span></li>
+<li><a href="II/Strips.pdf">When can a rank-one change hide a different covering number on a line?</a><span>21 pp.</span></li>
+<li><a href="II/Sums.pdf">How much can a sum force about its summands?</a><span>20 pp.</span></li>
+<li><a href="II/Support.pdf">Small signed arrays with vanishing marginals</a><span>11 pp.</span></li>
+<li><a href="II/Thresholds.pdf">How rank changes the shortest experiment</a><span>26 pp.</span></li></ul>
+</main><footer>© 2026 Michael Jorgensen · <a href="CC-BY-4.0.txt">CC BY 4.0</a><br>
+All PDF links work offline after you extract the archive. For current revisions, code and verification instructions, visit <a href="https://github.com/jorgy72/geometry-of-distinguishability">the GitHub repository</a>. To cite these copies, give the title and version <a href="https://github.com/jorgy72/geometry-of-distinguishability/releases/tag/v0.1.1">v0.1.1</a>.</footer></body></html>
