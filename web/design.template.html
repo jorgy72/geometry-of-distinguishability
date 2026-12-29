@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>The four-pair challenge · Geometry of Distinguishability</title>
+<style>
+:root{--ink:#172f3d;--muted:#465d64;--paper:#f7f6f0;--line:#bfcdc9;--green:#00665e;--red:#97401b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(100% - 40px,996px);margin:auto}
+header,footer,.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{padding:21px 0 16px;border-bottom:1px solid var(--ink)}
+header strong{font:700 19px Georgia,serif}
+.tag{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:normal}
+h1{font-size:clamp(2rem,5.5vw,3.7rem);letter-spacing:-.045em;margin:24px 0 12px}
+h2{font-size:26px}
+p{max-width:80ch}
+.lead{color:var(--muted);font-size:17px}
+.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);border:1px solid #90a8a5;border-radius:7px;background:white;cursor:pointer;min-height:42px;padding:6px 12px}
+button:hover:enabled{background:#e7f1f0;border-color:var(--green)}
+button[aria-pressed=true]{background:#d9ebe6;color:#00524b;border-color:#54958e}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2876a8;outline-offset:3px}
+#go{color:white;background:var(--green);border-color:var(--green);padding-inline:22px}
+#go:hover{background:#09534d}
+.grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(400px,1.15fr);gap:16px;align-items:stretch}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:21px}
+textarea{display:block;resize:vertical;width:100%;font:500 17px/1.48 ui-monospace,monospace;letter-spacing:.055em;background:#f6f8f7;color:var(--ink);border:1px solid #879a9e;border-radius:6px;padding:9px 12px;margin:12px 0 8px}
+.strict{display:flex;align-items:center;gap:7px;font-size:14px;min-height:38px;cursor:pointer}
+input{width:18px;height:18px;accent-color:var(--green)}
+.actions{display:flex;align-items:center;gap:14px;margin-top:9px}
+#rank{font-size:35px;color:var(--green);font-family:Georgia,serif;line-height:1}
+#total{color:var(--muted);font-size:14px}
+progress{display:block;border-radius:12px;width:100%;height:9px;overflow:hidden;border:none;margin:17px 0 14px;background:#d7e1de;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#d7e1de}
+progress::-webkit-progress-value{background:var(--green)}
+#report{font-weight:650}
+#report[data-level=warn]{color:var(--red)}
+#report[data-level=pass]{color:var(--green)}
+#context{color:var(--muted);font-size:14px;margin:6px 0 4px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th{font-size:12px;color:var(--muted)}
+th,td{padding:6px 3px;border-bottom:1px solid #dde5e3}
+th:first-child,td:first-child{text-align:left}
+#results{margin-top:15px}
+#contest table{align-self:start}
+#comparison{font-weight:650;color:var(--green)}
+#duels tr.winner{color:var(--green);background:#f1f7f5}
+#duels td{font-size:13px}
+#duels td:last-child{font-weight:600}
+#rows td:last-child{font-weight:700}
+code,td.word{font-family:ui-monospace,monospace}
+#contest,#legend{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line);margin:26px 0 20px;padding-top:23px}
+#contest p,#legend p,details p{color:var(--muted);margin-top:10px;font-size:15px}
+#decode th:not(:first-child),#decode td:not(:first-child){text-align:center}
+#decode td{font-size:16px;line-height:1.3}
+#decode td.in{color:var(--green)}
+#decode td.out{color:#b3bfbe}
+#decode th{font-family:ui-monospace,monospace;color:var(--ink);font-size:15px}
+#decode th:first-child{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted)}
+#decode tr:nth-child(3) td{border-top:2px solid var(--line)}
+details{padding:17px 0;border-top:1px solid var(--line)}
+summary{color:var(--green);font-weight:650;cursor:pointer}
+footer{border-top:1px solid var(--ink);font-size:13px;color:var(--muted);padding:16px 0 22px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ header,main,footer{width:min(100% - 28px,560px)}
+ header{padding:15px 0 12px}header strong{font-size:16px}.tag{font-size:10px}
+ .grid,#legend,#contest{grid-template-columns:1fr}
+ h1{font-size:clamp(2rem,7vw,2.5rem);margin-top:19px}
+ .lead{font-size:15px}.panel{padding:15px}
+ .buttons{gap:6px;margin:17px 0 11px}.buttons button{font-size:13px;min-height:44px;flex:1;line-height:1.25;padding:6px}
+ textarea{height:154px}
+ h2{font-size:24px}
+ #rank{font-size:30px}
+ .actions{margin-top:5px}
+ th{font-size:11px}
+ #legend,#contest{gap:12px}
+}
+</style>
+</head>
+<body>
+<header><strong>Geometry of Distinguishability</strong><span class="tag">Seven vertices</span></header>
+<main>
+<h1>Can four pairs be enough?</h1>
+<p class="lead">There are 1,044 graph types on seven vertices. For each pair of questions, you see the joint distribution of the two answers on the same randomly labeled graph. Can you recover the whole mixture using just four pairs of nested questions?</p>
+<noscript>Enable JavaScript to run the local rank check, or use checks/code/design.py.</noscript>
+<div class="buttons" aria-label="Example designs">
+<button data-example="prefix">Four nested</button>
+<button data-example="five">Five nested</button>
+<button data-example="free">Four unrestricted</button>
+</div>
+<div class="grid">
+<form class="panel" id="input">
+<h2><label for="words">Your design</label></h2>
+<textarea id="words" rows="5" cols="10" maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="One seven-digit word per pair" aria-describedby="how">37dddff
+337ddff
+337cdff
+357cfff</textarea>
+<label class="strict"><input type="checkbox" id="strict" checked>Require every question to be nested</label>
+<div class="actions">
+<button type="submit" id="go">Check rank</button>
+<button type="button" id="cancel" hidden>Stop</button>
+</div>
+</form>
+<section class="panel">
+<div class="pair"><h2>Rank</h2><div><span id="rank">–</span> <span id="total">/ 1,044</span></div></div>
+<progress value="0" max="1044" aria-label="Rank out of 1,044"></progress>
+<div aria-live="polite"><p id="report">Checking the graph list…</p><p id="context"></p></div>
+<table id="results" hidden>
+<thead><tr><th>Pair</th><th>Assignments</th><th>Outcomes</th><th>Rank so far</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+</div>
+<section id="contest" hidden>
+<div>
+<h2>Can you tell these two populations apart?</h2>
+<p>One contains 307 graph types. The other flips every edge and nonedge in the first. They share no graph types, yet even their edge counts have the same distribution.</p>
+<p><strong id="comparison"></strong></p>
+</div>
+<table aria-label="Exact comparison of the two graph populations">
+<thead><tr><th>Pair</th><th>Changed<br>outcomes</th><th>Largest gap<br>at scores</th><th>Variation</th></tr></thead>
+<tbody id="duels"></tbody>
+</table>
+</section>
+<section id="legend">
+<div>
+<h2>Read the first word</h2>
+<p id="how">Give each vertex one hexadecimal digit. Its four bits, lowest first, encode membership in two sets per question. A dot marks membership. Each question counts edges between its sets, counting an edge inside their intersection twice.</p>
+<p>For a nested question, one set contains the other. The two questions in a pair can use unrelated sets.</p>
+</div>
+<table id="decode" aria-label="Set membership in the first word"></table>
+</section>
+<details>
+<summary>What counts as a solution?</summary>
+<p>Each draw uses the same unknown distribution of simple graphs on seven vertices and a fresh uniform relabeling. The two answers within a pair share a draw. Each pair supplies its own exact distribution, with no information linking different pairs.</p>
+<p>Give four nested pairs reaching rank 1,044, or prove all such designs fail. The four unrestricted and five nested examples are known successes. The displayed four nested pairs are a known failure. The general nested question is open in this project.</p>
+</details>
+<details>
+<summary>What do the comparison numbers mean?</summary>
+<p>Each graph type has a fixed positive integer weight. To form the second population, complement each type and keep its weight. The two populations have different chances of drawing a graph with no triangles, about 2.335% and 1.761%.</p>
+<p>For each question pair the page counts how many ordered outcomes have different probabilities. It shows a score pair with the largest absolute difference. Total variation is half the sum of all absolute probability differences. A zero means an exact match. The test uses full integer ticket counts and rounds only the displayed nonzero percentages.</p>
+<p>One separating pair distinguishes these two populations. Recovering an arbitrary population requires full rank.</p>
+</details>
+<details>
+<summary>How reliable is this test?</summary>
+<p>The page checks all 5,040 relabelings of each graph representative and confirms that their distinct orbits cover all 2,097,152 labeled graphs. It then counts ordered outcomes for every assignment of each word and performs elimination modulo the prime 65,521.</p>
+<p>Full rank modulo this prime proves full rank over the rationals. A smaller rank may be an artifact of the prime. Use the independent Python checker with <code>--exact</code> for a definitive rank. The repository’s challenge guide explains the conversion to finite populations.</p>
+</details>
+</main>
+<footer><span>Michael Jorgensen · AI-assisted research draft</span><span>No data leaves this page.</span></footer>
+<script id="engine">
+__RANK_JS__
+</script>
+<script>
+"use strict";
+const graphs=__GRAPH_MASKS__;
+const sample=__EXAMPLE_WEIGHTS__;
+const id=x=>document.getElementById(x), fmt=x=>x.toLocaleString("en-US");
+const words=id("words"),strict=id("strict"),progress=document.querySelector("progress");
+const samples={prefix:Seven.five.slice(0,4),five:Seven.five,free:Seven.four};
+let worker=null,url=null,epoch=0;
+function report(title,comment,level=""){
+  id("report").textContent=title;
+  id("report").dataset.level=level;
+  id("context").textContent=comment;
+}
+function preview(){
+  const word=words.value.trim().toLowerCase().split(/[\s,]+/)[0];
+  const ok=/^[0-9a-f]{7}$/.test(word);
+  id("decode").hidden=!ok;
+  if(ok){
+    const digits=word.split("");
+    const head=digits.map(d=>"<th>"+d+"</th>").join("");
+    const names=["P₁","Q₁","P₂","Q₂"];
+    const body=names.map((name,i)=>"<tr><td>"+name+"</td>"+digits.map(d=>((parseInt(d,16)>>i)&1)?
+      '<td class="in" aria-label="In">●</td>':'<td class="out" aria-label="Out">–</td>').join("")+"</tr>").join("");
+    id("decode").innerHTML="<thead><tr><th>Digit</th>"+head+"</tr></thead><tbody>"+body+"</tbody>";
+  }
+  for (const b of document.querySelectorAll("[data-example]")){
+    const name=b.dataset.example, input=words.value.toLowerCase().trim().split(/[\s,]+/);
+    b.setAttribute("aria-pressed",String(strict.checked===(name!=="free") && input.join()===samples[name].join()));
+  }
+}
+function stop(){
+  ++epoch;
+  if(worker)worker.terminate();
+  if(url)URL.revokeObjectURL(url);
+  worker=null;url=null;id("cancel").hidden=true;
+}
+function reset(){
+  stop();preview();
+  id("rank").textContent="–";progress.value=0;id("rows").replaceChildren();
+  id("results").hidden=true;id("contest").hidden=true;id("duels").replaceChildren();
+  report("Ready to check.","The test uses one to five words of seven hexadecimal digits each.");
+}
+function start(){
+  reset();
+  let plan;
+  try{plan=Seven.parse(words.value,strict.checked)}
+  catch(err){report("Check the input.",err.message,"warn");return}
+  const nested=plan.every(w=>Seven.nesting(w).every(Boolean));
+  const ticket=epoch;
+  const partial=[];
+  report("Checking the graph list…","Recounting all labeled graph orbits on this device.");
+  function step(item){
+    if(ticket!==epoch)return;
+    partial.push(item);id("results").hidden=false;
+    const tr=document.createElement("tr");
+    [item.word,fmt(item.ways),fmt(item.bins),fmt(item.rank)].forEach((v,i)=>{
+      const td=document.createElement("td");td.textContent=v;
+      if(!i)td.className="word";tr.appendChild(td);
+    });
+    id("rows").appendChild(tr);
+    id("rank").textContent=fmt(item.rank);
+    progress.value=item.rank;
+    report("Checking the pairs…",partial.length+" of "+plan.length+" complete.");
+  }
+  function finish(){
+    if(ticket!==epoch)return;
+    stop();
+    const rank=partial[partial.length-1].rank;
+    const hits=partial.filter(r=>r.comparison.changed>0);
+    if(rank===Seven.n&&!hits.length){
+      failure("Inconsistent rank and population checks.");return;
+    }
+    for(const item of partial){
+      const c=item.comparison,row=document.createElement("tr");
+      const variation=c.changed?(100*Number(c.numerator)/Number(c.denominator)).toPrecision(4)+"%":"0";
+      if(c.changed)row.className="winner";
+      const cells=[item.word,fmt(c.changed),c.answer?"("+c.answer.join(", ")+")":"–",variation];
+      for(const value of cells){
+        const td=document.createElement("td");td.textContent=value;row.appendChild(td);
+      }
+      row.firstChild.className="word";id("duels").appendChild(row);
+    }
+    id("comparison").textContent=hits.length?
+      "The first pair to separate them is "+hits[0].word+".":
+      "Every pair in this design gives exactly the same distribution on both populations.";
+    id("contest").hidden=false;
+    if(rank===Seven.n){
+      const extra=nested&&plan.length<=4?"Save the words and seek independent confirmation of this candidate solution.":
+        (nested?"This design uses "+plan.length+" nested pairs.":"At least one question uses incomparable sets.");
+      report("Full rank over the rationals.","The nonzero minor modulo 65,521 certifies recovery. "+extra,"pass");
+    }else if(plan.join()===samples.prefix.join()){
+      report("These four pairs fall short.","A separate exact calculation confirms rank 1,034 over the rationals. Other four-pair designs remain possible.","warn");
+    }else if(!hits.length){
+      report("These populations are indistinguishable.","Their exact integer counts agree for every pair below. This design cannot recover the population.","warn");
+    }else{
+      report("Full rank is unconfirmed.","A lower rank modulo 65,521 is inconclusive. Use the exact checker to test this design over the rationals.","warn");
+    }
+  }
+  function failure(message){
+    if(ticket!==epoch)return;
+    stop();progress.value=0;id("rank").textContent="–";id("results").hidden=true;
+    report("The check stopped.",message,"warn");
+  }
+  if(typeof Worker==="function"){
+    try{
+      const source=id("engine").textContent+
+        '\nonmessage = e => { try { Seven.run(e.data.graphs,e.data.plan,item=>postMessage({item}),e.data.sample); postMessage({done:true}) } catch(err) { postMessage({message:err.message}) } };';
+      url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+      worker=new Worker(url);
+      worker.onmessage=ev=>{
+        const x=ev.data;
+        if(x.item)step(x.item);else if(x.done)finish();else failure(x.message);
+      };
+      worker.onerror=ev=>failure(ev.message||"Worker unavailable. Try the Python checker.");
+      worker.postMessage({graphs,plan,sample});id("cancel").hidden=false;
+      return;
+    }catch(err){
+      if(worker)worker.terminate();
+      if(url)URL.revokeObjectURL(url);
+      worker=null;url=null;
+    }
+  }
+  setTimeout(()=>{
+    if(ticket!==epoch)return;
+    try{Seven.run(graphs,plan,step,sample);finish()}catch(err){failure(err.message)}
+  },20);
+}
+words.oninput=reset;
+strict.onchange=reset;
+id("cancel").onclick=reset;
+id("input").onsubmit=event=>{event.preventDefault();start()};
+for(const btn of document.querySelectorAll("[data-example]")){
+  btn.onclick=()=>{
+    words.value=samples[btn.dataset.example].join("\n");
+    strict.checked=btn.dataset.example!=="free";start();
+  };
+}
+start();
+</script>
+</body>
+</html>
