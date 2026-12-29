@@ -102,6 +102,16 @@ python3 scripts/formal.py --replay --save-export proofs.ndjson
 sha256sum proofs.ndjson
 ```
 
+### A separate replay with the Lean kernel
+
+For Lean 4.19.0 the Lean team provided [lean4checker at tag v4.19.0](https://github.com/leanprover/lean4checker/tree/v4.19.0) as a separate executable. Build it in its own checkout with `lake build lean4checker`. Set `LEAN4CHECKER` to the absolute path of `.lake/build/bin/lean4checker` in that checkout. Then run the following in this project after the standard build.
+
+```sh
+lake env "$LEAN4CHECKER" --fresh --verbose Challenge
+```
+
+This loads the entry point and its imports, then submits their safe, nonpartial declarations to Lean's own kernel in a fresh environment. It can take considerably longer than replaying the project against its imports. An axiom declaration accepted by a kernel is still an assumption, so keep the target audit. The similarly named Lean4Lean uses a separate implementation and has [a limitation in its own fresh mode](REPLAY.md#a-limitation-of-the-optional-fresh-replay).
+
 ## GitHub checks
 
 [The workflow](../.github/workflows/verify.yml) builds the standard Lean audit, validates sources, runs the finite checks and generates the draft PDFs. The optional external checkers are documented separately. GitHub Actions uses read-only repository permissions. It does not publish a release or deploy a site.
