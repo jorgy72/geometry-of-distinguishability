@@ -24,6 +24,20 @@ Omit the titles to build all documents. Look in `build/papers/I/` and `build/pap
 
 These sources preserve the research sequence. Some drafts refer to an earlier directory structure and to files outside this release. The current [verification guide](../verification/README.md) specifies which computations are bundled and where they live. Page counts may vary by TeX distribution.
 
+### Where earlier file references lead
+
+The table gives starting points for named parts of the drafts. A link to a Lean file covers its exact declarations. The papers can contain additional assertions. Earlier scripts, search traces and training data without a corresponding entry in the [verification guide](../verification/README.md) may be absent.
+
+| Drafts | Start here |
+| --- | --- |
+| Twenty and Score | [Twenty theorems](THEOREMS.md#twenty), [strategy replay](../checks/score.py) and [the bounds side by side](EVIDENCE.md#two-binary-experiments-on-1048576-states) |
+| Price and Timing | [Prices](THEOREMS.md#prices), [Simple](THEOREMS.md#simple), [Timing](THEOREMS.md#timing) |
+| Eleven | [Diamonds](THEOREMS.md#diamonds), [regular graph records](../checks/data/regular-through-10.g6) and [census](../checks/eleven.py) |
+| Laws and Dimension | [Law certificates](../checks/replay.py), [dimension constants](../checks/code/rank_constant.py), [later extreme examples](EXTREMES.md) and [a failed design](COLLISION.md) |
+| Blind | [Marked trajectories](THEOREMS.md#marked) |
+| Networks, Edits and the second Probe | [Mirror](THEOREMS.md#mirror), [Coedit](THEOREMS.md#coedit) and [paired arithmetic](../checks/code/paired.py) |
+| Sums and Alternating | [SumDial](THEOREMS.md#sumdial), including [the first threshold](../Geometry/FirstDelay.lean#L96-L99) |
+
 ## Collection I
 
 17 files · 315 pages

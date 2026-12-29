@@ -95,6 +95,13 @@ python3 scripts/formal.py --lean4lean
 
 Combine the two flags to run everything with one audit. Executables on `PATH` can be used in place of the three variables. The first replay inventories the exported proof stream and passes that exact stream to Nanoda with [the restricted axiom list](nanoda.json). The second rechecks the new declarations of the project modules against their imports. These are separate procedures. Imported libraries are part of the trust boundary for the second.
 
+To keep the exact proof stream after a successful Nanoda check, choose a new file in an existing directory. The uncompressed reference export takes about 205 MB. The replay also needs temporary space for a copy. Large exports are excluded from Git by default.
+
+```sh
+python3 scripts/formal.py --replay --save-export proofs.ndjson
+sha256sum proofs.ndjson
+```
+
 ## GitHub checks
 
 [The workflow](../.github/workflows/verify.yml) builds the standard Lean audit, validates sources, runs the finite checks and generates the draft PDFs. The optional external checkers are documented separately. GitHub Actions uses read-only repository permissions. It does not publish a release or deploy a site.

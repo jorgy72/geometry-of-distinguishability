@@ -4,6 +4,7 @@ from collections import defaultdict
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -84,9 +85,18 @@ def main():
     p.add_argument("--write-index", action="store_true", help="update the generated theorem links")
     p.add_argument("--replay", action="store_true", help="also use lean4export and Nanoda")
     p.add_argument("--lean4lean", action="store_true", help="also replay modules against imports")
+    p.add_argument("--save-export", type=Path, metavar="FILE",
+                   help="keep the Nanoda-checked stream from --replay in a new file")
     p.add_argument("--prebuilt", action="store_true",
                    help="advanced use only, assume already built modules on LEAN_PATH")
     args = p.parse_args()
+    if args.save_export is not None:
+        if not args.replay:
+            p.error("--save-export requires --replay")
+        if args.save_export.exists() or args.save_export.is_symlink():
+            p.error("export destination must be a new file")
+        if not args.save_export.parent.is_dir():
+            p.error("create the export directory first")
     mods = list(modules())
     if args.prebuilt:
         env = []
@@ -116,6 +126,10 @@ def main():
                   inventory["uncompressed_bytes"], inventory["axioms"], flush=True)
             with f.open("rb") as src:
                 run(os.getenv("NANODA", "nanoda_bin"), "verification/nanoda.json", stdin=src)
+            if args.save_export is not None:
+                with f.open("rb") as src, args.save_export.open("xb") as out:
+                    shutil.copyfileobj(src, out)
+                print(f"Saved the checked export in {args.save_export}", flush=True)
 
     if args.lean4lean:
         # The pinned executable matches module prefixes. Passing the two
