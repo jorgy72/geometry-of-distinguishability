@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="282" viewBox="0 0 920 282" role="img" aria-labelledby="t d">
+<title id="t">The two densest four-vertex sets in each graph</title>
+<desc id="d">In A the sets are disjoint. In B they meet at vertex 9. Only edges within a best four-set are drawn.</desc>
+<rect width="920" height="282" rx="14" fill="#f5f8f9"/>
+<path d="M460 24V258" stroke="#c7d5d9" stroke-width="2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="bold">
+<text x="230" y="38" font-size="24" fill="#152d3f">Graph A</text>
+<path d="M46 132L122 81" stroke="#00665e" stroke-width="3"/>
+<path d="M46 132L122 183" stroke="#00665e" stroke-width="3"/>
+<path d="M198 132L122 81" stroke="#00665e" stroke-width="3"/>
+<path d="M198 132L122 183" stroke="#00665e" stroke-width="3"/>
+<path d="M262 132L338 81" stroke="#00665e" stroke-width="3"/>
+<path d="M262 132L338 183" stroke="#00665e" stroke-width="3"/>
+<path d="M414 132L338 81" stroke="#00665e" stroke-width="3"/>
+<path d="M414 132L338 183" stroke="#00665e" stroke-width="3"/>
+<path d="M122 81L122 183" stroke="#00665e" stroke-width="3"/>
+<path d="M338 81L338 183" stroke="#00665e" stroke-width="3"/>
+<circle cx="46" cy="132" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="46" y="139" font-size="20" fill="#152d3f">1</text>
+<circle cx="198" cy="132" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="198" y="139" font-size="20" fill="#152d3f">2</text>
+<circle cx="262" cy="132" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="262" y="139" font-size="20" fill="#152d3f">3</text>
+<circle cx="414" cy="132" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="414" y="139" font-size="20" fill="#152d3f">4</text>
+<circle cx="122" cy="81" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="122" y="88" font-size="20" fill="#152d3f">6</text>
+<circle cx="338" cy="81" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="338" y="88" font-size="20" fill="#152d3f">7</text>
+<circle cx="122" cy="183" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="122" y="190" font-size="20" fill="#152d3f">8</text>
+<circle cx="338" cy="183" r="20" fill="white" stroke="#00665e" stroke-width="2.5"/>
+<text x="338" y="190" font-size="20" fill="#152d3f">10</text>
+<text x="230" y="249" font-size="23" fill="#00665e">Disjoint</text>
+<text x="690" y="38" font-size="24" fill="#152d3f">Graph B</text>
+<path d="M614 81L614 183" stroke="#984114" stroke-width="3"/>
+<path d="M614 81L690 132" stroke="#984114" stroke-width="3"/>
+<path d="M614 81L538 132" stroke="#984114" stroke-width="3"/>
+<path d="M766 81L766 183" stroke="#984114" stroke-width="3"/>
+<path d="M766 81L842 132" stroke="#984114" stroke-width="3"/>
+<path d="M766 81L690 132" stroke="#984114" stroke-width="3"/>
+<path d="M614 183L690 132" stroke="#984114" stroke-width="3"/>
+<path d="M614 183L538 132" stroke="#984114" stroke-width="3"/>
+<path d="M766 183L842 132" stroke="#984114" stroke-width="3"/>
+<path d="M766 183L690 132" stroke="#984114" stroke-width="3"/>
+<circle cx="614" cy="81" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="614" y="88" font-size="20" fill="#152d3f">1</text>
+<circle cx="766" cy="81" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="766" y="88" font-size="20" fill="#152d3f">3</text>
+<circle cx="614" cy="183" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="614" y="190" font-size="20" fill="#152d3f">4</text>
+<circle cx="766" cy="183" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="766" y="190" font-size="20" fill="#152d3f">5</text>
+<circle cx="842" cy="132" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="842" y="139" font-size="20" fill="#152d3f">8</text>
+<circle cx="690" cy="132" r="20" fill="#984114" stroke="#984114" stroke-width="2.5"/>
+<text x="690" y="139" font-size="20" fill="white">9</text>
+<circle cx="538" cy="132" r="20" fill="white" stroke="#984114" stroke-width="2.5"/>
+<text x="538" y="139" font-size="20" fill="#152d3f">10</text>
+<text x="690" y="249" font-size="23" fill="#984114">Meet at vertex 9</text>
+</g>
+</svg>
