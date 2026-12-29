@@ -9,6 +9,8 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "Geometry"
+leanOptions = {warningAsError = true}
 
 [[lean_lib]]
 name = "Challenge"
+leanOptions = {warningAsError = true}

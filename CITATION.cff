@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+title: Geometry of Distinguishability
+version: 0.1.0
+message: >-
+  Cite the research collection and the exact commit you used. Identify the
+  specific draft, Lean declaration or finite certificate being discussed.
+  The collection was developed with substantial AI assistance.
+authors:
+  - family-names: Jorgensen
+    given-names: Michael
+abstract: >-
+  Working manuscripts, Lean proofs, and exact finite experiments on how
+  identical observations can conceal different optimal decisions.
+keywords:
+  - combinatorics
+  - graph reconstruction
+  - inverse problems
+  - decision trees
+  - formal verification

@@ -1,0 +1,56 @@
+# Geometry of Distinguishability
+
+**Can two experiments agree on every count you see, yet demand different decisions?**
+
+Start with [`Challenge.lean`](Challenge.lean). Its first part proves a counterexample. Its second part states a question about seven vertices that we have left open. You can try either example without installing Lean.
+
+[Two-page PDF](docs/Brief.pdf) · [Explore the graphs](#two-graphs-one-histogram) · [Try the open problem](docs/CHALLENGES.md) · [Browse the proofs](docs/THEOREMS.md) · [Read the drafts](docs/PAPERS.md) · [Verify](verification/README.md)
+
+## Two graphs, one histogram
+
+Pick any number of vertices. Draw a subset of that size uniformly at random and count the edges inside it. On graphs A and B, **every possible answer has the same probability**, at every size.
+
+Now add vertices one at a time. Can you keep the largest possible number of internal edges at *every* step?
+
+![The two best four-vertex subsets in A are disjoint. In B they share vertex 9.](docs/best-sets.svg)
+
+*Only the edges inside the best four-vertex sets are drawn. Each full graph has 11 vertices and 22 edges.*
+
+**A has 1,728 winning orders. B has none.** In B, every best four-set includes vertex 9. Every best seven-set excludes it. Once you have picked 9 you cannot take it back. The histograms tell you how many choices tie for first place. They lose track of which choices fit together.
+
+Open [`explore.html`](explore.html) locally to try all twelve sizes, or run the independent count with Python 3.10 or newer.
+
+```sh
+python3 demo.py
+```
+
+[Lean proves](Geometry/DiamondResult.lean#L107-L110) the matching histograms, existence in A and impossibility in B. [The Python demo](demo.py) counts all 1,728 orders by checking the 2,048 subsets of each graph and adding up paths through the maximizing sets.
+
+## A question to solve
+
+Suppose a randomly relabeled graph on **seven** vertices is drawn from an unknown population. Each query counts edges between two sets. You may see two answers together on the same draw. Can you recover the population using **four** such joint distributions if, within every query, one set must contain the other?
+
+Four pairs suffice with unrestricted sets. Five work with the containment rule. Dropping the fifth from that design leaves a surprising ambiguity. [Two populations of 307 graph types each](docs/COLLISION.md) share no graph types at all, yet the first four pairs see identical distributions. Even their edge-count histograms match.
+
+Open [the offline design checker](design.html) locally. Switch between **Four nested** and **Five nested** to watch the ambiguity disappear, then try your own questions. The [challenge guide](docs/CHALLENGES.md) gives the exact model and submission instructions. A solution, a counterexample to a step or an earlier reference is welcome.
+
+## Other ways into the project
+
+| Question | Result in this collection | Evidence |
+| --- | --- | --- |
+| How much can identical pairwise measurements hide? | Two experiments with 1,048,576 states each need 20 and 520 adaptive tests, respectively. | [Lean statement](Geometry/Million.lean) · [Score replay](checks/score.py) |
+| Can single-query laws hide the answer completely? | Two graph populations give opposite answers with certainty, even at a fixed edge count on ten vertices. | [Derivation and exact certificates](docs/EXTREMES.md) |
+| How does the number of measurements scale? | A proposed asymptotic dimension formula, with finite examples and exact constants. | [Manuscript](papers/II/Dimension.tex) · [Constants](checks/code/rank_constant.py) |
+
+## Review and reproduce
+
+```sh
+lake build Challenge
+python3 scripts/formal.py
+```
+
+The Lake project pins Lean and Mathlib 4.19.0. The [verification guide](verification/README.md) covers setup, finite checks, PDF builds and independent proof replay. The [index](docs/THEOREMS.md) links to 266 named theorems, including supporting lemmas. The [scope notes](docs/EVIDENCE.md) distinguish the formal statements from arguments on paper, computer calculations and empirical reports.
+
+This is a research collection from Michael Jorgensen, developed with substantial AI assistance. It is open for independent scrutiny. The results have no claim to publication, priority or peer review. No reuse license has been chosen. See [how to contribute](CONTRIBUTING.md) and [citation information](CITATION.cff).
+
+The single-file entry point takes inspiration from [constantterm/gln](https://github.com/constantterm/gln). No affiliation is implied.

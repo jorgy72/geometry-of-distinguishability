@@ -3,6 +3,7 @@
 *.tex text linguist-documentation
 *.sty text linguist-documentation
 *.svg text
-*.pdf -text
-*.png -text
-*.zip -text
+*.pdf binary
+*.png binary
+*.zip binary
+*.xz binary

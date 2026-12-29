@@ -1,0 +1,103 @@
+name: Verify research
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    name: Demo, links and archived data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 demo.py
+      - run: python3 checks/collision.py
+      - run: python3 scripts/check_release.py
+      - run: node tests/design.test.cjs
+
+  lean:
+    name: Lean proofs and axiom inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Elan and the pinned toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake --version
+      - name: Fetch available Mathlib build products
+        run: |
+          mapfile -t modules < <(awk '/^import Mathlib\./ { print $2 }' Geometry/*.lean | sort -u)
+          lake exe cache get "${modules[@]}" || echo "The build will compile missing dependencies."
+      - run: python3 scripts/formal.py
+
+  checks:
+    name: Finite checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [eleven, replay, extremes, score]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      CXX: g++
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare the replay environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv g++ libgmp-dev
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - if: matrix.target == 'eleven'
+        run: |
+          python3 checks/eleven.py
+          python3 checks/code/rank_constant.py
+          python3 checks/code/paired.py
+      - if: matrix.target == 'replay'
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 checks/replay.py --full
+          python3 checks/code/complement.py
+      - if: matrix.target == 'extremes'
+        run: python3 checks/extremes.py --full
+      - if: matrix.target == 'score'
+        run: python3 checks/score.py
+
+  papers:
+    name: Build the manuscript collection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
+          python3 scripts/papers.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: review-drafts
+          path: build/papers/
+          if-no-files-found: error
+          retention-days: 14
