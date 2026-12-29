@@ -1,6 +1,10 @@
 # Reading the collection
 
-The two collections contain 47 completed TeX drafts, totaling 840 pages in the reference build. They include working notes, empirical reports and overlapping stages of arguments. Counts of documents or Lean declarations do not measure independent discoveries.
+The two collections contain 47 completed TeX drafts, totaling 844 pages in the reference build. They include working notes, empirical reports and overlapping stages of arguments. Counts of documents or Lean declarations do not measure independent discoveries.
+
+[Browse the v0.1.2 reading copies](https://github.com/jorgy72/geometry-of-distinguishability/tree/reading-v0.1.2) · [Download all PDFs](https://github.com/jorgy72/geometry-of-distinguishability/archive/refs/heads/reading-v0.1.2.zip) · [Illustrated update](Review.pdf)
+
+The [seven-vertex study](../papers/II/Laws.tex) now compares two equally ranked designs. The [pooled study](../papers/II/Pooled.tex) adds the frozen-menu failure. The [earlier nine-setting study](../papers/I/Nine.tex) makes the finite scope explicit on its first page.
 
 ## Suggested routes
 
@@ -76,14 +80,14 @@ The table gives starting points for named parts of the drafts. A link to a Lean 
 
 ## Collection II
 
-30 files · 525 pages
+30 files · 529 pages
 
 ### Graphs and the information in a measurement
 
 | Source | Title | Pages |
 | --- | --- | ---: |
 | [Eleven](../papers/II/Eleven.tex) | Two diamonds, eleven vertices and the first transverse Ising distinction | 16 |
-| [Laws](../papers/II/Laws.tex) | What all the answer histograms can hide | 22 |
+| [Laws](../papers/II/Laws.tex) | What all the answer histograms can hide | 24 |
 | [Dimension](../papers/II/Dimension.tex) | How many independent probabilities can a graph experiment measure? | 20 |
 | [Blind](../papers/II/Blind.tex) | Matched spin statistics and incompatible optimal orders at distance one | 32 |
 | [Orders](../papers/II/Orders.tex) | Recognizing edge-isoperimetric orders on regular graphs | 19 |
@@ -122,7 +126,7 @@ The table gives starting points for named parts of the drafts. A link to a Lean 
 | [Edits](../papers/II/Edits.tex) | Editing in pairs and in groups | 15 |
 | [Probe](../papers/II/Probe.tex) | Six labels and one off-center probe | 14 |
 | [Calibration](../papers/II/Calibration.tex) | Four efficient trajectories for ten real-valued settings | 19 |
-| [Pooled](../papers/II/Pooled.tex) | Fifteen real settings suffice and fourteen cannot work | 15 |
+| [Pooled](../papers/II/Pooled.tex) | Fifteen real settings suffice and fourteen cannot work | 17 |
 
 ### Representations of integers
 

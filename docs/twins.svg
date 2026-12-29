@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="228" viewBox="0 0 872 228" role="img" aria-labelledby="t d">
+<title id="t">Two fair mixtures of seven-vertex graphs</title>
+<desc id="d">Only B1 has two vertices of degree two with the same neighbors. These are 5 and 6, joined to 0 and 1.</desc>
+<rect width="872" height="228" rx="12" fill="#faf8f1"/>
+<path d="M436 16V212" stroke="#c9d1cd"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" font-weight="600">
+<text x="218" y="30" fill="#06655C" font-size="17">Population A</text>
+<text x="654" y="30" fill="#06655C" font-size="17">Population B</text>
+<g transform="translate(43,60)">
+<line x1="132" y1="96" x2="66" y2="56" stroke="#425865" stroke-width="2.2"/>
+<line x1="0" y1="96" x2="66" y2="0" stroke="#425865" stroke-width="2.2"/>
+<line x1="66" y1="56" x2="66" y2="0" stroke="#425865" stroke-width="2.2"/>
+<line x1="132" y1="96" x2="118" y2="32" stroke="#425865" stroke-width="2.2"/>
+<line x1="66" y1="0" x2="118" y2="32" stroke="#425865" stroke-width="2.2"/>
+<line x1="0" y1="96" x2="37" y2="78" stroke="#425865" stroke-width="2.2"/>
+<line x1="66" y1="56" x2="37" y2="78" stroke="#425865" stroke-width="2.2"/>
+<line x1="0" y1="96" x2="66" y2="103" stroke="#425865" stroke-width="2.2"/>
+<line x1="132" y1="96" x2="66" y2="103" stroke="#425865" stroke-width="2.2"/>
+<circle cx="0" cy="96" r="10" fill="#152D39"/><text x="0" y="100" fill="#ffffff" font-size="12">0</text>
+<circle cx="132" cy="96" r="10" fill="#152D39"/><text x="132" y="100" fill="#ffffff" font-size="12">1</text>
+<circle cx="66" cy="56" r="10" fill="#152D39"/><text x="66" y="60" fill="#ffffff" font-size="12">2</text>
+<circle cx="66" cy="0" r="10" fill="#152D39"/><text x="66" y="4" fill="#ffffff" font-size="12">3</text>
+<circle cx="118" cy="32" r="10" fill="#152D39"/><text x="118" y="36" fill="#ffffff" font-size="12">4</text>
+<circle cx="37" cy="78" r="10" fill="#152D39"/><text x="37" y="82" fill="#ffffff" font-size="12">5</text>
+<circle cx="66" cy="103" r="10" fill="#152D39"/><text x="66" y="107" fill="#ffffff" font-size="12">6</text>
+<text x="66" y="143" font-size="14" fill="#425865">A1 · 104108</text></g>
+<g transform="translate(261,60)">
+<line x1="43" y1="22" x2="94" y2="22" stroke="#425865" stroke-width="2.2"/>
+<line x1="94" y1="84" x2="94" y2="22" stroke="#425865" stroke-width="2.2"/>
+<line x1="94" y1="84" x2="134" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="94" y1="22" x2="134" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="43" y1="22" x2="43" y2="84" stroke="#425865" stroke-width="2.2"/>
+<line x1="0" y1="86" x2="43" y2="84" stroke="#425865" stroke-width="2.2"/>
+<line x1="94" y1="84" x2="43" y2="84" stroke="#425865" stroke-width="2.2"/>
+<line x1="43" y1="22" x2="0" y2="20" stroke="#425865" stroke-width="2.2"/>
+<line x1="0" y1="86" x2="0" y2="20" stroke="#425865" stroke-width="2.2"/>
+<circle cx="43" cy="22" r="10" fill="#152D39"/><text x="43" y="26" fill="#ffffff" font-size="12">0</text>
+<circle cx="0" cy="86" r="10" fill="#152D39"/><text x="0" y="90" fill="#ffffff" font-size="12">1</text>
+<circle cx="94" cy="84" r="10" fill="#152D39"/><text x="94" y="88" fill="#ffffff" font-size="12">2</text>
+<circle cx="94" cy="22" r="10" fill="#152D39"/><text x="94" y="26" fill="#ffffff" font-size="12">3</text>
+<circle cx="134" cy="53" r="10" fill="#152D39"/><text x="134" y="57" fill="#ffffff" font-size="12">4</text>
+<circle cx="43" cy="84" r="10" fill="#152D39"/><text x="43" y="88" fill="#ffffff" font-size="12">5</text>
+<circle cx="0" cy="20" r="10" fill="#152D39"/><text x="0" y="24" fill="#ffffff" font-size="12">6</text>
+<text x="66" y="143" font-size="14" fill="#425865">A2 · 106280</text></g>
+<g transform="translate(479,60)">
+<line x1="43" y1="94" x2="99" y2="94" stroke="#425865" stroke-width="2.2"/>
+<line x1="43" y1="9" x2="99" y2="9" stroke="#425865" stroke-width="2.2"/>
+<line x1="99" y1="94" x2="99" y2="9" stroke="#425865" stroke-width="2.2"/>
+<line x1="99" y1="94" x2="136" y2="52" stroke="#425865" stroke-width="2.2"/>
+<line x1="99" y1="9" x2="136" y2="52" stroke="#425865" stroke-width="2.2"/>
+<line x1="43" y1="9" x2="1" y2="52" stroke="#A54426" stroke-width="2.2"/>
+<line x1="43" y1="94" x2="1" y2="52" stroke="#A54426" stroke-width="2.2"/>
+<line x1="43" y1="9" x2="72" y2="52" stroke="#A54426" stroke-width="2.2"/>
+<line x1="43" y1="94" x2="72" y2="52" stroke="#A54426" stroke-width="2.2"/>
+<circle cx="43" cy="9" r="10" fill="#152D39"/><text x="43" y="13" fill="#ffffff" font-size="12">0</text>
+<circle cx="43" cy="94" r="10" fill="#152D39"/><text x="43" y="98" fill="#ffffff" font-size="12">1</text>
+<circle cx="99" cy="94" r="10" fill="#152D39"/><text x="99" y="98" fill="#ffffff" font-size="12">2</text>
+<circle cx="99" cy="9" r="10" fill="#152D39"/><text x="99" y="13" fill="#ffffff" font-size="12">3</text>
+<circle cx="136" cy="52" r="10" fill="#152D39"/><text x="136" y="56" fill="#ffffff" font-size="12">4</text>
+<circle cx="1" cy="52" r="10" fill="#EBA85B"/><text x="1" y="56" fill="#152D39" font-size="12">5</text>
+<circle cx="72" cy="52" r="10" fill="#EBA85B"/><text x="72" y="56" fill="#152D39" font-size="12">6</text>
+<text x="66" y="143" font-size="14" fill="#425865">B1 · 102188</text></g>
+<g transform="translate(697,60)">
+<line x1="57" y1="53" x2="26" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="7" x2="0" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="98" x2="0" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="26" y1="53" x2="0" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="7" x2="91" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="98" x2="91" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="57" y1="53" x2="91" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="7" x2="134" y2="53" stroke="#425865" stroke-width="2.2"/>
+<line x1="67" y1="98" x2="134" y2="53" stroke="#425865" stroke-width="2.2"/>
+<circle cx="67" cy="7" r="10" fill="#152D39"/><text x="67" y="11" fill="#ffffff" font-size="12">0</text>
+<circle cx="67" cy="98" r="10" fill="#152D39"/><text x="67" y="102" fill="#ffffff" font-size="12">1</text>
+<circle cx="57" cy="53" r="10" fill="#152D39"/><text x="57" y="57" fill="#ffffff" font-size="12">2</text>
+<circle cx="26" cy="53" r="10" fill="#152D39"/><text x="26" y="57" fill="#ffffff" font-size="12">3</text>
+<circle cx="0" cy="53" r="10" fill="#152D39"/><text x="0" y="57" fill="#ffffff" font-size="12">4</text>
+<circle cx="91" cy="53" r="10" fill="#152D39"/><text x="91" y="57" fill="#ffffff" font-size="12">5</text>
+<circle cx="134" cy="53" r="10" fill="#152D39"/><text x="134" y="57" fill="#ffffff" font-size="12">6</text>
+<text x="66" y="143" font-size="14" fill="#425865">B2 · 106208</text></g>
+</g></svg>

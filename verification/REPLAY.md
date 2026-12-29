@@ -73,7 +73,7 @@ Reference versions were Python 3.12.14, NumPy 2.3.5, GCC 14.2.0, GMP and pdfTeX 
 | Extreme populations | 2,435 and 3,871 signed sums vanish, checked on 964 and 777 weighted masks |
 | Lower exclusions | 12,346 eight-vertex types and 274,668 nine-vertex types, including 151 and 6,139 failures respectively |
 | Twenty questions | 586,115 gate records, 1,048,576 states, 999 tests used by the concrete tree, 87,732 correct guesses |
-| Documents | 17 drafts with 315 pages and 30 drafts with 525 pages. Two passes per document. All 840 pages contained extractable text. |
+| Documents | 17 drafts with 315 pages and 30 drafts with 529 pages. Two passes per document. All 844 manuscript pages contained extractable text. |
 
 The [evidence guide](../docs/EVIDENCE.md) identifies the reductions and interpretations that still require mathematical judgment. The computer checks establish the finite assertions encoded by the programs.
 
@@ -83,6 +83,10 @@ The offline tools were exercised in Chromium at desktop, tablet and phone widths
 
 The source checker rejected ten deliberately damaged copies. The changes included a missing module, a proof placeholder, a bad link, a changed population weight and a truncated evidence file. The original copies passed. We also ran the finite replays with the pinned NumPy in a clean Python virtual environment.
 
-The citation file validated against the [Citation File Format 1.2.0 schema](https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema.json). The workflow passed actionlint 1.7.7 locally. A hosted GitHub Actions run requires a repository on GitHub. No hosted run is claimed here.
+The citation file validated against the [Citation File Format 1.2.0 schema](https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema.json). The workflow passed actionlint 1.7.7 locally. See [GitHub Actions](https://github.com/jorgy72/geometry-of-distinguishability/actions) for the hosted runs and their exact revisions.
+
+## Follow-up in v0.1.2
+
+The [new checks](../checks/review/README.md) concern two rank certificates, a four-graph collision, the effects of extra single questions and a separate network transfer experiment. The Lean declarations and theorem inventory are unchanged. The new results are computational and have no Lean proof in this release. The two longer modular searches and the cohort replay are manual checks. Their [scope and negative results](../docs/REVIEW.md) are part of the record.
 
 [Reproduction instructions](README.md) · [Evidence scope](../docs/EVIDENCE.md) · [Overview](../README.md)

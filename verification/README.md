@@ -16,6 +16,12 @@ Download [the graph explorer](../explore.html) or [the design checker](../design
 
 To verify the JavaScript rank engine, run `node tests/design.test.cjs` with a recent Node.js (tested with Node 24). Regenerate the standalone checker after edits with `python3 scripts/design_page.py`. The [source templates](../web/design.template.html) and [rank code](../web/rank.js) are local. Neither HTML tool needs Node.js to run in a browser.
 
+## Check the v0.1.2 additions
+
+Run `python3 checks/review/graphs/collision.py` and `python3 checks/review/case/verify_case.py` with the standard library. With NumPy installed, the unit suite below also checks the rank certificates, all 36 single laws, the detection table, every weight file and the link between the standalone case and the frozen cohort. The [follow-up guide](../checks/review/README.md) gives the two longer modular searches, the full 288-network replay, the alternate input protocol and optional retraining instructions.
+
+To regenerate the [illustrated update](../docs/Review.pdf) and the small graph diagram, run `python3 scripts/review.py` with ReportLab and the Liberation fonts. The renderer looks for Liberation in the Debian system font directory.
+
 ## Build and audit the Lean proofs
 
 Install [Elan](https://github.com/leanprover/elan) and Git. The [toolchain file](../lean-toolchain) selects Lean 4.19.0. The [Lake lockfile](../lake-manifest.json) pins the exact dependency commits. Use a new checkout for a clean audit. The initial dependency download needs network access, and a source build can take considerable time and disk space.

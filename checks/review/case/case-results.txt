@@ -1,0 +1,8 @@
+Case SHA256 626705812905043f5fd853e1f88cb99fa6a449bc6add3b9c755937c9c4c04854
+Off-menu witness margin, lower bound (rounded down) 100979498 / 1,000,000,000
+All real one-coordinate edits excluded in 64 boxes. Upper bound -1829915478280 / 1,000,000,000,000
+Menu 15 excluded 224162 actions, 1452 boxes, margin upper bound (rounded up) 99359100890 / 1,000,000,000,000
+Menu 9 excluded 80930 actions, 1204 boxes, margin upper bound (rounded up) 94718676634 / 1,000,000,000,000
+Menu 12 excluded 143618 actions, 1404 boxes, margin upper bound (rounded up) 94824633628 / 1,000,000,000,000
+Menu 174 excluded 30044930 actions, 1928 boxes, margin upper bound (rounded up) 99899651232 / 1,000,000,000,000
+Continuum optimum exactly two. None of these menus permits detection at cost 0, 1 or 2.

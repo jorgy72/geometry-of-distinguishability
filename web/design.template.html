@@ -74,7 +74,7 @@ footer{border-top:1px solid var(--ink);font-size:13px;color:var(--muted);padding
  .grid,#legend,#contest{grid-template-columns:1fr}
  h1{font-size:clamp(2rem,7vw,2.5rem);margin-top:19px}
  .lead{font-size:15px}.panel{padding:15px}
- .buttons{gap:6px;margin:17px 0 11px}.buttons button{font-size:13px;min-height:44px;flex:1;line-height:1.25;padding:6px}
+ .buttons{gap:6px;margin:17px 0 11px}.buttons button{font-size:13px;min-height:44px;flex:1 1 28%;line-height:1.25;padding:6px}
  textarea{height:154px}
  h2{font-size:24px}
  #rank{font-size:30px}
@@ -94,6 +94,9 @@ footer{border-top:1px solid var(--ink);font-size:13px;color:var(--muted);padding
 <button data-example="prefix">Four nested</button>
 <button data-example="five">Five nested</button>
 <button data-example="free">Four unrestricted</button>
+<button data-example="design1">Design 1</button>
+<button data-example="design2">Design 2</button>
+<button data-example="reveal">Design 1 + twin test</button>
 </div>
 <div class="grid">
 <form class="panel" id="input">
@@ -121,7 +124,11 @@ footer{border-top:1px solid var(--ink);font-size:13px;color:var(--muted);padding
 <section id="contest" hidden>
 <div>
 <h2>Can you tell these two populations apart?</h2>
-<p>One contains 307 graph types. The other flips every edge and nonedge in the first. They share no graph types, yet even their edge counts have the same distribution.</p>
+<div class="buttons" role="group" aria-label="Choose the populations to compare">
+<button id="large-example" type="button">307 types each</button>
+<button id="small-example" type="button">Two types each</button>
+</div>
+<p id="story"></p>
 <p><strong id="comparison"></strong></p>
 </div>
 <table aria-label="Exact comparison of the two graph populations">
@@ -164,7 +171,8 @@ const graphs=__GRAPH_MASKS__;
 const sample=__EXAMPLE_WEIGHTS__;
 const id=x=>document.getElementById(x), fmt=x=>x.toLocaleString("en-US");
 const words=id("words"),strict=id("strict"),progress=document.querySelector("progress");
-const samples={prefix:Seven.five.slice(0,4),five:Seven.five,free:Seven.four};
+const samples={prefix:Seven.five.slice(0,4),five:Seven.five,free:Seven.four,
+  design1:Seven.design1,design2:Seven.design2,reveal:[...Seven.design1,"0011133"]};
 let worker=null,url=null,epoch=0;
 function report(title,comment,level=""){
   id("report").textContent=title;
@@ -227,22 +235,35 @@ function start(){
     stop();
     const rank=partial[partial.length-1].rank;
     const hits=partial.filter(r=>r.comparison.changed>0);
-    if(rank===Seven.n&&!hits.length){
+    const twins=partial.filter(r=>r.twins.changed>0);
+    if(rank===Seven.n&&(!hits.length||!twins.length)){
       failure("Inconsistent rank and population checks.");return;
     }
-    for(const item of partial){
-      const c=item.comparison,row=document.createElement("tr");
-      const variation=c.changed?(100*Number(c.numerator)/Number(c.denominator)).toPrecision(4)+"%":"0";
-      if(c.changed)row.className="winner";
-      const cells=[item.word,fmt(c.changed),c.answer?"("+c.answer.join(", ")+")":"–",variation];
-      for(const value of cells){
-        const td=document.createElement("td");td.textContent=value;row.appendChild(td);
+    function show(small){
+      const key=small?"twins":"comparison", separated=small?twins:hits;
+      id("duels").replaceChildren();
+      id("large-example").setAttribute("aria-pressed",String(!small));
+      id("small-example").setAttribute("aria-pressed",String(small));
+      id("story").textContent=small?
+        "Each population mixes two graphs equally. All four graphs have nine edges. The chance of two degree-two vertices sharing both neighbors is zero in A and one half in B. Try Design 1 and then add the twin test.":
+        "One contains 307 graph types. The other flips every edge and nonedge in the first. They share no graph types, yet even their edge counts have the same distribution.";
+      for(const item of partial){
+        const c=item[key],row=document.createElement("tr");
+        const variation=c.changed?(100*Number(c.numerator)/Number(c.denominator)).toPrecision(4)+"%":"0";
+        if(c.changed)row.className="winner";
+        const cells=[item.word,fmt(c.changed),c.answer?"("+c.answer.join(", ")+")":"–",variation];
+        for(const value of cells){
+          const td=document.createElement("td");td.textContent=value;row.appendChild(td);
+        }
+        row.firstChild.className="word";id("duels").appendChild(row);
       }
-      row.firstChild.className="word";id("duels").appendChild(row);
+      id("comparison").textContent=separated.length?
+        "The first pair to separate them is "+separated[0].word+".":
+        "Every pair in this design gives exactly the same distribution on both populations.";
     }
-    id("comparison").textContent=hits.length?
-      "The first pair to separate them is "+hits[0].word+".":
-      "Every pair in this design gives exactly the same distribution on both populations.";
+    id("small-example").onclick=()=>show(true);
+    id("large-example").onclick=()=>show(false);
+    show(plan.slice(0,4).join()===Seven.design1.join()||plan.join()===Seven.design2.join()||(!twins.length&&hits.length>0));
     id("contest").hidden=false;
     if(rank===Seven.n){
       const extra=nested&&plan.length<=4?"Save the words and seek independent confirmation of this candidate solution.":
@@ -250,8 +271,13 @@ function start(){
       report("Full rank over the rationals.","The nonzero minor modulo 65,521 certifies recovery. "+extra,"pass");
     }else if(plan.join()===samples.prefix.join()){
       report("These four pairs fall short.","A separate exact calculation confirms rank 1,034 over the rationals. Other four-pair designs remain possible.","warn");
-    }else if(!hits.length){
-      report("These populations are indistinguishable.","Their exact integer counts agree for every pair below. This design cannot recover the population.","warn");
+    }else if([Seven.design1,Seven.design2].some(d=>d.join()===plan.join())){
+      report("Nine dimensions remain unresolved.","Integer kernel certificates confirm rank 1,035 over the rationals. Compare the two example populations below.","warn");
+    }else if(plan.join()===samples.reveal.join()){
+      report("The extra question reveals the twins.","Rank rises to 1,037. A score of zero on the last question occurs with probability 0 in A and 1/420 in B.","warn");
+    }else if(!hits.length||!twins.length){
+      const which=!hits.length&&!twins.length?"Both examples have":(!hits.length?"The 307-type populations have":"The two-type populations have");
+      report("Some populations are indistinguishable.",which+" identical distributions for every pair. This design cannot recover every population.","warn");
     }else{
       report("Full rank is unconfirmed.","A lower rank modulo 65,521 is inconclusive. Use the exact checker to test this design over the rationals.","warn");
     }

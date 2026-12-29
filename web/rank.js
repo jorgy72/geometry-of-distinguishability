@@ -4,6 +4,8 @@ const Seven = (() => {
   const prime = 65521, n = 1044;
   const four = ["337dfff", "37bcdff", "377cdff", "37dddff"];
   const five = ["37dddff", "337ddff", "337cdff", "357cfff", "347cdff"];
+  const design1 = ["17ccfff", "337ddff", "377cdff", "37dddff"];
+  const design2 = ["337cdff", "337dfff", "377cdff", "377ddff"];
   const digits = word => Array.from(word, d => parseInt(d, 16));
   const edge = (i, j) => (i > j ? i * (i - 1) / 2 + j : j * (j - 1) / 2 + i);
 
@@ -204,6 +206,15 @@ const Seven = (() => {
     return {entries, total};
   }
 
+  // Fair mixtures of two nine-edge graph types per side. The two
+  // degree-two vertices with the same neighbors occur only in 102188.
+  function smallPopulation(graphs) {
+    const entries = [[104108,102188], [106280,106208]].map(([a,b]) =>
+      [graphs.indexOf(a),graphs.indexOf(b),1n]);
+    check(entries.every(([a,b]) => a >= 0 && b >= 0), "Missing a graph in the twin example.");
+    return {entries, total: 2n};
+  }
+
   function compare({keys, rows, ways}, {entries, total}) {
     let changed = 0, peak = 0n, answer = null, positive = 0n, balance = 0n;
     for (let r = 0; r < rows.length; ++r) {
@@ -234,6 +245,7 @@ const Seven = (() => {
     const complements = new Map();
     verify(graphs, complements);
     const pair = sample ? population(graphs, complements, sample) : null;
+    const twins = smallPopulation(graphs);
     const table = induced(graphs);
     const basis = new Array(n);
     let rank = 0;
@@ -248,11 +260,12 @@ const Seven = (() => {
       const result = {word, ways, bins: rows.length, rank};
       if (pair) result.comparison = compare(counts, pair);
       results.push(result);
+      result.twins = compare(counts, twins);
       onStep(result);
     }
     return results;
   }
 
-  return {prime, n, four, five, parse, nesting, verify, run};
+  return {prime, n, four, five, design1, design2, parse, nesting, verify, run};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Seven;

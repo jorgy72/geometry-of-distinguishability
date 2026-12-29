@@ -9,7 +9,7 @@ This collection asks when identical measurements force the same decision. Each r
 | Lean | The precise theorem, with every hypothesis in its declaration. The [index](THEOREMS.md) includes supporting lemmas. Independent replay is described in [the record](../verification/REPLAY.md). |
 | Paper argument with finite checks | The programs establish claims about specified finite inputs. Reductions, optimality arguments and the interpretation of the outputs require reading the argument. |
 | Manuscript argument | A proposed proof for review. A numerical check of special cases cannot verify its general conclusion. |
-| Empirical report | Evidence for a specified model, intervention, dataset and threshold. External generalization remains untested. |
+| Empirical report | Evidence for a specified model, intervention, dataset and threshold. Check separately which results were tested on new cases. |
 | Open question | An invitation to investigate. A definition of a proposition carries no claim of proof. |
 
 ## Two graphs on eleven vertices
@@ -53,7 +53,9 @@ The [Laws replay](../checks/replay.py) checks the finite ranks, signed relations
 1. **Failed numerical certificate.** A compressed numerical optimization suggested a seven-vertex gap for paired induced counts plus all single bilinear laws near 0.2470295981. Its certificate failed. The full system gave matching rational bounds near 0.24700804138. [The checker](../checks/code/mixed_two.py) uses the latter. This is a different specification from the unrestricted single-query gap.
 2. **Failed shortcut.** Deleting the fifth word of the displayed nested solution loses ten dimensions over the rationals. The [explicit complement example](COLLISION.md) witnesses the loss of information in this design. No conclusion follows for other four-word designs. Four sampled restrictions to a common optimum curve also failed to produce an extreme ten-vertex example. That search supplies no impossibility theorem.
 3. **Selected network example.** The six-probe coincidence in [the first Probe report](../papers/I/Probe.tex) uses a selected bank and restricted menus. Two probes outside those menus each solve the selected bank. The Gram equalities fail on the full history population.
-4. **Incomplete precision replay.** An additional audit of an older numerical cohort stopped after 120 of 144 complete packets. Treat that audit as partial. The trained models, data bundles, intermediate searches and unfinished transfer draft are outside this repository. The empirical manuscripts are reading material here. The finite checks in this release do not retrain networks or reproduce those empirical reports.
+4. **Incomplete precision replay.** An additional audit of an older numerical cohort stopped after 120 of 144 complete packets. Treat that audit as partial. The training files and unfinished transfer draft for those earlier cohorts remain outside the public collection. This release does not reproduce the original 192- or 480-network optimization from scratch.
+5. **Transfer of the fitted settings.** The [new detection test](REVIEW.md#what-transferred-to-new-networks) includes all 288 additional networks, a replay of the selected gains and a separately checked failure. The initial screen was approximate. Its negative classifications were not all recomputed at high precision.
+6. **No four-pair solution found.** The [two examples](REVIEW.md#what-the-missing-directions-hide) have exact rank 1,035. The broader searches use finite fields. Their failure to reach full rank leaves the rational question open. The extra single laws use more observations than the challenge permits.
 
 ## Provenance
 

@@ -9,7 +9,7 @@
 \newcommand{\CL}{\mathcal L}
 \newcommand{\lv}[1]{\ensuremath{\mathsf{L}_{#1}}}
 \begin{document}
-\dxtitle{INTERVENTIONS\quad / \quad FINITE OPTIMA}{Nine settings suffice and eight fail on a trained recurrent benchmark}{An experimenter can overwrite one or two hidden coordinates to reveal a difference between copies of a network. Suppose the experimenter has a dial. How many settings must it have to make every experiment as cheap as if the dial were continuous?}
+\dxtitle{INTERVENTIONS\quad / \quad FINITE OPTIMA}{Nine settings suffice and eight fail on a trained recurrent benchmark}{An experimenter can overwrite one or two hidden coordinates to reveal a difference between copies of a network. Suppose the experimenter has a dial. For these 192 networks and 122,880 tagged cases, how many settings match the continuous dial's minimum edit costs?}
 
 \begin{center}
 \begin{tabular}{lrr}
@@ -25,7 +25,7 @@ Full span, power of two intervals &513&513\\
 \end{center}
 \figcap{Exact minima on 122,880 cases across 192 trained networks, at margin $1/10$. Correct choice without the tag has the same minima as the last column. To preserve all three tasks simultaneously the middle column suffices.}
 
-Nine well-placed settings reproduce the full minimum-cost table. Their advantage matters in the tail. Relative to simply using the two endpoints, access to the continuum changes only 81 detection costs. Two separate twelve-case obstructions, each irredundant, force the ninth setting. We give independently checked, finite certificates.
+Nine well-placed settings reproduce this finite table. Their advantage matters in the tail. Relative to simply using the two endpoints, access to the continuum changes only 81 detection costs. Two separate twelve-case obstructions, each irredundant, force the ninth setting. We give independently checked, finite certificates.
 
 \displaybox{\key{A prediction that failed.} We expected at least one miss by the nine frozen settings on 96 new networks and a new input bank. They matched all 61,440 costs under each criterion in that comparison. The 117 equally spaced settings lost one. This experiment tests transfer within the same training recipe.}
 \reviewline

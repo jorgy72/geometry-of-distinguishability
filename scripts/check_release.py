@@ -20,12 +20,14 @@ def scientific_files():
     for item in ("Geometry.lean", "Challenge.lean", "lake-manifest.json", "lean-toolchain",
                  "lakefile.toml", "verification/targets.txt", "verification/Audit.lean",
                  "verification/nanoda.json", "demo.py", "explore.html", "design.html", "web/rank.js",
-                 "web/design.template.html", "requirements.txt"):
+                 "web/design.template.html", "requirements.txt", "scripts/review.py", "docs/twins.svg",
+                 "docs/Review.pdf"):
         yield ROOT / item
     for directory in ("Geometry", "checks", "papers"):
         for path in (ROOT / directory).rglob("*"):
             if path.is_file() and path.suffix in {
-                ".lean", ".cpp", ".py", ".json", ".jsonl", ".txt", ".xz", ".g6", ".tex", ".sty"
+                ".lean", ".cpp", ".py", ".json", ".jsonl", ".txt", ".xz", ".g6", ".tex", ".sty",
+                ".csv", ".sh", ".npz"
             }:
                 yield path
 
@@ -61,7 +63,7 @@ def link_check(source, href):
 
 def links():
     count = 0
-    for source in [ROOT / "README.md", ROOT / "CONTRIBUTING.md",
+    for source in [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "checks/review/README.md",
                    *(ROOT / "docs").glob("*.md"), *(ROOT / "verification").glob("*.md")]:
         for ref in re.findall(r"\]\(([^)\n]+)\)", source.read_text(encoding="utf-8")):
             link_check(source, ref)

@@ -19,9 +19,9 @@ Gains over three goals &615&319&934\\\bottomrule
 \end{tabular}
 \figcap{A gain means that using the full interval instead of just its endpoints reduces the minimum number of edits. We count a case separately for each goal in the last line.}
 \end{center}
-\displaybox{\key{The small part that proves necessity.} It suffices to look at 83 cases on 43 models and ask only for detectable separation. A cover problem on a deliberately generous collection of intervals is already impossible with fourteen settings. The archive includes a short proof checker and a computer-generated refutation.}
+\displaybox{\key{The small part that proves necessity.} It suffices to look at 83 cases on 43 models and ask only for detectable separation. A cover problem on a deliberately generous collection of intervals is already impossible with fourteen settings. The original calculation used a short checker for a computer-generated refutation.}
 
-The menu was fitted using all five cohorts. For the distinct, prospective test of earlier menus, including their failures, see \emph{Transfer}. None of these experiments establishes an optimum for other models or tasks.
+The menu was fitted using all five cohorts. On 288 further networks the same list missed 46 observed detection gains. The last section gives a specific failure and the scope of that test.
 \reviewline
 \newpage
 \section{The statement}
@@ -258,7 +258,7 @@ One implementation starts at zero with integer dot products, 448 fractional stat
 \[
                   2\sum_{i=0}^{96}12^i<2^{416-48}.
 \]
-Flooring to the final grid leaves an error at most $2/Q$. The first implementation uses the analogous allowance of 256 units at 448 bits. Details of its table and the independent last step appear in \emph{Transfer}.
+Flooring to the final grid leaves an error at most $2/Q$. The first implementation uses the analogous allowance of 256 units at 448 bits. The table encloses the exponential by multiplying outward-rounded factors for successive digits. The following page gives the final-step error budget.
 
 \para{Selected rows.}
 A third reconstruction is helpful for the critical rows. Use 180-digit Decimal arithmetic and compute $\tanh(x)$ by $(e^{2x}-1)/(e^{2x}+1)$. Recurrent entries have magnitude below two, readout norms below 24, and preactivations have magnitude below 20. For example, an absolute allowance of $10^{-150}$ per complete update before propagation is ample with these bounds. Through 97 updates this is below $1/Q$. For the 319 upper witnesses even one further update and the readout at this precision leave the rounding error far below $10^{-30}$. Input and sign conventions are checked by comparing these scores with the first implementation's lower bounds.
@@ -303,5 +303,61 @@ With all simultaneous obligations, the initial multiscale exclusion on 1024 bins
 Regenerate the selected histories and the positive scores from the weight files. Independently reconstruct outer cells, check both controls, regenerate the formula, and verify the reverse unit proof. The recorded outer calculation visited 1,538,198 boxes with 6,138,034 corner evaluations counting the lower-cost calls as well. A second run with undefined-behavior checking enabled produced the same recorded grid, statistics and formula. The reproducibility notes in the calibration directory separate this check from the much larger replay needed to verify the full upper-bound population.
 
 \para{Keep the failed predictions in view.}
-The old twelve-setting lists both missed 21 of 109 new detection opportunities. The present refit establishes the price of matching all 480 particular models after seeing the test set. Its transfer to even one further cohort remains unknown.
+The old twelve-setting lists both missed 21 of 109 new detection opportunities. The present refit establishes the price of matching all 480 particular models after seeing the test set. The following test freezes that refit before evaluating a further group. The private calibration archive for the earlier optimum is separate from the public files for this test.
+
+\newpage
+\section{Does the fitted list transfer?}
+The answer is negative for the specific fifteen values in this paper. We tested detection alone at margin $1/10$ on three more batches of 96 networks trained with the same recipe. For each batch use the two earlier split rules with the following starting network seed and changing-stream seeds, respectively.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+First model&Split 0&Split 1\\\midrule
+31122600&424242&535353\\
+33122600&616161&626262\\
+35122600&717171&727272\\\bottomrule
+\end{tabular}
+\end{center}
+There are $288\cdot2\cdot320=184{,}320$ network--history combinations. Both signs of the tag count separately, giving 368,640 cases. A binary64 screen found 173 gains over endpoints across 47 models. Each was replayed with a 448-bit recurrence. Other gains may have escaped the screen.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Missed gains&Split 0&Split 1&Total\\\midrule
+Endpoints alone&90&83&173\\
+Nine fitted&41&33&74\\
+Nine uniform&44&34&78\\
+Twelve fitted&22&17&39\\
+Fifteen fitted&25&21&46\\
+Fifteen uniform&27&20&47\\
+174 uniform&2&0&2\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Concentration.}
+One model, seed 31122692, contributed 22 of the 46 misses. Omitting it as a sensitivity check reverses the comparison. The fifteen miss 24 of the remaining 146 gains and the twelve miss 30. The fitted lists differ in placement as well as length. This comparison gives no general ranking.
+
+\newpage
+\section{One failure in detail}
+Take model 31122616 on split 0, bank 1, history 58 with negative tag. Count coordinates from zero. In both copies write $-1$ into coordinate 1 and $19/27$ into coordinate 23. Give the challenge $y=-1$. The smaller of the two oppositely signed output magnitudes is at least $0.100979498$. No single real overwrite suffices.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Settings&Actions covered&Margin upper bound\\\midrule
+Nine fitted&80,930&0.094718676634\\
+Twelve fitted&143,618&0.094824633628\\
+Fifteen fitted&224,162&0.099359100890\\
+174 uniform&30,044,930&0.099899651232\\\bottomrule
+\end{tabular}
+\figcap{Upper bounds cover zero, one and two edits. With $m$ available settings, both challenges together give $2(1+32m+496m^2)$ actions. A bound on a whole box can discard many actions in a single step.}
+\end{center}
+
+\para{Independent calculation.}
+The public replay uses exact dyadic weights and a stored history. Before the final step it bounds recurrence error in units of $10^{-160}$ by starting at zero and iterating $e\leftarrow12e+6$ for 97 steps. The final calculation encloses preactivations using monotonicity of individual summands and bounds the hyperbolic tangent using integer arithmetic and correctly rounded decimal exponentials. It checks both orientations of the output signs.
+
+\para{What follows.}
+A single failure rules out unrestricted transfer of these particular settings. This leaves the original finite optimum unchanged. The example does not exclude fitting a different fifteen-value list. Nor does this test measure correct choice or preservation of the tag.
+
+\para{Reproduction.}
+In \fn{checks/review/case} run \fn{verify_case.py} with Python 3. The adjacent \fn{transfer} directory holds the weights, input rules, ledger and replay. Claude Opus proposed the test and reported the aggregate counts. The reconstruction and independent example check used Codex.
 \end{document}

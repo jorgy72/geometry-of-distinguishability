@@ -480,6 +480,53 @@ Again the full rank is verified by two counts and two primes. An unsuccessful se
 Four \emph{joint distributions} are needed for the unrestricted design. Four draws would not estimate these distributions. The theorem is about exact population information, not sample complexity. Nor does the lower bound cover branching designs whose second question changes with the first answer.
 
 \newpage
+\section{Two designs of equal rank}
+Two further four-pair designs proposed in a Claude Opus review each have rational rank 1,035. Their common rank conceals a difference in what further observations can repair.
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Design&Four nested words\\\midrule
+1&\texttt{17ccfff 337ddff 377cdff 37dddff}\\
+2&\texttt{337cdff 337dfff 377cdff 377ddff}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Exact calculation.}
+Pair each graph with its complement. With 21 possible edges none can be isomorphic to its complement. Complementation reverses the scores of each block about half the complete-graph scores. Sums and differences of paired columns thus have disjoint images under this involution. Their ranks are 518 and 517. Elimination modulo 65,521 gives the lower bounds. Four and five independent integer kernel vectors respectively give matching upper bounds.
+
+\para{An ambiguity on just four types.}
+Use bit $j(j-1)/2+i$ for edge $i<j$, starting from zero. Mix graph masks 104108 and 106280 equally to form population A. Mix 102188 and 106208 equally to form B. Each graph has nine edges and degree sequence $(2,2,2,3,3,3,3)$. Counting the $2\cdot7!$ labeled draws on each side gives identical histograms for each word in design 1. The numbers of occupied bins in order are 33, 20, 27 and 15.
+
+\para{What differs?}
+Only mask 102188 contains two degree-two vertices with identical neighbors. Vertices 5 and 6 both have neighbors 0 and 1. The probability of this property is zero in A and one half in B. In the single question \texttt{0011133}, two marked vertices send no edges to the five included vertices exactly when they are these twins and the two omitted vertices are their neighbors. The probability of zero in B is $1/(2\cdot21\cdot10)=1/420$.
+
+\newpage
+\para{Adding separate single laws.}
+A nested single question is specified up to symmetry by $0\le n\le m\le7$. Its word has $7-m$ zeros, $m-n$ ones and $n$ threes. There are 36 choices, including constants. Let $M$ be the original stack of four paired histograms. If $K$ has columns forming a basis of its kernel and $S$ stacks the extra single laws, rank-nullity gives
+\[
+ \operatorname{rank}\begin{pmatrix}M\\ S\end{pmatrix}
+ =\operatorname{rank}M+\operatorname{rank}(SK).
+\]
+Each extra question provides only its own marginal distribution. No correlations with other observations are used.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Design&Base rank&Best one extra&All 36 extra\\\midrule
+1&1,035&1,037&1,038\\
+2&1,035&1,043&1,044\\\bottomrule
+\end{tabular}
+\end{center}
+For design 1 the best single additions are \texttt{0011133} and \texttt{0011333}. These are also the only single nested laws separating the displayed mixtures. For design 2 the best single addition is \texttt{0111333}. Adding both \texttt{0111333} and \texttt{0011133} gives full rank. Thus exactly two further single laws suffice for design 2. Even all such laws leave design 1 six dimensions short.
+
+\para{The original question remains open.}
+One can order the four blocks in any quartet by largest remaining rank gain. With successive gains $a,b,c,d$, enlarging a span can only decrease a remaining gain. Hence $4a$, $a+3b$, and $a+b+2c$ bound the total. Searching the difference blocks this way found no quartet reaching rank 522 modulo 1,000,003 and none reaching 518 modulo 1,299,709. A nonzero rational minor may vanish in both fields. Neither the search nor adding extra single laws settles the four-pair question over the rationals.
+
+\para{Reproduction.}
+The directory \texttt{checks/review/graphs} in v0.1.2 contains both integer certificates, a direct count on all relabelings, the projected single-law calculation, an independent GMP elimination and the modular search. The new calculations are separate from the Lean theorem inventory.
+
+\newpage
 \section{How to check the finite statements}\label{checks}
 The calculations are finite proofs conditional on the correctness of the listed algorithms and executions. They have not been formalized in a proof assistant. No external graph atlas and no numerical optimizer are needed for replay.
 

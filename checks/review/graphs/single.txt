@@ -1,0 +1,6 @@
+Design 1 best extra single ['0011133', '0011333'] gain 2 rank 1037
+All 36 single laws together, rank 1038
+Completes the best extra single []
+Design 2 best extra single ['0111333'] gain 8 rank 1043
+All 36 single laws together, rank 1044
+Completes the best extra single ['0011133', '0011333', '0111133', '0333333', '1111133', '1111333', '1113333']

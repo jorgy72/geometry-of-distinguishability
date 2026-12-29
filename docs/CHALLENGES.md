@@ -15,7 +15,7 @@ The underlying population is fixed. The graph type may change from one draw to t
 
 ## Check a design in a browser
 
-Download [design.html](../design.html) and open it with JavaScript enabled. Start from **Four nested**, change a word and select **Check rank**. You can compare your result with the other two presets. The page runs offline and accepts up to five words. It also tests your design on [two populations related by complementation](COLLISION.md).
+Download [design.html](../design.html) and open it with JavaScript enabled. Start from **Four nested**, change a word and select **Check rank**. The page works offline with up to five words. Compare against [two populations related by complementation](COLLISION.md) or the [two-type mixtures](REVIEW.md#the-small-collision). The comparison buttons switch between examples without rerunning elimination.
 
 The [browser code](../web/rank.js) checks that the graph representatives are minimal under all relabelings and that their orbit sizes sum to $2^{21}$. It counts scores from induced subgraphs and uses the prime 65,521. Each coordinate in the elimination workspace stays below $5040+1044(65521-1)^2 < 2^{53}$, so the integer arithmetic fits exactly. Use the separate Python checker for another scoring implementation, another prime or exact rational elimination.
 
@@ -46,6 +46,19 @@ Replace the four words in the last command with your own. Omit `--exact` for a f
 The word `37bcdff` in the first row has an incomparable set pair in its second question. In the second row, the first four words alone give a 1,555 by 1,044 matrix. Integer elimination gives exact rank 1,034 and nullity 10. That failure rules out just this selection.
 
 [An explicit collision](COLLISION.md) shows what those missing dimensions mean. Two disjoint populations, each on 307 graph types, have identical laws for these four pairs. Try the offline checker to see whether your design can separate them. Separating this example is necessary for a solution and leaves the full rank check to do.
+
+## What the review added
+
+| Four nested pairs | Exact rank | With the best extra single law | With all 36 single laws |
+| --- | ---: | ---: | ---: |
+| `17ccfff 337ddff 377cdff 37dddff` | 1,035 | 1,037 | 1,038 |
+| `337cdff 337dfff 377cdff 377ddff` | 1,035 | 1,043 | 1,044 |
+
+These are two specific failures. We do not know the maximum rank among all four-pair designs. For design 2, two extra single laws already suffice. See [the projection argument](REVIEW.md#what-the-missing-directions-hide) and the [integer certificates](../checks/review/graphs/rank-certificate.json).
+
+For the global question, pair each graph type with its complement. Since 21 is odd, no type equals its complement. Replace each pair of columns by their difference and sum. Full rank requires 522 independent difference columns. Two [modular searches](../checks/review/graphs/nested_four_sweep.cpp) reduced 6,435 sorted nested words to 3,312 by exchanging the two questions. One run excluded difference rank 522 modulo 1,000,003. The second excluded ranks 518 through 522 modulo 1,299,709. The [search record](REVIEW.md#what-the-search-excludes) explains the pruning and the rational gap.
+
+A route to a negative answer would certify each pruning bound and each surviving quartet over the rationals. Simply changing the arithmetic on the final trials would leave the discarded branches unchecked.
 
 ## Why the test decides recovery
 

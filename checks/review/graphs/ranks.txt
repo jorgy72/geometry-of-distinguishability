@@ -1,0 +1,25 @@
+17ccfff    420 allocations   334 score pairs   nested
+337ddff    630 allocations   389 score pairs   nested
+377cdff   1260 allocations   410 score pairs   nested
+37dddff    420 allocations   414 score pairs   nested
+matrix (1547, 1044)
+odd mod 1000003, 1299709 [517, 517]
+exact rank 517
+even mod 1000003, 1299709 [518, 518]
+exact rank 518
+Rational rank 1035 nullity 9
+337cdff   1260 allocations   374 score pairs   nested
+337dfff    420 allocations   423 score pairs   nested
+377cdff   1260 allocations   410 score pairs   nested
+377ddff    630 allocations   399 score pairs   nested
+matrix (1606, 1044)
+odd mod 1000003, 1299709 [517, 517]
+exact rank 517
+even mod 1000003, 1299709 [518, 518]
+exact rank 518
+Rational rank 1035 nullity 9
+Design 1 all 36 singles rational rank 1038
+Design 1 best single rational rank 1037
+Design 2 all 36 singles rational rank 1044
+Design 2 best single rational rank 1043
+Design 2 two separate singles rational rank 1044

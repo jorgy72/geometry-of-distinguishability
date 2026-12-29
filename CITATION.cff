@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 type: software
 title: Geometry of Distinguishability
-version: 0.1.1
+version: 0.1.2
+date-released: "2026-12-29"
 repository-code: https://github.com/jorgy72/geometry-of-distinguishability
 license:
   - Apache-2.0

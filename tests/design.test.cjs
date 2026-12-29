@@ -47,3 +47,20 @@ assert.throws(() => seven.run(graphs, ["0000000"], () => {}, invalid), /ticket w
 invalid[0] = [population[0][0], (BigInt(population[0][1]) + 1n).toString()];
 assert.throws(() => seven.run(graphs, ["0000000"], () => {}, invalid), /edge-count/);
 console.log("Checked the complement example and rejected corrupted weights.");
+
+for (const [words,ranks,changes] of [
+  [[...seven.design1, "0011133"], [332,637,866,1035,1037], [0,0,0,0,7]],
+  [[...seven.design2, "0111333"], [366,659,882,1035,1043], [20,0,0,0,0]]
+]) {
+  assert.deepEqual(seven.parse(words.join(" "),true),words);
+  const results = seven.run(graphs,words,()=>{},population);
+  assert.deepEqual(results.map(r=>r.rank),ranks);
+  assert.deepEqual(results.map(r=>r.twins.changed),changes);
+  if(words[0] === seven.design1[0]) {
+    const last = results.at(-1).twins;
+    assert.equal(last.numerator,"32");
+    assert.equal(last.denominator,"420");
+    assert.deepEqual(last.answer,[3,0]);
+  }
+  console.log("Checked the small collision against",words.join(" "));
+}

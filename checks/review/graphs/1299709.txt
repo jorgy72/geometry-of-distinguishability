@@ -1,0 +1,2 @@
+prime 1299709     target 518/522   nested words 6435, 3312 after symmetry (+0 control)     first-word candidates 78
+COMPLETE     pairs 1161   triples 2528     quadruples evaluated 46463   best odd rank met 517     designs reaching target 0      (283s)

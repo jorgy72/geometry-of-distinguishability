@@ -34,6 +34,18 @@ Four pairs suffice with unrestricted sets. Five work with the containment rule. 
 
 Open [the offline design checker](design.html) locally. Switch between **Four nested** and **Five nested** to watch the ambiguity disappear, then try your own questions. The [challenge guide](docs/CHALLENGES.md) gives the exact model and submission instructions. A solution, a counterexample to a step or an earlier reference is welcome.
 
+## What changed in v0.1.2
+
+[Four-page illustrated update](docs/Review.pdf) · [Evidence and limitations](docs/REVIEW.md) · [Reproduce the new results](checks/review/README.md) · [Browse the 47 PDFs](https://github.com/jorgy72/geometry-of-distinguishability/tree/reading-v0.1.2)
+
+**Two designs tie on rank. They lose different information.** Both reach 1,035 out of 1,044. For one, even every possible single nested question leaves six dimensions unresolved. For the other, two additional single questions suffice for full recovery. Those questions require extra observations. The original four-pair question remains open.
+
+![Two equal mixtures on four graphs. Only B1 has two degree-two vertices with the same neighbors, shown in gold.](docs/twins.svg)
+
+Design 1 gives exactly the same four joint distributions for A and B. Only B can produce the highlighted twins. Try **Design 1** and then **Design 1 + twin test** in the [offline checker](design.html).
+
+**The fitted network settings can fail on new inputs.** On one stored network, writing −1 and 19/27 into two coordinates works. Neither the fitted 15 settings nor 174 equally spaced settings work at the same cost. The [standalone check](checks/review/case/verify_case.py) uses only Python's standard library. The [full test](docs/REVIEW.md#what-transferred-to-new-networks) includes 288 additional networks, all frozen weights and the failed comparisons.
+
 ## Other ways into the project
 
 | Question | Result in this collection | Evidence |
