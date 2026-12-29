@@ -1,0 +1,73 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dx}[2026/12/26 Research notes]
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=7.36in,paperheight=10in,left=.77in,right=.77in,top=.83in,bottom=.79in,headheight=24pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,graphicx,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{sea}{HTML}{006F6A}
+\definecolor{rust}{HTML}{B3431C}
+\definecolor{cool}{HTML}{486070}
+\definecolor{pale}{HTML}{EBF5F2}
+\definecolor{sand}{HTML}{FCF0E6}
+\definecolor{linec}{HTML}{CCD9DB}
+\definecolor{blue}{HTML}{23568A}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=blue,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\newcommand{\side}[1]{{\sffamily\bfseries\textcolor{sea}{#1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\figcap}[1]{\par\vspace{1mm}{\noindent\small\color{cool}#1\par}}
+\newcommand{\sourcefile}[1]{{\small\ttfamily #1}}
+\newcommand{\sidenote}[1]{\par\smallskip{\small\color{cool}\noindent #1\par}\smallskip}
+\newcommand{\displaybox}[1]{\par\vspace{.6em}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\vspace{.5em}}
+\newcommand{\dxmark}[2]{\def\dxsection{#1}\def\dxlabel{#2}}
+\dxmark{Study}{Working paper}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height\headrulewidth\hfill}}
+\fancyhead[L]{\color{ink}\sffamily\bfseries\footnotesize\textls[85]{GEOMETRY OF DISTINGUISHABILITY}}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\footnotesize\dxsection}
+\newcommand{\dxdate}{26 DEC 2026}
+\fancyfoot[L]{\color{cool}\sffamily\footnotesize \dxlabel\quad\textcolor{linec}{/}\quad \dxdate}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\small \thepage}
+\newcommand{\dxtitle}[3]{\par\noindent{\sffamily\bfseries\small\color{sea}\textls[110]{#1}\par}\vspace{.50em}\noindent{\raggedright\bfseries\fontsize{23.3}{26}\selectfont\color{ink}#2\par}\vspace{.6em}
+{\noindent\sffamily\small\color{cool}Research project of Michael Jorgensen\hfill AI-assisted draft for review\par}
+\vspace{.9em}
+\noindent{\color{ink}#3\par}\vspace{.45em}}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.6em}{}
+\titlespacing*{\section}{0pt}{1.0em plus .15em minus .1em}{.4em}
+\titlespacing*{\subsection}{0pt}{.65em plus .1em minus .1em}{.3em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.19em plus .05em minus .05em}
+\setlist{itemsep=2pt,parsep=1pt,topsep=3pt,leftmargin=1.55em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\para}[1]{\par\noindent\key{#1}\enspace}
+\newcommand{\reviewline}{\sidenote{This draft reports mathematical arguments and reproducible checks. It has not been peer reviewed. Priority remains open.}}
+\AtBeginDocument{\color{ink}}

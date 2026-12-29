@@ -1,0 +1,454 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{A moving boundary}{BOUNDARY\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={How a near-maximal observation budget restores the two-ended cost},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\dd}{\Delta}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\mathcal L}
+\begin{document}
+\dxtitle{A SECOND TRANSITION}{When extra observations\\bring the cost back}{
+At the minimum number of tests and cases, one more direction of change can reduce a growing overhead to a constant. Does the saving survive when the observer can inspect almost as many cases as possible?}
+
+\displaybox{There is a second transition. At rank $s+2$, write $b$ for the number of unused case observations and $d=s+1$. As $d/(1+b)$ grows, the least horizon is
+\[
+  2^{s-2}+(2+o(1))
+       \frac{\log(d/(1+b))}{\log\log(d/(1+b))}.
+\]
+If $b$ is at least a fixed fraction of $d$, a bounded overhead suffices. At $b=0$ one more direction, to rank $s+3$, again makes the overhead bounded.}
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.57cm]
+\foreach \i in {0,1,2,3,4,5,6,7,8,9,10,11}{
+  \fill[sea!60] (\i,2) rectangle ++(.75,.75);
+  \ifnum\i>7
+    \draw[thick,draw=rust,fill=sand] (\i,0) rectangle ++(.75,.75);
+  \else
+    \fill[sea!60] (\i,0) rectangle ++(.75,.75);
+  \fi}
+\node[font=\small,anchor=east] at (-.3,2.4) {At the limit};
+\node[font=\small,anchor=east] at (-.3,.4) {Four unused};
+\draw[rust,line width=.9pt] (8,-.1)--(8,-.4)--(11.75,-.4)--(11.75,-.1);
+\end{tikzpicture}
+\figcap{In the construction four unused observations can buy one more red position at the first level. The proof also bounds how much any design can gain.}
+\end{center}
+This companion uses \emph{Horizon} and \emph{Thresholds}. The leading term is the same as in both papers. The change is entirely in the smaller term.
+\reviewline
+
+\newpage
+\section{The moving parameter}
+As in \emph{Thresholds}, two binary tables have $P$ labeled tests and $N$ labeled unit cases, with the same unique minimum cover $T$ of size $n$. A menu scores the number of cases detected by at least one of its tests. The best score $g_k$ at each size $k$ agrees. Table $E$ admits an ordering of $T$ attaining $g_k$ at each prefix. Table $H$ does not, but for every $k$ strictly between zero and $n$ an ordering loses one case at $k$ and nothing at any other size.
+
+Require equal pattern counts on any $r$ or fewer named cases over tests and any $s$ or fewer named tests over cases. Also require distinct test columns, no maximizing menu through size $n$ using an extra test, and identical score histograms at each size and number of extras. The rank is the real rank of the difference in the given labels.
+
+\para{Constraints.}
+Use the minimum case count $n^2$ and minimum width $P=n+2^r-1$, for $r\ge3$. Write
+\[
+ d=s+1,\quad M=2^{d-3},\quad D=2n-1,\quad
+ \dd=D-2M,\quad b=2n-4-r.
+\]
+The swap argument of \emph{Horizon}, Section 2, gives $g_k=n^2-(n-k)^2$ for $0\le k\le n$. In particular no column hits more than $D$ cases. Section 2 of \emph{Thresholds} gives $b\ge0$ and $n-M\ge1$.
+
+\para{What is held fixed.}
+For integers $0\le b\le M$, let $a_b(s)$ be the least $n-M$ at rank at most $d+1$ with these constraints. In this definition $r$ changes with $n$, keeping the distance $b$ to the greatest possible observation order fixed. Section~\ref{fixed} returns to fixed $r$.
+
+\newpage
+\begin{theorem}\label{main}
+Put $R=1+d/(b+1)$. Uniformly for $0\le b\le M$ as $s\to\infty$,
+\[
+   a_b(s)=\Theta\left(1+\frac{\log R}{\log(2+\log R)}\right).
+\]
+Along every sequence on which $R\to\infty$ one has
+\[
+              a_b(s)=(2+o(1))\frac{\log R}{\log\log R}.
+\]
+\end{theorem}
+
+The theorem holds as well if the caps on extras in optima and the histogram requirement are dropped. The lower argument retains distinct columns. In fact the upper constructions have rank exactly $d+1$.
+
+\para{Examples.}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Unused observations & Minimum overhead\\
+\midrule
+$b=0$ or $b$ fixed & $(2+o(1))\log d/\log\log d$\\
+$b=\lfloor\sqrt d\rfloor$ & $(1+o(1))\log d/\log\log d$\\
+$b=\lfloor d/\log d\rfloor$ & $(2+o(1))\log\log d/\log\log\log d$\\
+$b\ge d/100$ & bounded\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are limiting statements. The implied constants in the existence proof are large. They should not be used to estimate modest dimensions.
+
+\para{Proof outline.}
+First, near saturation the extras plus one primary form an enormous parity cube. Only $O(b+1)$ common rows can evade the symmetry forced by the rank. Second, the two ends of an optimal order translate that count into a lower bound on its length. Finally, a construction uses the spare rows to enlarge the first level of the graph in \emph{Horizon}. The later levels can then grow from that larger starting size.
+
+\newpage
+\section{Finding the same distinguished test}
+For the growing lower bound we may take $b\le d$, $D<5M/2$ and $\dd\le5\log R/\log\log R$. The other ranges either give the lower bound immediately or keep $R$ bounded. In this regime, for large $d$,
+\[
+        r>\dd+d+2,\qquad n-1<2^{r-1},\qquad r+1\ge5.
+\]
+
+Cancel the common whole columns, using their original case coordinates regardless of test labels. There is a nonempty residual since a whole-column permutation would transfer a perfect order. Apply the small-trade lemma of \emph{Horizon} to this difference. Its volume is at most $P<3\cdot2^{r-1}$. The leftover columns are exactly the two parity classes of an $(r+1)$-cube, with every case reading a fixed bit, its complement, or a constant. Every cube bit is read somewhere. There are $n-1$ common columns.
+
+\para{Only one cube column in the cover.}
+Two points of the same parity can be replaced by a different same-parity pair preserving all the literal hits of the old pair. In even dimension use any antipodal pair in the class. In odd dimension fix one agreed bit, and choose the remaining bits complementary with the required parity. In either dimension there are several choices. For three or more points, three suffice for every available hit and there are several such triples. In odd dimension use a pair complementary off one bit and a third point reversing that bit. Thus uniqueness and minimality give exactly one cube column in $T$ in each table. All $n-1$ common vectors are used there.
+
+Call the two selected cube labels $z_E,z_H$ for now. All the extra \emph{labels} are cube columns on both sides. We next show $z_E=z_H$, which is important because the rank uses the named labels.
+
+\newpage
+\para{The missing point of a parity half.}
+For either table the omitted point is in the affine span of the extra points. Reorient coordinates to make the omitted word zero. The point zero equals twice the average of the weight-two words minus the average of the weight-four words. This relation survives any affine embedding.
+
+The full parity class has arithmetic mean equal to the image of the cube center. All vertices are equidistant from that center because each case reads a constant or literal. The center lies in the affine span of the extras and is uniquely determined there by equal distances to all extras. Indeed the difference of two candidate centers would be orthogonal to the space of differences of the points. If $m=2^r$, the omitted vector is therefore recovered as
+\[
+                    m\,(\text{center})-\sum_{\text{extras}}x .
+\]
+The named Gram matrices of the two tables agree by $s\ge2$. The linear isometry sending each test column to the column with its name is well-defined on their spans, since the norm of every linear combination is preserved. It must send the omitted vector to the omitted vector. Distinctness of the physical columns now gives $z_E=z_H=z$.
+
+\para{The private cases.}
+Call $z$ and the extras the masks. The remaining $n-1$ tests have the same multiset of vectors. Hence the cases not hit by them are the same named cases on both sides. Each is hit by $z$. Such cases must specify at least $r$ distinct bits to determine a unique mask of given parity. They cannot specify $r+1$, since opposite parities must work. Thus they specify exactly $r$. Choose one private guard for each, and call the last bit free. On guards and all their copies or complements, $z$ reads identically across tables. On the free bit it reverses.
+
+\newpage
+\section{An approximate symmetry of the common rows}
+We now switch from canceling columns to canceling \emph{physical row supports}. Denote the signed residual by $\mu$. Its marginals through $s$ tests vanish and it is nonzero.
+
+\begin{lemma}\label{masks}
+No residual support meets a mask.
+\end{lemma}
+\begin{proof}
+In either table any row meeting a mask includes some mask that hits at least $r-2$ of the chosen guards. Indeed one can start at the selected word and change at most two bits to meet the literal with parity preserved. The constant case is immediate.
+
+If a mask is incident to the residual, its link, the array of residual supports containing it, is a literal $s$-cube by \emph{Horizon}, Section 4. In each table it hits $2M$ residual rows and at most $\dd$ common rows. All the supports in its link, as full binary vectors over tests, span dimension at most $s+1=d$ since their coordinates are affine in the $s$ bits.
+
+The chosen guard supports in either table are linearly independent. Restrict to the mask labels, where all $2^r$ patterns occur on those $r$ coordinates. Thus at most $d$ of these distinct supports are in the link. Applying this to the high-guard mask chosen in the first paragraph would give $r-2\le d+\dd$, impossible.
+\end{proof}
+
+Let $W$ be the space spanned by the matched row differences. Whether a row avoids every mask agrees across tables because the same constant or literal is evaluated on a whole parity class. The paired rows avoiding masks contribute the entire residual; rows touching masks have identical multisets. Here and below, a subcollection may agree as multisets even though individual matched rows change.
+
+\newpage
+\para{Using the rank.}
+Let $W_0$ be the span of differences from rows avoiding masks. The punctured-component argument of \emph{Horizon}, Sections 4--5, applies to $\mu$ and these differences. For clarity, the need for a punctured component uses only $\mu$ and optimality in the full table. If all components have a double part, choose a component contributing to a prefix discrepancy and replace its first two purchases by a double part represented in $T$. This gains at least $M$ residual hits at a cost of at most $2\dd<M$ common hits. Once a punctured component exists, projecting onto the span of its $d$ class indicators gives rank at least $d$ for any matching producing $\mu$.
+
+At least one mask column changes, since the residual column lists are disjoint. As $\dim W\le d+1$, we get
+\[
+    W_0=\{w\in W:w\text{ vanishes on the masks}\},\qquad
+    \dim W_0=d .
+\]
+The equality analysis in \emph{Horizon}, Section 5, gives exactly two punctured components with paired classes $A_i,B_i$ of equal sizes, $1\le i\le d$. All these classes are among the $n-1$ nonmask primaries. We have
+\[
+                  W_0=\operatorname{span}
+                  \{\ind_{A_i}-\ind_{B_i}:1\le i\le d\}.
+\]
+In particular each pair has an actual matched transition between the supports $A_i$ and $B_i$ among rows avoiding masks. For a binary word starting at either of those full supports a change in $W_0$ has no other destination. The sign imbalance requires at least one such change.
+
+\newpage
+\para{The exception count.}
+Call a row good unless it reads the free bit or its complement on masks. Every exceptional row is hit by $z$ on exactly one side. At least $r$ nonexceptional rows are hit by $z$ in each, so the total number of exceptions is at most
+\[
+                     F=2(D-r)=2(b+3).
+\]
+On a good row the difference on the masks is zero, or equal up to sign to the mask difference on a private guard. That guard has no other hits. Subtracting its signed difference as needed shows that the difference on nonmask labels lies in $W_0$.
+
+Take the intersection of the good row with the matched transition for pair $i$. The case law through two gives equality of one side count in $E$ and the opposite count in $H$. The total on the pair is unchanged by the description of $W_0$, so the two counts interchange. Thus a changed pair switches one full side to the other; an unchanged pair meets the two sides equally. All noncontrols in $T$, including $z$, are fixed on the row.
+
+\para{Consequences for common rows.}
+Among rows avoiding masks this rule is an involution carrying the entire multiset across, and pairing the residuals separately. It therefore pairs their common rows as well. Among rows meeting masks, send a good $E$ row to its matched $H$ row, then to a copy of that exact support in $E$ by any fixed multiset bijection. Together these operations give an injection from all but at most $F$ common rows of $E$ into common rows of $E$, obeying the indicated rule on $T$.
+
+At most $F$ pairs have class size greater than one. Each such class needs a private case at each member since $T$ is minimum. A good row hitting that class hits another primary as well, by the rule. Thus each split pair needs a different exceptional row.
+
+\newpage
+\section{Bounding the length from both ends}
+Use the first
+\[
+                    t=d-3-\floor{\log_2(\dd+1)}
+\]
+rounds of new classes on a perfect $E$ order. Each round takes one new class from each component in either order. No earlier class can repeat in this portion. Indeed the residual gain on a side with $i$ classes taken is $2M\,2^{-i}$ for a new class, and zero for a repetition. In these rounds the gap between adjoining levels exceeds $\dd$, the upper bound on all common gains of any incident test. Every class must eventually be represented. Noncontrols may intervene.
+
+Let $C_i,D_i$ be the new common gains on the two purchases of round $i$. Then $C_i\ge D_i+2$ by the square score curve and $C_i$ is nonincreasing by comparison with future first choices. Group consecutive equal values of $\floor{C_i/2}$ into bands. In a band, every first common gain is strictly greater than every second common gain. The first choices are on the same side throughout that band, since a later first on the other side would have beaten the earlier second at its purchase.
+
+\begin{lemma}
+If a band runs from round $j+1$ through $h$, then
+\begin{align*}
+ h-j&\le 1+2F+(2j+1)\dd,\\
+ h-j&\le 1+2F+(d-h)+(2(d-h)+1)\dd .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Orient the band with $A$ first. Use the common-row injection of the preceding section. We supply the details to make clear why its exceptional cost is additive.
+
+\newpage
+Freeze just before the first $B$ purchase of this band. For each later first choice on an unsplit pair, collect the common rows newly hit by that choice. These collections are disjoint. At most $F$ contain a row outside the injection domain. For each remaining collection the images meet the corresponding $B$ mate. At least one image is already hit at the freeze. Otherwise that mate is an available choice with a strictly better gain than the scheduled second purchase, since the two residual gains agree. A noncontrol cannot explain the earlier hit since its response on the row is fixed. Charge one such image to the $2j+1$ controls bought. Injectivity and the common degree bound prove the first inequality, allowing at most $F$ split pairs.
+
+For the other end freeze just after the first choice of round $h$. For each earlier second choice $B_i$ on an unsplit pair in this band, look for the mate $A_i$ at this freeze. At most $d-h$ are missing. If present, removing $A_i$ costs at least the last purchase's gain by optimality of the preceding prefix. The residual removal cost is the same for all represented $A$ controls at this freeze. Hence $A_i$ uniquely covers at least $C_h$ common rows. The collections so obtained are disjoint; again skip at most $F$ that use a row outside the domain.
+
+Their images hit $B_i$, which gained fewer than $C_h$ common rows at purchase. An image was therefore hit still earlier. This cannot be a fixed label, since it would hit the original row by the freeze. Nor can it be $A_i$ itself, since in this pair the original row had only $A_i$, and the image only $B_i$. Thus the earlier hit is in a different switched block. The original row contains a whole side of that block. The side is unrepresented at the freeze by uniqueness of the hit. Charge the original row to any designated member of that class. There are $2(d-h)+1$ unrepresented classes. Allowing the split pairs and the final round proves the second inequality.
+\end{proof}
+
+\newpage
+\para{The lower asymptotic.}
+There are at most $1+\floor{\dd/2}$ bands. Grow the first half of them from the left and the rest backwards from the right, including the initial right-hand distance $d-t$. Either inequality increases a distance $u$ from the corresponding end to at most
+\[
+                   4(\dd+1)(u+1)+2F .
+\]
+Adding $1+F$ to the distance absorbs the additive term at every step, with factor at most $8(\dd+1)$. Consequently
+\[
+ d\le 2(d-t+1+F)\big(8(\dd+1)\big)^{\dd/4+2}.
+\]
+Divide by $1+b$. Since $F=2(b+3)$ and $d-t=O(1+\log(\dd+1))$, taking logs gives, in the assumed range,
+\[
+ \log R\le(\dd/4+2)(\log\log R+O(1))
+                                    +O(1+\log\log R).
+\]
+Thus $\dd\ge(4-o(1))\log R/\log\log R$. The claimed coefficient follows from $n-M=(\dd+1)/2$. The lower bound for bounded $R$ uses $n-M\ge1$.
+
+\para{Why paying once per exceptional case matters.}
+A bound using the number of masks would be exponential in $r$. Even a bound charging $F$ at every purchase would be too weak. The collections within a band are disjoint. That lets us enlarge only the initial distance in the repeated growth estimate.
+
+\newpage
+\section{Construction plan}
+The uninflated construction of \emph{Horizon}, Sections 7--11, with no added guards, followed by the three-label extension of \emph{Thresholds}, Section 9, already suffices at $b=0$. It works for any $r\ge3$ through $2n-4$. The controls give $d$ directions and the masks one more. Its only asymmetric neutral seed row under exchanging all controls is $U=bcdef$ in the support notation of those papers. All the properties needed in the three-label extension hold, including the implication that a tight menu containing $t$ must contain $e$. Projection to the seven-label seed forces this implication.
+
+For larger $b$ we shorten the level construction. This section and the next four give all the changes. The two key choices are an enlarged first level and a pair of controls reserved for the first two purchases.
+
+\para{Parameters.}
+Take $d=d_0+2J+1$ with $d_0\in\{3,4\}$, $K=\floor{b/4}$,
+\[
+ B=\max\left(64,\left\lfloor
+        \frac{\log R}{(\log\log R)^3}\right\rfloor\right)
+ \quad\text{for }R>e^e,
+ \qquad B=64\quad\text{otherwise}.
+\]
+If $K<B$, use the original uninflated construction just described. Indeed in this range $\log d=\log R+O(1+\log B)$, so its bound with $d$ suffices. For $d$ tending to infinity with bounded $R$, this branch does not arise eventually.
+
+Otherwise arrange $J$ positions in levels. Stop if $J\le K$, making one level. If larger, arrange $\ceil{J/B}$ recursively and append the remaining positions as the last level. Write $m$ for the first level size, $t_0$ for the number of levels. We have $1\le m\le K$.
+
+\newpage
+Each successive size is between 16 and $2B$ times its predecessor. Indeed for each nonterminal split the smaller recursive prefix has size between $J/B$ and $2J/B$ and its final level is at least half its size. Hence
+\[
+ t_0\le 1+\left\lceil
+      \frac{\log\max(1,J/K)}{\log(B/2)}\right\rceil .
+\]
+This is bounded for bounded $R$, and at most $(1+o(1))\log R/\log\log R$ when $R\to\infty$.
+
+\para{Modify the graph requirement.}
+Take a graph on the $J$ positions of maximum degree $S=O(B\log B)$. For every prefix through level $j\ge2$, disjoint sets $U,V$ must satisfy
+\[
+          \min(|U|,|V|)\le H_0+2c ,
+\]
+where $H_0$ counts unoccupied positions strictly before $j$ and $c$ edges crossing between the sets. There is no condition for a prefix ending at the first level.
+
+The proof of the graph lemma in \emph{Horizon}, Section 7, works with one change. Replace the first clique by the same internal expansion requirement as for every level and the property that any two disjoint subsets there of size at least $m/16$ have an edge between them. The permutation estimates of that proof give this last requirement using the first size $m$ also as its own comparison size. For a prefix ending at level two this gives exactly the earlier-level minority estimate used in the proof. All other uses of the clique can be dropped because the one-level inequality is no longer required. If there is only one level, take no edges.
+
+\para{Why some care is needed.}
+Dropping the first clique without a replacement can invalidate a later inequality. For sizes two and one with only the two edges to the last position, color the first two positions oppositely and leave the last unused. Then $1>0+2\cdot0$. This is a failure of that graph claim. The illustrated sizes are for a finite test of the claim, outside the large growth rule.
+
+\newpage
+\section{Replacing the first clique}
+Use red and blue copies of the graph, with controls $A_i,B_i$ at each position of each color. There are $4J$ such labels. We recall the neutral costs of \emph{Horizon}. With
+\[
+ \lambda_j=4d_0+7+2(j-1),\quad
+ L_0=2\lambda_{t_0}+8+4S,
+\]
+put $U_i=L_0-\lambda_j$ on red and $U_i=L_0-\lambda_j-2$ on blue for a position on level $j$. Write $U_{\min},U_{\max}$ for their extremes.
+
+On a set $Z$ of omitted controls let $W(Z)$ count rows entirely missed, using these multiplicities.
+\begin{itemize}
+\item At $i$, use $L_0-U_i$ singleton copies on each control and $2U_i-L_0-4\deg(i)$ copies of the pair $A_i B_i$.
+\item For each edge $ij$ within a color use four copies each of $A_iB_j,B_iA_j$.
+\end{itemize}
+As before $W(Z)=L_0(|Z|-2J)+W(Z^c)$.
+
+\para{Correction.}
+Among the $m$ first-level red positions write $u,v$ for the numbers of omitted $A,B$ controls and $z_0$ for the number of positions with both omitted. Define
+\[
+                W'(Z)=W(Z)+2(\min(u,v)-z_0).
+\]
+The added penalty is twice the smaller number of singly represented positions on the two sides. It is nonnegative and invariant under complementation. It vanishes on the intended sequence of omissions. That sequence takes red $A$ and blue $B$ alternately by levels, one control per position, followed by their mates in reverse order.
+
+\newpage
+Write $\psi(p)$ for the values on the prefixes. The increments up to the midpoint are $\lambda_j,\lambda_j+2$ in pairs, one pair per red position. The second half uses $L_0-\lambda_j-2,L_0-\lambda_j$ in reverse level order. All pair starts are odd and nondecreasing.
+
+\begin{lemma}\label{cost}
+For $a,b'$ omitted controls by side and $p=a+b'$,
+\[
+            W'(Z)\ge\psi(p)-2(\max(a,b')-\ceil{p/2}).
+\]
+\end{lemma}
+\begin{proof}
+By complementation it suffices to use $p\le2J$. For a prefix reaching at least the second level the proof of the charge lemma in \emph{Horizon}, Section 8, applies to $W$ directly. It uses the graph inequality only for the prefix through the final level of the benchmark selection. Adding a nonnegative penalty preserves it.
+
+For $p\le 2m$, upper-bound $L_0p-W'(Z)$. The sum of degrees of the selected vertices in $Z$ is at most $p(L_0-\lambda_1-2)$ plus two per first-level red selection, since later red degrees do not exceed first-level blue degrees. Subtract all pair overlaps and the penalty. Each doubly represented red position already costs at least two in the self-pair overlap. Thus the net premium is at most
+\[
+             2(u+v)-2z_0-2(\min(u,v)-z_0)
+                  =2\max(u,v)\le2\max(a,b').
+\]
+The intended sequence attains a premium of $2\ceil{p/2}$. This proves the claim also for the first level.
+\end{proof}
+
+\para{Realization with two selectors.}
+Introduce two new labels $X,Y$ by the baseline singleton and pair rule. For each first-level red position add two copies of each control singleton and remove two copies of its self-pair. The latter have multiplicity at least six.
+
+\newpage
+Remove the two baseline copies of $XA_i$ and of $YB_i$ at each such red position, adding $2m$ copies of $XY$ in total. If $\alpha,\beta$ indicate omission of $X,Y$, respectively, the combined change is
+\[
+  2(u+v-z_0)-2u\alpha-2v\beta+2m\alpha\beta
+           \ge 2(\min(u,v)-z_0).
+\]
+The minimum is realized at $(\alpha,\beta)=(1,0)$ along the entire intended path since $u\ge v$. Both selectors omitted also work with all those controls omitted. Both selectors present work when none are omitted. All counts here are relative to the baseline for pairs involving selectors.
+
+\section{A reserve that goes first}
+Use one additional pair $A_*,B_*$ of fresh controls and give them $\lambda_*=U_{\max}+6$ singleton copies each, and two copies of the pair. They have no other rows in the neutral cost just defined. Their connection to the rest of the table is specified by the usual helper and baseline rules in the next section.
+
+Append $A_*,B_*$ to the omission sequence, extending $\psi$ by increments $\lambda_*,\lambda_*+2$ to give $\psi_*$. In purchase order these two controls come first. The sequence is still balanced between sides to within one at every prefix.
+
+\begin{lemma}\label{reserved}
+With $a,b'$ counting all fresh omissions by side including this pair, $p=a+b'$, the modified neutral cost including the selector changes is at least
+\[
+           \psi_*(p)-2(\max(a,b')-\ceil{p/2}).
+\]
+There are at least four further units available if a reserve is omitted but some other fresh control has been purchased.
+\end{lemma}
+\begin{proof}
+Put $j$ equal to the number of reserve omissions and $j_0=(p-4J)_+$. The intended prefix has $j_0$ of them. We have $j\ge j_0$.
+
+\newpage
+If $j_0=0$, removing $j$ ordinary increments at the end of the length $p$ prefix saves at most $j U_{\max}$. The reserve costs at least $j\lambda_*$. The imbalance term of Lemma~\ref{cost} can increase the allowance by at most $2j$, since no side count increases when the reserve is deleted. This leaves $4j$ units of slack.
+
+For $j_0=1$, if $j=1$ all ordinary controls are omitted, achieving the lower bound. If $j=2$ one ordinary control is present, and the ordinary side counts then differ by one. The imbalance allowance is zero. The extra reserve costs $\lambda_*+2$ against a saving of at most $U_{\max}$. Finally $j_0=2$ forces the whole set. These estimates prove the lemma.
+\end{proof}
+
+\section{Installing the helpers}
+Use the three- or four-pair core in \emph{Horizon}, Sections 9--10. Its size is $n_0=7+2(d_0-2)+2^{d_0-3}$. In $H$, the active supports take every nonempty subset of indices, choosing the $A$ side for odd size and $B$ for even size. For $E$ exchange sides. Extend this rule to all $d$ pairs.
+
+Add the $4J+2$ fresh controls, two selectors and new helpers by the baseline rule, so the old loss is unchanged. Replace all baseline fresh-control singletons and all control-to-control pairs involving fresh controls by the neutral costs above. The selector changes are relative to their own baseline. Connect each new helper to every control as in Section 10 of \emph{Horizon}.
+
+Write $q$ for total omitted controls, $c_0$ for omitted core controls and $p=q-c_0$ for omitted fresh controls. Put $F_0(x)=(2^{x-1}-2^{d_0-1})_+$. Define $A(q)=0$ for $q\le2d_0$ and for $q>2d_0$ put
+\begin{align*}
+ A(q)={}&F_0(\ceil{q/2})+F_0(\floor{q/2})\\
+        &+\psi_*(q-2d_0)-q^2+4d_0^2.
+\end{align*}
+
+
+\newpage
+Before helper discounts the change in square loss is at least $A(q)$, retaining the four additional units of Lemma~\ref{reserved} when applicable. Indeed with $x,y$ total omissions by side the expression to bound from below after setting aside those units is
+\[
+ F_0(x)+F_0(y)+\psi_*(p)
+     -2\big(\max(a,b')-\ceil{p/2}\big)-q^2+c_0^2.
+\]
+The active lower counts follow from the parity count in \emph{Horizon}, Section 10. When $q\le 2d_0$ the term $\lambda_1 p$ pays for $q^2-c_0^2\le4d_0p$ and the imbalance allowance at most $p$. Otherwise set $v_0=2d_0-c_0$, $z_1=\max(x,y)-\ceil{q/2}$. The allowance is at most $2(z_1+v_0)$ because each side of the core omits at least $d_0-v_0$ controls. Balancing $x,y$ saves at least $2z_1$ in $F_0$. The extra $v_0$ increments in $\psi_*$ pay for $4d_0^2-c_0^2+2v_0$. This gives the lower bound.
+
+\para{Demands and length.}
+The increments $\delta_i=A(i)-A(i-1)$ at $i=2j-1,2j$ for $j>d_0$ both equal
+\[
+                 2^{j-2}-4j+3+\lambda ,
+\]
+where $\lambda$ is the first increment of the corresponding pair of $\psi_*$. They are even, positive and nondecreasing. Use $(\delta_{i+1}-\delta_i)/2$ helpers of demand $2d-i$ for $1\le i<2d$. With $k$ controls purchased, a missing helper of demand $a$ changes the loss by $2(k-a)$. Thus the greatest total discount is exactly $A(2d-k)$ by telescoping. It can be attained throughout by purchasing helpers at their demands.
+
+\newpage
+There are
+\[
+  M-2d+(\lambda_*+3)/2
+\]
+new helpers. The number of demand two is $(M+4)/2$ since the preceding pair of increments of $\psi_*$ starts at $U_{\max}-2$. This last count is at least $2m$ for all large $d$.
+
+Give $X$ and $Y$ disjoint lists of $m$ demand-two partners each. For every such helper convert the two copies of its pair with its selector into helper singletons. This adds a penalty two if the selector is purchased before its partner.
+
+\para{The attaining order.}
+Take $B_*,A_*$ then every helper of demand two. Buy $Y$, then follow the reverse omission order of ordinary fresh controls installing all remaining helpers as they come due. Take $X$ and then the core. All added corrections attain their lower bounds at every prefix through the block, with no partner penalties. The balanced control omission counts give equality in the active bound while core controls are untouched. After the block the additional active rows are hit and no further correction occurs. In particular at the empty set the correction is zero, proving the square case count. The first two noncontrol tests $t,e$ from the first core witness can interrupt this block at any position. Projection onto the core forbids perfection in $H$.
+
+\section{Spending the unused observations}
+Apply the three-label construction with $w,v,z$ from \emph{Thresholds}, Sections 9 and 12. Use the same exceptional seed $U=bcdef$ and its exchanged image $U'$. In detail add baseline fillers if desired, then $w,v$. Replace one each of $U,ve,we$ by $vU,e,wet$ and add $wt$. Add $z$ with $2n-4$ private cases and two further supports $zvw,zvU'$. At this point $n$ is the final number of primaries.
+
+\newpage
+Use $4m$ of those private cases as partners. For each of the first-level red positions replace four of them by two copies each of $zXA_i,zYB_i$. These will form pairs with the two retained copies each of $XB_i,YA_i$. There are still at least $r=2n-4-b$ private cases since $4m\le b$.
+
+\para{Checking the only new challenge to the primary ceiling.}
+When $z$ is present these additional hits are redundant. When it is absent and $k\ge2$ tests have been bought, the deficit before the new hits is at least $2k-3$ plus any block slack and partner penalties. This follows from Section 9 of \emph{Thresholds}, since the nonnegative block adjustment adds to the original seed loss and the possibly negative correction is paid from that seed. If neither old support involving $z$ is hit, replace $2k-3$ by $2k-1$.
+
+Each purchased first-level red control gains at most two. The gains per selected selector are at most two per partner, with unpurchased partners already costing two. So net gain is at most twice the number of selected red first-level controls and partner helpers together. Two or more purchases outside those types therefore give strictness. If just one outside purchase is a selector, neither old $z$ support is hit, again giving strictness. With no selector, count only the first-level red controls for gains. If all but at most one purchase are such controls, a reserve remains omitted and Lemma~\ref{reserved} supplies four units, more than enough. At size one an early red control also pays those four and a selector gains nothing net. The tight singletons remain $w,v$.
+
+This proves all the hypotheses for the order and witness argument in Section 9 of \emph{Thresholds}. In particular $w,z$ precede the perfect base order in $E$. The first witnesses in $H$ begin $z,t,e,w,v$ and $v,z,t,e,w$. All later losses are obtained by shifting the base witnesses and inserting $v$ and fillers before the final two entries of the last witness.
+
+\newpage
+\para{Physical implementation.}
+Replace the distinguished test $z$ by $2^r$ masks including the primary zero. On $r$ private rows read the corresponding bit being zero. The exceptional pairs are
+\[
+ (vU,zvU'),\quad (XB_i,zXA_i),\quad (YA_i,zYB_i)
+\]
+with their indicated multiplicities. Read primary incidence on even masks and the opposite on odd masks on these pairs. On other rows apart from guards use the primary reading on every mask. To match rows physically, exchange the controls and toggle the mask reading on the exceptional pairs. The other neutral rows are invariant as a multiset under exchanging just the controls. This follows because all the asymmetric red-to-selector rows were put in the exceptional pairs.
+
+The proof in \emph{Thresholds}, Section 13, now applies verbatim to the selected red positions. We recall the checks.
+\begin{itemize}
+\item The control directions are seen on singleton active rows. A further direction is the mask toggle, witnessed modulo the controls on the seed exception. Thus the rank is $d+1$. The guard bits distinguish masks; the other tests have private hits.
+\item For any $r$ named cases, if a mask toggle occurs one unobserved guard bit can be flipped. Together with control exchange this gives the pattern law.
+\item The active families are the only multiset difference. A missing control index makes their hit counts equal by toggling that index in each indexing subset. This gives the test law through $d-1$ by inclusion--exclusion. For histogram matching use the identity then, and otherwise exchange all controls, the selectors and their two groups of partners. This preserves all mask labels and hits both seed exceptions.
+\end{itemize}
+
+\newpage
+\begin{itemize}
+\item A single odd mask before guard losses has the primary score at control-exchanged choices when the second control pair is absent, or with just selectors and their partner groups exchanged when that pair is touched. A wrong single choice always loses a guard. Repeated choices of one parity collapse to one position. Mixed choices collapse to $z$ with a possible gain of two per missing first-level red control requiring a missing selector. With $q'$ missing primaries after collapse, this is at most $2(q'-1)$, strictly less than the next ceiling gain. A further gain of one from the old pair requires additional omissions including $v,e$; if that is the only gain then $q'\ge2$ already. This proves strict exclusion.
+\end{itemize}
+
+\para{The size.}
+The count before optional fillers is
+\begin{align*}
+ n&=n_0+2(d-d_0)+2+M-2d+(\lambda_*+3)/2+3\\
+  &=M+2t_0+O(1+S).
+\end{align*}
+Here the two selectors and three wrapping labels are included. As $R\to\infty$, $S=O(B\log B)=o(\log R/\log\log R)$. For bounded $R$, $t_0$ and $S$ are bounded. We have $r\ge3$ for large $d$ in the stated range. This completes the upper bound of Theorem~\ref{main}.
+
+\section{Other ways to fix the budget}\label{fixed}
+At fixed $s$ the construction can be enlarged by ordinary fillers before adding $w,v,z$. The upper estimates therefore apply when increasing $n$ and keeping $b$ fixed, or keeping $r$ fixed and allowing the extra observation slack. The count of paired private cases used is fixed when adding these fillers.
+
+\newpage
+\para{Case order fixed at twice the main term.}
+For example, set $r=2M$ rather than $2n-4$. If $n=M+a$, then $b=2a-4$. Use the unassisted graph followed by the three-label extension, giving $a\le(2+o(1))\log d/\log\log d$. If necessary add a constant number of fillers to ensure $a\ge2$. For the least $a$ this gives $b=O(\log d)$ and $\log R\sim\log d$, so the lower bound of Theorem~\ref{main} gives the matching coefficient.
+
+\para{Rank and width are separate constraints.}
+At $b=0$ and large $s$, the least horizon at rank at most $s+2$ thus needs a growing additive correction. Section 12 of \emph{Thresholds} gives $M+16$ at rank at most $s+3$ and the same rule $b=0$. The number of extra tests in each experiment is its own required minimum $2^r-1$. Since $r$ changes with $n$ at fixed $b$, those absolute widths are different. The preceding fixed-$r$ example permits the same comparison with exactly the same number of extras.
+
+\section{Verification and limits}
+The mathematical lower bound and the large graph existence argument are paper proofs. The finite checks use \sourcefile{code/boundary.py}, \sourcefile{code/check\_boundary.py} and the \emph{Horizon} code. Run with assertions on. The record is \sourcefile{evidence/boundary.jsonl}.
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Finite test & Count\\
+\midrule
+Direct neutral costs with selector choices&4,473,344\\
+Joint adjustments with exact parity counts&2,860,160\\
+Whole witness orders, including perfect ones&565\\
+Paired menu checks&57,966\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\para{What was expanded.}
+\begin{center}\small
+\begin{tabular}{rrrrrl}
+\toprule
+$d$ & $n$ & $r$ & $P$ & $b$ & Representation\\
+\midrule
+6&35&3&42&63&Full\\
+7&47&3&54&87&Full\\
+8&59&4&74&110&Full\\
+8&61&5&92&113&Full\\
+10&161&3&168&315&Full\\
+6&35&62&\multicolumn{1}{c}{--}&4&Primary\\
+7&47&86&\multicolumn{1}{c}{--}&4&Primary\\
+8&59&106&\multicolumn{1}{c}{--}&8&Primary\\
+8&61&110&\multicolumn{1}{c}{--}&8&Primary\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows include exhaustive distinct intersection states for both laws. On the next three rows the physical matrices and rank directions are checked, but menu comparisons are samples. In the final four rows only primary columns are built; the mask counts are integers. Even the first of those four has more than $4\cdot10^{18}$ tests. The script does not enumerate them.
+
+\para{Negative control.}
+For a single level the graph may have no edges. This fact depends on the selector correction. Without it, the counterexample in \emph{Horizon} gives a menu beating the ceiling by two. Conversely the new correction is only needed at the first level, and dropping a graph requirement at later levels is not justified by the improved one-level result.
+
+\para{Scope.}
+These are asymptotics at a specified rank, width and sample size under a strong matching protocol. No optimal additive constant at interior budgets is claimed. The full argument has not been formalized in Lean.
+\end{document}

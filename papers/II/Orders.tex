@@ -1,0 +1,387 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Isoperimetric orders}{ORDERS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Recognizing edge-isoperimetric orders on regular graphs},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\ThetaClass}{\Theta_2^{\mathrm P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\CP}{\#\mathrm P}
+\newcommand{\NAE}{\operatorname{NAE}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\begin{document}
+\dxtitle{THE COMPLEXITY OF NESTING}{Recognizing edge-isoperimetric\\orders on regular graphs}{
+A graph may have many densest subsets of each prescribed size. Can one start at a single vertex and add one vertex at a time, remaining optimal at every size?}
+
+\displaybox{\key{Proposed recognition theorem.} On simple regular graphs, deciding whether such an order exists is complete for polynomial time with parallel access to an NP oracle. Even if the entire true optimum curve is given, the ordering question is NP-complete in the promise sense.}
+
+The hardness persists when both the graph and its complement have diameter two. It also persists under a strong consistency promise. For some absolute $c>0$, \emph{every} list of up to $c\sqrt n$ sizes has a single order attaining all those optima. The order is allowed to depend on the list.
+
+The proof builds a quadratic objective from Boolean constraints. Each chosen checkpoint tests one requirement and the following step releases it. A rejected instance can meet all but one of many possible requirements, with the missed one chosen freely. Two graph transformations preserve the distinction, first to regular integer weights and then to a simple graph. We give the exact count of successful orders for the counting reduction.
+
+\reviewline
+\sidenote{Companion examples. \emph{Eleven} gives a small pair with identical subset statistics. \emph{Circuit} treats a different model with named local data and a value oracle. No oracle for evaluating a graph is needed in this paper. The graph itself is the input.}
+
+\newpage
+\section{Problems and results}
+For a simple undirected graph $G$ on $n$ vertices write $e(S)$ for the number of induced edges and $g_k=\max_{|S|=k}e(S)$. Call a permutation \emph{perfect} if the vertex sets $S_k$ in its successive prefixes satisfy $e(S_k)=g_k$ for all $k$. This is the nested-solutions property of the edge-isoperimetric problem in its internal-edge formulation. When $G$ is regular it also minimizes every edge boundary.
+
+A graph is \emph{consistent through $a$ sizes} if for every subset of at most $a$ cardinalities one permutation is optimal at all cardinalities in that subset. This is a condition on possibly remote sizes.
+
+Write $\ThetaClass=\mathrm P^{\NP}_{\parallel}$ for deterministic polynomial time with a polynomial list of nonadaptive NP queries. We use ordinary many-one reductions for decisions. For counting, a metric reduction uses one evaluation of the target function and polynomial-time postprocessing with the original input.
+
+\begin{theorem}\label{main}
+The following decision and counting assertions hold.
+\begin{enumerate}
+\item Recognition of a perfect order is $\ThetaClass$-complete.
+\item Given thresholds $g'_0,\ldots,g'_n$, deciding whether an order attains at least those thresholds is NP-complete. Counting such orders is $\CP$-complete under metric reductions. Both hardness results already hold on inputs where the thresholds are the true maxima.
+\item In all three hardness statements the output instances can be restricted to simple regular graphs for which the graph and complement have diameter two and which are consistent through $\floor{c\sqrt n}$ sizes, for an absolute constant $c>0$.
+\end{enumerate}
+\end{theorem}
+
+The second assertion gives NP membership for recognition with a promised true curve. It does not place verification that an arbitrary supplied list really is the curve in NP. A hardness claim under an additional promise means the reduction always satisfies the promise, on both yes and no inputs.
+
+\newpage
+\subsection{Equivalent formulations and upper bounds}
+On a $d$-regular graph the boundary of $S$ has $d|S|-2e(S)$ edges. Its sum over the prefixes of an order is the sum over edges of the distance between their positions, the linear arrangement cost. Thus deciding whether an arrangement attains the sum of the separate minimum boundaries is the same recognition problem on these graphs.
+
+For the complementary graph $\overline G$, the number of edges touched by $S$ is
+\[
+             |E(\overline G)|-\binom{|S^c|}{2}+e_G(S^c).
+\]
+Reversing an order interchanges the two problems and preserves the number of perfect orders. It takes lists of prescribed sizes to the corresponding complementary lists, so Theorem~\ref{main} applies to maximizing edge coverage at every size as well.
+
+For the first upper bound, ask in parallel whether a $k$-set with at least $j$ edges exists for every $k$ and every $j\le\binom n2$. Also ask for every integer $0\le u\le n\binom n2$ whether an order achieves total prefix score at least $u$. All are NP questions. The maximum total equals $\sum_k g_k$ exactly when one order is perfect. For thresholds, guess a permutation and directly check its scores, using a unique encoding of each permutation for counting.
+
+\para{The source of hardness.}
+A computation with polynomially many parallel NP queries can be presented as circuits $Q_i(y_i)$, $1\le i\le m$, and a controller $C$ on $m$ bits. The true answers are $t_i=\ind\{\exists y_i,\ Q_i(y_i)=1\}$. Decide $C(t)$. This follows by making polynomial-size Boolean circuits for the verifiers and the postprocessing, all with the original input hardwired. For the supplied-profile and counting versions take $m=0$ and use a circuit $C(w)$ on free inputs. The source problems are then circuit satisfiability and counting its satisfying input strings.
+
+\newpage
+\section{Local constraints with escape variables}
+Choose $q\ge2$ at least the total description length of the input circuits, taking a polynomial value. There will be $q$ fresh bits $x_j$ and one report $e_i$ per query. Impose the hard requirements
+\[
+ e_i\Rightarrow Q_i(y_i)=1\quad(1\le i\le m),\qquad
+                 C(e)\ \lor\ \bigvee_{j=1}^q \neg x_j .
+\]
+In the free-input version replace $C(e)$ by $C(w)$. In both versions a truthful assignment is feasible with any one $x_j=0$ and all other $x$ equal to one. Take actual witnesses to positive queries. No witness for a negative report is required.
+
+\para{Implementation.}
+Use triples $\NAE(a,b,c)$ of literals, meaning the three truth values are not all equal. Repeated positions are permitted. There are also pins requiring a specified variable to be zero. With $R$ pinned to zero, $z=a\lor b$ is enforced by
+\[
+    \NAE(\neg a,z,R),\quad \NAE(\neg b,z,R),\quad \NAE(a,b,\neg z).
+\]
+Indeed any true input forces $z=1$, and two false inputs force $z=0$. Negation uses $\NAE(a,a,z)$ and a true output $z$ is required by $\NAE(z,R,R)$. Use fresh pins as needed. This realizes the circuits with unique values of auxiliary wires for each satisfying choice of original inputs.
+
+Keep the $m$ verifier blocks disjoint in their constraints, including their pins and witnesses. Each has a report variable shared with the controller. Use a private copy tied to its report by equality if necessary. A report $e_i=1$ for an actually false query forces at least one failed triple or pin in that private block, regardless of all controller choices. Failures counted this way are distinct.
+
+\newpage
+\para{Bounding occurrences.}
+Separate wire occurrences by a chain of equalities $\NAE(a,a,\neg b)$, which holds precisely when $a=b$. Use one copy per occurrence. Retain a designated variable for each pin, $x_j$ and report, called a port when it is an $x_j$ or a report. These designated variables are distinct. For a report connect its designated variable to the private block and the controller by separate equality chains, each extending away from the port. All links into its private block belong to that block. A port with two successor copies appears at most four times. Each other copy appears at most once in an original position, once as the end of an incoming link and twice as the start of an outgoing link. Keep an unconnected free input as a variable even if unused. The conversion is still unique on satisfying inputs.
+
+Let $V$ be the resulting number of variables and $J$ the number of triples. With a binary-gate circuit encoding, $V+J+m=O(q)$, with absolute constants. Denote by $T=\sum_i t_i$ the number of true queries. When $m=0$, $T=0$ is known. For arbitrary assignments of the variables, put $a=\sum_i e_i$. The private blocks guarantee at least $(a-T)_+$ failed triples or pins where $u_+=\max(u,0)$.
+
+\displaybox{\key{Why introduce the $x_j$?}
+At individual checkpoints we will reward $x_j=1$. If an order is required to hit every checkpoint it must use all ones, so the controller matters. An order allowed to miss a single prescribed checkpoint may always use that bit as an escape.}
+
+The rest of the reduction is deterministic. The true answers and $T$ enter the analysis of the optima. They are not used when generating the graph.
+
+
+\newpage
+\section{An intermediate quadratic score}\label{score}
+Build $p=2V+6J+2q+2m$ objects. Define an integer score
+\[
+              f(S)=\sum_{i\in S} b_i-\sum_{\{i,j\}\subseteq S} w_{ij}
+\]
+with coefficients bounded in absolute value by 3200. The intermediate score need not be monotone. Use $f=64f_0+f_1$ as follows.
+
+\para{Priorities $f_0$.}
+The table gives the marginal values, called slots, of successive choices in a group. Within a group the contribution depends only on the number selected.
+\begin{center}\small
+\begin{tabular}{llr}
+\toprule
+Group&Objects in one group&Slots\\\midrule
+One per variable&its two values&50, 0\\
+One per triple&six satisfying local triples&40, 35, 30, 25, 20, 15\\
+Single markers&$A_1,D_1,\ldots,A_q,D_q$&39 each\\
+Report tests&$B_1,\ldots,B_m$&38 each\\
+Release tests&$C_1,\ldots,C_m$&37 each\\\bottomrule
+\end{tabular}
+\end{center}
+A slot list $c,c-b,\ldots$ is realized by value $c$ per object and a charge $b$ on every pair within that group.
+
+\para{Secondary terms $f_1$.}
+Use the following rewards and charges, each depending only on selected objects.
+\begin{itemize}
+\item Add two for the presence of $A_1$ and two for each consecutive pair present in the displayed marker list.
+\item Charge two for each mismatch of a selected local triple option with a selected variable option in a corresponding position. Account for the literal sign. Count repeated positions separately.
+\item Charge two for a selected one on a pinned variable.
+\item Charge one for $A_j$ together with $x_j=0$, and one for $D_j$ with $x_j=1$. Charge one for $B_i$ with $e_i=0$, and one for $C_i$ with $e_i=1$.
+\end{itemize}
+
+\newpage
+\begin{lemma}[Priority]\label{priority}
+Every optimal subset takes the highest slots available, including any necessary fraction of a tied level.
+\end{lemma}
+\begin{proof}
+Adding or removing one object changes $f_1$ by at most 27. For a variable option each occurrence conflicts with three out of six local options, costing at most $4\cdot3\cdot2=24$ in total. Allow a pin and a port charge as well. A local option has at most one mismatch per position even when both variable options are present. A marker has at most four in rewards involving it and one in charges. The report and release objects are immediate. These bounds also verify that the individual coefficients of $f$ have magnitude at most 3200, using that the largest unary slot is an unpinned value or a value charged only negatively, and the largest intra-group penalty has no additional term on its pair.
+
+If an occupied slot is strictly below an unoccupied slot, take the last occupied slot in the former group and the first unoccupied in the latter. The groups are different since slots are nonincreasing. An exchange gains at least 64 in $64f_0$ and loses at most 54 in $f_1$.
+\end{proof}
+
+\para{Through the first choices.}
+First take one value of each variable, in some order. Then take one local pattern per triple. At all these budgets the best secondary score is zero, attainable by restricting any hard satisfying assignment. In particular a common sequence reaching this far exists with truthful reports. At the end of this phase a zero secondary loss requires a satisfying assignment. It gives one forced local pattern per triple. This is true even for triples with repeated variables.
+
+\para{Persistence of choices.}
+In a chain meeting the optima, no variable option can change from this point until all the marker and report tests are complete. The restriction comes from set inclusion and the strict slot priorities. The same holds for the selected local patterns.
+
+\newpage
+\section{Reading and releasing the requirements}
+\begin{lemma}[Markers]\label{markers}
+At a budget with $\ell$ markers selected, the largest secondary contribution is
+\[
+                         2\ell-\floor{\ell/2}.
+\]
+Optimality requires a hard satisfying assignment with the matching local options and the first $\ell$ markers. At odd $\ell=2j-1$, it also requires $x_j=1$. These conditions suffice.
+\end{lemma}
+\begin{proof}
+Let $b$ count the runs of selected positions that do not begin at the first position of the full list. The marker reward is $2(\ell-b)$. Each complete pair $A_j,D_j$ costs exactly one, since one option has been chosen on each variable. The run starting at position one, if present, has at most one unpaired position. Every other run has at most two. At least $\floor{\ell/2}-b$ pairs are complete. Consequently the secondary contribution is at most $2\ell-\floor{\ell/2}-b$, even before allowing hard failures.
+
+The prefix attains the stated bound for any hard satisfying assignment if $\ell$ is even. For odd $\ell$ choose a different escape variable, possible since $q\ge2$, and take $x_j=1$. Equality requires $b=0$, no hard failures or mismatched options and no charge on an unpaired position.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\foreach \k/\sym in {0/A_1,1/D_1,2/A_2,3/D_2,4/A_3,5/D_3,6/A_4,7/D_4}{
+ \pgfmathtruncatemacro{\odd}{mod(\k,2)}
+ \ifnum\odd=0\def\fc{sand}\def\ec{rust}\else\def\fc{pale}\def\ec{sea}\fi
+ \node[draw=\ec,fill=\fc,rounded corners=3pt,minimum width=.88cm,minimum height=.75cm] (m\k) at (\k,0) {$\sym$};
+}
+\foreach \i in {0,...,6}{\pgfmathtruncatemacro{\j}{\i+1}
+ \draw[->,color=cool](m\i)--(m\j);}
+\end{tikzpicture}
+\figcap{The first marker of a pair checks a bit. The second makes the cost of that pair independent of the bit. A loss at one odd position leaves both neighboring even positions attainable.}
+\end{center}
+At the end of the markers their net contribution is $3q$. The next tests make overreporting unprofitable, even on a budget with only some of the report tests.
+
+\newpage
+\subsection{The parallel answer vector}
+Let $a$ again denote the number of reports equal to one. Each failed private block costs at least two through either a violated pin or a mismatch. An invalid local truth triple differs in at least one position from every selectable local pattern. Thus the hard penalty is at least $2(a-T)_+$.
+
+With $u$ of the $B_i$ tests selected the charge including hard failures is at least
+\[
+                      2(a-T)_++(u-a)_+ \ \ge\ (u-T)_+ .
+\]
+After all $B_i$, with $u$ release tests $C_i$ selected it is at least
+\[
+             2(a-T)_++\max(m-a,u)\ \ge\ \max(m-T,u).
+\]
+For the latter, complete reporting already costs $m-a$, and more than $m-a$ releases necessarily charge some positive reports. Both inequalities follow since a surplus report can improve the test term by at most one.
+
+Both lower bounds are attained throughout by truthful hard assignments. First select report tests for true answers, then those for false answers. Release in the reverse grouping. At all $B_i$ and before any $C_i$, equality forces $a=T$ and no hard failures. Indeed a shortfall increases the test term and a surplus is outweighed by its hard penalty. With no false positives a report vector of that weight is precisely the true answer vector.
+
+After all releases, the report and release charge is the constant $m$. If there are no such tests the assertions are interpreted with $T=m=0$ and the hard feasibility condition from the previous phase suffices.
+
+\displaybox{\key{Profile so far.}
+Through every phase the best $f_0$ follows the printed slots. The secondary maxima are zero initially, then the marker formula, then $3q$ minus the indicated charge. Their dependence on the SAT queries is only through $T$. On the counting branch they are explicitly computable.}
+
+\newpage
+\subsection{Why the unused options cause no obstruction}\label{last}
+One must still fill the unchosen local options and the second variable options. While each global variable has exactly one value selected, a local option's charge is twice its Hamming distance from the actual local truth triple. There are only two sorted lists of these six distances.
+\[
+\begin{array}{c|rrrrrr}
+ \text{actual triple}&1&2&3&4&5&6\\\hline
+ \text{satisfying}&0&1&1&2&2&3\\
+ \text{violating}&1&1&1&2&2&2
+\end{array}
+\]
+Each prefix sum in the first line is at most the corresponding one in the second. At any given round the groups already advanced have one more option than the others. The sum of the lower bounds therefore depends only on the budget. Every satisfying assignment attains them simultaneously by taking options in distance order within each group. This proves optimality at every intermediate cardinality, including partial rounds.
+
+Once every local option has been chosen, each occurrence costs six for a single selected variable value. With both values it costs twelve. The marker and report terms already have their fixed baseline charges. Choosing a second value on a port adds one. A doubled pinned variable must pay its two-unit pin charge, and a remaining singleton pin can avoid this by taking zero. Thus the minimum additional costs are obtained by sorting
+\[
+      c_i=6\,\#\{\text{occurrences of variable }i\}
+                 +2\ind\{i\text{ pinned}\}+\ind\{i\text{ a port}\}
+\]
+in ascending order. This argument compares to all sets of that budget even when the competing set would not have been a legal continuation of a satisfying assignment.
+
+\para{A check on the final value.}
+Immediately before second values, the secondary contribution is $3q-m-18J$. Indeed the six distances in either row sum to nine. Completing decreases it by $\sum_i c_i$. The unused local options therefore cannot impose extra conditions on the controller.
+
+
+\newpage
+\section{Consequences at the quadratic stage}\label{quad}
+\begin{proposition}\label{quadratic}
+A perfect order of $f$ exists exactly when the controller accepts the true answers, or, on the no-query branch, when its free inputs can be chosen to make it true. For each $j$ there is an order optimal at every size except possibly
+\[
+                          k_j=V+J+2j-1,
+\]
+losing exactly one there if $x_j=0$. On the no-query branch the optimum profile is polynomial-time computable, and the number of perfect orders equals the number of satisfying free inputs times
+\[
+                B_0=V!\,(J!)^6\,4^J\prod_b m_b!,
+\]
+where $m_b$ is the multiplicity of $b$ in the list of $c_i$.
+\end{proposition}
+\begin{proof}
+A perfect order must choose a satisfying assignment by the end of the first choices. All $x_j$ must equal one by Lemma~\ref{markers}. Reports must be truthful at completion of the $B_i$ by the charge argument. These choices persist through the relevant stages. Conversely a satisfying truthful assignment with all $x_j=1$ has an optimal order by the preceding construction.
+
+For the one-loss assertion keep the reports truthful and use just $x_j=0$ as an escape. At its odd marker the extra charge is exactly one. Every other budget is optimal.
+
+For counting without queries, each satisfying choice of free inputs determines all the other variables including $x_j=1$. The first variable choices give $V!$ orders. In every round the triple groups can be visited in any order, giving six factors $J!$. Each group can permute its two distance-one options and its two distance-two options, giving four choices. Strict priorities, exact matching in the first round and optimal distance sums force this description. The markers have a forced order. Second values can be permuted freely within and only within ties in $c_i$. This proves the formula.
+\end{proof}
+
+\newpage
+\section{A regular weighted graph}
+We use two reductions between optimizations on subsets. First we turn the maximization of $f$ into minimization of induced weight in a regular weighted graph. Here weights are nonnegative integers, there are no loops, and regularity refers to weighted degrees.
+
+\subsection{Apex}
+Let $B\ge1$ bound the absolute quadratic coefficients, $H=B+1$, $C=4B+2$, $U=5B+2$. Make an object vertex per item and add one vertex $o$. Within these $t=p+1$ vertices use edge weights
+\[
+                 w(o,i)=H-b_i,\qquad w(i,j)=C+w_{ij}.
+\]
+All weights lie between one and $U$. At size at least two every induced minimum includes $o$, since replacing any object in an apex-free set by $o$ strictly reduces each changed edge weight. On $\{o\}\cup S$ the induced weight is
+\[
+                       H|S|+C\binom{|S|}2-f(S).
+\]
+A minimum order must contain $o$ within its first two places. Either position works, and deleting it gives a perfect order for $f$. The count has multiplied by two, and the one-loss positions shift by one when $o$ goes first.
+
+\subsection{Doubling}
+Take two identical halves of this weighted graph. Write $d_i$ for the internal degrees, $D_i=\max_j d_j-d_i$ and $M=2U+1$. We give the cross pairs weights between $M$ and $4U+2$ to make the whole graph regular.
+
+Choose $u_i\in\{0,1\}$ so that $\sum_i (D_i+u_i)$ is divisible by $t$. Use an integer matrix $X$ with row sums $D_i+u_i$ and equal column sums. To construct it, visit the rows in order, placing each row's units in successive columns cyclically, continuing from the next column across row boundaries. Each entry is at most $U$ because $D_i+u_i\le(t-1)U+1$.
+
+\newpage
+Assign cross weight between vertex $i$ on one side and $j$ on the other as
+\[
+              M+X_{ij}+X_{ji}+\ind\{i=j\}(1-u_i).
+\]
+The weighted degree is $d_i+tM+D_i+1+\sum_j X_{ji}$ on either side. It is independent of $i$ and all edge weights satisfy the specified bounds.
+
+Any nonempty minimum through size $t$ lies in one half. Indeed suppose the two parts of a mixed set have sizes $a\ge b>0$. Keep the larger part and replace the other by $b$ new vertices in that same half. The old cross weight was at least $Mab$, whereas the new pairs cost at most
+\[
+                  U\left(ab+\binom b2\right)<Mab.
+\]
+Discarded internal weight can only improve the comparison. Through $t$ the optima are therefore precisely those in a single half. The set of all $t$ vertices of that half is forced at the midpoint once the side is chosen.
+
+Write $h_k$ for the minimum weight curve on the doubled graph. Its degree is $\delta$. For every set of size $k$ the complement's induced weight differs by $\delta(t-k)$ from its own. Thus
+\[
+                    h_{2t-k}=h_k+\delta(t-k).
+\]
+In a full optimal order the second half may be filled by the reverse of any minimizing order of the other side, independently of the first half.
+
+\begin{proposition}\label{weighted}
+The regular weighted graph has $v=2t$ vertices and weights bounded by an absolute constant. The number of minimum orders is $8P_f^2$, where $P_f$ is the number of perfect orders of $f$. Each $j$ gives an order optimal at every size outside
+\[
+                 I_j=\{k_j+1,\ 2t-(k_j+1)\}.
+\]
+All the distinct marked positions, including across different $I_j$, are separated by at least two. Every pair of consecutive sizes therefore has nested minimizing sets.
+\end{proposition}
+\begin{proof}
+There are two choices of first half and two apex placements per side. Use the same escape on both sides to obtain $I_j$. The last original marked position is at most $p-1$, and the original positions are spaced by two. For consecutive sizes choose a $j$ avoiding both, using $q\ge2$.
+\end{proof}
+
+\newpage
+\section{From bounded weights to a simple regular graph}\label{blocks}
+Here let $w_{ij}$ denote the weights in the doubled graph, and take $W=1+\max_{i\ne j} w_{ij}$. Replace each of the $v$ vertices by a clique of size
+\[
+                            L=4vW+1 .
+\]
+Between cliques $i,j$ put a simple regular bipartite graph of degree $W-w_{ij}$ on both sides. For example join each cyclic label $x$ in the first to $x,x+1,\ldots,x+W-w_{ij}-1$ modulo $L$ in the second. Call the resulting graph $G$.
+
+Every degree is $L-1+(v-1)W-\delta$. Each pair of cliques has positive cross degree, so two vertices in different cliques have distance at most two. In the complement the cross degrees exceed $L/2$. Any two vertices have a common neighbor in a clique containing neither of them, since $v\ge3$. Neither graph is complete, so both diameters are two.
+
+\begin{lemma}[Concentration]\label{concentrate}
+At every multiple of $L$, every densest subset consists of whole cliques. At every other size a densest set exists with just one partly filled clique.
+\end{lemma}
+\begin{proof}
+A partial clique contains between one and $L-1$ selected vertices. Each vertex has at most $(v-1)W<L/4$ neighbors outside its clique.
+
+Suppose there are two partial cliques with counts $a\ge L/2$ and $b\le L/2$. Transfer $d=\min(b,L-a)$ selections from the smaller to the larger, using any available vertices. The internal edge count increases by
+\[
+             d(a-b+d)=d\min(a,L-b)\ge dL/2 .
+\]
+Deleting the $d$ moved vertices loses fewer than $dL/4$ external edges. Thus such a split cannot maximize.
+
+\newpage
+If every partial count is below $L/2$ and their sum is at least $L$, fill a largest partial clique of size $a$ from the others. Per transferred vertex the average gain in that clique is $(L+a-1)/2$. At most $a-1$ internal edges per vertex are lost in the donors. The difference is $(L-a+1)/2>L/4$, again giving strict improvement.
+
+If the partial total is less than $L$, put all these selections in a single one of the partial cliques maximizing the per-vertex edge count into the full cliques. This does not decrease that contribution, by bipartite regularity. Edges among the transferred population and the other selected vertices of the partial cliques together are bounded by the clique on that total, which is attained by the concentration. A nonzero partial total of this kind is impossible at a multiple of $L$.
+
+If every partial count exceeds $L/2$, complement the selected set of vertices. In a regular graph this preserves the optimization problem at complementary cardinalities, up to a fixed additive term. Apply the preceding cases to the holes and complement back.
+\end{proof}
+
+\para{Why large cliques appear.}
+Regularity between the groups suffices for interpolation when concentration holds. It alone does not ensure concentration. The strict comparisons at the multiples are also important for counting. Small replacements sometimes preserve the optimum curve but introduce new optimal orders. See Section~\ref{checks}.
+
+\subsection{Exact interpolation}
+For a set of whole cliques indexed by $S$, $|S|=k$, its edge count is
+\[
+             k\binom L2+L\left(W\binom k2-w(S)\right),
+\]
+where $w(S)$ is the induced weight in the doubled graph. Thus by Lemma~\ref{concentrate} the optimum $G_k$ at size $kL$ uses $h_k$ in place of $w(S)$.
+
+\newpage
+For $0<b<L$, a set formed by $k$ whole cliques and $b$ vertices of one further clique has score
+\[
+       (1-b/L)E_0+(b/L)E_1-\tfrac12 b(L-b),
+\]
+where $E_0,E_1$ are the scores with that last clique empty and full. This follows from regularity and $\binom b2=(b/L)\binom L2-b(L-b)/2$. In particular its score is bounded above by this expression with $G_k,G_{k+1}$.
+
+\displaybox{\key{An essential compatibility check.}
+A general graph might have incompatible optima at consecutive sizes. Here Proposition~\ref{weighted} gives a pair of nested optimum endpoints for each adjacent pair of sizes. Thus the upper bound is attained at every intermediate size, even in a rejecting instance.}
+
+By concentration and interpolation this is the complete optimum profile. Every perfect order must use entire cliques as consecutive blocks because its sets at the multiples are unions of cliques. The block order must be a minimizing order in the weighted graph. Conversely any such block order and arbitrary within-clique permutations attain the interpolated scores. Thus the exact number of perfect orders on the simple graph is
+\[
+                            8\,P_f^2\,(L!)^v .
+\]
+
+\section{Conclusion of the reduction}
+The graph has $n=vL$ vertices. Since $v=O(q)$ and $W$ is bounded by an absolute constant, $n=O(q^2)$. All edges and, on the no-query branch, all profile entries can be written in polynomial time. The constants are large. We use the construction for complexity bounds, not as an economical source of small examples.
+
+For each $j$ use the near-optimal order of Proposition~\ref{weighted} and expand it into clique blocks. Its scores are optimal at every size except possibly in the open intervals
+\[
+                 \big((i-1)L,(i+1)L\big),\qquad i\in I_j .
+\]
+Outside those intervals the relevant endpoints are optimal with positive interpolation coefficient. Endpoints carrying zero coefficient cannot affect the score.
+
+\newpage
+Interval unions for different $j$ are disjoint. A request for at most $q-1$ sizes therefore leaves at least one choice of $j$ with no requested size in its exceptional region. The associated permutation optimizes every requested size. Taking a sufficiently small absolute $c>0$ gives the claimed $\floor{c\sqrt n}$ promise, since $q\ge2$.
+
+A perfect order exists precisely for accepted inputs. This proves the first hardness conclusion. For the supplied thresholds and counting, let $A$ denote the number of satisfying free inputs in the original circuit. The true profile on that branch is available from the construction whether or not $A$ is positive. The number returned is
+\[
+                        Z=8(L!)^v B_0^2 A^2.
+\]
+Hence one exact division and integer square root give $A$. These integers have polynomial bit length, since the orders count at most $n!$. This gives a metric reduction from counting circuit assignments. It is not a parsimonious reduction. Together with the membership arguments this proves Theorem~\ref{main}. \hfill$\square$
+
+\subsection{Consequences and limitations}
+The consistency promise places no bound on computational effort for examining the graph. It describes how many optimality conditions an order can be required to satisfy simultaneously. In particular, the proof does not give a lower bound on the number of value queries in a black-box model. On ordinary graph coverage all named singleton and pair scores determine all edges, by inclusion--exclusion.
+
+The construction proves that a rejecting instance can require at least a constant times $\sqrt n$ sizes to certify a conflict by incompatibility of the corresponding optima. The trivial upper bound is $n-1$. The optimal growth rate of that combinatorial certificate size is a separate question.
+
+The promise permits many different orders for different sublists. An adaptive process that irrevocably chooses vertices without knowing the future budgets faces an additional constraint. The consistency result does not supply such a process.
+
+
+\section{Verification and failed shortcuts}\label{checks}
+We tested the reductions at their interfaces. A full graph from the proof can be enormous even when the Boolean question is easy. The following division of work matters for reproducibility.
+
+\begin{itemize}
+\item \sourcefile{code/orders.py} gives quadratic scores, a Boolean circuit builder, the two weighted halves and a succinct clique expansion, including a generator for the actual edges.
+\item \sourcefile{code/orders\_exhaust.cpp} knows only an array of unary and pair coefficients. It independently computes every subset score, each optimum and the exact number of maximizing permutations by subset recursion. The largest test uses 24 items. The supplied code caps orders at 25 for exact integer capacity.
+\item \sourcefile{code/check\_orders.py} runs the finite suite. There were 352 full subset optimizations totaling $91{,}075{,}138$ subsets. This includes ten direct quadratic checks, and 126 independently sampled quadratic inputs tested both before and after regularization. The latter comprised 94 accepting and 32 rejecting inputs. The count $8P_f^2$ and all profile entries agreed.
+\end{itemize}
+A separate circuit test uses two queries, the four truth vectors and all 16 possible controller truth tables. It checks 480 explicit hard satisfying paths. This is not an exhaustive check of every subset of the compiled circuits.
+
+\para{A small pair.}
+Use three variables $x_1,x_2,R$, pin $R$ to zero and use one triple. With $\NAE(x_1,x_2,R)$ there are 48 perfect quadratic orders. With $\NAE(x_1,x_2,\neg R)$ there are none. Both give the same optimum curve. The rejecting input can miss size five alone or size seven alone. The two halves for this rejecting input give 34 weighted vertices. The code verifies its two exceptional pairs and the intermediate formulas by exact counts using the succinct graph. The expanded simple graph would have $250{,}583{,}842$ vertices. We did not enumerate it.
+
+\newpage
+\subsection{What fails for smaller blocks}
+To stress the last step we deliberately omitted the sufficient lower bound on clique size. We used all 27 weightings on four vertices obtained by assigning each of the three perfect matchings a weight in $\{0,1,2\}$. With $W=1+\max w$ try all $L$ from $W+1$ through five. Of the 63 runs, 25 gave a different profile from interpolation. Another 12 gave the expected profile but a different number of optimal orders. The remaining 26 passed both tests.
+
+For example take all weights zero, so $W=1$. At $L=2$ the cross graphs are identity matchings. Four vertices with the same cyclic label, one per clique, span six edges. Two whole cliques span only four. At $L=4$ the profiles agree but there are $15{,}925{,}248$ orders instead of $7{,}962{,}624$. This shows why testing only the optimum curve can miss a failure of the count formula.
+
+\para{Another potential error.}
+A pair of individually best endpoints need not be nested. Applying the interpolation identity to two unrelated optima would give only an upper bound. The release markers separate the possible bad sizes. They are what provides compatible endpoints for every intermediate optimum on the output family.
+
+\section{Context}
+The edge-isoperimetric problem and nested solutions are classical. Bezrukov, Bulatovic and Kuzmanovski, \arx{2307.05332}, construct regular examples with nesting under products. Bezrukov, Kuzmanovski and Lim, \arx{2307.05289}, develop structural methods. Kuzmanovski, \arx{2401.08299}, studies a local-global principle for products. Here the local promise ranges over sets of cardinalities within a single graph. Questions about approximating all budgets arise also in incremental maximization, for example \arx{1705.10253} and \arx{2606.28558}.
+
+The proposed contribution is a recognition and counting reduction with the regularity, diameter and simultaneous-cardinality promises. The argument is on paper with executable checks. No formal verification or priority claim is made. The accompanying search log records the literature checked and the remaining uncertainty.
+\end{document}

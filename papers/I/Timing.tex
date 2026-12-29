@@ -1,0 +1,551 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\renewcommand{\dxdate}{27 DEC 2026}
+\dxmark{Sequential decisions}{TIMING\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={When every budget looks the same, who can keep the tests they buy?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\hx}{h_{\mathrm b}}
+\newcommand{\op}{\mathrm{opt}}
+\newcommand{\val}{\mathrm{val}}
+\newcommand{\exc}{\mathrm{exc}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\dxtitle{INCREMENTAL COVERAGE}{When every budget looks the same,\\who can keep the tests they buy?}{
+A laboratory adds one test at a time. It knows exactly how well it could do at each budget if allowed to start over. Can it reach all those targets with a single shopping list?
+}
+
+We give pairs of finite experiments with the same unique smallest complete set of tests. Even the \emph{distribution} of scores at each budget is identical, separately for every number of tests from outside that set. All joint counts on small groups of named tests agree, and so do all joint counts on small groups of named cases.
+
+Yet the first experiment has a perfect order. In the second, every order falls short somewhere. A random order can hide the shortfall as well as is possible in a general game with that many stopping times.
+
+\displaybox{\key{The real difference is which good sets fit inside one another.}
+We determine the smallest possible number of stages and of extra tests, simultaneously, at every pair of observation orders at least two. One rank-one change suffices. We also give a sharp information bound at every sample size. With $N$ cases and a minimum cover of size $n$, at most $\sqrt{N-n}$ well-chosen budgets expose any failure of nesting.}
+
+The proof has three parts. Sections 1--3 treat the stopping game, the amount of information needed and an exact bound on how many budgets the stopper needs to check. Sections 4--6 construct the matched experiments. Sections 7--9 prove a bound on unique covers which gives the matching lower bound on width.
+
+The companion \emph{Square} minimizes the number of cases at pairwise test order. \emph{Thresholds} studies the shortest horizon at the absolute lower bound on cases as the test order grows.
+\reviewline
+
+\newpage
+\section{One chain against many budgets}
+A case is a nonempty subset of the $P$ tests. The set lists the tests detecting that case. The $N$ cases have labels, and repetitions are allowed. With unit weights the score is $f(S)=\#\{i:C_i\cap S\ne\varnothing\}$. Put
+\[
+ g_k=\max_{\sz S=k} f(S),\qquad
+ n=\min\{k:g_k=N\}.
+\]
+An order $\pi$ is an ordered list of $n$ distinct tests which together cover every case. At budget $k$ its loss is
+\[
+ D_k(\pi)=g_k-f(S_k(\pi)),\qquad S_k(\pi)=\{\pi_1,\ldots,\pi_k\}.
+\]
+So $D_0=D_n=0$. A perfect order has $D_k=0$ for all $k$. For $n\ge3$ define two values
+\[
+ d=\min_{\pi}\max_{1\le k<n}D_k(\pi),\qquad
+ v=\min_{\lambda}\max_{1\le k<n}\Ex_{\pi\sim\lambda}D_k(\pi).
+\]
+In the second, the stopper knows the distribution $\lambda$ on orders and commits to a budget before seeing the realized order. Losses are additive numbers of missed cases relative to retuning. No computational limitations are imposed on either player.
+
+\begin{proposition}\label{prop:spike}
+If $d>0$, then $v\ge d/(n-1)$. Equality holds exactly when, for each $k=1,\ldots,n-1$, some order has loss $d$ at $k$ and zero elsewhere. We call these single-loss orders.
+\end{proposition}
+\begin{proof}
+Every order has total loss at least $d$. The largest expected loss is at least the average. Equality forces every order used with positive probability to have total loss $d$ and hence to have just one positive loss. All stage means must be equal, so each position is used with probability $1/(n-1)$. The uniform mixture of witnesses proves the converse.
+\end{proof}
+This general factor is known in minimax regret. Here the schedule constraints and submodularity will impose further restrictions. If told just whether $D_k\ge d$ before deciding to stop at each $k$, the stopper can ensure $d$ by stopping on the first yes. A fixed optimal order shows this is exact.
+
+\newpage
+\subsection{The simplest extremal example}
+Use $n$ tests, two of them named $a,b$. Take one case on each singleton, a second on each of $\{a\},\{b\}$, and two cases on each unordered pair \emph{except} $\{a,b\}$. There are $n^2$ cases in all. Every test is required. For $k=\sz S$ direct counting gives
+\[
+ f(S)=n^2-(n-k)^2-\ind\{\sz{S\cap\{a,b\}}=1\}.
+\]
+In fact, with both copies of every pair and one of each singleton, the missed cases on $q=n-k$ omitted tests number $q+2\binom q2=q^2$. Replacing the missing pair by the two extra singletons gives the correction.
+
+At every budget we can afford a set with neither or both special tests. A schedule loses one from the moment it installs the first of them until just before it installs the second. Put the two next to one another and randomize their location.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.54cm]
+\foreach \j in {1,...,7}{
+  \node[font=\sffamily\small,text=ink] at (\j,0){\j};
+  \node[font=\sffamily\small,text=ink] at (7.9+\j,0){\j};
+  \foreach \i in {1,...,7}{
+    \fill[rounded corners=1pt,pale] (\j-.44,-\i-.42) rectangle (\j+.44,-\i+.42);
+    \ifnum\i=7
+      \fill[rounded corners=1pt,sea] (7.9+\j-.38,-\i-.42) rectangle (7.9+\j+.38,-\i+.42);
+    \else
+      \fill[rounded corners=1pt,pale] (7.9+\j-.38,-\i-.42) rectangle (7.9+\j+.38,-\i+.42);
+    \fi
+    \ifnum\i=\j
+      \fill[rounded corners=1pt,rust] (\j-.44,-\i-.42) rectangle (\j+.44,-\i+.42);
+      \node[font=\sffamily\small\bfseries,white] at (\j,-\i){1};
+    \fi
+  }
+  \node[font=\sffamily\scriptsize,text=sea] at (7.9+\j,-5.8){$1/7$};
+}
+\node[font=\sffamily\small\bfseries,text=sea] at (4,1){Seven possible orders};
+\node[font=\sffamily\small\bfseries,text=sea] at (11.9,1){Mean loss by stage};
+\draw[sea,thin] (8.43,-7.52) -- (15.37,-7.52);
+\end{tikzpicture}
+\end{center}
+\figcap{Eight tests. At left each row is one order, columns are possible stopping budgets, and unmarked cells have zero loss. At right, the bars show the mean over these seven equally likely choices. A stopper who commits in advance cannot single out the bad stage.}
+
+\para{Why use such a small loss?} Multiplying the multiplicities scales both values. The unit gap makes it possible to ask exactly how few cases the phenomenon requires. An experiment with matching local data on both axes and a perfect counterpart is harder to construct.
+
+\newpage
+\section{What the stopper can learn}
+Let the schedule distribution have support at most $K\ge1$. The stopper designs a channel from the drawn order to a message with at most $L$ values. Its mutual information with the order is at most $b$ bits. After the message the stopper chooses a stage. Let $V_{K,L,b}$ be the minimum, over these distributions, of the largest expected loss the stopper can enforce. A randomized decision after receiving the message never improves the stopper's optimum.
+
+Set $m=\min(K,n-1)$ and $\ell=\min(L,m)$. For $\ell\ge2$ let $p_\ell(x)$ be the largest $p\in[1/\ell,1]$ with
+\[
+ B_\ell(p)=\log_2\ell-\hx(p)-(1-p)\log_2(\ell-1)\le x,
+\]
+where $\hx$ is binary entropy. This continuous function $B_\ell$ increases from zero to $\log_2\ell$ on that interval. Set $p_1(x)=1$.
+\begin{theorem}[Sharp signal bound]\label{th:signal}
+In every finite problem with nonnegative stage losses and deterministic value $d$,
+\[
+             V_{K,L,b}\ \ge\ d\,\frac{\ell}{m}\,p_\ell(bm/\ell).
+\]
+If there is a single-loss order at each stage as in Proposition~\ref{prop:spike}, equality holds for every $K,L,b$.
+\end{theorem}
+\para{Examples.} With no information, the lower bound is $d/m$. With two messages it rises to $2d/m$ at $2/m$ bits if $m\ge2$. The message can actually be quite informative precisely on the rare orders where it has a chance to help.
+
+With $m$ messages, reaching $d$ in the extremal example costs $\log_2m$ bits. The one-bit threshold instruction on page 2 is a bit \emph{per opportunity}. The time of its first positive answer alone can contain $\log_2m$ bits.
+
+\sidenote{Channels are unrestricted conditional distributions subject to these two constraints. This is a worst case over possible messages. A particular sensor with the same information budget can be much less useful.}
+
+\newpage
+\subsection{Proof of Theorem~\ref{th:signal}}
+Mark one worst stage $J$ for each order, breaking ties consistently. The mark takes at most $m$ values. If $\ell=1$, guessing the most probable one suffices. Otherwise let $A$ be a set of $\ell$ stages containing the $\ell$ most probable marks, padded arbitrarily if needed. Write $\alpha=\ell/m$.
+
+\para{A feasible channel.}
+The event $J\in A$ has probability at least $\alpha$. Retain this event with an independent conditional thinning so that the probability of retention is exactly $\alpha$. If retained, output the correct stage with probability $p=p_\ell(b/\alpha)$, and each other stage in $A$ with probability $(1-p)/(\ell-1)$. Otherwise output a uniform stage in $A$. Hide the retention flag.
+
+The message entropy is at most $\log_2\ell$. Given the order and the retention flag its conditional entropy is
+\[
+ (1-\alpha)\log_2\ell+
+ \alpha[\hx(p)+(1-p)\log_2(\ell-1)] .
+\]
+Forgetting the flag can only increase conditional entropy. Thus the channel costs at most $\alpha B_\ell(p)\le b$ bits. Its guess succeeds with probability at least $\alpha p$ and every success costs at least $d$.
+
+\para{A matching distribution.}
+Use a uniform draw from $m$ orders with distinct single losses. Take a best deterministic guess for each message, replacing guesses outside the support by supported ones. Enlarge the set of possible guesses within the support to size $\ell$, calling this set $A$. Let $q$ be the conditional success probability given $J\in A$. The total expected loss is $d\alpha q$.
+
+If $q>1/\ell$, Fano's inequality conditional on $J\in A$ gives
+\[
+ b\ \ge\ I(J;\text{message})
+ \ \ge\ \alpha I(J;\text{message}\mid J\in A)
+ \ \ge\ \alpha B_\ell(q).
+\]
+The middle step uses the chain rule with the membership flag, a function of $J$. The last step follows by describing a wrong guess with at most $\log_2(\ell-1)$ additional bits of entropy. Thus $q\le p$. Smaller $q$ is harmless. The same upper argument with one guess is immediate. \hfill$\square$
+
+\newpage
+\subsection{One causal version}
+Suppose the stopper sees the bit $\ind\{D_k\ge d\}$ at each opportunity, can only stop in the present and is charged for the mutual information between the realized order and the \emph{stopping time}. Computation and private coins are free. We assume $d>0$. With no separate limit on the number of possible times, the sharp lower bound is again $d\,p_m(b)$. Indeed take the first positive bit as the mark $J$, and pad its possible stages to a list of $m$ distinct times.
+
+For $m>1$, put $p=p_m(b)$ and $q=(1-p)/(m-1)$. Draw a preliminary time from the list giving each probability $q$, with residual probability $p-q$ of drawing a special symbol. In the first case stop at the drawn time regardless of the bits. In the second, wait for the first positive bit. This implements exactly the symmetric channel on $J$, with success $p$ and information at most $B_m(p)$. The case $m=1$ needs no observation. Conversely every such stopping time is a channel with at most $n-1$ outputs, so the same uniform example attains the bound.
+
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=4.8cm]
+\draw[->,ink] (0,0)--(3.26,0) node[right,font=\small]{bits};
+\draw[->,ink] (0,0)--(0,1.15);
+\foreach \y/\s in {.125/{$1/8$},.5/{$1/2$},1/{$1$}}{
+  \draw[linec] (0,\y)--(3,\y);
+  \node[left,font=\small] at (0,\y){\s};}
+\foreach \x in {0,1,2,3}{\node[below,font=\small] at (\x,0){\x};}
+\draw[very thick,sea] plot[smooth] coordinates {(0.00000,0.12500) (0.00070,0.13542) (0.00274,0.14583) (0.00603,0.15625) (0.01052,0.16667) (0.01613,0.17708) (0.02281,0.18750) (0.03053,0.19792) (0.03923,0.20833) (0.04888,0.21875) (0.05944,0.22917) (0.07089,0.23958) (0.08321,0.25000) (0.09635,0.26042) (0.11031,0.27083) (0.12507,0.28125) (0.14059,0.29167) (0.15688,0.30208) (0.17391,0.31250) (0.19166,0.32292) (0.21013,0.33333) (0.22931,0.34375) (0.24918,0.35417) (0.26974,0.36458) (0.29097,0.37500) (0.31287,0.38542) (0.33543,0.39583) (0.35864,0.40625) (0.38251,0.41667) (0.40702,0.42708) (0.43216,0.43750) (0.45795,0.44792) (0.48436,0.45833) (0.51141,0.46875) (0.53909,0.47917) (0.56739,0.48958) (0.59632,0.50000) (0.62588,0.51042) (0.65606,0.52083) (0.68687,0.53125) (0.71831,0.54167) (0.75038,0.55208) (0.78308,0.56250) (0.81642,0.57292) (0.85040,0.58333) (0.88502,0.59375) (0.92029,0.60417) (0.95622,0.61458) (0.99281,0.62500) (1.03006,0.63542) (1.06799,0.64583) (1.10661,0.65625) (1.14592,0.66667) (1.18593,0.67708) (1.22666,0.68750) (1.26812,0.69792) (1.31032,0.70833) (1.35328,0.71875) (1.39702,0.72917) (1.44154,0.73958) (1.48688,0.75000) (1.53306,0.76042) (1.58009,0.77083) (1.62801,0.78125) (1.67685,0.79167) (1.72664,0.80208) (1.77741,0.81250) (1.82921,0.82292) (1.88209,0.83333) (1.93609,0.84375) (1.99128,0.85417) (2.04773,0.86458) (2.10552,0.87500) (2.16474,0.88542) (2.22550,0.89583) (2.28795,0.90625) (2.35224,0.91667) (2.41858,0.92708) (2.48725,0.93750) (2.55860,0.94792) (2.63314,0.95833) (2.71165,0.96875) (2.79542,0.97917) (2.88721,0.98958) (3.00000,1.00000)};
+\draw[very thick,rust] plot[smooth] coordinates {(0.00000,0.12500) (0.00003,0.12649) (0.00010,0.12798) (0.00023,0.12946) (0.00041,0.13095) (0.00064,0.13244) (0.00092,0.13393) (0.00125,0.13542) (0.00164,0.13690) (0.00207,0.13839) (0.00256,0.13988) (0.00310,0.14137) (0.00369,0.14286) (0.00434,0.14435) (0.00503,0.14583) (0.00578,0.14732) (0.00658,0.14881) (0.00744,0.15030) (0.00835,0.15179) (0.00931,0.15327) (0.01032,0.15476) (0.01139,0.15625) (0.01252,0.15774) (0.01369,0.15923) (0.01493,0.16071) (0.01622,0.16220) (0.01756,0.16369) (0.01897,0.16518) (0.02043,0.16667) (0.02194,0.16815) (0.02352,0.16964) (0.02515,0.17113) (0.02684,0.17262) (0.02860,0.17411) (0.03041,0.17560) (0.03228,0.17708) (0.03422,0.17857) (0.03622,0.18006) (0.03828,0.18155) (0.04041,0.18304) (0.04260,0.18452) (0.04486,0.18601) (0.04718,0.18750) (0.04957,0.18899) (0.05204,0.19048) (0.05457,0.19196) (0.05717,0.19345) (0.05985,0.19494) (0.06260,0.19643) (0.06543,0.19792) (0.06833,0.19940) (0.07132,0.20089) (0.07438,0.20238) (0.07753,0.20387) (0.08076,0.20536) (0.08408,0.20685) (0.08749,0.20833) (0.09100,0.20982) (0.09459,0.21131) (0.09829,0.21280) (0.10208,0.21429) (0.10598,0.21577) (0.10999,0.21726) (0.11411,0.21875) (0.11835,0.22024) (0.12270,0.22173) (0.12719,0.22321) (0.13181,0.22470) (0.13657,0.22619) (0.14148,0.22768) (0.14655,0.22917) (0.15178,0.23065) (0.15719,0.23214) (0.16280,0.23363) (0.16861,0.23512) (0.17466,0.23661) (0.18095,0.23810) (0.18753,0.23958) (0.19443,0.24107) (0.20170,0.24256) (0.20942,0.24405) (0.21769,0.24554) (0.22671,0.24702) (0.23686,0.24851) (0.25000,0.25000)}--(3,.25);
+\node[anchor=west,text=sea,font=\sffamily\small] at (1.9,.69){8 messages};
+\node[above,text=rust,font=\sffamily\small] at (1.36,.25){2 messages};
+\end{tikzpicture}
+\end{center}
+\figcap{Sharp expected loss in units of $d$ for $m=8$. Both curves describe the advance-message game. The green curve also applies to the causal convention above. Charging for the entire observation history defines a different game.}
+
+\newpage
+\section{A cost in cases}
+Here we use submodularity. The score of a union of tests obeys
+\[
+ f(A)+f(B)\ge f(A\cap B)+f(A\cup B)
+\]
+by counting separately for each case. Let $a_i=g_i-g_{i-1}$ and $c=a_n$. We do not assume concavity of the retuned curve.
+
+\begin{theorem}[Curvature at maximal improvement]\label{th:curv}
+If $d>0$ and $v=d/(n-1)$, then
+\[
+ h_i=a_i-a_{i+1}-2d\ge0\quad(1\le i<n),\qquad
+ N=nc+n(n-1)d+\sum_{i=1}^{n-1}i h_i .
+\]
+Consequently $N\ge n^2$ for unit cases. Equality requires $c=d=1$ and $g_k=n^2-(n-k)^2$ for every $k$.
+\end{theorem}
+\begin{proof}
+Take an order with its sole loss $d$ at $i$. Swap entries $i,i+1$. Only the $i$th prefix changes, so the swapped loss $D'$ there must still be at least $d$. The intersection and union of the two prefixes are the tight neighboring prefixes. Hence
+\[
+ 2g_i-d-D'\ge g_{i-1}+g_{i+1}.
+\]
+This gives $h_i\ge0$. Sum $a_j=c+2(n-j)d+\sum_{i\ge j}h_i$ over $j=1,\ldots,n$. Both $c$ and $d$ are positive integers in the stated case.
+\end{proof}
+In fact $h_i$ is the sum of $D'-d$ and the number of cases missed by the earlier prefix but hit by \emph{both} swapped tests. In particular, if $h_1=0$, the first two tests of the first-loss witness are disjoint and each has degree $g_1-d$. If $h_{n-1}=0$, each of the last two tests of the last-loss witness has $c+d$ private cases within that final set, and there is no case supported there on just the pair.
+
+The bound is attained on page 3. Replacing the two copies per ordinary pair by $2d$, the special extra singletons by $d$ each and the common singleton multiplicity by $c$ gives equality in the first lower bound for every positive integral $c,d$.
+
+\newpage
+\subsection{The exact price of hiding even one missed case}
+We can sharpen the game when the sample size is fixed. The statement is about absolute loss, with no extra assumptions on $d$ beyond positivity.
+\begin{theorem}[Unavoidable budgets]\label{th:check}
+For unit cases with $d>0$ put $G=N-n$. Necessarily $G\ge3$. Define
+\[
+ A=\min\bigl(n-1,\max\{j\in\NN:j(j+1)\le G\}\bigr).
+\]
+There is a fixed list of at most $A$ budgets such that \emph{every} complete order loses at least one case at some budget on the list. For every $n\ge3$ and $G\ge3$ the bound on list size is sharp. In particular the smallest achievable $v$ at these sizes is exactly $1/A$.
+\end{theorem}
+\displaybox{\key{Example.} With $100$ required tests and $190$ cases, the stopper always has a list of at most nine places to look if there is no perfect order. Increasing the list to ten can first be necessary at $210$ cases.}
+\para{The interpolation rule.}
+Suppose two nested sets achieving their targets at $i<j$ are given. Add the tests in their difference by largest current gain. Submodularity makes these gains nonincreasing. Their partial sums dominate the balanced integral sequence with the same total, obtained by moving units from earlier large entries to later small ones and sorting. More directly, if the total on $L$ steps is $qL+r$, $0\le r<L$, the first $u$ gains sum to at least
+\[
+              qu+\min(u,r).
+\]
+Otherwise the $u$th gain is at most $q$, and even filling all remaining slots with $q$ leaves a strict deficit.
+
+Put $w_k=g_k-k$. It is nondecreasing since each incomplete solution can add at least one hit. Apply the rule to gains reduced by one. If $w_j-w_i=q(j-i)+r$, the lower guarantee is the lesser of the two lines from $i$ of slope $q+1$ and from $j$ of slope $q$. Thus a perfect bridge exists if, for each integer $t$, the maximum of $w_k-tk$ on $[i,j]$ is attained at an endpoint.
+
+\newpage
+\subsection{Proof of the list bound}
+Assume $G\ge6$. If there are two budgets at which no order is simultaneously tight, those two suffice. Otherwise $g$ has nonincreasing integral increments. Indeed, for every $1\le i<n$ we can interpolate between nested tight sets at $i-1,i+1$. Thus $2g_i\ge g_{i-1}+g_{i+1}$.
+
+Group the increments by which pair $\{1,2\},\{3,4\},\ldots$ contains them. With $b+1$ nonempty groups, tightness at all $b$ internal breaks would allow perfect bridges throughout, since each group is a balanced sequence. So the breaks suffice. Taking one increment from each group and using the unit lower bound on the rest gives
+\[
+             G\ge 2b+2(b-1)+\cdots+2=b(b+1).
+\]
+So $b\le A$. In fact one need only look for an increase between successive increments. If there is one, the budgets on either side of it, skipping their shared midpoint, already suffice, with endpoints $0,n$ free.
+
+\para{When $G<6$.}
+Take the \emph{first} maximizer $i$ of $w_k-k$. On $[i,n]$ every integral slope $t$ has an endpoint maximum for $w_k-tk$. For $t\ge1$ use $i$, and for $t\le0$ use $n$. On $[0,i]$ slopes $t\le1$ use $i$. A larger integral slope could fail the endpoint condition only if, at some $0<x<i$,
+\[
+              w_x\ge t x+1,\qquad
+        i-x+1\le w_i-w_x\le t(i-x)-1 .
+\]
+The first inequality in the second pair follows from choosing the earliest maximizer. These imply $G\ge6$, since $t\ge2$ and either $t\ge3$ or $i-x\ge2$. Thus a single tight prefix at $i$ suffices for both bridges. If $i$ is an endpoint, perfection follows automatically.
+
+For $G\le2$ an interior $i$ would require $w_i-i>0$, so $i=1$, $w_1=G=2$. An optimal singleton then extends by one test per remaining case. Each step adds at least one, giving all targets since the remaining increments are exactly one. Hence a nonperfect instance requires $G\ge3$.\hfill$\square$
+
+\newpage
+\subsection{Sharpness at every size and signal budget}
+For $A\ge2$ take the example of page 3 on $A+1$ tests and add $n-A-1$ further tests, each with one separate singleton case. This costs $N=n+A(A+1)$. The first $A$ retuned gains are all at least three and come from the original tests. A perfect order would therefore use only those tests through budget $A$, contradicting the example. The last core gain is one. The original orders with the two special tests consecutive, followed by the new tests, still lose just once at any chosen stage from 1 to $A$.
+
+For $A=1$, start with a singleton case per test, plus a second private case on each of three chosen tests. Add an extra test which covers exactly one case in each of those three groups. It cannot replace any of the original $n$ tests. It wins at budget one with score three. The complete order taking the three groups first loses one at that budget alone. At budget two any pair scores at most four, and thereafter the bound $g_k\le k+3$ follows from $w_k\le G$. These examples use exactly the desired number of cases after adding any surplus as cases hit by every test. This leaves losses unchanged.
+
+\begin{corollary}\label{cor:abs}
+Among all unit-case problems with $d>0$ at fixed feasible $n,N$, the minimum $V_{K,L,b}$ is
+\[
+ \frac{\ell}{m}\,p_\ell(bm/\ell),\qquad
+ m=\min(K,A),\quad \ell=\min(L,m).
+\]
+\end{corollary}
+\begin{proof}
+In the channel proof mark a failing stage on the fixed list instead of a worst stage. Each hit costs at least one. For equality use a uniform mixture of the single-loss witnesses just constructed at $m$ distinct positions. The list itself needs at least $A$ entries on these examples when all $A$ witnesses are considered.
+\end{proof}
+The same change works in the causal version, observing the first failure among the listed stages. For an individual problem both the bound here and Theorem~\ref{th:signal} apply. In particular this corollary does not assert an additional factor $d$ for $d>1$.
+
+\newpage
+\section{How well can two different orders be disguised?}
+Use two $N\times P$ incidence matrices $E,H$ on the \emph{same labels}. A 1 means detection. We impose two local comparisons.
+\begin{itemize}
+\item \key{Row order $r$.} On every group of at most $r$ named cases, count how many tests give each possible bit pattern. The counts must match.
+\item \key{Test order $s$.} On every group of at most $s$ named tests, count how many cases give each bit pattern. The counts must match.
+\end{itemize}
+It suffices to match the all-ones counts by inclusion--exclusion. At $r=s=2$ these conditions amount precisely to equality of both Gram matrices, $EE^\top=HH^\top$ and $E^\top E=H^\top H$. They determine every pairwise Hamming distance on both axes.
+
+\begin{theorem}[Matched experiments]\label{th:dual}
+Let $r,s\ge2$. Suppose both comparisons hold, both experiments have the same unique minimum cover $T$ of size $n$, and $E$ has a perfect order while $H$ has none. Then
+\[
+ n\ge s+2,\qquad P-n\ge p_r,\qquad
+ p_2=2,\quad p_r=2^r-1\quad(r\ge3).
+\]
+For every $n\ge s+2$ the minimum width $P=n+p_r$ is attained with all of the following additional properties.
+\begin{enumerate}
+\item In $H$, the two loss values are $d=1$ and $v=1/(n-1)$.
+\item At every size $k$, the entire score histogram matches even conditional on $\sz{S\setminus T}$. Every optimum for $k\le n$ lies in $T$.
+\item The columns are distinct within each table and $\operatorname{rank}_{\RR}(E-H)=1$.
+\end{enumerate}
+\end{theorem}
+
+We call members of $T$ primary and the others extra. Test order $s$ fixes $f(S)$ for every named $S$ of size $\le s$, so $n\ge s+2$ follows by transferring all prefixes of a perfect order if $n\le s+1$. The extra-width bound is proved below. The construction uses $n^2+(r-1)n+\sum_{j=3}^{s+1}\binom{s+2}{j}$ cases.
+
+\newpage
+\subsection{A seventeen-case example}
+Here $n=4$, $r=s=2$. The six positions in each word are $a,b,c,u,d,v$. The primary set is $T=\{a,b,c,d\}$. The columns in each table have been put in an order in which every row has at most two runs of ones.
+
+\begin{center}
+\begin{minipage}[t]{.34\linewidth}
+\centering
+{\small\ttfamily
+\begin{tabular}[t]{@{}cc@{}}
+\toprule
+\textbf{E}&\textbf{H}\\\midrule
+001010&001010\\
+001010&001010\\
+001001&001001\\
+000110&000110\\
+000011&001100\\
+001100&000011\\
+001100&000011\\
+010000&100000\\
+010011&101100\\
+010011&101100\\
+100000&010000\\
+100000&010000\\
+101111&011111\\
+110000&110000\\
+110000&110000\\
+110110&110110\\
+111100&110011\\
+\bottomrule
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.60\linewidth}
+\small
+\key{The optimal primary sets}\\[.25em]
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$k$&$g_k$&$E$&$H$\\ \midrule
+1&8&$d$&$d$\\
+2&13&$ad,bc$&$ad,bc$\\
+3&16&$acd$&$bcd$\\
+4&17&$abcd$&$abcd$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Only $ad$ can follow the best start. In $E$ it fits into the best triple. In $H$ it does not.
+
+\medskip
+\key{Three ways to lose once in $H$}\\[.25em]
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Order&$D_1$&$D_2$&$D_3$\\\midrule
+$cbda$&\textcolor{rust}{1}&0&0\\
+$dcba$&0&\textcolor{rust}{1}&0\\
+$dacb$&0&0&\textcolor{rust}{1}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Each order is a different row of the identity loss matrix. Choosing uniformly gives a worst expected loss of one third.
+\end{minipage}
+\end{center}
+The triple scores in lexicographic order are $(15,14,16,15)$ and $(14,15,15,16)$. Even after adding the extra columns to the comparison, the histograms match. The reader can check all $64$ sets directly. The script \sourcefile{short\_square.py} also checks both Gram matrices. This example uses rank two. At this horizon and width, rank one needs four more cases, proved in \emph{Square}.
+
+\newpage
+\section{Two extras at row order two}
+The following construction works at every $s\ge2$. We first specify primary incidences. Take $s$ tests $R$, one of them called $a$, and two more called $b,c$. Write $U=R\cup\{b,c\}$, $h=s+2$. Take $n-h$ additional primary tests called fillers.
+
+For $H$ make the following multiset on the primary positions.
+\begin{enumerate}
+\item Take every pair twice except $ab$, which is absent. Add one singleton each on $a,b$, and two further singletons per primary.
+\item Add one copy of each subset of $U$ of size $3$ through $h-1$.
+\end{enumerate}
+Write a letter also for its flag of being selected. Let $J(j)$ count the hits among the higher subsets when $j$ members of $U$ are selected, so
+\[
+ J(j)=\sum_{t=3}^{h-1}\left(\binom ht-\binom{h-j}t\right).
+\]
+This increases up to $j=h-2$ and is then constant. Put $j=\sz{S\cap U}$. As on page 3,
+\[
+ f_H(S)=B_2(k)+J(j)-|a-b|,\qquad
+ B_r(k)=[2(n-1)+r]k-2\binom k2 .
+\]
+For each $x\subseteq R$, mark one active row with true support $x\cup\{b\}$ for even $\sz x$, or $x\cup\{c\}$ for odd $\sz x$. These are available, including the singleton $b$ and the pair $ac$. Form $E$ by interchanging the active responses of $b,c$.
+\[
+        f_E(S)-f_H(S)=\ind\{R\subseteq S\}(c-b).
+\]
+Indeed, if a member of $R$ is missing, toggling its membership in $x$ pairs the rows which might change the score. Otherwise only $x=\varnothing$ matters. When the change is enabled, $a=1$ and the penalty $1-b$ becomes $1-c$.
+
+\newpage
+\subsection{Chains and the physical tests}
+Both scores have upper bound $B_2(k)+J(\min(k,h))$. In $E$, take $c$, then $R\setminus\{a\}$, then $a,b$ and then the fillers. This order reaches the bound throughout. In $H$, take $c,R\setminus\{a\}$ and the fillers in that order, inserting the consecutive pair $a,b$ at any gap. Until $J$ is flat this uses only members of $U$. It loses one at the inserted $a$ alone. Every order separates $a,b$ somewhere. Thus the desired behavior holds on primary sets.
+
+\para{Add two extra tests $u,v$.}
+Call $b,v$ positive and $c,u$ negative. On each active row replace its $b$ by the entire positive pair or its $c$ by the negative pair. Also mark one of the two additional singletons on each of $b,c$ as a complementary pair, and treat them the same way, reversing their signs in $E$. On unchanged rows add $u$ wherever $b$ occurs and $v$ wherever $c$ occurs, \emph{except} that the two $bc$ rows stay exactly $bc$. This leaves a guard on $bu$ and another on $cv$.
+
+The difference has rank one. Each unchanged row is balanced on the two sign classes, so row weights and intersections agree. For at most $s$ chosen tests the complementary pair always has the same joint counts. If any of the four special positions is read, some member of $R$ is unread. Toggling that coordinate of $x$ matches the initial active rows. This proves test order $s$.
+
+\para{The histogram.}
+If $R$ is incomplete, use the same menu, by toggling an unchosen coordinate as before. Otherwise interchange $b,c$ and $u,v$ in the menu. This matches the changed rows. Among unchanged rows, those meeting $R$ are already hit. The rest have symmetric counts on the exchanged positions. In particular the exceptional singletons of the base construction have either been hit or used in the switch. This involution preserves size and the number of extras.
+
+\newpage
+\subsection{Why an extra test cannot tie}
+If at least two of the four special positions are chosen, replace all of them by $b,c$. No hit is lost. A strict decrease in size proves strict suboptimality at the old budget, since the primary bound increases strictly up to $n$. With exactly two choices there are three ways to fail.
+\begin{itemize}
+\item Two from the same guard pair lose the other guard.
+\item One from each but with equal sign misses one of the complementary pair.
+\item The two extras miss the unchanged $bc$ rows.
+\end{itemize}
+If a single extra is used and no other special position, replace it by its owner, $b$ for $u$ or $c$ for $v$. The old active score is the primary score contribution on the opposite table. All unchanged hits are retained and the $bc$ rows are gained. Comparison with that opposite table gives strictness. The guards, the sign responses and the ordinary singletons also distinguish the columns. This proves the construction for $r=2$.
+
+\section{One block at every higher row order}
+For $r\ge3$, take $\sz R=s-1$ with $a\in R$, and $U=R\cup\{b,c,e\}$ of size $h=s+2$. For $H$ use the preceding primary recipe with the missing pair now $ac$, the two compensating singletons on $a,c$, and $r$ further singletons per primary. Thus the score is $B_r(k)+J(j)-|a-c|$.
+For each $x\subseteq R$, mark two rows, with $x$ augmented as follows.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{H}&\multicolumn{2}{c}{E}\\
+\sz x\ \text{even}&c&be&bc&e\\
+\sz x\ \text{odd}&bc&e&c&be
+\end{array}
+\]
+All are available in $H$. In particular at $x=\{a\}$ the pair required is $ae$. Only the $b$ bit changes. If $R$ is complete and $b$ is selected the correction to $f_H$ is $e-c$, changing its penalty $1-c$ to $1-e$. In every other case scores agree by inspection or by toggling a free member of $R$.
+
+\newpage
+\subsection{Making the change invisible}
+In $E$ use $e,R\setminus\{a\},b,a,c$, then the fillers. In $H$ use $e,R\setminus\{a\},b$, then the fillers, inserting $a,c$ consecutively at any gap. As before the first order is perfect and the others have one unit loss at any desired stage, against $B_r(k)+J(\min(k,h))$. No $H$ order is perfect.
+
+Replace $b$ by $2^r$ distinct tests called masks, indexed by binary strings $w$ of length $r$. The all-zero mask is the primary $b$.
+\begin{itemize}
+\item On the marked rows an even mask reads the specified $b$ response, an odd mask the other table's $b$ response.
+\item The $r$ extra singleton cases supplied at $b$ become guards. Guard $i$ reads whether $w_i=0$.
+\item On all remaining rows every mask reads $b$.
+\end{itemize}
+The difference is an outer product with the mask parity vector, extended by zeros, so has rank one. The guards distinguish all masks from each other, and the other primary singletons distinguish those tests also from every mask.
+
+\para{Row law.} If at most $r$ rows are read and any is marked, some guard is absent. Flip that mask bit throughout the block. This matches all observed patterns.
+
+\para{Test law.} If at most $s$ tests are read, changes require reading a mask. If a member of $R$ is unread, toggle it in $x$. Otherwise there is just one mask and no further test outside $R$, and each $x$ has one marked row of each mask answer.
+
+\para{All budgets.} A menu missing part of $R$ or choosing no mask has the same score on both sides. Otherwise interchange $c,e$. On marked rows with $x\ne\varnothing$ everything is hit, and at $x=\varnothing$ the change is compensated, also when both mask parities occur. All unchanged rows meeting $R$ or carrying every mask are already hit. Guard hits are fixed. The remaining unchanged rows have symmetric counts under this swap.
+
+\newpage
+\subsection{Excluding extra masks}
+A single wrong mask reads the primary responses of one of the two tables with at least one guard lost. With two or more masks, collapse them to the primary $b$ on the $H$ side. Write $q$ for the number of still absent primary labels and $u$ for those absent in $U$, so $0\le u\le q$ and $u\le h-1$. It suffices to beat the old score with the primary ceiling at even one step above the collapsed size. Here the original budget is at most $n$, so $q\ge1$.
+
+No extra hit is possible outside the marked rows. At $u=0$ these are all hit. Otherwise only $x$ contained in the missing part of $R$ can contribute to an excess. At most one of the two rows for each such $x$ is missed and it requires $c$ or $e$ to be absent. Hence there are at most $2^{u-1}$ possible extra hits. Compare the old primary bound $B_r(n-q)+J(h-u)$ to the ceiling one step higher. Since at least $h-u+1$ core labels fit there, the increase is at least
+\[
+  2(q-1)+r+J(h-u+1)-J(h-u)
+   =2(q-1)+r+2^{u-1}-u>2^{u-1}.
+\]
+Indeed a new core label hits exactly $\sum_{t=2}^{u-1}\binom{u-1}{t}$ previously untouched higher cases when $u$ are still missing. This comparison credits all slack from buying fewer core labels than possible. In particular it works even if the retuned optimum had already exhausted the core term. This proves strictness.
+
+\para{Case count.} Each construction begins with $n(n-1)-2$ pair cases, two compensating singletons, $nr$ guard or private slots and $J(h)$ higher cases. Marking and expanding incidences never change their total. Primary size $n$ covers everything, and strictness gives uniqueness.
+
+\para{Small numerical check.} At $r=3,s=2,n=4$ there are $28$ cases and $11$ tests. In $H$ the order $e,b,a,c$ loses just at stage three, and in $E$ this same order is perfect. It is the placement of $a,c$ relative to the enabled change which matters. The program \sourcefile{overhead.py} checks all $2{,}048$ physical sets here. At $r=6,s=2,n=4$ it uses union states with exact count polynomials to check the equivalent of $2^{67}$ sets on each side.
+
+\newpage
+\section{A lower bound from uniqueness}
+We prove the remaining assertion of Theorem~\ref{th:dual}. The argument also gives a bound using only row order. If the two column multisets agreed, permuting whole columns would transfer a perfect order. Cancel all common columns in pairs. Each side retains a nonempty residual list, and no full vector on one list occurs on the other. Projection counts on any $r$ rows still agree.
+
+\para{Row order two.}
+If there were no extra column, each primary would have a case private to it. If there were one extra, each would still have a private case missed by the extra, or the extra could replace it. Thus each primary has a row supported on it alone. Row weights and intersections with this row identify its column vector in both tables. These $n$ distinct vectors form a complete menu in both, so a perfect order transfers in either direction.
+
+\subsection{The first different projection}
+Suppose $r\ge3$. Let $k\ge r+1$ be the minimum number of rows on which the two residual distributions differ. Use sign coordinates $x\in\{-1,1\}^k$ on such a projection. The count difference $H-E$ has form $\lambda\chi(x)$ for a full parity character $\chi(x)=\pm\prod x_i$, with $\lambda$ a positive integer. Summing along any coordinate gives zero, so every edge reverses the sign. Choose a list $B$ with one residual $H$ representative at each point of
+\[
+             G_+=\{x:\chi(x)=1\},\qquad m=\sz B=2^{k-1}.
+\]
+Any row occurring positively on the residual list has residual weight at least $2^{k-2}$. Indeed pin its value to one. The two resulting nonempty lists agree through $k-2$ rows and have no common vector. The same parity argument on a least distinguishing projection proves the bound.
+
+To prove $P-n\ge m-1$ it suffices to exhibit \emph{two distinct ways} to delete $m-2$ columns from $H$ and still cover all cases. Otherwise $n\ge P-m+2$ would contradict minimum size or uniqueness. One special case below uses a direct replacement instead.
+
+\newpage
+\subsection{Tests for a safe deletion}
+For any row $y$, let $\delta_y(x)$ be the projected difference of residual counts requiring $y=1$, and similarly $\delta_{yz}(x)$ requiring two ones. The functions $\prod_{i\in S}x_i$ for $S\subseteq[k]$ are an orthogonal basis. The first difference is orthogonal to monomials through degree $k-2$, by observing $y$ along with the selected bits. Likewise the second is orthogonal through degree $k-3$. Thus
+\[
+          \delta_y(x)=\chi(x) h(x),\qquad h\text{ affine}.
+\]
+On $G_+$ monomials through degree $\floor{k/2}$ already span all functions, because complementary monomials agree up to sign.
+
+A deletion fails precisely when it contains every $H$ hit on some row $y$. If $h=0$ on the cube, the projected counts requiring $y$ agree cell by cell. At any occupied cell with just one such representative, $\delta_{yz}$ must then be nonzero there for some $z$. Otherwise the two columns agree on every row, contradicting cancellation.
+
+\section{Even projection dimension}
+Delete $B$ except for two antipodes. On a row $y$ witnessing failure, $h$ is nonpositive at both omitted points and nonnegative on the opposite parity class. Their averages are the same constant coefficient. So $h$ vanishes on the opposite parity class and hence everywhere, since constants and coordinate functions are orthogonal on that class when $k\ge3$.
+
+Each $\delta_{yz}$ is now supported on $G_+$, and every occupied cell has multiplicity one among $y$ hits. When $k\ge6$ we have $\floor{k/2}\le k-3$, so all these functions vanish. This is impossible by the preceding paragraph. Every antipodal choice works, as required.
+
+\para{The remaining case.} At $k=4$ orthogonality to affine functions alone does not give vanishing. We show directly that two safe deletions still exist, allowing the choices of representatives to vary.
+
+\newpage
+\subsection{Four bits and six choices}
+There are four antipodal axes in $G_+$. Representatives from distinct axes are mutually orthogonal. Orthogonality of $\delta_{yz}$ to affine functions forces equality of the two values on each axis and zero sum of the four axis values. Every occupied point of a failure row must therefore be part of two or three occupied whole axes among the three retained for deletion. Each such axis is \emph{eligible}, meaning that both ends admit at least two residual $H$ representatives. Indeed the residual $E$ count at each occupied point is positive and $H$ has strict excess.
+
+Two failure-row supports cannot intersect in just one column. If they did, the two-row intersection count would equal one in both residual lists and three-row counts would identify the entire common column.
+
+If there are at most two eligible axes, omit one of them if any. With two eligible axes either omission works. With one, omitting any other axis works too. Otherwise retain three eligible axes $A,B,C$. At each of their six ends choose two different representatives and let one bit select between them. Each failed deletion is explained by a pattern fixing two or three whole pairs of bits, one pair for each supporting axis. No two such patterns agree on exactly one common fixed bit.
+
+\para{Two-pair patterns.}
+If types $AB,AC$ both occur, the $A$ strings on all those patterns have a common parity, since strings from different types agree in zero or two positions. Choose $A$ of the other parity. If type $BC$ also occurs, use $AB,BC$ to make the analogous choice for $B$. Thus there is a four-bit assignment on $AB$ such that both it and its complement avoid all two-pair constraints irrespective of $C$.
+
+If the only type is $AB$, its strings form an independent set in the graph on four-bit words at distance three. This connected bipartite four-regular graph has independence number eight, with equality only for a parity class. Indeed the four weight-three vectors form a binary basis, and edge counting proves the last statement. So two complementary strings remain unused, by counting if fewer than eight occur and by parity otherwise. The conclusion also holds with no types.
+
+\newpage
+\noindent Extend these complementary $AB$ assignments with $C$ strings at distance one. This gives two six-bit assignments differing in five positions. They cannot both be forbidden by full patterns, since those would agree in exactly one position. Changing the $C$ choices, for instance $00,01$ to $10,11$, gives a disjoint second pair. This proves two distinct safe deletions.
+
+\section{Odd projection dimension}
+Here $k\ge5$. First suppose some further residual $H$ column $b$ is available outside $B$, over point $x_b$. Fix one coordinate opposite to its value in $x_b$. Omit from $B$ two $G_+$ representatives complementary on the remaining $k-1$ coordinates in this face. Omit one more in the other face whose point is not $x_b$. Delete the rest of $B$ together with $b$. There are multiple choices of the third omission.
+
+For a failure row $y$, the affine-function argument on the first face forces $h=0$ there, since the face has dimension at least four. On the second face $h$ is now constant, nonpositive at the third omitted point and nonnegative at some opposite-parity point different from $x_b$. Thus $h=0$ everywhere.
+
+If $x_b\in G_+$, all $\delta_{yz}$ vanish as before, because $\floor{k/2}\le k-3$. The only possible $y$ hits would be in one doubled cell. This contradicts the residual weight lower bound.
+
+If $x_b\notin G_+$, we must interpolate functions on the retained $G_+$ points and the extra point $x_b$. For $k\ge7$ a signed difference of complementary monomials of degrees $\floor{k/2},\ceil{k/2}$ vanishes on $G_+$ and is nonzero on the other class. For $k=5$ take any omitted $v\in G_+$ and use
+\[
+                 K_v(x)=\sum_{\sz S\le2}\prod_{i\in S}v_ix_i .
+\]
+This is zero on all other points in $G_+$ by orthogonality, with values $6,-2,6$ at distances $1,3,5$ by direct expansion. Thus we can adjust the extra value independently in both cases. Orthogonality now forces every $\delta_{yz}$ to vanish. Since all occupied cells are single this again contradicts cancellation.
+
+\newpage
+\subsection{Exactly one representative per positive point}
+It remains to handle odd $k\ge5$ when $B$ is the entire residual $H$ list. Then $\lambda=1$, with one $E$ column on each negative point. The affine function $h$ for each row reads its bit on the appropriate side and is Boolean on the full cube. Consequently it is constant or a literal, that is, the indicator of one value of one coordinate. Two nonzero linear coefficients would give at least three different values on a square.
+
+Fix all common columns used in the unique optimal $H$ menu. It cannot contain three or more residual columns. Many triples hit all the nonzero literals and constant ones. For instance take two points agreeing on just one bit, and a third reversing that bit. Replacing the residual part would violate minimality or uniqueness.
+
+Nor can it contain exactly two. Since $k$ is odd the two agree on some coordinate. Keep that bit fixed to the agreed value and choose the other $k-1$ bits complementary across the two points. There are $2^{k-3}$ such unordered pairs in $G_+$. They retain every literal previously hit, again a contradiction. Thus at most one residual column can be used, giving
+\[
+                  P-n\ge m-1\ge 2^r-1 .
+\]
+This completes Theorem~\ref{th:dual}.\hfill$\square$
+
+\para{Why the lower bound applies widely.}
+The column deletion argument for $r\ge3$ uses only equal row laws, a difference between the two column multisets, and uniqueness of a minimum cover in $H$. It allows duplicate columns. The extra unit in $2^r-1$ relative to the cover-gap estimate of the companion \emph{Width} comes from finding two deletions or showing that no unique residual pair can be essential.
+
+\para{What the histograms omit.}
+All the histogram data are also counts of induced subhypergraphs by number of vertices and number of contained case edges. Indeed missing cases are precisely the edges contained in the omitted test set. Recording how many of the included vertices are primary gives a refinement with two vertex colors. Neither count records inclusion between two optimal sets of different sizes.
+
+\newpage
+\section{Combining the bounds}
+When a square-size matched instance exists at $n_0=A+1$, the absolute game bound of Corollary~\ref{cor:abs} is achievable under the matching requirements at every larger horizon $n$ with this value of $A$. Add $n-n_0$ separate singleton tests and then $N-n-A(A+1)$ cases detected by every test. Keep the same extra tests and the same rank. The added common cases do not change any loss.
+
+The core gains through stage $A$ are at least three, so retuned solutions must stay in the core until then. Later gains, ignoring the universal cases already hit, are one. Taking more than $n_0$ core columns now wastes a slot. Taking fewer cannot compensate for a missed early gain. At precisely $A$ or $n_0$ core columns, strict exclusion of extras transfers from the core. Thus overall strictness transfers too. The new singleton rows and columns preserve joint counts. Histograms are obtained by summing over the number of selected singletons.
+
+\displaybox{\key{In particular, at both pair laws this applies for every $A\ge4$.} The companion \emph{Square} gives the necessary core on $A+1$ tests with two extras at that size. \emph{Thresholds} gives cores for every fixed $r,s$ at all sufficiently large sizes.}
+
+\para{An independent check.}
+For any concrete table, enumerate all subsets and compute their scores by row unions. Record each size maximum. A subset has a tight chain to it precisely if it ties its size maximum and at least one immediate predecessor has a tight chain. Start at the empty set. The same recursion with a single prescribed unit loss checks all witnesses. This takes $O(P2^P)$ predecessor comparisons after scoring. Full enumeration is needed only for small examples.
+
+The file \sourcefile{checkpoints.py} separately checks the game and the interpolation argument on small systems. The files \sourcefile{clockgame.py} and \sourcefile{overhead.py} generate physical matrices, compare laws and count orders on primary sets. The latter also groups large sets of masks by equal case unions. These checks are supplementary to the arguments.
+
+\newpage
+\subsection{What was checked in Lean}
+The files use Lean 4.19 with Mathlib. Here $\texttt{Table}$ means a finite case set $W$ and tests specified by their finite detection sets. It assumes the stated optimum at each cardinality is exact, completion at $n$ and incompleteness at each smaller size. A path is a nested sequence with one test added per step. The formal statements include the following.
+
+\begin{itemize}
+\item \sourcefile{Timing.Table.checkpoints} proves the case cost $N\ge n+3$ and produces an unavoidable internal list $B$ with $n+|B|(|B|+1)\le N$ whenever no perfect path exists.
+\item \sourcefile{Timing.attain} constructs finite tables for every integral choice of $n,N,A$ with $n\ge3$, $N\ge n+3$, $1\le A<n$ and $n+A(A+1)\le N$. It proves all the single-loss orders exist and that there is no perfect path. \sourcefile{Timing.Sharp.necessary} confirms that every successful list has at least $A$ entries there.
+\item \sourcefile{Timing.Table.mixed} gives the expected-loss lower bound for arbitrary finite mixtures with real probabilities. \sourcefile{Timing.Sharp.uniform} bounds the sum of the losses of the $A$ witnesses at each stage by one, giving the matching mean.
+\item \sourcefile{Timing.Table.extremal} assumes every complete order has peak at least $d>0$ and a mixture has every expected loss at most $d/(n-1)$. It derives the curvature inequalities, the mass bound and the exact square curve at equality.
+\end{itemize}
+
+The causal and mutual-information formulas and the matched-pair result in Sections 4--9 are paper arguments. The finite enumeration in \sourcefile{checkpoints.py} separately tests $50{,}387$ three-test systems with up to 12 cases and $490{,}313$ four-test systems with up to eight cases, allowing repeats. The proof uses no extrapolation from this enumeration.
+
+\sidenote{The main entry points are in Detect.lean, Expose.lean, EndpointGame.lean and TimingResult.lean. The evidence bundle includes the complete source, a build driver and the recorded inventory of checked statements.}
+
+\newpage
+\section{Relation to previous work}
+\para{Regret and incremental optimization.}
+A. Mastin, P. Jaillet and S. Chin, \emph{Randomized Minmax Regret for Combinatorial Optimization Under Uncertainty}, \arx{1401.7043}, Corollary 3, give the sharp factor equal to the number of scenarios, with an identity loss example. This already accounts for the general factor in Proposition~\ref{prop:spike}. Here the scenarios are successive budgets in a single coverage system. The curvature, sample-size obstruction, information constraint and matched realizations are the questions to compare.
+
+A. Bernstein, Y. Disser and M. Gro{\ss}, \emph{General Bounds for Incremental Maximization}, \arx{1705.10253}, compare every prefix to a retuned optimum by competitive ratio. See also M. Bienkowski et al., \arx{2606.28558}, on incremental submodular maximization including greedy interpolation, and E. Balkanski et al., \arx{2611.06223}, for random timing of transitions under a recourse constraint on arrivals. F. Happach, L. Hellerstein and T. Lidbetter, \arx{2004.05954}, treat min-sum ordering. Our additive game requires completion at the minimum cover size. The entropy proof uses the classical Fano inequality, equivalently the uniform Hamming rate-distortion curve when all messages are allowed.
+
+\para{Inclusion across sizes.}
+Nested optimizers are central to edge isoperimetry. See S. L. Bezrukov, P. Bulatovic and N. Kuzmanovski, \arx{2307.05332}, and N. Kuzmanovski, \arx{2401.08299}. The vertex-induced polynomial viewpoint has a precedent in Y. Tadesse, \arx{1303.4520}. Our edges can have multiplicity. The additional constraints compare labeled projections in both directions.
+
+\para{Local statistics.}
+For the two Gram equalities and rank-one switches see S. Kim and S. Kirkland, \arx{2304.07868}, especially \S4.1. For trades of variable block size, small volumes and affine types see E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, \arx{1810.02296}. The parity lower bound and literal description at minimum volume belong to this theory.
+
+\para{Review status.}
+These connections limit claims of priority. We did not establish that no equivalent results are known. A useful external check would compare the sharp unavoidable-budget count with results under other names for incremental coverage, and independently verify the four-bit deletion argument.
+\end{document}

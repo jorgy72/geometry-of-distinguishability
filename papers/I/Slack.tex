@@ -1,0 +1,376 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Nearly perfect panels}{THE COST OF IDENTIFICATION}
+\hypersetup{pdftitle={How much can a nearly perfect identifying panel hide?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\Lg}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\La}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\card}{\#}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\DA}{D(A)}
+\newcommand{\DB}{D(B)}
+\newcommand{\FA}{F(A)}
+\begin{document}
+\dxtitle{BINARY EXPERIMENTS \enspace / \enspace SHARP RATES}{How much can a nearly perfect identifying panel hide?}{One table of yes-or-no tests can identify every state with a fixed list of questions. A second table has the same answer statistics on every small group of tests. How difficult could identification be in the second table?}
+
+For $N$ states set $m=\ceil{\Lg N}$. Allow the first table $m+b$ fixed questions. Suppose all joint test laws through order $s$ match. Write $t=\floor{s/2}$ and $a=\min(1+b,m)$.
+
+\displaybox{The largest possible worst-case number of adaptive questions needed by the second table is of order
+\[
+ N(a/m)^t.
+\]
+For a uniformly sampled state, the largest possible optimal \emph{average} is of order
+\[
+ N\big[m^{-t}+(a/m)^{2t}\big].
+\]
+The average starts changing order when the extra allowance grows past $\sqrt m$. The worst-case cost reacts earlier.}
+
+Both rates are attained together for every sufficiently large even $N$ and every nonnegative integer $b$. The examples have balanced, distinct tests up to reversal. They also match the joint statistics on every specified list of up to $r$ states for any fixed $r\ge2$.
+
+In particular, a fixed panel meeting the counting bound prevents a linear worst-case gap. The answer changes if the easy procedure can adapt its questions. The paper \emph{Price} gives that comparison. Here we use the list theorem in \emph{Lists} for a stronger statement controlling every group of identical answer strings.
+\reviewline
+
+\newpage
+\section{Model and precise theorem}
+A state is an unknown row in a known binary table. Asking a test reveals the entry in one column. All rows are distinct. The minimum worst-case number of questions in an exact adaptive decision tree is $D$. The minimum size of a separating set of columns, chosen before seeing any answers, is $F$. For $\beta>0$ let $M_\beta$ be the infimum of $\Ex T^\beta$ over exact strategies, where $T$ is the number of questions and the state is uniform. A randomized exact strategy is a mixture of trees correct on every state, up to a null set of seeds, since the state space is finite.
+
+Two tables have matching test laws through $s$ if for any list of at most $s$ specified columns the same number of rows realize each answer pattern. Row laws through $r$ use the transposed tables. The numbers and names of rows and columns are fixed across the pair. At $r=s=2$ this amounts to matching both Gram matrices.
+
+\begin{theorem}\label{th:main}
+Fix $r,s\ge2$, $\beta>0$. With $m,a,t$ as on the opening page, if $\FA\le m+b$ and the test laws match through $s$, then
+\begin{align*}
+ \DB&\lesssim_s N(a/m)^t,\\
+ M_\beta(B)&\lesssim_{s,\beta}
+ N^\beta\left[m^{-\beta t}+(a/m)^{(1+\beta)t}\right].
+\end{align*}
+For each sufficiently large even $N$ and each $b\ge0$ there is one pair giving the reverse inequalities up to constants depending on $r,s$ and, in the second bound, $\beta$. It works simultaneously for all $\beta>0$, satisfies the row laws through $r$, and has balanced columns distinct up to reversal on each side.
+\end{theorem}
+
+All rate statements are for fixed orders. The budget is an upper bound on $F(A)$. The construction need not use the entire allowance. We do not optimize the total catalogue size here.
+
+\newpage
+\section{From lists to identification}
+If $b\ge m-1$, one-at-a-time elimination gives the bounds. Otherwise use a fixed identifying panel on $A$ of length $f\in[m,m+b]$. On the uniform state its word distribution $\mu$ is uniform on $N$ distinct strings. Its log density relative to the cube is $(f-\Lg N)\log 2\le a\log 2$. Write $\nu$ for the word distribution on $B$.
+
+By \emph{Lists}, with $D_s(f)\asymp_s f^t$ the binary Rao number,
+\begin{equation}\label{eq:mass}
+ \nu(\La)\le (1+\eps)\frac{|\La|}{D_s(f)}
+ +C_{s,\eps}\left(\frac{f-\Lg N}{f}\right)^t
+\end{equation}
+for every list of strings. In particular every group of rows with the same answers has size $O_s(N(a/m)^t)$. All groups larger than $3N/D_s(f)$ together have at most $O_s(N(a/m)^t)$ rows, by taking $\eps=1$ and absorbing the first term. The single-group upper bound also follows from an elementary $2t$th moment estimate, as in Section 2 of \emph{Lists}.
+
+Apply this panel on $B$, then eliminate within a remaining group of size $k$ using at most $k-1$ more questions. The light groups cost $O_s(N/m^t)$ each in depth. The heavy groups have both the mass bound and the individual depth bound just proved. Hence
+\[
+ \Ex T^\beta\lesssim_{s,\beta} f^\beta+
+ (N/m^t)^\beta+(a/m)^t \big(N(a/m)^t\big)^\beta .
+\]
+The first term is absorbed, proving both upper bounds.
+
+\para{Sharpness will concern the entire list.}
+For the identifying panel we exhibit in the lower construction, the $j$ largest groups on $B$ together have probability at least
+\[
+ c_{r,s}\min\{1,\ j/m^t+(a/m)^t\}\qquad(j\ge1).
+\]
+For $b=0$ this follows from having only $O_s(m^t)$ different words on $B$. No assertion about every identifying panel is needed.
+
+\newpage
+\section{Two ingredients for lower bounds}
+\para{A difficult group.}
+Suppose that on $n$ specified rows each test agrees with a constant except in at most $r$ places. Follow these constant answers in any exact tree. At depth $k$ at least $n-rk$ rows remain compatible, so if this is at least two none of them can have been identified yet. Conditional on a uniform state in the group, a constant fraction needs $\Omega_r(n)$ tests. We will give one example with a constant total fraction of the states in groups of size $\asymp N/m^t$, and another with a single group of size $\asymp N(a/m)^t$. Then we will combine them.
+
+\para{The common alphabet.}
+Take $h$ a sufficiently large power of two. For each $c\in\ff_h$ form a binary vector
+\[
+ v(c)=(1,c,c^3,\ldots,c^{2t-1}),\qquad d=1+t\Lg h ,
+\]
+using binary coordinates for the field entries. Any $s$ or fewer of these vectors are independent. In a dependence the leading bit forces an even number $j\le2t$ of terms. All odd power sums through $j-1$ vanish. Squaring gives all remaining positive powers through $j-1$, and the constant sum is zero. Vandermonde gives a contradiction.
+
+We also use that the vectors span. Any linear combination of coordinates as a function of $c$ is a constant plus $\tr P(c)$, with $\tr$ the absolute trace to $\ff_2$ and $P$ supported on the indicated odd powers. This uses nondegeneracy of the trace pairing. For any nonzero such polynomial the classical additive-character bound of Weil \cite[eq.~(1)]{WW} gives
+\[
+ \left|\sum_{c\in\ff_h}(-1)^{\tr P(c)}\right|
+ \le (\deg P-1)\sqrt h .
+\]
+The positive degree is odd. Thus only the zero functional vanishes identically for large $h$. The same estimate will apply when the odd power $2t+1$ is added.
+
+\newpage
+\section{Masks and signed blocks}
+Change binary basis so $d$ chosen vectors are unit vectors. Delete the corresponding letters, leaving an alphabet $\mathcal R$ of size $R=h-d$. For $u\in\bits^d$ put
+\[
+ D_u(c)=u\cdot v(c),\quad Z(c)=\tr(c^{2t+1}),\quad
+ C_u(c)=D_u(c)\oplus Z(c).
+\]
+Here $\oplus$ is addition modulo two. The constant one functional on the original vectors becomes $e=\mathbf1$ in the new basis. Except for $D_0,D_e$, the fraction of ones in every $D_u$ and $C_u$ on $\mathcal R$ is $1/2+O_s(h^{-1/2})$ by Section 3, since only $O_s(\log h)$ letters were deleted. Each family distinguishes all $u$ when read on every remaining letter.
+
+\para{One signed block.}
+Let $I$ be a set of $n$ principal labels, with address bits $a_j(i)$ in positions $1,\dots,M$. Write $A_j=\{i:a_j(i)=1\}$ and suppose $r<|A_j|<n-r$. At each $j$ take a signed list of supports. Use one positive occurrence of $A_j$, and for $T\subseteq A_j$ with $1\le k=|T|\le r$ use signed multiplicity
+\[
+ (-1)^{r-k+1}\binom{|A_j|-k-1}{r-k}.
+\]
+A positive integer gives that many positive occurrences and likewise for negative signs. For each nonempty set $J$ of at most $r$ labels, the signed number of supports containing $J$ is zero. This is subset inversion of the incidences of $A_j$ through order $r$. Explicitly the multiplicity at $T$ is $-\sum_{T\subseteq U\subseteq A_j,\,|U|\le r}(-1)^{|U|-k}$. Sum on $T$ containing $J$.
+
+The block has cost $O_r(n^r)$. Its only support larger than $r$ is the designated positive one. We next modify repeated occurrences to ensure distinct tests.
+
+\newpage
+\section{Markers and the two laws}
+Give each repeated occurrence within a support a distinct code of $H_0$ bits, using zero first. Use $r$ banks of $H_0$ marker positions. A zero-code occurrence stays unchanged. For a nonzero code $w$, replace it by one gate for each nonempty $U\subseteq[r]$. Multiply its original sign by $(-1)^{|U|+1}$. On banks in $U$ toggle the positions of the set bits of $w$ relative to the base marker answers. Other marker answers stay unchanged. The answers on all marker rows are identical between the two tables. A position can be replicated on several rows.
+
+If at most $r-1$ marker rows are inspected, any function $g(U)$ of their answers has
+\[
+ \sum_{\varnothing\ne U\subseteq[r]}(-1)^{|U|+1}g(U)=g(\varnothing).
+\]
+Include the empty term, then toggle an unobserved bank. This shows that the signed cancellation in Section 4 persists when a product on principal rows also uses the indicated marker factors.
+
+\para{Principal states.}
+Start with $(i,u,x)$, $i\in I$, $u\in\bits^d$, $x\in\bits^s$, using all combinations. Put $b_x=\sum x_k\bmod2$. Common tests read $u,x$. At block $j$ use a letter $c_{ij}\in\mathcal R$ and a bit $a_j(i)$, with the letter chosen so that equal letters within a label have equal bits. For a gate of support $S$ and sign $\sigma\in\{+1,-1\}$ answer in $A$
+\begin{equation}\label{eq:gate}
+ D_u(c_{ij})\oplus b_x a_j(i)\oplus
+   \ind_{\sigma=(-1)^{b_x}}\ind_{i\in S}.
+\end{equation}
+In $B$ reverse the sign condition. The designated positive $A_j$ gate reads $D_u(c_{ij})\oplus a_j(i)$ in $A$ and $D_u(c_{ij})$ in $B$ at both parities.
+
+\newpage
+\section{Verifying the two laws}
+\para{Across states.}
+Within a block the first two terms of \eqref{eq:gate} are fixed on each principal state. Remove this fixed flip when comparing patterns. For the raw all-ones count on any sublist with a principal state, mixed required signs give zero on both sides. Otherwise the difference is a signed incidence on the principal labels, with marker factors, up to an overall sign. It vanishes by Sections 4--5. Marker-only lists already match. Inclusion--exclusion gives all patterns, and then restore the fixed flips. This reasoning survives swapping the two tables' gate answers on any individual principal row, even after copying rows, since it merely changes which sign that row requires. Common tests contribute equally.
+
+\para{Across tests.}
+Before any copying, compare all XOR expectations for at most $s$ specified tests. These determine all patterns by Fourier inversion on bits. On a fixed principal label $i$, sum over the uniform $u,x$. If the sum of mask vectors from the chosen gates and units from any observed $u$ bits is nonzero, averaging on $u$ gives expectation zero for the sign of the XOR on both tables.
+
+If the sum is zero, independence of at most $s$ distinct alphabet vectors implies that each observed letter occurs evenly and no $u$ bit was chosen. Units correspond to deleted letters. Thus all $b_x a_j(i)$ terms cancel. When there is a gate, some $x$ bit is unobserved and flipping it exchanges the remaining sign conditions. Lists without gates already agree. Markers do not contribute a difference.
+
+\para{A useful consequence.}
+Test laws through two give the same distances between named columns on both sides. Thus checking distinctness and the absence of complements on one side suffices. In particular, proposed equality on one side implies equality on both. The row laws through two likewise imply that once $A$ identifies, $B$ has distinct rows.
+
+\newpage
+\section{A panel with no spare questions}
+First take $N$ any sufficiently large even number and $m=\ceil{\Lg N}$. Let $h$ be the least power of two at least $C_{r,s}m$, with the constant sufficiently large. Define
+\[
+ G=2^{d+s}=2^{s+1}h^t,\qquad M=m-d-s,\qquad
+ n=\floor{N/G}-1 .
+\]
+Thus $M\sim m$, $n\asymp_{r,s} N/m^t$. Choose $n$ distinct binary strings of length $M$ as the principal labels, using their own bits as $a_j(i)$. All $A_j$ can be assumed to have sizes in $[n/4,3n/4]$ by uniform sampling without replacement and concentration, since $n$ is exponential in $M$. Use a different remaining letter $c_j$ at each position, the same for all labels.
+
+Add one marker label with the full $G$ states $(u,x)$ and, if necessary, a second with $N-G\floor{N/G}$ states. There are enough unused $M$-bit strings since $\ceil{N/G}\le 2^M$. Assign each marker label its own unused string. For the partial label take whole pairs under
+\[
+ (u,x)\longmapsto(u\oplus\mathbf1,x\oplus\mathbf1).
+\]
+The remainder is even. Use the base marker answer $D_u(c_j)\oplus a_j(i)$ on every gate of block $j$.
+
+\para{Room for the toggles.}
+Use $H_0=r M+1$, enough to encode every multiplicity in Section 4. Each bank position is assigned one distinct pair of states of the full marker label under the displayed involution. Reserve at least one untouched pair. This is possible since $G/2>r H_0$ by our choice of field size. Toggle both states of the assigned pair when required by Section 5.
+
+All common columns are balanced. Every gate is balanced on the principal rows by averaging $u$ and on each marker pair since $D_e(c_j)=1$. The two laws hold by Section 6.
+
+\newpage
+\section{The perfect panel and the hard groups}
+Take the $s+d$ common bits and the $M$ designated gates. Given $u$, undo the masks. On $A$ this reads precisely the chosen label, including the marker labels. The panel uses $m$ questions, which meets the counting bound. On $B$ the same panel has at most $3G$ different answers, one per $(u,x)$ on the principal states and at most $2G$ further words on markers.
+
+\para{No redundant columns.}
+On principals each gate has $u$-dependence given by a mask different from every coordinate and from each other block's mask. Thus a gate cannot equal or complement a common test or a gate in another block. In one block the untouched marker pair rules out complements. Joint equality in both tables at $x=0$ recovers the sign and the nonempty support of a gate since the fixed flip is the same within the block. The markers distinguish all other copies. The code is recovered from a nonzero bank, and the nonzero banks give the bank subset. The common tests are distinct up to reversal since all $(u,x)$ occur.
+
+\para{Many hard groups.}
+Fix an even-parity $x$ and any $u$. In $B$ every active gate has a support of size at most $r$, since only negative gates are active. The large designated supports were never repeated. Each gate thus has at most $r$ exceptions to a constant on these $n$ principal states. As $(u,x)$ vary, these disjoint groups account for a fraction tending to $1/2$ of all states. By Section 3 every exact strategy satisfies
+\[
+ D(B)\gtrsim_{r,s}N/m^t,\qquad
+ \Ex T^\beta\gtrsim_{r,s,\beta}(N/m^t)^\beta .
+\]
+Together with Section 2 this settles the case $b=0$ and, up to constants, any bounded allowance.
+
+\para{Next construction.}
+To make one group larger, the number of masks must decrease. The same letter will be used in several positions and its location will vary across labels. This requires a way to tell apart some rows that would otherwise collide.
+
+\newpage
+\section{An auxiliary table with one large group}
+We first construct a pair on an arbitrary large number $N_0$ of rows, without requiring balance. Write $m_0=\ceil{\Lg N_0}$. Let $h$ be any power of two with $h_0\le h\le m_0/8$, where $h_0$ will be sufficiently large depending on $r,s$. We will attain a fixed panel of size at most
+\[
+ m_0+C_1 m_0/h
+\]
+and a single group of size $\asymp_{r,s}N_0/h^t$ on which $B$ needs a linear number of questions in the group size. This group will give a single word on that panel.
+
+Set $K=2^d=2h^t$, $g=s+1$, and for a sufficiently large constant $C$ let
+\begin{align*}
+ M&=m_0-d+\ceil{C m_0/h},\\
+ L&=1+r(rM+1),\qquad
+ D_0=2^s\left[2+(K-2)(2^g-1)\right],\\
+ n&=\floor{(N_0-L)/D_0},\qquad J=N_0-nD_0 .
+\end{align*}
+Then $L\le J<L+D_0$. The $J$ marker rows number only polynomially many in $m_0$. Taking $h_0$ large after choosing $C$, we have $m_0/2\le M\le 2m_0$ and $M\ge4h$.
+
+Each label is a list of letters $c_{ij}$, $1\le j\le M$, and $a_j(i)=Z(c_{ij})$. Let $C_i(u)$ and $D_i(u)$ denote the two $M$-bit words with entries $C_u(c_{ij})$ and $D_u(c_{ij})$. They will be the designated gate transcripts in the two initial tables.
+
+\para{Two exceptional addresses.}
+At $u=0,e$ the word $D_i(u)$ is constant for all labels. We require $C_i(0)$ to be distinct across labels, hence also $C_i(e)$ since it is its complement. Other $u$ will be treated by a separate assignment.
+
+\newpage
+\section{A shuffled word with small point probabilities}
+Use $M_* = R\floor{M/(2R)}$ letters consisting of equal copies of all $R$ remaining symbols. Fill the other $W=M-M_*$ positions with independent uniform letters. Apply a uniform random permutation to the whole list. We have $1/4\le M_*/M\le1/2$. Since every letter occurs, $u\mapsto C_i(u)$ and $u\mapsto D_i(u)$ are injective for each label $i$.
+
+\begin{lemma}\label{lem:word}
+For each $C_u$ and each nonconstant $D_u$, the probability of any specified resulting binary word is at most $2^{-M+C_s M/h}$.
+\end{lemma}
+\begin{proof}
+Let $p=1/2+O_s(h^{-1/2})$ be the symbol fraction giving one. The probability of a specified word of weight $M_* p+k$ is
+\[
+ \binom Wk p^k(1-p)^{W-k}\Big/\binom M{M_* p+k} .
+\]
+Put $v=k/W$, $w=(M_*p+k)/M$, and write $D(v\|p)$ for binary relative entropy in natural units, $d(v)=D(v\|1/2)$. Stirling bounds the displayed ratio by
+\[
+ 2^{-M}\,C'\sqrt M\exp\big(M d(w)-W D(v\|p)\big)
+\]
+with an extra factor $1/\sqrt W$ if $1/4\le v\le3/4$. The general numerator bound uses the binomial entropy inequality, also at endpoints.
+
+Since $d''(x)\ge4$, the exponent is at most
+\[
+ M d(p)+W(v-p)\log\frac{p}{1-p}
+   -2(M_*/M)W(v-p)^2
+ \le C_s' M/h-\tfrac14 W(v-p)^2 .
+\]
+Here the first inequality uses strong convexity at the mixture $w$, and the second absorbs the linear term. Outside the central range the last negative term absorbs $\sqrt M$ for large $h$. Inside that range $\sqrt{M/W}$ is bounded. This proves the assertion.
+\end{proof}
+
+\newpage
+\section{Keeping the ambiguous groups small enough}
+Split the $d$ address bits into $g$ chunks whose lengths differ by at most one. For each nonempty subset $U$ of chunks write $L_U$ for the number of settings of its bits. For a nonexceptional pair $(i,u)$ define the word
+\[
+ Y_U(i,u)=
+ \begin{cases} C_i(u)&|U|\text{ odd},\\ D_i(u)&|U|\text{ even}.\end{cases}
+\]
+We want at most $L_U/2^{g+1}$ such pairs with any fixed values of $Y_U$ and the part of $u$ outside $U$.
+
+Draw $2n$ independent labels as in Section 10. By Lemma~\ref{lem:word} the quantity
+\[
+ 2n\,2^{-M+C_s M/h}\lesssim_s 2^{-(C-2C_s)m_0/h}
+\]
+can be made as small as desired by choosing $C$ first and $h_0$ afterwards. This bounds the probability a given label collides with another at $C_i(0)$.
+
+Now fix label $i$, its letters, a nonexceptional $u$ and a nonempty $U$. Another label can contribute at most one pair to this same group by injectivity. Its probability of contributing is at most $L_U 2^{-M+C_s M/h}$ by a union bound. Other labels are independent. Thus the probability the count including $i$ exceeds $L_U/2^{g+1}$ is at most $\exp(-c_s L_U)$ by a binomial tail bound, taking the preceding small quantity sufficiently small.
+
+Union over at most $K2^g$ choices for this label. Since $L_U\ge2^{\floor{d/g}}$, this probability is uniformly small when $h_0$ is large. Discard every label with a collision at $C_i(0)$ or an excessive count for any of its own pairs. The expected fraction discarded is arbitrarily small. This avoids any union bound over the exponentially many possible words.
+
+\newpage
+\section{A simultaneous assignment}
+We can retain exactly $n$ good labels so that each $A_j$ has size between $n/4$ and $3n/4$ and the $A_j$ are pairwise different. Here are the details.
+
+The $Z$-words have weights uniformly within $o_{h_0}(1)M$ of $M/2$ with high probability for a random label, by concentration of the independent part and the bound on symbol bias. Given the weight, positions are exchangeable. Thus for large $h_0$ every single position has probability in $[0.45,0.55]$ of a one, and two different positions have probability at least $0.4$ of a mismatch. With probability tending to one these proportions on the $2n$ independent labels lie in $[0.42,0.58]$ and above $0.36$ respectively, by concentration and a union bound over $O(M^2)$ events.
+
+By Markov we may impose these bounds while discarding at most a tenth of the labels in Section 11. A uniform $n$-subset of the survivors has the desired properties with positive probability, by sampling without replacement. All the upper occupancy bounds are preserved on deletion.
+
+\para{Assigning new addresses.}
+For each nonexceptional $(i,u)$ select one auxiliary $d$-bit string $v_{iu}$. Let $u^U$ denote $u$ with chunks in $U$ replaced by those of $v_{iu}$. We require
+\begin{equation}\label{eq:inject}
+ (i,u)\longmapsto (Y_U(i,u),u^U)
+\end{equation}
+to be injective for every fixed nonempty $U$. Assign in any order. For a random candidate string a previous pair can conflict only with the same word and the same address outside $U$. There are at most $L_U/2^{g+1}$ such predecessors and each conflicts with probability $1/L_U$. A union bound over fewer than $2^g$ choices of $U$ leaves a valid assignment. Thus a \emph{single} auxiliary string works across all the replacements of that pair.
+
+\newpage
+\section{Changing the rows without changing the laws}
+Start as in Sections 4--6. Include $g$ further common tests initially zero, one per chunk. Use the signed blocks through order $r$ without complementing any support.
+
+\para{Row replacement.}
+Leave $u=0,e$ states as they are. For every other principal $(i,u,x)$ make a copy for each nonempty $U\subseteq[g]$. The common tests now report $x$, the indicator of $U$ and $u^U$. The gates retain their original $u$. On copies with $|U|$ even exchange all the gate answers of $A$ and $B$ on that row. Each label produces precisely $D_0$ rows. For exceptional addresses the chunk indicator is zero.
+
+\para{Test laws.}
+Fix a pattern on at most $s$ specified tests and a replaced original row. On a copy its signed contribution to the difference of the two pattern counts is the original gate-pattern difference times
+\[
+ (-1)^{|U|+1} g(U),
+\]
+where $g(U)$ tests the common part of the pattern. A common bit depends on at most one chunk membership. Including the empty subset in the alternating sum gives zero by toggling an unseen chunk, since $g=s+1$ chunks are available. Removing that term restores exactly the original contribution, including its original common bits. Therefore the test law from Section 6 survives. The row law survives by the argument there for individual swaps.
+
+\para{Markers.}
+Use $J$ marker rows with a common otherwise unused address, such as zero chunk indicator, any $u\notin\{0,e\}$, and $x=0$. Give them distinct base words of length $M$, using the $j$th bit throughout block $j$. This is possible since $J$ is polynomial in $m_0$. Reserve the all-ones word for an untouched sentinel. Use $r$ banks of $rM+1$ other rows as in Section 5. There is room by the definition of $L$. For the code length we use $n<2^M$, which follows from Section 9. Thus all $N_0$ rows are accounted for.
+
+\newpage
+\section{Identification and distinctness in the auxiliary table}
+Take the $M$ designated gates and all common tests. At a fixed nonempty $U$, the designated output on $A$ is exactly $Y_U(i,u)$. Read $x$ and apply \eqref{eq:inject}. For zero chunk indicator, the address separates the two exceptional cases and the marker case. The words $C_i(0)$ are distinct, as are their complements $C_i(e)$. The designated marker words are untouched. Thus this is an identifying panel of size
+\[
+ M+d+s+g=m_0+\ceil{C m_0/h}+s+g
+ \le m_0+C_1m_0/h.
+\]
+On $B$ at $u=0,x=0$ every gate has at most $r$ exceptions across all $n$ labels and the panel has one constant word. This gives the promised group.
+
+\para{Checking the tests.}
+A proposed equality between gates must hold on both sides. At $u=0$ and parity zero the two tables together recover the sign and support. At $u=0$ and parity one the inactive side recovers $A_j$, identifying the block. Within the block the marker toggles distinguish the copies. The common sentinel rules out complements between gates.
+
+At fixed $u=0$, a positive gate on $A$ varies across labels at parity zero. A negative gate at parity one gives the address support toggled on at most $r$ labels. This is nonconstant since $|A_j|,n-|A_j|>r$. Thus gates and their complements differ from common tests. All common constants, repetitions or complement copies, if present, may be removed while keeping a representative of each nonconstant cut. The discarded answers are determined by those retained and the panel remains identifying.
+
+\para{Signs matter.}
+In this construction a sign can change in a marker expansion and again in a row replacement. The original large support occurs only once with positive sign, and is never split. The designated exceptional rows never undergo row replacement. These facts protect the difficult group.
+
+\newpage
+\section{Combining the two experiments}
+We now work at the requested even $N$. For bounded $b$ the example of Section 7 suffices. For $b$ above a sufficiently large fixed threshold take a perfect example on $N_1=2\floor{N/8}$ states and an auxiliary example on $N_0=N/2-N_1$ states. Write $m_i=\ceil{\Lg N_i}$, so $m_i\le m-1$ for large $N$. Use the least power of two $h$ at least
+\[
+ \max(h_0,2C_1m_0/b).
+\]
+Then $h\le m_0/8$ for large $N$ and $b\ge32C_1$ with the threshold enlarged if necessary. We have $m_0/h\asymp_{r,s} a$.
+
+\para{Combine the menus.}
+Take the disjoint union of the two row sets. Use every pair of tests, one per component, as one test acting by the corresponding component on each row. Add a common selector for the component.
+
+For any specified row pattern on paired tests, its count factors across components, so the row laws hold. The common selector contributes equally. For a specified test pattern the count is a sum over components, reducing on each to its original test law. Repeated component tests do not increase the number of positions being inspected. Nonconstant component tests distinct up to complement imply the same property for paired tests by restriction. The selector is constant on each component and cannot coincide with a paired test or its reverse.
+
+\para{Balance by a pad.}
+Duplicate every row with $z=0,1$, XOR $z$ into every old test and include $z$ itself. This gives $N$ rows. Every test is now balanced and tests remain distinct up to reversal by restriction to $z=0$. The laws hold by conditioning on $z$ in test patterns and flipping the prescribed bits in row patterns.
+
+Pair the identifying panels, repeating tests from the shorter panel until the lengths match. Read the selector and pad as well. The number of tests is at most $\max(m_1,m_0+b/2)+2\le m+b$.
+
+\newpage
+\section{Matching the bounds simultaneously}
+Restriction of any strategy to a fixed component and pad leaves only original component tests, their reversals and constants. Thus the two lower bounds from Section 3 both apply.
+
+\begin{itemize}
+\item A positive fraction of the states belongs to disjoint groups of size $\asymp_{r,s} N/m^t$ on the perfect component, each with at most $r$ exceptions per test. On a positive fraction of their states every exact strategy needs $\Omega_{r,s}(N/m^t)$ questions.
+\item One group on the auxiliary component has size
+\[
+ \asymp_{r,s} N/h^t\asymp_{r,s} N(a/m)^t .
+\]
+Even with component and pad supplied, a constant fraction of it requires $\Omega_{r,s}(N(a/m)^t)$ questions.
+\end{itemize}
+The tree argument is uniform in the random seed. Taking powers and weighting by the fractions of states proves both lower bounds of Theorem~\ref{th:main}, simultaneously for all positive $\beta$.\hfill$\square$
+
+\para{List sharpness.}
+The perfect component uses only $O_{r,s}(m^t)$ panel words on $B$ and has constant mass. Pairing with repetitions adds no information there. On a fixed pad the entire difficult auxiliary group has the same panel word. The top-$j$ mass is at least the larger of the two contributions, proving the order in Section 2. The bounded-$b$ perfect example alone attains the corresponding order.
+
+\para{The moment transition.}
+The two terms for $\Ex T^\beta$ meet when $a\asymp m^{1/(1+\beta)}$. Thus a small group can already determine the worst-case order while having little effect on an average. At $s=2,3$ the mean rate is $N/m+Na^2/m^2$. For $s=4,5$ it is $N/m^2+Na^4/m^4$. The transition scale for the mean stays the same.
+
+\para{Scope.}
+The combined menu may be very large. It is polynomial in $N$ for fixed orders, since each component uses only polynomially many marked gates. The optimal joint cost in menu size and depth in this regime is a further question.
+
+\newpage
+\section{Finite checks}
+The scripts below require only the Python standard library. They store columns as bit sets. An order-two audit compares every single weight and every labeled pairwise XOR weight on each axis. Together these determine every pattern count for pairs.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & Tests & $r,s$ & $F(A)$ & $D(B)$ at least & Full audit\\
+\midrule
+898 &1,602&2,2&10&12&yes\\
+1,000&1,730&2,2&10&13&yes\\
+1,024&1,858&2,2&10&14&yes\\
+1,024&634&2,2&10&7&yes\\
+1,024&286&3,3&10&3&yes\\
+8,192&23,383&3,3&13&30&structural\\
+\bottomrule
+\end{tabular}
+\end{center}
+The column with lower bounds reports the local group argument alone. The information bound always applies as well. In the affine examples we replace the single-support correction by the affine cancellation of \emph{Twenty} on a restricted label set, reducing the minority bound to one.
+
+\para{The 1,000-state test.}
+On $A$ a particular 10-test panel gives 1,000 different words. On $B$ it gives 64 groups of 14 and 104 singletons. The script \sourcefile{code/slack\_test.py} checks 500,500 row statistics and 1,497,315 test statistics, balance, simplicity and 32 disjoint groups with at most one exception per test. It also checks the row-copy identity at several orders, a separate artificial assignment problem and exact shuffle probabilities. These last checks isolate steps of the existence argument.
+
+\para{Perfect powers.}
+The remaining examples are in \sourcefile{code/perfect.py}. The third-order audit at 1,024 rows includes 178,957,824 labeled row subsets through triples. The general interpolation and list arguments are proofs on paper. We have no full Lean formalization of them.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{WW} D. Wan and Q. Wang. Index bounds for character sums with polynomials over finite fields. \arx{1507.00988}.
+\end{thebibliography}
+\endgroup
+\end{document}

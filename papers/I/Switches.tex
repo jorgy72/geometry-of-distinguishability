@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage{dx}
+\dxmark{Combinatorics}{SWITCHES\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Scale-two Hamming cubes in de Bruijn words},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\dHam}{d_{\mathrm H}}
+\newcommand{\QQ}{\mathcal A}
+\newcommand{\Rot}{\operatorname{rot}}
+\newcommand{\bad}{\mathcal B}
+\begin{document}
+\dxtitle{COMBINATORICS OF WORDS}{Scale-two Hamming cubes\\in de Bruijn words}{
+How many disjoint pairs of positions in a cyclic word can we interchange independently while preserving every length-$k$ factor count? For de Bruijn words on a fixed $q$-letter alphabet we obtain the asymptotic maximum
+$q^k/(2k)$, with relative error $O_q((\log k)/k)$. The lower construction keeps the all-zero factor fixed. The upper bound allows it to move. A short-range autocorrelation constraint forces close variable positions into nearly periodic windows. For the lower bound we pair rotation classes by a stable choice of origin, then route equal-endpoint paths through a de Bruijn graph.}
+
+\section{Two changed letters per coordinate}
+Let $\QQ$ have $q\ge2$ letters including $0$, put $N=q^k$, and use positions in $\mathbb Z/N\mathbb Z$. An order-$k$ de Bruijn word contains each member of $\QQ^k$ once as a cyclic factor. Its positions are marked, so we compare words in a fixed alignment. Define $P_q(k)$ as the greatest $p$ for which there is a map $f$ from $\bits^p$ into these words satisfying
+\[
+  \dHam(f(x),f(y))=2\dHam(x,y)\quad\text{for all }x,y.
+\]
+Write $P_q^0(k)$ when every image must start with $0^k$.
+\begin{theorem}\label{th:main}
+For each fixed $q$ and some $C_q$, for all sufficiently large $k$,
+\[
+ 1-C_q{\log k\over k}\ \le\
+ {2kP_q^0(k)\over q^k}\ \le\ {2kP_q(k)\over q^k}\
+ \le\ 1+C_q{\log k\over k}.
+\]
+\end{theorem}
+
+\para{Equivalence with disjoint swaps.}
+Each neighbor of $0$ changes two positions. Equal letter counts force an exchange of distinct letters. Distances between two different neighbors force disjoint pairs. For any $x$, a shortest cube path from $0$ to $x$ through a chosen singleton in its support maps to successive distance-two steps of total length $\dHam(f(0),f(x))$. Equality in the Hamming triangle inequality means no position changes twice along that path. Thus every singleton exchange in the support persists, and these account for all changes. Conversely, independent disjoint exchanges give exactly these distances.
+
+\newpage
+\section{Upper bound from short contacts}\label{sec:upper}
+Fix a base word and a family of $p$ independent exchanges. Call their $2p$ sites variable, with the two sites of each exchange carrying the same label. Fix $N>4k$. All statements about short distances use the shorter circular arc.
+
+\begin{lemma}[Contact constraint]\label{lem:contact}
+If distinct labels $i,j$ occur at distance $a<k$, there are exactly two cross-label pairs at distance less than $k$. They have the same distance $a$ and share a site. That site is the midpoint of the short arc between the other two. Every $k$-window seeing both labels contains the shared site.
+\end{lemma}
+\begin{proof}
+Map the alphabet injectively into $\RR$. Use a sign variable $z_i\in\{-1,1\}$ for the choice at label $i$. Its two entries have the form $\alpha_i\pm\beta_i z_i$, with $\beta_i\ne0$. Write $w_t$ for the resulting entries. For $1\le b<k$,
+\[
+ \sum_{t\bmod N}w_t w_{t+b}
+\]
+is constant in the signs because each length-$k$ word occurs once. The coefficient on $z_i z_j$ in its multilinear expansion vanishes. Divide by $\beta_i\beta_j$. Each unordered contact at distance $b$ contributes once, with sign given by the product of the two end signs.
+
+The contacts at this distance therefore come in equal numbers of each sign. Four would put both sites of one label at distance $b$ from both sites of the other. Each such site would have to be the unique midpoint on the short arc of length $2b<N/2$. Hence a positive number of contacts means exactly two. Opposite signs force a common end, since two disjoint pairs would have equal signs. The remaining two possible contacts would use the other end and would require a second short midpoint for the same two sites. This also excludes any other short distance. Any $k$-window seeing both labels supplies one of the two contacts.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.65cm,>=Stealth]
+\draw[linec,line width=1.25pt] (-1,0)--(10.9,0);
+\foreach \x in {0,...,10}{\fill[linec] (\x,0) circle[radius=1.7pt];}
+\foreach \x/\lab/\c in {1/$j_+$/rust,4/$i_+$/sea,7/$j_-$/rust,10/$i_-$/sea}{
+ \fill[\c] (\x,0) circle[radius=3.3pt];
+ \node[below=4pt,\c] at (\x,0){\lab};
+}
+\draw[sea,thick] (1,.2) to[bend left=30] node[above] {$+1$} (4,.2);
+\draw[rust,thick] (4,.2) to[bend left=30] node[above] {$-1$} (7,.2);
+\draw[white,ultra thick] (8.4,-.45)--(8.9,.45);
+\draw[cool,thin] (8.34,-.2)--(8.64,.2) (8.61,-.2)--(8.91,.2);
+\end{tikzpicture}
+\end{center}
+\figcap{The two contacts at lag $a$ cancel. The remote end of $i$ cannot participate in another short contact with $j$. The break indicates a long arc.}
+
+\newpage
+\subsection{A count of exceptional windows}
+Put $L=\ceil{6\log_q k}$ and work with $2L<k$. Call a $k$-word exceptional if for some shift $1\le t\le k-L$ its prefix and suffix of length $\ell=k-t$ are within Hamming distance four. Denote this set by $\bad$. Specify the initial $t$ letters and the exceptions to the recurrence with shift $t$. This gives
+\begin{equation}\label{eq:exc}
+ \sz{\bad}\le \sum_{\ell=L}^{k-1}q^{k-\ell}
+ \sum_{j=0}^4\binom{\ell}{j}(q-1)^j
+ = O_q(N q^{-L} L^4).
+\end{equation}
+Every exceptional word is counted at just one start in the base cycle.
+
+\begin{lemma}\label{lem:center}
+Any two variable sites at distance $a\le k-2L$ are contained together in an exceptional window of the base cycle.
+\end{lemma}
+\begin{proof}
+Take a centered window $W$ with the sites at offsets $d$ and $d+a$, where $d=\floor{(k-1-a)/2}$. Any window containing at least one of these sites starts within $k-1-d=\floor{(k+a)/2}\le k-L$ of its start.
+
+If the sites share a label, flip it. The word $W$ disappears at its own start and must occur elsewhere, at a start seeing at least one changed site by uniqueness in the base word. The original word there was at distance at most two from $W$.
+
+For different labels $i,j$, vary only those two. The number of occurrences of $W$ in the four assignments has alternating sum $1-1-1+1=0$. The contribution from its own start is $+1$, as every nonempty flip changes at least one site there. Some other start therefore contributes. It sees both labels, since a function of only one of the two has zero alternating sum. By Lemma~\ref{lem:contact} it contains their common contact site, one of our centered pair. In at least one assignment that start presents $W$, so its base word is within distance four of $W$.
+
+In either case we have a different start at a nonzero shift of absolute value at most $k-L$. On the overlap of the two base windows, the Hamming bound forces the corresponding prefix and suffix of $W$ to differ in at most four places.
+\end{proof}
+Discard sites lying in exceptional base windows. At most $k\sz{\bad}$ sites are lost. The remaining sites have cyclic spacing greater than $k-2L$. Thus
+\[
+  2p\le {N\over k-2L}+O_q(N k q^{-L} L^4),
+\]
+which proves the upper bound of Theorem~\ref{th:main}.
+
+\newpage
+\section{Pairing almost all rotation classes}
+Call an orbit under cyclic rotation of a $k$-word a necklace. A primitive necklace has $k$ members. For the lower bound the goal is to pair almost all necklaces, in a way that also lets us join their edges efficiently.
+
+\subsection{A root that rarely moves}
+Give $\QQ$ a total order. Put $b=\ceil{5\log_q k}$ and assume $2b<k$. Call a $k$-word good if its lexicographically least cyclic $b$-factor occurs at exactly one position. Call that position its root. Good words are primitive, and the root moves equivariantly under rotation.
+
+For a uniform word, two specified $b$-factors at distinct starts coincide with probability $q^{-b}$. In the overlapping case take the shorter offset $t<b$. The $b+t$ letters then have period $t$, giving $q^t$ possibilities. Otherwise the factors are disjoint. The fraction of bad words is at most $\binom{k}{2}q^{-b}=O(k^{-3})$.
+
+Call a directed single-letter edit unstable if either endpoint is bad or if two good endpoints have different roots in the original alignment. In a uniform word, edit a uniform position to a uniformly different letter. Both endpoints are uniform conditional on that position. If the roots are good and neither winning factor sees the edit, both minimizers must agree. Hence the fraction of unstable directed edits is at most
+\begin{equation}\label{eq:edit}
+ 2\binom{k}{2}q^{-b}+2b/k = O_q((\log k)/k).
+\end{equation}
+
+\subsection{An involution for every alphabet size}
+Partition the alphabet into pairs, leaving a single unpaired symbol $*$ if $q$ is odd. Order the $k$ offsets from the root by one common permutation. In a good word choose the first offset with a paired letter, called its pivot. Replace that letter by its partner. Keep the word if the edit is stable. The partner then has the same root, pivot and earlier unpaired symbols. The rule is involutive and commutes with rotation. The two words cannot belong to one necklace, since a rotation preserving the location of a unique root is the identity.
+
+For even $q$, a random permutation makes the pivot a uniform position. Replacing by a prescribed partner increases the unstable fraction by at most a factor $q-1$ relative to \eqref{eq:edit}. For odd $q$, words with more than $3k/4$ stars have exponentially small proportion by the binomial tail bound, as $1/q\le1/3$. In all other good words the pivot is uniform among at least $k/4$ choices. The corresponding upper factor in \eqref{eq:edit} is at most $4(q-1)$.
+
+\newpage
+\noindent The expected pivot rank, counting from one, on each of these latter words is at most four. Indeed at each earlier failure the conditional success probability is at least $1/4$. The remaining words contribute at most $k$ each to the rank sum. By averaging, fix an offset order for which
+\begin{equation}\label{eq:keep}
+ \#\{\text{unkept words}\}=O_q(N\log k/k),\qquad
+ \sum_{\text{kept words}}\text{pivot rank}=O_q(N).
+\end{equation}
+For instance minimize the sum of the two quantities divided by their respective bounds. The expected normalized sum is bounded.
+
+\subsection{A small number of pieces}\label{sec:pieces}
+Orient each kept necklace with its pivot first. Group pairs by pivot rank and unordered letter pair $\{A,B\}$, written $A<B$. Each pair in its group is uniquely represented by a tail $u\in\QQ^{k-1}$ giving $Au,Bu$. No necklace is reused. There are in total
+\[
+ M={N\over 2k}\bigl(1-O_q((\log k)/k)\bigr)
+\]
+such tails, counted with their groups. Within each group join tails at Hamming distance one.
+
+\begin{lemma}\label{lem:comp}
+The total number of connected components over these graphs is $O_q(N\log k/k^2)$.
+\end{lemma}
+\begin{proof}
+Compare the degree of $u$ with $(q-1)(k-1)$. An edit to the tail produces a member of the same group whenever the corresponding edits to $Au$ and $Bu$ both retain their roots and goodness and the edited position is later than the pivot in the offset order. The two retained roots still agree, the earlier offsets still contain only unpaired letters, and each edited word is the other's prescribed partner.
+
+By \eqref{eq:edit} there are $O_q(N\log k)$ unstable directed edits in all. The number for a word is rotation invariant, and among kept words we use only one orientation per primitive necklace. Their contribution to the total missing degree is therefore $O_q(N\log k/k)$. Earlier positions add at most $q-1$ times the sum of the representative pivot ranks, or $O_q(N/k)$ by \eqref{eq:keep} and the same rotation argument.
+
+Consequently only $O_q(N\log k/k^2)$ tails can have degree below $(q-1)(k-1)/2$. Every component with any other vertex has size $\Omega_q(k)$. This gives the claim since $M\le N/(2k)$.
+\end{proof}
+
+\newpage
+\section{Routing the pieces}
+Use the directed graph whose vertices are the $(k-1)$-words. A $k$-word is an edge from its prefix to its suffix of length $k-1$, traversed by appending its last letter. A closed trail using every edge once spells an order-$k$ cycle.
+
+\begin{lemma}[Staged transpositions]\label{lem:stage}
+In a connected component $V$ of the tail graph there is a cyclic permutation $F$ of $V$ for which every map
+\[
+ u\ \longmapsto\ F(u)_{1:j}\,u_{j+1:k-1}
+ \qquad (0\le j\le k-1)
+\]
+permutes $V$. Empty segments are allowed.
+\end{lemma}
+\begin{proof}
+Choose a spanning tree. Starting at the identity, apply each tree-edge transposition to the current values once, ordered by increasing changed coordinate. Ties may be broken arbitrarily. At any stage the processed edges form a forest and the permutation has one cycle per component of that forest, by induction. Each new edge joins two components and merges their cycles. This proves the first assertion, including the one-vertex case. The partial product through coordinate $j$ already has its final first $j$ letters and has yet to change any later letter. That product is the displayed map.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=.49cm]
+\foreach \x/\t in {0/Start,2/Change first,4/Change second,6/Finish}{
+\node[font=\sffamily\small\bfseries,sea] at (\x,1.15){\t};}
+\foreach \y/\a/\b/\c in {0/00/10/11,-1.15/10/00/00,-2.3/11/11/10}{
+\foreach \x/\w in {0/\a,2/\b,4/\c,6/\c}{
+ \node[fill=pale,rounded corners=2pt,minimum width=11mm,minimum height=4.8mm,font=\ttfamily] at (\x,\y){\w};}
+\foreach \x in {0,2,4}{\draw[-{Stealth[length=1.5mm]},cool] (\x+.51,\y)--(\x+1.49,\y);}
+}
+\end{tikzpicture}
+\end{center}
+\figcap{A tail tree $00$--$10$--$11$. The first transposition swaps $00,10$ and the second swaps $10,11$. Each column is a permutation. The final map is one three-cycle.}
+
+\subsection{Two paths with one letter of freedom}
+For each $u\in V$ take two paths of length $k$ from $u$ to $F(u)$, appending $A F(u)$ or $B F(u)$. With $C\in\{A,B\}$, the edge at offset $j$ from zero is
+\[
+   u_{j+1:k-1}\ C\ F(u)_{1:j}
+   =\Rot_{j+1}\!\left(C F(u)_{1:j}u_{j+1:k-1}\right),
+\]
+where $\Rot$ is left rotation. For a fixed $j$, Lemma~\ref{lem:stage} gives the corresponding rotation of every $Cv$ in the component. All these necklaces are primitive and distinct. Over all $j$ this uses every designated edge exactly once.
+
+\newpage
+\noindent Follow the cycle $F$ once using the $A$ paths and then once using the $B$ paths. This is one closed trail per component. In that trail the two paths for $u$ may be interchanged. They have the same ends, equal length and appended strings differing only in the first letter. The exchange is exactly a swap of two marked letters in the spelled word.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.78cm,>=Stealth]
+\foreach \x/\lab in {0/u,4/{F(u)}}{\node[fill=pale,draw=sea,rounded corners=3pt,minimum width=12mm,minimum height=7mm] (v\x) at (\x,0) {$\lab$};}
+\draw[sea,line width=1pt,->] (v0.north east) to[bend left=24] node[midway,above] {$A\, F(u)$} (v4.north west);
+\draw[rust,line width=1pt,->] (v0.south east) to[bend right=24] node[midway,below] {$B\, F(u)$} (v4.south west);
+\node[right,align=left,font=\small] at (5,0){equal length\\same destination\\one choice};
+\end{tikzpicture}
+\end{center}
+\subsection{Joining into one trail}
+For each unpaired necklace take the closed edge trail of its distinct rotations. Unpaired primitive necklaces contribute $O_q(N\log k/k^2)$ trails by \eqref{eq:keep}. Nonprimitive words contribute at most $\sum_{d=1}^{\floor{k/2}}q^d=O_q(q^{k/2})$. Combined with Lemma~\ref{lem:comp}, the number of trails is
+\[
+ T=O_q(N\log k/k^2).
+\]
+Their intersection graph on shared vertices is connected. Indeed their edge sets partition a connected graph, as from any vertex one can reach any other by appending its letters. Join the trails successively along a spanning tree of their intersection graph. At a shared vertex interchange the continuations of two visits from distinct current trails. This merges the two trails.
+
+A join cuts at most two of the designated length-$k$ paths internally. Freeze the exchange for any pair with an affected path. If a join uses a boundary between two whole paths both remain intact there. After all joins there are at least $M-2(T-1)$ intact choices. Each swaps the two whole paths in their slots, preserving the Euler property, independently even if several paths have the same endpoints. In particular the $k$ edges affected by one changed letter are the consecutive edges of its own path.
+
+The word $0^k$ belongs to an unused necklace, so its edge never lies in a variable path. Its position in the cyclic edge order is unchanged. Rotate the final spelled word once to start at the beginning of this factor. All choices now share that origin. This proves the lower bound of Theorem~\ref{th:main}.\hfill$\square$
+
+\newpage
+\section{Consequences and finite checks}
+\begin{corollary}[Encoding tests]
+Every table of $p$ binary probes on a finite set of states can be encoded by aligned binary de Bruijn cycles of common length $O(p\log(p+1))$. All cyclic factor counts through the order of the cycles agree. Each bit can be read with one position query, and any position can be simulated by at most one original probe.
+\end{corollary}
+\begin{proof}
+For large $p$ choose $k=\ceil{\log_2 p+\log_2\log_2 p}+3$. The lower bound supplies at least $p$ swaps. Use the signs given by the chosen row and fix the others. A position is constant, a probe bit or its complement. Each $j$-word with $j\le k$ occurs $2^{k-j}$ times. Increasing the constant covers small $p$.
+\end{proof}
+The result transfers optimal costs for both fixed panels and adaptive protocols, for any specified task. Appending $k-1$ zeros at the common origin after linearization gives ordinary words of length $N+k-1$ with equal counts through $k$. Each length-$k$ factor occurs once, and the shorter counts have a common suffix correction. All pairwise distances are preserved by this extension.
+
+For a full scale-two cube, let $n_q(p)$ be the smallest admissible length with the common origin. By the theorem the capacities at successive orders eventually increase by a factor tending to $q$. Taking $p=P_q^0(k)$ and $p=P_q^0(k-1)+1$ at the two ends of the corresponding interval gives
+\[
+ \liminf_{p\to\infty}{n_q(p)\over p\log_q p}=2,\qquad
+ \limsup_{p\to\infty}{n_q(p)\over p\log_q p}=2q.
+\]
+These constants concern full scale-two cubes. Sparse lists, unaligned observations, and other distortions are separate questions.
+
+\subsection{Exact small binary cases}
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Bases up to rotation & $P_2(k)$ & $P_2^0(k)$ & Rooted maximum records$^*$\\
+\midrule
+2&1&2&0&1\\
+3&2&1&1&2\\
+4&16&2&1&24\\
+5&2,048&3&3&32\\
+6&67,108,864&5&5&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{$^*$One rooted record means one base starting at $0^k$ and one unordered set of $P_2^0(k)$ pairs preserving this origin. A cube with different chosen base vertices contributes once per vertex. At $k=6$ there are $64/32=2$ such cube images.}
+
+\newpage
+\para{Enumeration.} Start an Euler tour with the loop $0^k$ and extend by each unused possible edge. This counts each rotation class once. For every base find all opposite-letter transpositions preserving the tour word's complete $k$-histogram. Add these in a fixed order to a family of disjoint pairs, requiring every new combination with earlier pairs to be valid. This search is exhaustive because every subfamily of a valid family is valid. The unrestricted column in the table lets the all-zero factor move after the first vertex is chosen.
+
+For the C++ search a parity histogram is exact. There are $2^k$ windows and as many bins, so an odd number in every bin means one in each. At distance at least $k$ the two sites change disjoint sets of windows, so their individual parity differences must coincide. At smaller distances the affected windows are consecutive and can be tabulated directly. The first $4{,}000$ bases per order, or all if fewer, also use a direct single-swap comparison. A separate Python enumeration agrees through order five. At order six an example starting at $0^6$ is
+\begin{center}
+{\small\ttfamily 0000001000011000\,1011001101101000\,1110101011100100\,1010011110111111}\\[-1pt]
+\small zero-based pairs $(7,12),(21,23),(30,38),(47,48),(57,59)$.
+\end{center}
+
+\para{Longer certified constructions.}
+The implementation uses full rotations when $b\ge k$, and tries cyclic orders of offsets. It does not need an asymptotic guarantee for these finite choices. For every example the checker verifies that the base is de Bruijn, each pair permutes its $2k$ affected windows, and the affected sets are disjoint and avoid the origin. The certificate covers all choices without enumerating the cube.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$q$&$k$&Length&Initial pairs&Retained&$2k\,p/N$\\
+\midrule
+2&8&256&13&10&0.625\\
+2&10&1,024&45&41&0.801\\
+2&12&4,096&145&136&0.797\\
+2&14&16,384&505&501&0.856\\
+3&9&19,683&870&868&0.794\\
+4&7&16,384&1,022&1,018&0.870\\
+\bottomrule
+\end{tabular}
+\end{center}
+\para{Reproduction.}
+See the construction in \sourcefile{cycles.py}. The files \sourcefile{cycle\_small.py} and \sourcefile{cycle\_exact.cpp} enumerate the small orders. The logs give checks on finite instances. The proof for unbounded order is the mathematical argument above.
+
+\newpage
+\section{Relation to earlier work}
+Cycle joining and the use of necklaces to assemble de Bruijn words are established methods. Gabric and Sawada \cite{GS} give conditions for concatenating smaller universal cycles. Sawada, Sears, Trautrim and Williams \cite{SSTW} develop a general concatenation-tree framework. Our graph construction uses the elementary principle that exchanging two paths with the same endpoints preserves a tour.
+
+A particularly close perspective is $k$-abelian equivalence. Karhum\"aki, Puzynina, Rao and Whiteland \cite{KPRW}, Section 3 and Proposition 3.3, characterize equivalence of linear words by sequences of $k$-switchings. Their switch of two segments with equal boundary words is exactly the kind of operation used here. The extremal question asks for simultaneous equal-length switches changing two aligned letters each, with every subfamily admissible in one de Bruijn class.
+
+Other nearby notions require care. Universal partial cycles \cite{FGKMM} cover words using symbols that represent alternatives in a window. Here each complete assignment itself gives a full tour. The perturbation distance in \cite{CRV} is on recursion functions. Cross-joins \cite{A} rearrange tours, and the mutation operations in \cite{T} act on candidate node orderings. None of those descriptions by itself supplies the scale-two capacity bound. A specialist check for results under other terminology is warranted.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{A} A. Alhakim. Hamiltonicity of the cross-join graph of de Bruijn sequences. \arx{1805.12059}.
+\bibitem{CRV} D. Coppersmith, R. C. Rhoades and J. M. VanderKam. Counting de Bruijn sequences as perturbations of linear recursions. \arx{1705.07835}.
+\bibitem{FGKMM} D. Fillmore, B. Goeckner, R. Kirsch, K. Martin and D. McGinnis. The existence and structure of universal partial cycles. \arx{2310.13067}.
+\bibitem{GS} D. Gabric and J. Sawada. Constructing de Bruijn sequences by concatenating smaller universal cycles. \arx{1803.09009}.
+\bibitem{KPRW} J. Karhum\"aki, S. Puzynina, M. Rao and M. A. Whiteland. On cardinalities of $k$-abelian equivalence classes. \arx{1605.03319}.
+\bibitem{SSTW} J. Sawada, J. Sears, A. Trautrim and A. Williams. Concatenation trees. A framework for efficient universal cycle and de Bruijn sequence constructions. \arx{2308.12405}.
+\bibitem{T} M. S\"onmez Turan. Evolutionary construction of de Bruijn sequences. \href{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=909087}{NIST publication 909087}.
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{The price of precision}{DIALS\enspace / \enspace EXACT FINITE MODEL}
+\hypersetup{pdftitle={When a bit of precision saves a setting},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\fn}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\all}{\mathcal G}
+\begin{document}
+\dxtitle{A COMPLETE FINITE TRADEOFF}{When a bit of precision\\saves a setting}{
+The same 480 recurrent networks can be controlled with a short list of real numbers. How does the shortest list change if each number has to be stored on a binary grid? There are just three transitions. At the middle one, a single case makes correct choice strictly more expensive than detection.}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Fractional bits & Detection & Correct & All goals\\\midrule
+0 through 7 & impossible & impossible & impossible\\
+8 & 17 & 18 & 18\\
+9 & 16 & 16 & 16\\
+10 or more & 15 & 15 & 15\\
+Unrestricted real & 15 & 15 & 15\\\bottomrule
+\end{tabular}
+\figcap{Minimum number of distinct write values. Correct choice with the tag alone has the same column as correct choice. At eight bits the 17 and 18 can be realized by nested lists. The endpoints are charged as ordinary values.}
+\end{center}
+
+\displaybox{\key{A small witness for a change of task.} One eight-bit menu matches full real precision on every detection case, and on all but one case for the stricter goals. Add $-185/256$ and the last case passes. No different choice of 17 eight-bit values can work for that stricter task.}
+
+The table describes exact feasibility on the combined finite benchmark. The menus are refits. The poor transfer of two previously frozen twelve-value lists is reported separately. No statistical independence or population extrapolation is needed for the table.
+\reviewline
+
+\newpage
+\section{The question}
+Use the population, scores and exact weights of \emph{Pooled}, Sections 1--4. Each case gives two copies of a 32-unit tanh recurrent network with opposite cues and a shared tag and input history. Immediately before a common challenge, at most two hidden coordinates can be replaced. For each coordinate, both copies receive the same value. All cases draw their replacement values from a common menu. Coordinates, values, and challenge signs can vary across cases. No action-selection policy is charged.
+
+For a menu $V$, let $k_V(t,g)\in\{0,1,2,\infty\}$ be the minimum edit cost for case $t$ and goal $g$. The three goals in increasing order of requirements are detection $D$, correct choice $C$ and correct choice with the tag $J$. All use output margin $1/10$. For a nonnegative integer $b$ define
+\[
+       \all_b=\{j2^{-b}: -2^b\le j\le2^b,\ j\in\mathbb Z\}.
+\]
+There are $2^{b+1}+1$ allowed values including both endpoints. Thus $b$ counts fractional bits only. Let $\all_\infty=[-1,1]$.
+
+For a nonempty set of goals $S$ define
+\[
+ m_b(S)=\min\{|V|:V\subseteq\all_b,\
+                  k_V(t,g)=k_{\all_\infty}(t,g)\text{ for every }t,\ g\in S\}.
+\]
+Use infinity if the constraint is infeasible. It is the number of entries actually made available, even when a finer grid is permitted. The alphabet of values is the only object shared across cases.
+
+\begin{theorem}[Computer-assisted]\label{dial}
+For all $b\in\mathbb N\cup\{\infty\}$ the values of $m_b$ are those on the opening page. At eight bits $m_b(S)=17$ for $S=\{D\}$ and 18 for every other nonempty $S$. At all other precisions the optimum is independent of $S$.
+\end{theorem}
+
+\newpage
+\section{Why the lower bounds can be shared}
+Different goals can have different costs. A harder task can fail even with the continuum and thereby impose no demand on a menu that must match its cost. Consequently $D$ being easier than $C$ on each action does not by itself order their menu complexities.
+
+\para{A useful common sample.}
+Select the 49 cases in \fn{grid_comparison.txt}. They use 35 networks. Of the 49, two are controls and the remaining 47 are gains for all three goals. Four of the 49 require one edit, including both controls. The other 45 require two. For each one, all three goals have \emph{the same continuum cost}.
+
+\begin{lemma}
+A menu that matches any one goal everywhere must allow a detection action of the stated cost on each of these 49 cases.
+\end{lemma}
+\begin{proof}
+The positive actions in \emph{Pooled} satisfy $J$ at the stated cost. The outer-cell check excludes the weaker detection goal even on the whole interval at every smaller cost. Hence the costs coincide. An action witnessing that cost for any one goal also witnesses detection.
+\end{proof}
+
+\para{Case 301.}
+This row is different. It requires two writes for $C$ or $J$, whereas $D$ already works with an endpoint at cost one. The lower bound for $C$ or $J$ can therefore add one obligation to the 49, asking only for $C$ at cost two on this row. All 50 obligations are then necessary for either strict goal. We shall not impose the fiftieth obligation in the separate detection lower bound.
+
+\para{The full population reenters for sufficiency.}
+The short lower-bound lists cannot demonstrate sufficiency on 516,096 cases. For that direction use the full cost ledgers, the nesting of allowable actions, and the point witnesses below.
+
+\newpage
+\section{Exact settings for every finite optimum}
+Divide each displayed list by the stated denominator. These lists include both endpoints and are sorted. Each has its own action for each exceptional case in the accompanying tables.
+
+\para{Eight fractional bits, detection.}
+Use these 17 numerators over 256.
+\[
+\begin{array}{rrrrrr}
+-256&-253&-250&-237&-228&-197\\
+-176&-162&-155&-19&184&193\\
+222&224&235&247&256
+\end{array}
+\]
+For all three goals together insert $\boxed{-185}$ in this same list. No other setting changes. The resulting 18 entries cover the population.
+
+\para{Nine fractional bits, all three goals.}
+Use 16 numerators over 512.
+\[
+\begin{array}{rrrrrr}
+-512&-507&-493&-486&-465&-399\\
+-370&-352&-316&-35&381&454\\
+479&494&504&512
+\end{array}
+\]
+
+\para{Ten fractional bits, all three goals.}
+Use 15 numerators over 1024.
+\[
+\begin{array}{rrrrr}
+-1024&-1012&-998&-981&-933\\
+-787&-752&-705&-637&-76\\
+754&904&956&1002&1024
+\end{array}
+\]
+
+A dyadic grid at $b+1$ contains the grid at $b$. Thus the last list works for arbitrarily many fractional bits and for the entire real interval. The other direction of monotonicity will imply impossibility for all coarser grids once we show it at seven bits.
+
+\newpage
+\section{The single-case penalty}
+Use seed 29122678 on split 3, persistent bank 2, history 22 and negative tag. After the 96 steps take the challenge $y=+1$ and overwrite coordinates 13 and 14 in both copies, indexing from zero, by
+\[
+                            -185/256,\quad +1.
+\]
+The signed choice score is bounded below by $28547678468230/2^{48}>0.1014$ and the tag score exceeds 9. This is a positive action at the exact required cost for case 301.
+
+\para{What is special about 301?}
+On this grid the 17-value list attains the strongest improving goal on each of the other 316 gain cases. In particular it attains all 316 detection improvements, including those available only in the reverse direction. A direct evaluation of its possible two-coordinate edits on 301 finds no correct action. The case already has a detection action of lower cost than any correct one.
+
+\para{A leave-one-out consequence.}
+If case 301 is removed from the full benchmark, the eight-bit optimum is 17 even for all three goals together. The common lower-bound sample is unaffected, and the first list suffices. Restoring that case raises the optimum by exactly one. This is a conclusion about optimizing over \emph{every} possible placement of 17 settings on this grid. Testing a particular failed menu alone cannot establish the increase.
+
+\para{The witnesses are sufficient.}
+On a case and goal where both endpoints alone give the continuum cost, the same holds for every list displayed above. Each other case is listed in \fn{joint.csv}. Use the strongest improving goal at its continuum cost as in \emph{Pooled}. For the detection list omit row 301. The ledger for each of the three longer tasks includes a success there. The direct checks cover the two controls in addition to the gains.
+
+\newpage
+\section{Lower bounds in one table}
+The computational argument uses five exclusions. Every entry concerns actions at the full-interval minimum cost. The eight-bit rows use a subgrid of the nine-bit evaluation.
+\begin{center}\small
+\begin{tabular}{llrl}
+\toprule
+Precision & Sample & Menu excluded & Method\\\midrule
+7 & Row 41 & Whole grid & No successful pair\\
+8 & Common 49 & 16 & At most 14 extra positions\\
+8 & Common 49 plus 301 & 17 & At most 15 extra positions\\
+9 & Common 49 & 15 & At most 13 extra positions\\
+Real & Common 49 & 14 & At most 12 extra cells\\\bottomrule
+\end{tabular}
+\end{center}
+The real calculation needs just 42 of the 49. It grants two end bands as in \emph{Pooled}. For the discrete exclusions at eight and nine fractional bits both endpoints themselves are compulsory. At nine bits control 81 allows only index 0, and control 82 only index 1024, at cost one. Eight-bit settings are the even-indexed subset. Hence the same two endpoints must be paid for there. No placement restriction was assumed at the outset.
+
+\para{Seven bits.}
+Row 41 uses seed 19123090, split 0, bank 1, history 78 and positive tag. All three costs on the continuum are two. The entire seven-bit grid with 257 positions admits no two-edit detection action. On this row the lattice routine evaluates 1,312 boxes and 5,052 corners across masks and challenges, returning no accepted rectangle. Smaller costs were already excluded on the entire real interval. Removing settings cannot enable this action.
+
+\para{Ten and above.}
+A candidate at any precision is a candidate over the reals. The last exclusion and the 15-setting list at ten bits finish the proof of Theorem~\ref{dial} once the remaining numerical and finite cover steps have been justified.
+
+\newpage
+\section{Verifying all lattice possibilities}
+Let $N=2^{b+1}$. Index the settings by $i=0,\ldots,N$, with physical value $-1+2i/N$. Work at $N=1024$ for the common sample and case 301. A region is a closed range of integer indices for a single edit, or a product of two such ranges. Use all choices of coordinates and challenges. The only goal used on the common sample is detection. Use correct choice on 301.
+
+\para{Corner test.}
+For the fixed mask and sign, take the two required signed margins. Interpolate each from corner values on the surrounding real rectangle. On sides of physical lengths $l_1,l_2$, the error allowance is
+\[
+ \frac{4096}{2^{48}}+
+ \frac18\sum_m |O_{m,1}|
+       \big((W_{i,m}l_1)^2+(W_{j,m}l_2)^2\big).
+\]
+Here $i,j$ inside the sum denote edited coordinates, and the first readout is choice. The formula, conventions for coefficient bounds and propagated state errors are proved in \emph{Pooled}. Signed convex combinations rejecting at the corners exclude the rectangle for an orientation. For detection both orientations must be excluded. If every needed signed margin for a common orientation at every corner exceeds $1/10$ by the allowance, the whole rectangle works.
+
+\para{Finite completion.}
+Failing either decision, split a longest integer side into $[a,m]$ and $[m+1,d]$ with $m=\floor{(a+d)/2}$. These are exhaustive for the discrete question. A singleton which still has an uncertain comparison is an error in exact mode. All checks completed without such errors. The 49 rows account for 185,864 tested boxes, 629,878 point evaluations and 19,231 retained integer ranges or rectangles, with repetitions allowed. Row 301 adds 8,460 boxes, 33,704 evaluations and 28 retained rectangles.
+
+\newpage
+\section{From the lattice to a Boolean proof}
+A satisfying menu must include the two endpoints. For each retained rectangle put an edge between every pair of indices it contains, disregarding orientation. A one-edit range or equal indices give loops. Grant both endpoints, remove already covered obligations, and replace every edge incident to an endpoint by a loop on its other vertex. Ignore all other edges incident to a vertex carrying a loop. As in \emph{Pooled}, this last simplification is performed separately for each obligation. A set must contain both vertices of some edge or a loop for each obligation.
+
+For the eight-bit subgrid use the same retained rectangles, intersecting each side with the even indices. In general when the stride is $a$, a range $[i,j]$ becomes $[\ceil{i/a},\floor{j/a}]$. Ignore an empty result.
+
+\para{The prefix encoding.}
+As in \emph{Pooled}, charge occupied leaves in a binary tree with a cap on the total. The zero leaf is redundant and the terminal endpoint is omitted after granting it. Let $x_{p,1}$ assert presence somewhere in the range of tree node $p$. To express presence in a set of leaves, decompose it into full dyadic blocks and take the disjunction of these $x$ variables.
+
+Store a pair with its smaller index first. At each possible first prefix $p$ introduce $y_p$ specific to this obligation. Require a selected first prefix to be occupied, to have an occupied second endpoint among all its possible neighbors, and to select a child prefix unless it is a leaf. Require either presence on a loop or selection of the first root. When there are no nonloop edges require just the loop disjunction.
+
+An actual cover sets the occupancy counts honestly. For each obligation use its loop if possible. Otherwise take the path to the smaller endpoint of a covered edge. The larger endpoint is a neighbor at every depth. All clauses hold. Thus a refutation is sufficient for the lower bound.
+
+\newpage
+\section{The independent refutations}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Obligation & Variables & Clauses & Derived & Hints\\\midrule
+Real, common 42 & 62,267 & 184,655 & 34,888 & 1,378,231\\
+9 bits, common 49 & 17,270 & 52,785 & 25,230 & 1,052,049\\
+8 bits, common 49 & 8,618 & 26,886 & 10,198 & 296,659\\
+8 bits, plus 301 & 8,699 & 27,557 & 14,155 & 488,939\\\bottomrule
+\end{tabular}
+\figcap{The initial clauses are regenerated. Derived clauses use only reverse unit propagation. The positive-hint checker requires a contradiction at each proposed addition, ending with the empty clause. There is no need to run or trust the original optimization or SAT search.}
+\end{center}
+
+\para{Real exclusion.}
+The 42 cases are a subset of the 49 and occur on 31 models. They include the two endpoint controls. The check of the real interval uses the closed 4096-cell relaxation and prefix encoding of \emph{Pooled}. It explores 739,140 boxes and makes 2,950,140 corner calls, including smaller-cost exclusions. It has 38 two-edit cases, two one-edit gains and the two controls. Since the 42 cases use only the common implications, the 15-setting lower bound applies to each separate goal too.
+
+\para{A limited irreducibility result.}
+Fix the granted end bands, the 4096 cells and twelve other paid cells. The 40 residual obligations are jointly impossible. For every one we provide a set of twelve paid cells meeting every other residual obligation and failing just that one. Direct bit tests check all 40 such deletions, without the solver. Thus this set of obligations is inclusion-minimal in the relaxed problem. We do not claim a smallest obstruction across the original network cases. A success on whole cells can disappear on passing back to actual numbers.
+
+\para{Archive.}
+The four proofs in the table are \fn{small42}, \fn{g9}, \fn{g8} and \fn{share8}, with suffix \fn{.rup.xz}. Compare the checksums of the reconstructed inputs as well as the derivations.
+
+\newpage
+\section{How fragile are the witnesses?}
+The settings in this note were evaluated with the original integer box routine. For every listed successful action a second implementation replayed the last step directly at 100 decimal digits, starting from the independently generated 48-bit state and coefficient floors. It subtracts $4096/2^{48}$ as in the interpolation bound, without any interpolation needed at a point. These are conservative lower bounds on the least required margin in each ledger.
+\begin{center}\small
+\begin{tabular}{llrr}
+\toprule
+List & Purpose & Witnesses & Minimum exceeds\\\midrule
+\fn{r08d} & Detection and all gains except 301 &318&$.1000576$\\
+\fn{r08} & All &319&$.1000576$\\
+\fn{r09} & All &319&$.1001903$\\
+\fn{r10} & All &319&$.1000295$\\
+\fn{r11} & All &319&$.1000276$\\
+\fn{r12} & All &319&$.1000295$\\
+\fn{r13} & All &319&$.1001317$\\\bottomrule
+\end{tabular}
+\figcap{The counts include both controls. For a row needing only detection the reported value uses the successful orientation and ignores the tag. More precision need not improve a particular witness. No optimization of the global minimum margin is claimed.}
+\end{center}
+
+\para{An optional more robust fifteen.}
+Use numerators over $8192$,
+\[
+\begin{array}{rrrrr}
+-8192&-8096&-7980&-7845&-7469\\
+-6295&-6029&-5643&-5096&-623\\
+6035&7225&7643&8018&8192 .
+\end{array}
+\]
+Allow independent simultaneous perturbations of the interior settings by at most $2^{-20}$. The maximum error in either final logit is $96/2^{20}<.000092$, so the witnesses still work. The endpoints stay fixed. This bound improves the sufficient radius of the first solution in \emph{Pooled} by a factor of 2048. Neither bound need be the actual radius.
+
+\newpage
+\section{Why rounding alone gave the wrong intuition}
+Starting with the first successful 15 settings in \emph{Pooled}, round each to the nearest grid value, breaking ties upward. Reoptimize all actions under that list. The failures among the 319 required witnesses are as follows. The two controls remain successful.
+\begin{center}
+\begin{tabular}{r|rrrrrrrrr}
+\toprule
+Bits &6&7&8&9&10&11&12&13&14\\
+Misses &31&20&12&14&7&8&4&2&4\\\midrule
+Bits &15&16&17&18&19&20&21&22&23\\
+Misses &4&2&3&2&4&1&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+At ten bits the rounded list misses seven. Another list of the same size on exactly that grid misses none. Even the transition from 20 to 21 bits in the rounding experiment says little about the smallest feasible precision. Although successive grids are nested, these rounded lists are not.
+
+\para{Search trail.}
+On fixed earlier assignments we optimized linearizations of the signed margins, including integer variants, then tested candidate settings against actual nonlinear outputs. This led to the thirteen-bit solution. The ten-bit solution came from a cover search on a subset, followed by a full check. Unsuccessful optimization is never used as a lower bound.
+
+\para{A failed candidate caught by replay.}
+The initial eight-bit search returned a putative simultaneous 17-value menu. The direct point verifier rejected rows 264, 271 and 294. A cache for the disjunction of a set of leaves used the exhausted working mask as its storage key. It could return an unrelated nonempty disjunction for the empty set and admit spurious satisfying assignments. We changed the key to the original mask, checked all $65,536$ subsets for a 16-leaf tree and reran the affected exclusions. The published working ledgers use checked point witnesses. The continuous refutation has a different encoder.
+
+\newpage
+\section{Three different ways to price a list}
+Suppose the physical endpoints are supplied by the device and the fractional precision and number of interior settings are fixed and known. Endpoints still count in the mathematical menu size. Restrict attention here to minimum-cardinality lists at each grid. This keeps the comparison free of an implicit choice to store all positions by declaring a full grid.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Bits & Goal & Interior & Separate indices & Subset rank\\\midrule
+8 & Detection & 15 & 135 & 95\\
+8 & Correct or all &16&144&100\\
+9 & Any &14&140&104\\
+10 & Any &13&143&111\\\bottomrule
+\end{tabular}
+\figcap{All sizes in the last two columns are bits. The device assumes a shared coding convention, and does not encode a choice of intervention for a particular case.}
+\end{center}
+
+There are $2^{b+1}-1$ interior grid values. A fixed-length index for each takes $b+1$ bits. For strict choice this convention uses the fewest bits at nine fractional bits, although the fewest settings require ten. For detection the eight-bit menu takes the fewest index bits.
+
+Alternatively encode the rank of the chosen $a$-element subset in a fixed ordering of \emph{all} possible interior subsets of that size. The worst-case fixed length for the full codebook is
+\[
+                   \ceil{\log_2\binom{2^{b+1}-1}{a}} .
+\]
+Under this convention eight bits is cheapest in both comparisons. For $b>10$ the minimum cardinality stays fixed and both bit counts are nondecreasing. These are costs under explicit conventions. An encoder restricted to successful lists, an agreed hardwired table or an encoding of entire actions would be different. There is no universal information cost implied by a menu cardinality.
+
+\newpage
+\section{Replay boundaries}
+\para{Positive checks.}
+Under \fn{calibration/evidence}, use the integer \fn{.levels} files with denominator $2^{48}$, the \fn{_wins.csv} choices and \fn{_check.jsonl} independent checks. Files \fn{joint.csv} and the packed cost ledgers specify which cases require attention. A full rerun includes the endpoint and interval tables of \emph{Pooled}.
+
+\para{Negative checks.}
+The two lists of case identifiers are \fn{minimal.txt} and \fn{grid_comparison.txt}. For the former, \fn{outer_grid.cpp} produces the 4096-cell relaxation. For the latter, \fn{lattice.cpp} produces the nine-bit ranges and rectangles and the data for 301. Run \fn{cover_sat.py} on the real case, \fn{lattice_sat.py} on the integer cases, and \fn{rup.py} on the resulting formulas with their matching proof streams. The 40 deletion witnesses are in \fn{drop_one.json}, checked by \fn{minimal.py}. Reproduction commands are given with the source.
+
+\para{Research status.}
+All precision comparisons were exploratory. The refutations certify exact properties of these finite weight files under the given definitions. They do not show that another collection needs fifteen settings or exhibits a penalty of one. The eight-bit leave-one-out effect is a good target for an external check because it is easy to state and the common lower bound can be examined without fitting any networks.
+
+\para{Earlier research.}
+The prior \emph{Nine} draft studied full grids and arbitrary placements on smaller populations, with and without endpoint requirements. A grid's first complete success and the minimum number of points that must be selected on it are distinct questions. The present result adds the latter curve across all dyadic precisions on the enlarged population, with a separation of response criteria at a single precision. No priority claim is made for the methods of Boolean covering, certified evaluation or finite coding.
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Signed arrays}{SUPPORT\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Small signed arrays with vanishing marginals},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ch}{\chi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rat}{\rho}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\dxtitle{INFORMATION IN SMALL SUPPORTS}{Small signed arrays\\with vanishing marginals}{
+Two catalogues can have exactly the same answers to every short list of questions. How much freedom remains if they use very few distinct answer vectors?}
+
+Subtract the probability of each vector in the second catalogue from the probability in the first. The resulting array has either sign, and its low-order marginals vanish. We count distinct nonzero entries, without assuming integer coefficients or equal probabilities.
+
+\displaybox{\key{The proposed result.} To vanish through $h-1$ coordinates requires at least $2^h$ entries. Up to any fixed factor below twice this minimum, fixing a bounded number of coordinates leaves the minimum construction in nearly the original dimension. At the factor two a second possibility is necessary. Alternating signs may be multiplied by an affine function.}
+
+In the minimum construction, $h$ binary coordinates are free and every additional answer is a constant, a free bit, or its complement, after recoding its alphabet. The signed mass alternates with parity. The second possibility retains this simple description of each question, but it may remove an entire hyperplane of words.
+
+This paper isolates the structural claim needed for the asymptotic cost in \emph{Parity}. \emph{Restriction} handles larger fixed multiples by a separate proof. The proof works by conditioning on a few coordinates and comparing the resulting signed conditional moments with deterministic answers.
+
+\reviewline
+\sidenote{All bounds on the number of coordinates fixed here are independent of the ambient number of questions. They can be large. This is an asymptotic structural result.}
+
+\newpage
+\section{Definitions and precise statements}
+Let $\sigma$ be a nonzero real array on a finite product of finite sets. Its order is at least $h$ if the sum of its entries under every assignment of fewer than $h$ coordinates is zero. Use $h\ge1$. A restriction fixing $u<h$ coordinates, also called pinning, has order at least $h-u$ if nonzero. Define
+\[
+                     M=|\supp\sigma|,\qquad \rho=M/2^h.
+\]
+A \emph{literal cube} of dimension $d$ uses $d$ named binary coordinates $x$ as a base. On the support, each other coordinate is constant or a function of a single bit. Its signed weight is $c\chi(x)$ with $\chi(x)=(-1)^{\sum x_i}$ and $c\ne0$. Binary coordinates may be recoded. A \emph{weighted cube} below uses the same convention with weights $\chi(x)\ell(x)$ for a real affine $\ell$, deleting the words with $\ell(x)=0$. There is exactly one support point per retained word.
+
+\begin{theorem}\label{stability}
+For sufficiently large $h$ the following statements hold.
+\begin{enumerate}
+\item For fixed $\eps>0$, if $\rho\le 2-\eps$, some nonzero restriction fixing $O_\eps(1)$ coordinates is a literal cube of dimension at least $h-O_\eps(1)$.
+\item If $\rho\le2$, for every fixed sufficiently large $L$ there is a nonzero restriction fixing $O_L(1)$ coordinates which is either a literal cube of dimension at least $h-O_L(1)$ or a weighted cube with more than $L$ nonzero slopes in dimension at least $h-O_L(1)$.
+\end{enumerate}
+The restriction in each case retains order at least $h$ minus the number of pins. For any $h$, $\rho\ge1$, and $\rho<5/4$ forces a literal cube of dimension $h$ without pins.
+\end{theorem}
+
+All claims in the paper use $\rho\le2$. We give some explicit numerical slack in the endpoint proof, without attempting to optimize it. A literal cube has order $d$. A weighted cube has order at least $d-1$, since a product of fewer than $d-1$ single-coordinate indicators, multiplied by the affine weight, cannot have a full parity coefficient.
+
+\newpage
+\section{Elementary tools}
+Real functions on the binary cube are represented by their unique multilinear polynomials. Pinning decreases the available variables. In products reduce $x_i^2=x_i$. The degree is at most $d$ exactly when the alternating sum vanishes on every face of dimension $d+1$. This follows by taking successive differences and inverting the resulting expansion. A nonzero function of degree at most $d$ is supported on fraction at least $2^{-d}$. Indeed, on each parallel face in the variables of a highest-degree monomial its alternating sum is nonzero.
+
+\begin{lemma}[Minimum]\label{min}
+An array of order at least $h$ has at least $2^{h-1}$ entries of each sign. At support $2^h$ it is a literal cube.
+\end{lemma}
+\begin{proof}
+For $h=1$ use total sum zero. For larger $h$, slice on a varying coordinate and apply induction on each of at least two nonzero slices. At equality choose a smallest set of $j$ coordinates with nonzero projection, meaning the marginal array formed by summing out all other coordinates. It has order at least $j$, so $j=h$. Each coordinate is binary on the support by the slice bound (at order one count one point per nonzero slice). The projection therefore fills the cube, with alternating constant magnitude by zero line sums, one atom per corner. Each further coordinate value has an indicator with zero mixed second differences by taking the margin with $h-2$ bits pinned and that value specified. A Boolean affine function is constant or a literal, by examining squares. At order one this is automatic. Two nonconstant disjoint level sets cannot use different bits.
+\end{proof}
+
+\para{Two atom estimates.}
+An affine form in $k$ relevant bits attains a specified value on at most $\binom{k}{\floor{k/2}}$ inputs. Flip bits to give positive slopes. The level is an antichain, so apply Sperner's theorem. In particular the fraction tends to zero with $k$. An affine form failing to be Boolean has at least one quarter non-Boolean values. With two slopes use parallel squares, and with fewer the claim is immediate.
+
+\newpage
+\begin{lemma}[A sparse polynomial uses few variables]\label{sparse}
+Fix $d\ge1$ and $\eps>0$. If a nonzero real multilinear polynomial of degree at most $d$ is nonzero on fraction at most $(1-\eps)2^{1-d}$ of a binary cube, the number of relevant variables is bounded in terms of $d,\eps$ only.
+\end{lemma}
+\begin{proof}
+Use the affine estimate at $d=1$. A nonzero first difference is supported on fraction at most twice the original fraction and has degree at most $d-1$. By induction each such difference uses at most $b=b(d-1,\eps)$ variables.
+
+Make a graph on relevant variables, joining those in a common monomial. It has degree at most $b$. From $v$ vertices one can take $k\ge v/(1+b^2)$ at mutual graph distance at least three, by deleting distance-two balls. Fix the other bits independently and uniformly. The resulting polynomial in the selected variables is affine. Its coefficients are nonzero with probabilities at least $2^{1-d}$ by the support bound for the respective first differences. These events are independent, since the coefficients use disjoint sets of neighbors.
+
+Whenever some coefficient is nonzero, the conditional nonzero fraction is at least half. Therefore the original fraction is at least
+\[
+               \tfrac12\big[1-(1-2^{1-d})^k\big].
+\]
+For $d\ge2$ this bounds $k$ in terms of $d,\eps$, and hence bounds $v$.
+\end{proof}
+
+\para{The gap in the lemma matters.}
+For fixed $d$ a product of $d-1$ distinct bits times a sum of many other bits is nonzero on fraction approaching $2^{1-d}$ from below. Thus small support alone, without a gap at this scale, does not bound the number of variables.
+
+\para{A second bound for finite ranges.}
+A degree-two polynomial taking values in $\{-1,0,1\}$ depends on boundedly many variables. All multilinear coefficients are integers by inversion. In the orthogonal character basis $(-1)^{\sum_{i\in S}x_i}$ its coefficients are multiples of $1/4$. Their squared sum is at most one, so at most 16 terms suffice. We will use the same bound for Boolean degree-two polynomials.
+
+\newpage
+\section{Projection and signed conditional moments}\label{mom}
+If some coordinate has at least three values on the support, fix its least frequent value among those present. The updated ratio at order $h-1$ is at most $2\rho/3$. Under $\rho<2$ this can happen at most once, since $4/3<3/2$. At $\rho=2$ this already reduces to the first part of Theorem~\ref{stability}. Delete constants and recode binary values.
+
+A smallest nonzero projection uses $j\ge h$ coordinates. Under $\rho<2$ we have $j=h$. At $\rho=2$, the case $j=h+1$ is already minimal at that higher order. The full array has order at least $j$ by minimality. We can therefore assume $j=h$ in both arguments below.
+
+Write the projection as $c\chi(x)$ on $h$ bits. Divide the signed weights over each corner by its nonzero signed sum $c\chi(x)$, obtaining a signed measure $\nu_x$ of total mass one on the other coordinates. Let
+\[
+        e(x)=|\supp\nu_x|-1,\qquad
+        \delta=2^{-h}\sum_x e(x)=\rho-1.
+\]
+A split corner has $e(x)\ge1$. For a fixed product $F$ of $d$ answer indicators outside the base, its signed moment
+\[
+                        P_F(x)=\sum_y F(y)\nu_x(y)
+\]
+has degree at most $d$. Indeed the alternating sum on every $(d+1)$-face vanishes by specifying the other $h-d-1$ bits and those $d$ answers. The assertion is automatic for $d\ge h$.
+
+\para{Restricting the base.}
+Fixing some of these base bits leaves an alternating projection on the others, times a nonzero constant. The excess ratio is the new average of $e(x)$ over the slice. Whenever a set of bad base assignments of fraction $p$ has excess at least $a$ pointwise, we can fix the bits determining that set to obtain an outside slice with excess at most
+\[
+                       (\delta-ap)/(1-p)
+\]
+provided $p<1$. We will use only sets determined by boundedly many bits.
+
+\newpage
+\section{Below twice the minimum}
+Suppose $\delta\le1-\eps$. If a first moment is non-Boolean somewhere, the bad fraction $p$ is at least $1/4$ and on the bad set $e(x)\ge1$. Its affine form must take values in $\{0,1\}$ on fraction at least $\eps$, bounding the number of slopes by the atom estimate. Fixing them to a favorable good pattern reduces the excess by at least $\eps/3$.
+
+Suppose instead that all first moments are Boolean. They define a literal vector $z(x)$ and so a candidate point mass at every corner. If $\nu_x$ equals this point mass everywhere we are done. Otherwise choose the least $d\ge2$ for which some product of $d$ indicators distinguishes them at some corner. Such a product exists because full assignments distinguish measures. The difference
+\[
+                         P(x)=P_F(x)-F(z(x))
+\]
+has degree at most $d$. At each nonzero corner the array $\nu_x-\delta_{z(x)}$ has order at least $d$ by minimality. By Lemma~\ref{min} this requires $e(x)\ge2^d-2$. Thus its nonzero fraction $p$ satisfies
+\begin{equation}\label{bounds}
+                2^{-d}\le p\le\delta/(2^d-2).
+\end{equation}
+Consequently $d\le1+\log_2(1/\eps)$ and $p\le(1-\eps)2^{1-d}$. Lemma~\ref{sparse} permits fixing boundedly many bits to a zero pattern, decreasing the excess by at least
+\[
+     \frac{(2^d-2-\delta)p}{1-p}\ \ge\ (2^d-3)2^{-d}\ \ge\ 1/4.
+\]
+
+The ratio cannot fall below one. Repeating this step or the non-Boolean first-moment step a bounded number of times finishes the proof, for $h$ large enough to accommodate the pins. If $\delta<1/4$, neither discrepancy could have existed to start with. The ternary and higher-order projection alternatives were also impossible. This proves the assertion for $\rho<5/4$ at every order.
+
+
+\newpage
+\section{The endpoint when first moments are Boolean}
+We now allow $\delta=1$. Any reduction to $\delta\le1-c$ for a fixed $c>0$ finishes by the preceding section. Keep the notation of \eqref{bounds}.
+
+\para{Case $d\ge4$.}
+Subtract the entire literal graph with weights $c\chi(x)$ from the original array. The difference has order at least $h$. In each corner where it is nonzero, the excess is at least $2^d-2$, since every such fiber difference has order at least $d$. Its support in that corner is at most $e(x)+2$. Thus the residual array has support ratio at most
+\[
+             (1+2/(2^d-2))\delta\le 8/7<5/4.
+\]
+It is a literal cube of dimension $h$. Its image on the old $h$ bits is proper since each nonempty fiber uses at least $2^d$ points. An image of literals that is not full either fixes a coordinate or makes two coordinates equal or opposite. Pinning one or two old bits to violate that condition avoids the residual entirely. The original array there is the desired literal graph.
+
+\para{Case $d=3$.}
+Now $p\le1/6<1/4$. Use Lemma~\ref{sparse} with a fixed gap and pin to a zero slice as before.
+
+\para{Case $d=2$.}
+If $p\le0.495$, use the sparse lemma again. Otherwise project the fiber at $x$ onto the two answer indicators. Its four weights are the point mass at the corresponding two entries of $z(x)$ plus the alternating four-vector times $P(x)$, since both first moments agree. A nonzero $P$ costs at least two units of excess. If $P\notin\{-1,0,1\}$ all four cells are nonzero, costing at least three. Hence
+\[
+       \Pr(P\notin\{-1,0,1\})\le1-2p<0.01<2^{-6}.
+\]
+The polynomial $P(P-1)(P+1)$ has degree at most six, so it vanishes identically. The finite-range bound after Lemma~\ref{sparse} shows that $P$ uses boundedly many variables. Pin to a zero slice. This exhausts the Boolean case.
+
+\newpage
+\section{A non-Boolean affine moment}
+Take an additional binary answer $z$ whose signed mean $g(x)$ is non-Boolean on fraction $\beta\ge1/4$. In the enlarged projection $(x,z)$ the signed weights are
+\[
+                  c\chi(x,z)(1-g(x)-z).
+\]
+A zero in this expression need not initially imply an empty fiber, as signed entries could cancel. We account for such points explicitly.
+
+\subsection{When the mean has boundedly many slopes}
+Suppose $g$ uses at most $L$ bits. If every assignment of those bits yielding a non-Boolean value has average excess greater than $1+1/64$, then $\beta<1$ and the complementary assignments have average excess at most
+\[
+                  1-\frac{\beta}{64(1-\beta)}\le1-1/192.
+\]
+Pin one such favorable assignment and use the previous result. Otherwise fix a non-Boolean assignment with average excess at most $1+1/64$. Write $u$ for the number of remaining base bits. The projection on those bits and $z$ is full. Its support before projection has size at most $(2+1/64)2^u$. Choose a $z$-value for which the restricted array has at most $(1+1/128)2^u$ atoms.
+
+On these $u$ bits the projection is now a nonzero constant times parity, and the array has order at least $u-1$. The signed means $q_a$ of further answers have degree at most two, and the signed joint moments $q_{ab}$ at most three, by the face argument of Section~\ref{mom} with one less vanishing order. Away from split corners the means are Boolean and $q_a q_b=q_{ab}$. The fraction of split corners is at most $1/128$. Applying the support bound to the degree-at-most-four polynomials $q_a(q_a-1)$ and $q_a q_b-q_{ab}$ gives both identities everywhere.
+
+\newpage
+If every mean is affine it is already a literal or constant. Otherwise choose a genuinely quadratic mean $q_a$. Its set $I$ of relevant variables has size at most 32 by the finite-range bound. Every degree-two monomial of every other $q_b$ must meet $I$. Indeed if $q_b$ had a quadratic term entirely outside $I$, multiply that term by a quadratic term in $q_a$. In the resulting four-variable monomial there is only one possible contributing decomposition, since $q_a$ uses only $I$. This contradicts degree at most three of $q_a q_b$.
+
+Pin $I$ to minimize the remaining excess. Now all signed means are literals or constants, and on the remaining $v$ bits the support excess is at most $2^v/128$. Subtract the corresponding literal graph with the correct signed weights. This difference vanishes at the single-atom corners and has at most $t+1\le3(t-1)$ entries in each split corner of size $t$. Its total support is at most $3\cdot 2^v/128$. Yet its order is at least $v-1$, which would require at least $2^{v-1}$ atoms if nonzero. Thus we have the claimed literal cube.
+
+\subsection{When the mean has many slopes}
+Take $L$ sufficiently large that the affine estimate gives $1-\beta<1/256$ whenever $g$ uses more than $L$ variables. We also require $L$ large enough for the fixed Ramsey number in the next lemma. Let $\ell=c(1-g(x)-z)$ on the enlarged grid of size $Q=2^{h+1}$. There are fewer than $Q/512$ zeros of $\ell$. Since the original support has at most $Q$ atoms, the number of atoms in excess of one per nonzero projection site is less than $Q/512$, including every atom over a zero.
+
+For each further answer indicator, record its signed marginal on this enlarged grid multiplied by $\chi(x,z)$. Call this polynomial $P$. Its degree is at most two by the alternating-face argument, now on $h+1$ variables. At each nonzero site with a single atom, $P=0$ or $P=\ell$. The exception fraction is less than $2/512$. Since $P(P-\ell)$ has degree at most four, it vanishes everywhere.
+
+\newpage
+\begin{lemma}[Routing by an affine weight]\label{route}
+Suppose $\ell$ is affine with sufficiently many nonzero slopes. If $\deg P\le2$ and $P(P-\ell)=0$ on the binary cube, then $P=\ell b$ there for a Boolean constant or literal $b$.
+\end{lemma}
+\begin{proof}
+Color pairs of active variables of $\ell$ by the sign of the corresponding quadratic coefficient of $P$, allowing zero. There is no four-set all positive or all negative. Indeed its degree-four coefficient in $P(P-\ell)$ would be twice the sum of three strictly positive products, one for each pairing. By finite Ramsey there are three active variables with no quadratic interactions among them.
+
+Fix all other bits. Now $P$ and $\ell-P$ are affine on the three bits and have disjoint supports. If both were nonzero they would both need support exactly half. By the affine level bound they each use at most two variables. An affine form supported on half the inputs is supported on a single bit value or on equality or inequality of two bits. This follows directly by inspecting a two-bit square. Complementary supports of these types use the same variables. Their sum could not have three nonzero slopes.
+
+Thus on each three-face $P$ is either identically zero or identically $\ell$. Divide the coefficient of the first of the three variables in $P$ by its nonzero slope in $\ell$. The result is affine in the fixed bits, and takes only zero and one. It supplies the desired $b$.
+\end{proof}
+
+Apply Lemma~\ref{route} to each further answer. Subtract the literal graph on the nonzero sites with weights $\chi\ell$. Its margins through $h-1$ vanish. The residual consists of at most three times the excess atom count above, including the zero sites. Its support is strictly below $Q/2=2^h$, forcing equality with the proposed graph. This proves the endpoint and finishes Theorem~\ref{stability}.
+
+\sidenote{The Ramsey step is only an existence argument. One can use the three-color Ramsey number for a monochromatic four-set and then choose three vertices of a zero-colored four-set. No numerical Ramsey estimate is needed.}
+
+\newpage
+\section{Boundaries and provenance}
+\para{A real signed gap example.}
+On three bits multiply parity by $(x_1+x_2+x_3-1)$. Exactly five entries survive. Tensor with ordinary parity on $h-2$ additional bits for $h\ge2$. This is an array of order at least $h$ and size $(5/4)2^h$. Thus the strict inequality in the no-pinning assertion is necessary. This example is for real signed arrays, without a coverage realization.
+
+\para{Why a second conclusion is needed at twice minimum.}
+On $h+1$ bits take
+\[
+       \sigma(x)=\chi(x)\left(\sum_{i=1}^{h+1}x_i
+                                -\frac{h+1}{2}-\frac14\right).
+\]
+All entries are nonzero. Order at least $h$ follows by cancellation of parity against polynomials of lower degree. After any bounded number of pins the magnitudes are not constant for large $h$. Even the sign pattern is not a single parity or its negative on the remaining free bits, because the affine factor changes sign. No restriction by a bounded number of named pins yields the first conclusion. This does not give a counterexample to the coverage cost.
+
+\para{Prior work.}
+See Frankl and Pach, \emph{On the number of sets in a null $t$-design} (1983), and Deza, Frankl and Singhi, \emph{On functions of strength $t$} (1983), for the classical bounds. See Ghorbani et al., \arx{1810.02296}, Lemma 4, for minimum trade volume and form, and Valyuzhenich and Vorob'ev, \arx{1807.09139}, for related spectral support questions on Hamming graphs. Equal lower-dimensional laws are studied under bounded indistinguishability, for example \arx{2103.07842}. We use the usual Sperner, Ramsey and elementary Fourier bounds. The arguments here were developed to address small \emph{support} of real signed arrays on arbitrary finite alphabets. Treat the near-minimum restriction statement as a candidate for comparison with that literature. It should not be confused with an integer-volume gap.
+
+\para{Verification.}
+The proof is mathematical. The finite examples and local algebra in the companion code are reproducibility checks. They do not certify the unrestricted dimension argument. In particular no Lean verification of this entire paper is claimed.
+\end{document}

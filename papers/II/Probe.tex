@@ -1,0 +1,320 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Six labels}{PROBE\enspace / \enspace SYNTHESIS}
+\hypersetup{pdftitle={Six labels and one off-center probe},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\GO}{G_+}
+\newcommand{\GT}{G_-}
+\newcommand{\tT}{^{\mathsf T}}
+\newcommand{\bb}{\mathbf{1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\qA}{\mathcal A}
+\newcommand{\qB}{\mathcal B}
+\newcommand{\negG}{\textcolor{rust}{\ensuremath{G_-}}}
+\newcommand{\posG}{\textcolor{sea}{\ensuremath{G_+}}}
+\begin{document}
+\dxtitle{A CONTROLLED EXPERIMENT}{Six labels and one\\off-center probe}{
+An experimenter chooses settings. The instrument reports one integer, the number of rows on which two copies of the same network can be made to respond differently. Can the experimenter tell whether there is a single order of settings that is optimal at every budget?}
+\displaybox{\key{One experiment.} A fixed three-coordinate tanh network encodes either of two privately relabeled graphs. At the usual settings, every single score has exactly the same distribution. By moving four of six settings slightly, one can beat the best \emph{two} adaptive scores at the usual settings. No probe using five settings can do this.}
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Best success under equal priors & Probability\\\midrule
+One standard query on any labels & $50.0000\%$\\
+Two standard queries, even adaptive & $50.6926\%$\\
+One arbitrary query & $50.9235\%$\\
+Two arbitrary queries on six labels, fixed & $51.7965\%$\\
+Two arbitrary queries on six labels, adaptive & $51.8915\%$\\
+Access to every edge among six labels & $55.4113\%$\\\bottomrule
+\end{tabular}
+\figcap{Each number is an exact finite calculation rounded for display. No fresh draw of the hidden labeling between queries is allowed. An arbitrary query can use any real settings in the dial.}
+\end{center}
+The difference is small. The point is to identify exactly which measurement opens a distinction. The examples are designed networks and this paper makes no prediction of an advantage on trained systems.
+\reviewline
+
+\newpage
+\section{A simple description of the test}
+Choose a graph $G$ with probability $1/2$ from the two below. Apply one independent uniform random permutation to its eleven labels. The experimenter knows the two unpermuted graphs and the public instrument. The experimenter sees only aggregate counts, without individual rows, response times, weights tied to particular labels, or named edges.
+
+For each unordered nonedge $\{i,j\}$ of the hidden graph make two rows $(i,j),(j,i)$. Both options have 66 rows. A setting can select
+\begin{itemize}
+\item a label for its first position only,
+\item a label for both positions, or
+\item a label for its second position only.
+\end{itemize}
+A row succeeds if its first label is selected for the first position or its second label for the second. Each query specifies a menu of settings and receives the number of successful rows. Each row uses whichever action works for it. A standard setting selects a label in both positions. Unrestricted settings let the positions be treated independently.
+
+\para{What makes this a network question?}
+This description is the exact reduction of a continuous experiment. Every finite menu of real edits has this effect and all these tests are attainable. The minimum number of settings to select $P$ in the first position and $Q$ in the second is
+\[
+                              |P\cup Q|.
+\]
+In particular a single real can select one label in both roles, and no real can select two different labels. The proof is in Sections~\ref{mechanism}--\ref{formal}. The graph calculation can be checked without using the recurrence.
+
+\para{A protocol choice.}
+The probability question uses a fixed hidden draw, a declared prior and one exact integer per query. If individual rows or the private assignment of histories were accessible, that would define a different experiment. The public code includes the information needed to reproduce both sides.
+
+\newpage
+\section{The input and the order question}
+Use vertices $0,\ldots,10$. Here are the earlier neighbors in the two graphs. These are the graphs of \emph{Eleven}.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Vertex & \posG & \negG\\\midrule
+$0,1,2$&none&none\\
+3&0&none\\
+4&1&0,1\\
+5&0,2&2,3\\
+6&0,1,2&0,1,2\\
+7&2,3,4&0,2,3\\
+8&1,2,3,6&0,3,5,6\\
+9&0,1,4,5&1,3,4,5\\
+10&3,4,5,7&1,2,4,7\\\bottomrule
+\end{tabular}
+\end{center}
+Both are 4-regular. Write $H=\overline G$ and $M$ for the adjacency matrix of $G$. For a standard menu on $S$, $k=|S|$, the count is
+\[
+       2(6k-e_H(S))=12k-k(k-1)+2 e_G(S),
+\]
+where $e$ counts induced edges. Any menu with at most $k$ settings is dominated by a standard menu on at most $k$ labels. Select both positions for every label selected in either position. Thus the best scores for $k=0,\ldots,11$ are
+\[
+            0,12,24,36,46,52,58,64,66,66,66,66 .
+\]
+For an ordered list of arbitrary settings, take the labels in order of first occurrence and append any missing labels. At each size this dominates the old prefix. It follows that the existence of a perfect order is exactly the same for unrestricted and standard settings.
+
+By the finite proof in \emph{Eleven}, \posG{} has $1{,}728$ perfect label orders and \negG{} has none. That count concerns permutations of the labels. There are continuously many possible real representatives.
+
+\newpage
+\section{The two roles of an off-center setting}
+For a general regular graph $G$ of order $n$ and degree $r$, put $d=n-1-r$. Count incident arcs in $H$ and correct the double count to obtain
+\begin{equation}\label{score}
+ \begin{split}
+ F(P,Q)&=d(|P|+|Q|)-\bb_P\tT A_H\bb_Q\\
+       &=d(|P|+|Q|)-|P||Q|+|P\cap Q|+\bb_P\tT M\bb_Q .
+ \end{split}
+\end{equation}
+The last term counts adjacency with multiplicity two for edges internal to $P\cap Q$. Once the two selected sets are known, this is a Boolean vector--matrix--vector query. A standard setting test uses $P=Q$ and measures the induced edge count up to a known change of scale and origin.
+
+\begin{theorem}\label{one}
+For the stated pair of hidden graphs the largest total variation distance from a single query is $64/3465$. The least menu size allowing any positive advantage is six, which already suffices for the maximum. If $P$ and $Q$ must be nested, the maximum drops to $16/1155$. For standard queries it is zero.
+\end{theorem}
+
+\para{A maximizing probe.}
+Take any six different labels. Use a standard setting on two of them, a first-position setting on two more and a second-position setting on the last two. Thus $|P|=|Q|=4$, $|P\cap Q|=2$. Decide \posG{} for an odd answer and \negG{} for an even answer. The resulting accuracy is
+\[
+              \frac{1+64/3465}{2}=\frac{3529}{6930}.
+\]
+For standard queries, even allowing any first set and adapting the second set to the answer, \emph{Eleven} gives $1171/2310$. The advantage over a random guess of this one off-center query is $4/3$ of that of the best two standard queries.
+
+\newpage
+\section{The single-query calculation}
+\begin{proof}[Proof of Theorem~\ref{one}]
+A fixed pair of sets has a type $(a,b,c)=(|P|,|Q|,|P\cap Q|)$. The uniform permutation makes each of the
+\[
+             D=\binom{11}{a}\binom ac\binom{11-a}{b-c}
+\]
+pairs of its type equiprobable. The four membership counts add to 11, so there are $\binom{14}3=364$ types. For each type take the two histograms of $F$ and sum the positive parts of the differences in their counts, dividing by $D$. This gives total variation. A randomized choice cannot improve the best type by conditioning on the random seed.
+
+For the specified winning type, $D=41{,}580$. The two exact count distributions are
+\begin{center}
+\small
+\begin{tabular}{r r r r}
+\toprule
+Score& \posG & \negG & Difference\\\midrule
+36&104&116&$-12$\\
+37&1,556&1,472&$84$\\
+38&6,282&6,534&$-252$\\
+39&11,888&11,468&$420$\\
+40&11,792&12,212&$-420$\\
+41&7,308&7,056&$252$\\
+42&2,354&2,438&$-84$\\
+43&296&284&$12$\\\bottomrule
+\end{tabular}
+\end{center}
+The positive mass is $768/41580$. In generating function form the difference of counts is
+\[
+                       -12 z^{36}(1-z)^7.
+\]
+The best types are exactly $(4,4,2),(4,7,2),(7,4,2),(7,7,5)$. The latter three use nine labels. In the nested case the best distance is achieved for $P\subseteq Q$ of sizes three and six. There are 76 types with any difference and 288 with none. Restricting to $P=Q$ leaves no difference. The finite verification follows.
+
+\newpage
+\para{Two integer calculations.}
+For the direct calculation, iterate all $2^{11}$ masks in each position. Loop over the 66 oriented nonedges, adding one if the first endpoint is in the first mask or the second is in the second mask. Add one to the corresponding cell indexed by the three mask counts and the score. Do this once for each input graph. The full calculation is $8{,}388{,}608$ pairs of masks, done by \sourcefile{code/bilinear\_direct.cpp} from graph6 data.
+
+The other calculation uses the table of earlier neighbors. It changes variables to $U=Q$, $C=V\setminus P$. In these variables
+\[
+                  F=6(11-|C|)+\bb_U\tT A_H\bb_C.
+\]
+Symmetry exchanges $U,C$. Complementing $C$ replaces the bilinear term $b$ by $6|U|-b$. Thus we can count on $|U|\le |C|\le5$ and recover all types. For each fixed $U$, form its vector of neighbor counts in $H$. Sum those entries for $C$ by removing the least set bit at each step. Group the answers by the three sizes.
+
+The comparison program \sourcefile{code/check\_bilinear.py} checks the two tables cell by cell, verifies the denominators, and checks the distance maximum, maximizing types, minimum budget and displayed finite difference. The nested case $U\cap C=\varnothing$ has a further direct check on $3^{11}$ allocations in \sourcefile{code/statebands.py}. The resulting table \sourcefile{evidence/cuts.json} identifies the three unequal unordered size pairs $(|U|,|C|)$ as $(3,3),(3,5),(4,4)$, with distances $16/1155,16/1155,1/165$. This completes the calculation.
+\end{proof}
+
+\para{A useful caution.}
+In the $U,C$ coordinates the costs count $11-|C|+|U\cap C|$, since it is $P,Q$ that select the positions. Treating $U,C$ themselves as the settings would give incorrect budgets.
+
+\newpage
+\section{Why the first six moments miss it}
+\begin{proposition}
+For any fixed finite list of queries on these graphs, the joint answer laws have identical moments of total degree at most six. Moreover on at most five distinct labels even the entire induced graph has identical law. Both bounds are sharp.
+\end{proposition}
+\begin{proof}
+Under the hidden permutation, a product of at most six entries of $M$ asks for the presence of at most six specified edges. Repetitions can be dropped, and loops give zero. The probability is an injective subgraph count divided by a falling factorial. The small-edge table and leaf reduction in \emph{Eleven} give equality of all these counts. Expand products in \eqref{score}. The coefficients are fixed independently of the draw. This proves the moment statement. The seventh derivative of the displayed generating function difference at one is nonzero.
+
+For the second assertion note that five vertices induce at most six edges in either graph, by the common maximum profile. Probabilities of exact induced graphs on five vertices now follow by inclusion and exclusion. The terms asking for seven or more edges vanish identically. Marginalize for fewer vertices. The six-label example gives sharpness.
+\end{proof}
+
+In particular a large number of adaptive queries all supported on a total of five labels cannot help. For any transcript of a deterministic strategy, the support along this path is fixed. Its probability is a function of the law of the induced graph on that support, by \eqref{score}. Random choices are handled by conditioning. The low-moment assertion separately requires fixed queries, since arbitrary branching can use high-degree functions of earlier answers.
+
+\para{A stronger oracle on six labels.}
+There are $11\cdot10\cdots6=332{,}640$ ordered injections of six labels into the graph. Enumerate the 15 edge indicators for each. The positive count difference on the resulting masks sums to $36{,}000$, giving total variation $25/231$. All 15 bits are obtainable with sufficiently many standard two-label queries. Thus the corresponding accuracy $128/231$ is the limit of any protocol on these six labels. The computation in \sourcefile{code/deck.py} also checks the five-label assertion independently.
+
+\newpage
+\section{Two queries on a panel of six}
+Restrict the union of the active labels along any branch to at most six. This permits a fixed panel of six without loss. At any stage fresh unused labels can be interchanged by the conditional symmetry of the random permutation. The answers can be translated by \eqref{score} into the bilinear term for $G$ alone.
+
+Use three classes of tests. Standard has $P=Q$, nested has one set contained in the other, and full permits any pair. These form an increasing chain of query classes. Entries in the next tables are maxima of total variation multiplied by $332{,}640$. Rows specify the first test's class, columns the second.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Fixed pair &Standard&Nested&Full\\\midrule
+Standard&4608&11664&11952\\
+Nested&11664&11664&11952\\
+Full&11952&11952&11952\\\midrule
+Adaptive pair &Standard&Nested&Full\\\midrule
+Standard&4608&11664&11952\\
+Nested&11696&11696&12242\\
+Full&11952&11952&12584\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{A short optimal adaptive rule.}
+Number the six labels $0,\ldots,5$. First ask for the number of edges of $G$ from $\{0,1,2\}$ to $\{3,4,5\}$. This is $F-27$. If that count is four, use the second test on the overlapping sets
+\[
+                      \{0,1,3,4\},\quad \{0,2,3,5\}.
+\]
+In every other case use a standard query on all six. Decide according to the larger transcript probability under the two graphs. The fixed optimum uses the standard second query on every branch. Thus the benefit of changing one branch is exactly $632/(2\cdot332640)$ in probability of a correct decision.
+
+\newpage
+\section{How to check optimality}
+Let $m(H)$ be the signed count of the labeled six-vertex graph $H$, for the first graph less the count for the second, on the $332{,}640$ injections per graph. Only $12{,}082$ of the $2^{15}$ possible masks have nonzero $m(H)$. For two specified queries $X,Y$ form
+\[
+ D_{XY}(a,b)=\sum_{H:X(H)=a,\ Y(H)=b}m(H),\qquad
+ R_{XY}(a)=\sum_b\max(0,D_{XY}(a,b)).
+\]
+If the queries are fixed, maximize $\sum_a R_{XY}(a)$ over $X,Y$. For adaptive choice the exact objective is
+\[
+                         \max_X\sum_a\max_Y R_{XY}(a).
+\]
+A change of second query at branch $a$ does not affect any other branch. These unnormalized objectives become total variation on division by $332{,}640$.
+
+For the first query on disjoint triples above, the contributions are
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+First count & Six standard & Overlapping fours\\\midrule
+0 &288&288\\
+1 &1368&968\\
+2 &1512&724\\
+3 &4752&3336\\
+4 &1152&1784\\
+5 &2376&2032\\
+6 &360&84\\
+7 &144&108\\
+8,9 &0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The C++ enumeration \sourcefile{code/panel.cpp} uses the first test up to permutation and exchange of its roles, followed by every unordered pair of query sets. This gives $50\cdot2080$ candidate pairs in the full case. The independent calculation \sourcefile{code/check\_panel.py} enumerates all $\binom{21}6=54{,}264$ multisets of six four-bit membership patterns. It uses a different bit order for the deck and keeps both orders of the two sets. Both yield the two displayed tables.
+
+\newpage
+\section{Where the two roles come from}\label{mechanism}
+A brief derivation connects the graph experiment to \emph{Edits}. Let $f=\tanh$, $h=51/50$, $T=.24542627$, $g=f(T)$, $\tau=.1$. The state has coordinates $A,B,Z$, initially zero. For a cue $(c,1,0,0)$, common binary input $(0,0,u,u)$, or challenge $(0,0,y,-y)$ use the update
+\[
+\begin{split}
+ A'&= f\big(h(B-Z)+c/4+(u_1+u_2)/2000+T(u_1-u_2)/2\big),\\
+ B'&= f\big(h(A-Z)+c/4-T(u_1-u_2)/2\big),\\
+ Z'&= f\big(T(u_1-u_2)/2\big).
+\end{split}
+\]
+Here $u_1,u_2$ are the last two input entries. Read $(\tau/g)(B'-A'+Z')$, with constant tag one. Give opposite cues to two copies and the same history to both. Immediately before the challenge permit up to two common overwrites at different coordinates, using values of the same menu in $[-1,1]$. The two written values may differ. Each row can choose its own mask, edited values and challenge. A success separates the two outputs at $\pm\tau$ in either orientation.
+
+For an ordered row $(i,j)$ the two possible survivors are $A$ and $B$. Both copies of $A$ just before editing depend only on $i$. Both copies of $B$ depend only on $j$. This is possible because even and odd history letters control these two pairs independently. Let $p,q$ be the two natural values of a survivor, already multiplied by $h$, in positive and negative cue order. Exactly one signal and $Z$ must be written. For survivor $A$, write $x$ on $B$ and $z$ on $Z$. Before the output factor the positive score is
+\[
+                 f(p-hz-t)-f(hx-hz+t)+f(t),
+\]
+and $q$ gives the other score. Here $t=\pm T$. For survivor $B$, reverse the score sign and the challenge. This permits the same test for both slots.
+
+\newpage
+\section{An exact encoding with a single network}
+The interval projection lemma of \emph{Edits} says a hit with signal value $x$ and any $z$ requires
+\[
+                         q+T\le hx+t\le p-T .
+\]
+Whenever these inequalities hold, $z=x$ works. The direct $\tanh$ comparison gives one endpoint. The other uses the fact that to differ by $2\tanh T$ two $\tanh$ values need arguments separated by at least $2T$.
+
+Let $n\le 2^\ell$, $e=1/(10^{10}2^\ell)$ and $v_i=8(i+1)e$ with labels starting at zero. Prescribe these intervals in the transformed coordinate $hx+t$ by
+\begin{align*}
+ A_i &: [v_i-2e-e/20,\ v_i+2e-e/20],\\
+ B_i &: [v_i-2e+e/20,\ v_i+2e+e/20].
+\end{align*}
+The paired control theorem realizes both endpoints within $e/100$, independently across the two roles. Each row uses a word of length $28(\ell+54)$. All labels share the same weights. In particular the only fixed real factor requiring an irrational evaluation in the specifications is $\tau/g$.
+
+At $t=T$ use the three physical settings
+\[
+             (v_i-2e-T)/h,\quad(v_i-T)/h,\quad(v_i+2e-T)/h .
+\]
+They hit the first role alone, both roles, and the second role alone, respectively. There is a clearance of at least $.04e$ at the closest flank. One real value cannot hit two different labels, since the label spacing is $8e$ and the two sign bands are separated. Arbitrary menus therefore select some $P,Q$ with $|P\cup Q|$ no greater than their size. The three choices attain every such pair with equality. This proves the claimed query model.
+
+\para{Closing the quantifiers.}
+The histories are chosen once per ordered pair before any settings, and do not depend on the hidden graph. Only the list of rows included in the aggregate depends on the graph. A row's two endpoint pairs can be combined by interleaving the two lists of signs, without any extra common history suffix. This independence is important for queries placed arbitrarily close to an interval boundary.
+
+\newpage
+\section{What is certified}\label{formal}
+\para{A universal statement.}
+In the analytic proof bundle, \sourcefile{Coedit.realization} quantifies over all label sets of size $n\le2^\ell$. It provides the independent bands, literal three-unit dynamics, exact factorization for every menu subset of the real dial, minimum setting count for any finite pair of hit sets and necessity of two writes. The last part even excludes a three-coordinate overwrite. The auxiliary output is identically one.
+
+\para{A concrete instance.}
+The input \sourcefile{evidence/control.json} gives 22 chronological sign lists, each of length 812, and 33 signed integers with common denominator $2^{50}$. For row $(i,j)$ interleave $B[j]$ first and $A[i]$ second in each pair of steps. All 121 combinations were independently evaluated on both cues. This checks more histories than either individual graph uses. It also verifies the claimed hit or miss on every one of the 33 levels for each role, each label and each sign.
+
+The generator in \sourcefile{code/make\_bands.py} uses the ten inverse tiles. The independent \sourcefile{code/check\_bands.py} runs the recurrence forward with integer enclosures of width granularity $1/Q$, $Q=10^{54}$. It checks that the arguments of $\tanh$ in these histories have magnitude at most $1/2$. For $x\ge0$ form the first 97 terms of $\exp(2x)$ starting with one. Multiply each scaled term by $2x/j$ with downward rounding to get the next. Each floor has cumulative error less than two units since $2x/j\le1/j$. The tail costs below one unit. Applying $(u-1)/(u+1)$ with outward rounding and odd symmetry encloses $\tanh$. Monotonicity propagates the enclosures. The minimum comparison clearance exceeded $.047e$.
+
+\para{The boundary of the proof.}
+The Lean proof establishes the general mechanism. The particular binary words and integer graph tables are separate finite computations. Their reproducible agreement does not turn the finite tables into formal Lean statements. The physical settings are closely spaced. This test presumes exact reporting and deliberately constructed weights.
+
+\newpage
+\section{Blind experiments of unbounded size}
+A larger consequence uses the graph theorem of \emph{Blind}. We state the dependence explicitly. Suppose two regular graphs of the same order and degree have identical $K$-state graph homomorphism polynomials, recording the histogram of vertex counts and edge counts by unordered color pair.
+
+\begin{proposition}\label{large}
+Take the three-unit instrument on oriented nonedges. Hide either graph by one uniform permutation of its labels. If $4^b\le K$, the complete transcript of every adaptive strategy of at most $b$ aggregate menu queries has the same distribution. Menus can have arbitrary real settings and arbitrary sizes.
+\end{proposition}
+\begin{proof}
+For fixed queries color each vertex by its membership in the $2b$ sets $P_i,Q_i$. There are at most $4^b$ colors. The hidden permutation makes allocations uniform conditional on these counts. The full adjacency counts between colors determine every bilinear term in \eqref{score}. Polynomial equality supplies their joint law. Unused colors have count zero.
+
+For a deterministic adaptive strategy, a specified path fixes all queries along the path. Its probability is the probability of the corresponding answer sequence on that fixed list. This is the same on either graph. Conditioning on the strategy seed proves the randomized version.
+\end{proof}
+
+If the marked coefficients of \emph{Blind} also match through $p$ marks, this statement permits $p$ named labels with arbitrary variations of their role memberships, reporting the entire array for each base query. Give each named label its own additional color. In particular any number of queries supported on a total of at most $p$ labels is harmless when the marked data match.
+
+The reduction of optimal profiles and compatibility is exact. A standard $k$-set scores $2dk-k(k-1)+2e_G(S)$. Replacing arbitrary prefixes by ordered labels can only increase their scores. Thus a conflict between optimality at different sizes persists with no loss of order information even though the responses of the two experiments cannot be distinguished by those queries.
+
+\newpage
+\section{A transfer and its limits}
+Combining the preceding proposition with the construction proposed in \emph{Blind} gives the following paper-level consequence. For every fixed query budget $b$, a single three-unit network supports pairs of arbitrarily large experiments with these properties.
+\begin{enumerate}
+\item The two graphs differ by one degree-preserving switch. Only four of the ordered rows in each list are absent from the other when compared in the original common labeling.
+\item The best score at every setting budget agrees. One experiment has an order optimal at all budgets. In the other, some list of budgets fails and the shortest such list has length at least $c_b n$.
+\item After one hidden relabeling the full distribution of the answers to any $b$ aggregate queries agrees, even with adaptive real-valued selections. The number of additional named labels permitted by the marked law is linear in $n$ for fixed $b$.
+\end{enumerate}
+
+Here $n$ counts labels, while the number of rows is quadratic in $n$ for the dense examples. The constants grow unfavorable very quickly. The eleven-vertex calculation stands independently of the general graph construction. In particular the two graphs in the small example are distinguishable with a real query that is unavailable to a test using only standard settings.
+
+\para{Prior work and what to test.}
+Boolean bilinear queries are a restriction of the vector--matrix--vector model of Rashtchian, Woodruff and Zhu, \arx{2006.14015}. Standard induced-sum queries are familiar from graph learning, for example Kim, \arx{1201.3793}. Labeled subset laws are a form of the classical $k$-deck, see \arx{1609.00284}. The counting polynomial in the transfer is Markstr\"om's graph homomorphism polynomial, \arx{1401.6335}. The state hierarchy has direct precedents discussed in \emph{Blind}.
+
+The precise combination to check for priority is the realization of arbitrary pairs of supports by one fixed small recurrent experiment at exact union cost, together with the finite distinction and adaptive optima. The network construction deliberately uses interactions between edits. It can preserve all ordinary order objectives while expanding the set of possible measurements. No inference about hidden agency or learned goals is needed.
+\reviewline
+\end{document}

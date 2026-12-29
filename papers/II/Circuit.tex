@@ -1,0 +1,278 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Tests and constraints}{CIRCUIT\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Boolean constraints as incremental coverage},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\dxtitle{A REALIZATION THEOREM}{Boolean constraints as\\incremental coverage}{
+Can a library of tests encode a decision problem while giving an experimenter exactly the same information as reading the original input bits, one at a time?}
+
+\displaybox{\key{Proposed answer.} For any Boolean circuit, there is such a library. A single order of tests achieves the best score at every budget precisely on accepting inputs. Any score query can be simulated with at most one bit query, and each bit can be read with one score query. This holds even for arbitrary menus of physical labels.}
+
+We give a stronger statement for a list of local conditions. A chosen assignment makes an order losing one case at exactly the failed conditions. Any other order can be replaced by an assignment order that is at least as good at \emph{every} budget. Thus one can transfer both the information problem and the optimization of imperfect orders.
+
+For signed graphs we obtain a finite comparison between observations and a matrix energy. Against a hidden balanced signing, the exact number of required score queries is the length of the shortest negative cycle. The same length is the first power at which two weighted Laplacian traces differ. On one cycle the decisive determinant is either zero or four at unit weights.
+
+\reviewline
+\sidenote{The general construction here prioritizes exact simulation. \emph{Parity} has tighter costs for a particular family. \emph{Orders} considers a graph supplied in full. The matrix identities for signed graphs in this paper have classical antecedents.}
+
+\newpage
+\section{The two sides of the construction}
+There are $k\ge1$ assignment bits $x_i$ and $m\ge0$ hidden input bits $\theta_l$. For $j=1,\ldots,a$, $a\ge1$, a local condition has a nonempty scope $I_j\subseteq[k]$ of size $t_j$. Its error is
+\[
+       E_j(x,\theta)=p_j(x_{I_j})\oplus \theta_{\lambda(j)} .
+\]
+Use $\theta_0=0$ for fixed conditions. Each hidden bit occurs as a source at least once. Each condition individually admits error zero for each input. In particular a condition with a nonzero source uses a nonconstant local function. Write $b$ for the number of conditions with nonzero source, including repeats.
+
+A coverage library is an incidence matrix with $N$ labeled cases and $P$ named tests. A subset $S$ of tests has score $f_\theta(S)$, the count of cases hit by some member. Write $g_i$ for the maximum score at size $i$. A test order is perfect if it gives these maxima at every size. All orders here may list all $P$ tests. Extra labels at the end never matter.
+
+\para{Public information.}
+Fix $r,s\ge2$. All the following data are identical across the family.
+\begin{itemize}
+\item The labeled library size, the complete optimum curve and the same unique smallest cover $T$ of size $n$.
+\item For every choice of at most $r$ named cases, the counts of tests displaying each binary pattern on those cases.
+\item For every choice of at most $s$ named tests, the counts of cases displaying each binary pattern on those tests.
+\end{itemize}
+Both Gram matrices are included. These data count the multiplicities of patterns. Revealing which physical items realize the patterns would convey more information.
+
+\para{Queries.}
+After seeing the public data and knowing the construction, the observer may ask for $f_\theta(S)$ at any named set of labels. The hidden input is held fixed through the interrogation. A different experiment gives individual bits of the same input on request.
+
+\newpage
+\section{Realization}
+\begin{theorem}\label{real}
+For every system above there is an explicit library with the stated public information, with dimensions
+\[
+     n=s+2k+a,\qquad P=n+b(2^r-1).
+\]
+Put $R=\sum_{j=1}^a2^{t_j}$ and $t=\max_j t_j$. The number of cases satisfies
+\[
+              N=O\big(2^sR+(s+k+a)(r+a+k+(t+1)R)\big).
+\]
+The following properties hold for every input.
+\begin{enumerate}
+\item Any score is constant or depends on a single known input position. One predetermined score query per input bit recovers it.
+\item For each $x$ there is an order with losses $E_j(x,\theta)$ at budgets $s+k+j$, zero elsewhere. For any order there is an $x$, determined from the order without knowing the input, whose indicated losses are no larger at any budget.
+\item The real rank of the difference of two labeled tables is the number of conditions whose source value changes.
+\item If every input-dependent $p_j$ changes to its complement on reversing one of its argument bits, the menu score histograms also coincide at every size and number of extra labels.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Circuit inputs]\label{circ}
+A binary-gate circuit on $m$ input bits of total size $u$ including inputs has an accepting-order realization with $k+a=O(u+1)$, $t\le3$ and $b=m$. Its two oracle experiments simulate one another without increasing the number of queries, including for adaptive and randomized procedures. All four conclusions hold.
+\end{corollary}
+\begin{proof}
+Use assignment variables for the input copies and wire values. Check each input copy against its own hidden bit, check the truth table of each gate by a fixed condition, and require the output to be one. Constant outputs can be implemented by a variable constrained to a constant. Repeated arguments need appear just once in the scope. Each constraint is satisfiable in isolation. A simultaneous zero-error assignment exists precisely on acceptance. The score simulation follows query by query from part 1.
+\end{proof}
+
+\newpage
+\section{The primary labels}
+First construct the library on $T$. It consists of $s$ anchors $a_1,\ldots,a_s$, $k$ pairs $X_i^0,X_i^1$, and $a$ check labels $B_j$. A canonical order buys the anchors in order, one member of each pair in order, then the checks in order. The first member chosen of pair $i$ is $X_i^{x_i}$. Next double any one pair in $I_a$, meaning take its second member. Finish the remaining pairs arbitrarily.
+
+\subsection{Active rows}
+Write $A$ for the anchors. For condition $j$ take one row per $F\subseteq A$ and local assignment $y\in\bits^{I_j}$. Include
+\[
+       F,\qquad \{X_i^{1-y_i}:i\in I_j\},\qquad
+                   \{B_\ell:\ell>j\}
+\]
+in the row, taking the union. Also include $B_j$ exactly when
+\[
+                  1\oplus p_j(y)\oplus\theta_{\lambda(j)}
+                                      \oplus(|F|\bmod2)=1 .
+\]
+This uses $2^sR$ rows. Every row has at least one sign label. A check label hits every earlier list, so only the last selected check can give a variable response. On a menu of size at most $s$ containing that check there is a missing anchor. Pairing anchor subsets across that unused bit makes the hit count independent of the input.
+
+\para{Missed active rows on the canonical path.}
+After the first $h$ anchors there remain $2^{s-h}R$ misses. After all anchors and the first $u$ single choices the misses are
+\[
+                \sum_j 2^{|I_j\setminus\{1,\ldots,u\}|}.
+\]
+Only $F=\varnothing$ survives. After every pair has a first choice exactly one row per list is still missed. At the $j$th check all earlier lists are hit and later lists each have one miss. The present list has one miss precisely when $E_j=1$. Doubling a pair in the last scope clears the final list.
+
+\newpage
+\subsection{Ordering bonuses}
+Start with one private case for each primary test. Extra copies in the following rules are separate cases. Set
+\[
+ v_j=2(a-j)+r-1,\qquad
+ d_i=\sum_{j:i\in I_j}2^{t_j-1}.
+\]
+Give $B_j$ another $v_j$ private cases. Give the first member selected from pair $i$ a bonus of
+\[
+            w_i=R+v_1+1+\sum_{l>i}(d_l+1).
+\]
+These are rows supported on the entire pair. Give anchor $a_h$ a further private bonus
+\[
+                   U_h=w_1+1+2^{s-h}R .
+\]
+The exact number is
+\[
+             N=n+2^s R+\sum_h U_h+\sum_i w_i+\sum_j v_j .
+\]
+Since $\sum_i d_i\le tR/2$ and $k\le s+k+a$, summing the displayed bonuses gives the bound in Theorem~\ref{real}. In particular for fixed arity and $k=O(a)$ it is $O(a2^s+(s+a)(r+a))$.
+
+\subsection{Why the canonical menus optimize}
+Private units contribute the budget itself. Consider the remaining bonuses and active rows.
+\begin{itemize}
+\item Through budget $h\le s$, a set of $h$ anchors has the same active count regardless of their names, and the first $h$ have highest bonuses. Replacing even the cheapest of those by a nonanchor loses at least $U_h-w_1>2^{s-h}R$, more than the available active improvement. At or after budget $s$ omitting any anchor loses at least $U_s-w_1>R$ compared with the best bonuses, again more than the active improvement. These comparisons use the list of bonuses with one first and one zero bonus per pair, whose decreasing order is attainable.
+\item With $u\le k$ purchases after the anchors, a duplicate sign or early check loses at least $w_k-v_1>R$ compared with the intended choices. If $u$ different pairs are represented but a later pair $l>u$ replaces an earlier one, removing that later choice costs at most $d_l$ active hits. The replacement increases the bonus by at least $d_l+1$. Thus only the first $u$ pairs can be optimal. Their signs do not affect the active counts at this stage.
+\end{itemize}
+
+
+\newpage
+\para{The actual checks.}
+At budget $s+k+j$ we can miss just $a-j$ active cases and collect all intended bonuses. Choose any signs satisfying condition $j$ in isolation. Missing a first pair loses at least $w_k-v_1>R$, so all pairs must be present. If fewer than $j$ checks are bought the bonus shortfall is at least $v_j>a-j$. Otherwise there are exactly $j$ checks and all pairs are singly represented.
+
+If the last selected check has index $l>j$, the bonus shortfall is at least $2(l-j)$. There remain at least $a-l$ misses, so at most $l-j$ active hits can be gained. This is a strict loss. Consequently optimality requires precisely the first $j$ checks, and it requires satisfaction of condition $j$. After the last check one can collect every bonus and all active hits. Any later budget can keep them by adding missing second choices. This gives a common primary optimum curve, increasing strictly through $n$ because of the private units.
+
+\para{Why this is enough for simultaneous budgets.}
+For a complete primary permutation read off the first signs of all pairs. A tight menu at any check budget must be singly represented in every pair. Its signs must therefore agree with this same assignment. Each failed condition incurs loss at least one by integrality. The canonical order of the chosen assignment meets the lower bound simultaneously, including the first purchase after the last check. This reasoning will still apply when extras are present once we show they are strictly suboptimal.
+
+\section{Physical labels}
+For each input-dependent $j$ replace $B_j$ by $2^r$ labels indexed by binary masks $u$ of length $r$. Mask zero is the primary. The other masks are extras. Fixed conditions keep their single label.
+
+Use $r$ of the $1+v_j\ge r$ private cases as guards, one per mask bit. The guard at index $i$ reads one precisely on masks with $u_i=0$ in that block, and zero elsewhere. Other private cases see the whole block. In earlier lists the entire block replaces $B_j$. In list $j$ itself toggle $B_j$'s incidence on odd masks only. The primary restriction is unchanged.
+
+\newpage
+\subsection{Public information and readout}
+\para{Named cases.}
+Fix at most $r$ named rows. In each changing block, if a row from its own list is observed there is at least one unobserved guard. Flipping that mask bit permutes the block, matches the altered local rows and preserves all observed guards and other rows. Do this separately in each changing block. If no affected local row is observed that block needs no adjustment. These permutations prove equality of all the public case patterns.
+
+\para{Arbitrary physical scores.}
+Only the last represented check can affect a query. Earlier lists are fully hit, later lists are independent of the input and all private rows and guards are fixed. In the last represented list, two mask parities together hit all cases. A single parity acts as the primary after possibly complementing that condition's input bit. This proves the one-position property. A query of size at most $s$ containing a check still has a free anchor, so its score is constant. Such scores determine all the stated named test patterns by inclusion--exclusion. Querying a canonical check prefix at an arbitrary fixed assignment reads the corresponding error, hence the source bit once we subtract the known local function modulo two.
+
+\para{Rank.}
+Each changed check toggles a sign pattern across its mask block. On those rows the difference vectors are equal up to sign, with no change outside the block. Different check blocks have disjoint columns and use disjoint affected row lists. Each changed block therefore contributes exactly one to the real rank.
+
+\para{Histogram symmetry.}
+For menus whose last represented check is $j$, use the argument flip of part 4 of Theorem~\ref{real} when its source changes. Interchange the names of the two labels in that pair. This permutes the menus within that stratum. It matches the hit count on list $j$ by permuting $y$. The earlier lists are saturated. Later lists have no selected check flags so their hit counts depend only on how many signs per pair are selected. Private and bonus counts are preserved. Both the size and the number of extras remain the same. The no-check stratum needs no permutation. This proves the assertion even for a repeated source.
+
+\newpage
+\subsection{Strict exclusion of extras}
+Consider a physical menu of size at most $n$ involving an extra. Collapse all represented blocks to their primary checks. Guard contributions cannot decrease in the collapse. Earlier lists remain saturated and later lists are unchanged. If the last represented block has a single parity, compare the collapsed score on a possibly different input matching that parity. This is legitimate because we compare with a common primary optimum. If collapse frees a slot the strict increase of the primary curve suffices. With no slot freed, every represented block contains just one mask and at least one nonprimary mask misses a guard.
+
+Suppose instead the last represented block contains both parities. It covers its own list fully, and the collapse frees a slot. The only lost hits are now in that one list. We show that one extra primary purchase makes the collapsed menu strictly better.
+\begin{itemize}
+\item If some anchor is absent, add the first missing $a_h$. All remaining active misses are bounded by $2^{s-h}R$, less than its private bonus.
+\item With all anchors present, if some pair is absent add a representative. All active misses are bounded by $R$, less than its first bonus.
+\item Otherwise every pair is represented. At most one case can be missed in the list at issue. If it is missed, double a pair in its nonempty scope. None of those pairs can already be doubled. This gains the case and a private row. With no loss to repair, any missing primary suffices.
+\end{itemize}
+These comparisons use only active rows and the private cases gained from the new purchases. No prior bonus is lost. Complete to the requested budget using primaries.
+
+Thus every optimum through $n$ is primary. All the primary conclusions apply, with $T$ the unique minimum cover. For the assignment extracted from any physical order take the earliest member of each pair, ignoring the extra masks. Every tight check prefix uses precisely those signs. This proves the pointwise domination assertion and finishes Theorem~\ref{real}. \hfill$\square$
+
+\newpage
+\section{What imperfect orders optimize}
+For any fixed input, let $L_i(\pi)$ be the loss of an order at budget $i$. Let $w_j\ge0$ be weights on the designated budgets, and set $u_j=s+k+j$. The pointwise dominance shows
+\[
+                 \min_\pi\sum_j w_j L_{u_j}(\pi)
+                     =\min_x \sum_j w_j E_j(x,\theta).
+\]
+Other budgets can be given any nonnegative penalties without changing this optimum. There is also equality for randomized stopping-budget regret
+\[
+             \min_{\mu}\max_i \Ex_{\pi\sim\mu} L_i(\pi)
+              =\min_\nu\max_j \Pr_{x\sim\nu}(E_j=1).
+\]
+The stopping budget here is fixed independently of the random order. Push a distribution through either deterministic conversion and apply dominance. This proof works pointwise even if the order was computed with only partial information.
+
+\subsection{Linear constraints}
+Take a binary matrix $A$ with one nonempty row support per condition. The error vector is $Ax+\theta$ over $\mathbb F_2$. Perfect orders are possible exactly on the image of $A$. Given a fixed offset $\delta$ outside the image, compare $\theta=Ay$ and $\theta=Ay+\delta$ for uniform $y$. The minimum number of score queries to see \emph{any} difference in law, and also the minimum number to distinguish with certainty, are both
+\begin{equation}\label{dual}
+      h=\min\{|\supp(v)|: A^\top v=0,\quad v^\top\delta=1\}.
+\end{equation}
+Here $\supp(v)$ is the set of nonzero entries of the vector.
+
+Indeed on a set of positions $I$ the two laws are uniform on an image and its translate. The translate coincides exactly when $\delta_I$ lies in that image. Failure is certified by a left-null vector supported in $I$ with odd pairing. Every shorter fixed list agrees, so each leaf of an adaptive protocol has the same probability. At length $h$ read the indicated bits and sum modulo two. The argument is elementary linear algebra combined with exact oracle simulation.
+
+\newpage
+\section{Signed graphs as coverage experiments}\label{signed}
+For a finite simple graph, one variable per vertex and one check per edge, take
+\[
+                    x_i\oplus x_j=\theta_{ij}.
+\]
+Isolated vertices can remain as unused variables. Write $\sigma_{ij}=(-1)^{\theta_{ij}}$. A cycle is negative if the product of its edge signs is negative. A balanced signing has no negative cycle.
+
+An assignment gives vertex signs $z_i=(-1)^{x_i}$. The equation requires $z_i=\sigma_{ij}z_j$. Propagating signs on a spanning forest proves that a perfect order exists exactly in the balanced case. For positive weights $w_{ij}$ define the signed Laplacian $L_\sigma$ by
+\[
+                     u^\top L_\sigma u
+                       =\sum_{ij}w_{ij}(u_i-\sigma_{ij}u_j)^2 .
+\]
+The minimum weighted sum of check losses is precisely
+\[
+               \tfrac14\min_{z\in\{\pm1\}^{V}}z^\top L_\sigma z ,
+\]
+the weighted frustration index. This is an optimization over spins. Relaxation to real unit vectors changes the problem.
+
+\begin{theorem}[Three readings of a cycle length]\label{cycle}
+Fix an unbalanced signing and compare it with the all-positive signing. Suppose the hidden input laws independently use uniform vertex signs to switch each signing, multiplying edge $ij$ by the product of the two vertex signs. Let $h$ be the shortest negative cycle length. It is simultaneously
+\begin{enumerate}
+\item the minimum number of score queries needed for any distinction in the two laws, achievable with certainty,
+\item the minimum size of a named principal Laplacian submatrix with different spectra,
+\item the first positive power with different traces of the two full Laplacians.
+\end{enumerate}
+\end{theorem}
+The three observations have different access costs. The last statement concerns the first index in a sequence of exact system-wide numbers. It is not a bound on the effort of measuring that number from individual cases.
+
+
+\begin{proof}
+For the unsigned incidence matrix over $\mathbb F_2$, a left-null vector selects an even-degree subgraph. It decomposes into edge-disjoint cycles. If it pairs oddly with the target edge bits, at least one of those cycles is negative. Conversely any negative cycle supplies such a vector. Thus \eqref{dual} gives the first assertion.
+
+On any fewer than $h$ vertices the induced signing is balanced, hence diagonal sign conjugation takes its principal Laplacian block to the positive one. Diagonal entries count all incident weights even for edges leaving the block. They are unchanged. On a shortest negative cycle the blocks differ in their $h$th power trace by the following same calculation restricted to the block.
+
+Expand a trace as closed walks with stays allowed. A stay uses a common diagonal entry. A step across an edge contributes $-\sigma_{ij}w_{ij}$. A walk with a negative sign product has to contain a negative simple cycle by splitting at repetitions and removing stays and backtracks. At length $h$ it must itself be a shortest negative cycle. Counting starts and orientations gives
+\begin{equation}\label{trace}
+       \Tr L_+^h-\Tr L_\sigma^h
+       =4h(-1)^h\sum_{C:\,|C|=h,\ \sigma(C)=-1}\prod_{e\in C}w_e .
+\end{equation}
+All terms have the same sign. Lower traces agree. All these spectra are invariant under switching by diagonal sign conjugation.
+\end{proof}
+
+\para{Where the reference matters.}
+Two arbitrary signings have a shortest cycle on which they differ unless switching equivalent. This still gives the query and named principal-size conclusion by comparing the two edge signs. A shortest disagreement cycle has no chord, since a chord splits it into two cycles, one of which must disagree. The difference of full traces, however, can cancel. On two triangles sharing one vertex, put one negative edge on one outer edge or on the other. The named signs differ in cycle products. The two whole signed graphs are isomorphic, so all spectral traces agree. The code preserves this negative control.
+
+\newpage
+\section{A determinant test for the parity example}\label{det}
+The path equations from \emph{Parity} become an $h$-cycle by adding a vertex with fixed sign $+1$ and connecting it to the two endpoints. For $h\ge3$ write $B$ for the $h\times h$ matrix with a row $e_i^\top-\sigma_i e_{i+1}^\top$ for each successive edge, wrapping at $h$. Then
+\[
+ \det B=1-\prod_i\sigma_i,\qquad
+ \det(B^\top\operatorname{diag}(w)B)
+        =\left(1-\prod_i\sigma_i\right)^2\prod_i w_i .
+\]
+The only nonzero determinant terms in $B$ use all diagonal entries or all forward entries. At unit weights the Laplacian determinant is zero on the consistent input and four otherwise. Every proper principal block is switching equivalent to its positive version. The matrix is constructed from the hidden equations. It is not supplied as public data.
+
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+\foreach \x/\s/\t in {0/1/0,6/-1/4}{
+ \begin{scope}[xshift=\x cm]
+ \foreach \j in {0,...,4}{
+   \coordinate (v\j) at (90-72*\j:1.4);
+ }
+ \draw[thick,sea](v0)--(v1)--(v2)--(v3)--(v4);
+ \ifnum\s=1 \draw[thick,sea](v4)--(v0);
+ \else \draw[very thick,dashed,rust](v4)--(v0);
+ \node[color=rust] at (-1.16,1.15) {$-$};
+ \fi
+ \foreach \j in {0,...,4}{\fill[ink](v\j) circle(2.4pt);}
+ \node at (0,0) {$\det L=\t$};
+ \end{scope}}
+\end{tikzpicture}
+\figcap{At five checks, any four edges can be made to agree by choosing vertex signs. The full cycle retains its sign product.}
+\end{center}
+
+For a single negative cycle, every sign choice fails at least one check and any particular edge can be made the only failure. Thus the optimal weighted cost is $\min_i w_i$. A uniform mixture over the possible failed edges gives minimum worst expected budget loss $1/h$. This agrees with \emph{Parity}. The general circuit construction uses a larger table.
+
+\newpage
+\section{Checks and attribution}
+\para{Literal checks.}
+The program \sourcefile{code/check\_circuit.py} builds physical columns as bitsets of cases. It calculates all menu scores by unions, compares public intersections, checks the optimum curve, verifies that every query depends on at most one source and tests all extracted tight signs and the canonical assignment profiles. It independently counts perfect orders and minimizes the total loss over primary orders by subset recursion.
+
+Ten runs cover $13{,}387{,}840$ input--menu pairs. In the AND circuit there are twelve primary and eighteen physical tests, and 280 cases. The numbers of perfect primary orders on $00,01,10,11$ are $0,0,0,6$. The signed triangle has eleven primary tests and 231 cases. Its eight inputs each give twelve perfect orders on even parity and none on odd parity. The tests include both an unused variable and a repeated source. The histogram check is omitted on an intentionally unbalanced hidden predicate, where the additional sign symmetry is absent.
+
+\para{Graph checks.}
+\sourcefile{code/signed.py} tests all 770 connected labeled simple graphs on three to five vertices and all 2,766 nonzero switching classes across them. It verifies the short projection equalities, matching small principal spectra through their power traces, and \eqref{trace} with positive integer weights. It also checks coverage loss on the two-triangle example.
+
+\para{Established mathematics.}
+Harary's balance theorem and switching are standard, see Zaslavsky, \href{https://people.math.binghamton.edu/zaslav/Tpapers/mts.pdf}{\emph{Matrices in the Theory of Signed Simple Graphs}}, Theorem I.2 and Lemma I.5. The cycle determinant is a special case of Forman's formula, see Kenyon, \arx{1001.4028}, Theorem 1. Frustration is a classical signed-graph optimization problem, see \arx{1611.09030}. The trace expansion and the linear test \eqref{dual} are elementary. Our candidate contribution is their exact realization as an incremental coverage problem preserving the public data, pointwise loss comparisons and query costs. See the transfer report for the role and limitations of the motivating arithmetic analogy.
+\end{document}

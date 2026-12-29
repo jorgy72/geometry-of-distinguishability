@@ -1,0 +1,173 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Research map}{SOURCES\enspace / \enspace WORKING RECORD}
+\hypersetup{pdftitle={What transfers to finite experiments? Sources and priority risks},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\paperA}[2]{\href{https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperB}[2]{\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperC}[2]{\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperD}[2]{\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperE}[2]{\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperF}[2]{\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperG}[2]{\href{https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\paperH}[2]{\href{https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex\#L#1}{#2}}
+\begin{document}
+\dxtitle{CHRISTMAS UPDATE\enspace / \enspace TRANSFER AND PRIOR ART}{What transfers to\\finite experiments?}{
+The most useful question from the December 25 release is simple. When we put several observations on the same underlying object, which dependencies survive combining them? Three versions of this question lead to tests involving signs on a cycle, scores of a menu and traces of a spin Hamiltonian.}
+\displaybox{\key{The answer here depends on how one takes the observations.} Even knowing every score distribution and every response law on randomly located squares of a Boolean cube can miss whether a single optimal order exists. A joint question about two disjoint sets already reveals some information in our eleven-vertex example.}
+
+\para{What was read.}
+The \href{https://github.com/openai/math/blob/main/history.md\#december-25-2026}{release history} lists eight manuscripts under family 387 and a correction to an earlier paper. The next pages identify the parts consulted, the ideas adapted and the cautions retained. These were targeted readings. None of the proofs here presupposes the number-theoretic claims. No independent validation of the family 387 proof artifacts was undertaken.
+
+\para{What the literature changes.}
+Classical signed graph theory already gives the cycle calculation. A prior transverse-field search includes the regular graphs in our example. Minimum signed support, coverage inversion and the concept of nested solutions are established topics. We separate these antecedents from the additional statements that merit checking.
+
+\sidenote{This map accompanies the drafts. The index in evidence/source-index.json records source paths, Git blob identifiers and line numbers. Linked files on the main branch can change.}
+
+\newpage
+\section{The eight manuscripts}
+Links point to the source abstracts. The summaries describe what the manuscripts report. The last sentence or two in each entry gives the question or boundary we took away.
+
+\para{\paperA{100}{1. Artin holomorphy and positive interpolation.}}
+The interpolation prescribes Fourier data at zeros, up to an order fixed by multiplicity, while imposing positivity and support restrictions. The finite question is whether one can simultaneously hide moments and realize nonnegative integer incidences. Our finite solutions use Boolean inversion and explicit padding.
+
+\para{\paperB{96}{2. Synthetic arithmetic cohomology I.}}
+An Euler characteristic is related to widths and a sum of squares, followed by a graph determinant problem. The distinction between forests and cycles directly motivated the signed cycle test below.
+
+\para{\paperC{122}{3. Synthetic arithmetic cohomology II.}}
+This develops comparison maps with local conditions. A useful discipline here is to specify exactly which information is lost under a projection. For example the separate families of row and column statistics in \emph{Circuit} need not specify a mixed incidence.
+
+\para{\paperD{127}{4. Synthetic arithmetic cohomology III.}}
+The authors compare periods and heights using determinant data. The \paperD{24402}{section on finite observations} assembles different types of readings. Our counterpart is to retain the identity of the random source throughout a list of readings. A fresh permutation on each reading would destroy that information.
+
+\para{\paperE{141}{5. Strong BSD for elliptic curves over $\mathbb Q$.}}
+The authors use higher integer samples and structural constraints to compare leading coefficients. The finite question concerns the class on which observations can determine an answer. Our finite trace interpolation uses a proved degree bound and exact arithmetic. No analytic continuation is involved.
+
+\newpage
+\para{\paperF{137}{6. Synthetic arithmetic cohomology IV.}}
+The authors treat continuation and central values up to sign. At \paperF{25588}{\emph{What a finite observation can certify}} they discuss a limitation on any initial cutoff. The finite lesson is to distinguish recovering an answer for each individual object from having one cutoff that works for a whole family. In \emph{Flags} there is no fixed history length that works for every size.
+
+\para{\paperG{102}{7. BSD for abelian varieties over number fields.}}
+This manuscript reports the central order and leading coefficient. Two passages were especially useful, \paperG{3390}{\emph{Scores and the energy of a law}} and \paperG{4983}{\emph{The cost of adding an observation}}. We use the common-source question and test how much of it survives when observations are ordinary integer scores.
+
+\para{\paperH{117}{8. Artin twists and equivariant BSD.}}
+The abstract distinguishes the order, the modulus of a coefficient and the remaining phase problem. The parallel here is a reminder to check a sign separately. The two possible signs of a cycle yield different determinants even if every proper piece agrees after rephasing. This parallel is conceptual.
+
+\para{Verification boundaries.}
+The repository \href{https://github.com/openai/math/blob/main/README.md}{overview} explicitly describes varying verification and revision status. Its \href{https://github.com/openai/math/blob/main/lean/docs/387.md}{family 387 scope document} distinguishes comparator statements for the order of a twisted function from stronger assertions about a leading coefficient. It also records external comparisons. A formal statement proves exactly what it says. Its intended interpretation, surrounding computations and any assertions of originality need their own checks.
+
+\para{Correction.}
+The history entry also records a change in the generator count in Proposition 18.3 of a December 19 finiteness manuscript. Our finite arguments use none of that proof. We found no reason to change the earlier checkpoint on the basis of that correction.
+
+\newpage
+\section{What the common domain buys}
+Take a random hidden object $X$ and read scores $R_i=R_i(X)$. For a real vector $a$ the centered squared norm in this ordinary probability space is
+\[
+ \mathrm{Var}\Big(\sum_i a_iR_i\Big)
+ =\sum_i a_i^2\mathrm{Var}(R_i)+2\!\sum_{i<j} a_i a_j
+                    \mathrm{Cov}(R_i,R_j).
+\]
+Two independent, centered unit-variance digits give variance $1/2$ for their average. Reading one digit twice gives variance one. Repetition of a single marginal measurement with fresh samples cannot tell which experiment we had. A shared sample can.
+
+\para{An explicit failure of the quadratic test.}
+Let $h\ge3$ and take a uniform sign vector constrained to product $+1$ in one world and $-1$ in the other. Every specified $h-1$ signs are independent uniform. Thus every mean and covariance agrees. In fact every statistic reading fewer than $h$ coordinates agrees in distribution. Reading all $h$ and multiplying them separates the worlds exactly.
+
+The nontrivial realization issue is whether each available score really reads at most one sign and whether the hidden product determines a consequential property. \emph{Parity} and \emph{Circuit} build incidence matrices and check the entire menu oracle. If the score of even one extra menu can combine several signs, the query lower bound needs another argument.
+
+\para{A finite check with no chosen coordinates.}
+In \emph{Flags} one uniform random permutation generates a history of optimality bits. The difference of the two history tables is the alternating parity array, in integer counts. Deleting any single rank annihilates it. Equality holds for all proper projection laws, including those chosen adaptively. The perfect-history probability gap is only $1/n!$. Exact distinguishability and practical detectability are separate issues.
+
+\newpage
+\section{Two transfers with sharp limits}
+\para{Common input sets.}
+Let $m_i(S)$ be the change in the number of cases missed by a primary menu when one hidden bit changes. Suppose each menu sees at most one bit. Then $m_i(S)m_j(S)=0$ for $i\ne j$. After passing to complements write $m_i(T\setminus U)=\sum_{A\subseteq U}\mu_i(A)$. It follows that
+\[
+             \sum_{A\cup B=C}\mu_i(A)\mu_j(B)=0
+                  \qquad\text{for every }C.
+\]
+This follows by expanding the product and inverting the subset sums. In \emph{Parity} these identities prevent arbitrary reuse of cases across hidden bits and help pay for the separate $h2^s$ term. Ordinary covariance alone does not imply these pointwise identities.
+
+\para{Cycle obstruction.}
+The first construction manuscript \paperB{859}{separates forests from cycles} and mentions an unresolved constant even for a triangle in its own setting. Here take the oriented incidence rows $e_u-\sigma_{uv}e_v$ of a signed cycle with signs $\pm1$. Deleting any edge leaves signs removable by changing vertex signs. Around a full cycle the compatibility condition is the product of the signs. For incidence matrix $B$,
+\[
+                \det(B^{\mathsf T} B)
+                  =\Big(1-\prod_e\sigma_e\Big)^2
+                  \ \in\ \{0,4\}.
+\]
+The incidence determinant expansion has just two permutations. This finite calculation is classical. It establishes nothing about the arithmetic triangle. We ask additionally how the cycle obstruction appears as the minimum number of joint menu queries, the first differing trace and the loss enforced on an order.
+
+\para{Where the analogy stops.}
+An unlabeled spectrum forgets labels. Moving the one negative edge from one triangle to the other in a symmetric bow tie preserves the whole spectrum. A named triangle still detects the move. Comparing to a balanced signing in \emph{Circuit} avoids cancellation at the first negative cycle. The general two-signature statement would be false.
+
+\newpage
+\section{The closest prior work on the graph pair}
+\para{Classical coincidence.}
+Andr\'en and Markstr\"om, \href{https://doi.org/10.1016/j.dam.2009.02.021}{\emph{The bivariate Ising polynomial of a graph}} (2009), study an invariant recording energy and magnetization. See also Markstr\"om, \arx{1401.6335}, Definition 2.5. A spin configuration on a $d$-regular graph can be specified by its negative set $S$. Its magnetization is $n-2|S|$, and its interaction score is
+\[
+                      |E|-2d|S|+4e(S).
+\]
+Consequently the complete table of counts by subset size and induced edges is an established invariant here. Nonisomorphic graphs with common Ising data were already known.
+
+\para{Transverse probes.}
+Vinci et al., \arx{1307.1114}, in the discussion of (9)--(10), report a numerical test of the smallest eigenvalue at unit parameters covering all regular graphs through order eleven. Their range includes both graphs in \emph{Eleven}. Gonzalez Izquierdo et al., \arx{2005.01241}, study discrimination on a quantum annealer. Djellabi et al., \arx{2608.17750}, address the expressive power of transverse-field dynamics with local observations. An exact trace coefficient, a trajectory at a named vertex and an estimate of ground-state energy are three different observations.
+
+\para{What still needs comparison.}
+The proposed result ties these data to opposite nesting decisions and the same two-direction face law. It gives exact power differences at orders fifteen and sixteen, their field dependence and a module substitution argument, together with an optimal two-query classical decision on the original pair. We would welcome an earlier result giving these joint properties, even if the graphs are drawn or numbered differently. The minimality assertion uses a specific regular-graph promise. It says nothing about the smallest co-Ising example in general.
+
+\newpage
+\section{The closest prior work on orders}
+\para{A classical property.}
+Bezrukov, Bulatovic and Kuzmanovski, \arx{2307.05332}, use nested solutions and construct families admitting them on all Cartesian powers. Bezrukov, Kuzmanovski and Lim, \arx{2307.05289}, study a pull-push method. Kuzmanovski, \arx{2401.08299}, studies when lexicographic optimality on lower powers extends to higher powers. The condition in \emph{Orders} concerns simultaneous optima at a specified set of cardinalities \emph{within one graph}. The order can depend on that set.
+
+\para{A neighboring objective.}
+For regular graphs a perfect order attains the sum of the separate edge boundary lower bounds in the minimum linear arrangement problem. Knowing the optimum of a single cardinality problem is difficult in many graph classes. Such a fact by itself does not establish the complexity of equality in this sum. A reduction needs a graph whose answer to the latter question encodes the source problem even when each individual maximum has unintended witnesses.
+
+\para{Incremental optimization.}
+Bernstein, Disser and Gro{\ss}, \arx{1705.10253}, study worst-budget guarantees. Bienkowski et al., \arx{2606.28558}, study improved guarantees for incremental submodular maximization. Designing approximately good universal orders differs from recognizing existence of a perfect one. Mastin, Jaillet and Chin, \arx{1401.7043}, Corollary 3, give a general randomized regret factor in terms of the number of scenarios. We claim no new general minimax principle.
+
+\para{Main comparison target.}
+We found no exact match in the retained hits for the parallel-NP recognition statement with the regularity, diameter and consistency promises. Search under edge isoperimetry, linear arrangement, Macaulay orders, incremental optimization and partial vertex cover can miss equivalent formulations. The reduction and the literature both merit specialist review before announcing a complexity classification.
+
+\newpage
+\section{Histories, arrays and realization}
+\para{Flags and marginals.}
+Billera and Hetyei, \arx{math/9706220}, address flag vectors of graded posets. Spink and Tiba, \arx{1904.04080}, study colored chain avoidance. Williamson, \arx{2103.07842}, studies distinguishing symmetric probability laws by observing bits. Bogdanov et al., \href{https://doi.org/10.4230/LIPIcs.ITCS.2022.26}{ITCS 2022, paper 26}, study bounded indistinguishability for simple sources. The question in \emph{Flags} is a special realization problem for integer counts of maximal chains on the same Boolean lattice. A binary alternating table is an immediate algebraic necessity. Constructing it as the difference of two actual count tables, one containing exactly one perfect order, is the part to compare.
+
+\para{Coverage inversion.}
+Chakrabarty and Huang, \arx{1205.1587}, Theorems 1.1 and 2.2, characterize coverage by nonnegative transformed weights and recover the weights from queries. The complement transform in the present papers is the same inversion. Bshouty and Mazzawi, \arx{1001.0405}, address reconstruction of bounded-rank hidden hypergraphs. In our constructions a query can use all the physical columns, even though the public named column patterns have bounded order.
+
+\para{Two-sided information.}
+Kim and Kirkland, \arx{2304.07868}, analyze differing zero-one matrices with both Gram matrices equal. This is an especially relevant starting point at order two. Named high-order pattern counts are additional data. A permissible relabeling of primary tests in a computation of anonymous histograms need not preserve any named data at all. Each incidence construction therefore needs its own proof at both interfaces.
+
+\para{Signed graphs.}
+Harary's balance criterion is classical, see Zaslavsky, \href{https://people.math.binghamton.edu/zaslav/Tpapers/mts.pdf}{\emph{Matrices in the Theory of Signed Simple Graphs}}, Theorem I.2 and Lemma I.5. Forman's determinant formula is presented by Kenyon, \arx{1001.4028}, Theorem 1. Our use of these facts is as a check on the incidence construction.
+
+
+\newpage
+\section{How sparse can a hidden difference be?}
+\para{Classical minimum.}
+P. Frankl and J. Pach, \emph{On the number of sets in a null $t$-design}, European J. Combin. 4 (1983), 21--23, and M. Deza, P. Frankl and N. M. Singhi, \emph{On functions of strength $t$}, Combinatorica 3 (1983), 331--339, are key antecedents. See Hirao et al., \arx{2611.16178}, for a recent discussion and references. Access to the early texts was partial. Ghorbani et al., \arx{1810.02296}, Lemma 4, give the trade minimum. In our notation $t=h-1$. Doubling a traded volume to count both signs often explains an apparent factor of two.
+
+\para{Nearby structural results.}
+Valyuzhenich and Vorob'ev, \arx{1807.09139}, study minimum supports under Hamming spectral constraints. See also Sotnikova and Valyuzhenich, \arx{2102.11142}. Important axes of comparison are a single eigenspace versus a sum of eigenspaces, binary versus arbitrary alphabets, signed real weights versus unweighted trades, and a bounded number of pins versus a description of the entire original array. We treat the minimum and small gap as supporting lemmas pending a more definitive comparison.
+
+\para{Large fixed multiples.}
+The argument in \emph{Restriction} uses qualitative anti-concentration from Meka, Nguyen and Vu, \arx{1507.00829}, Theorem 1.6. See also Grebennikov, \arx{2610.08708}. Sparse dependence of a ratio is related to rational degree, \arx{2310.08004}. Here two numerator pieces must vanish in product on the entire cube and may vanish together. Discarding the common zero set before taking degrees would be unsafe.
+
+\para{The candidate structural claim.}
+After bounded pinning, any fixed support multiple admits a large literal graph with weights equal to parity times a bounded-degree polynomial, possibly with holes. The uniformity in the ambient number of coordinates and the treatment of residual high-order ambiguity are the points to check. We have no priority determination.
+
+\newpage
+\section{How to audit the search}
+\para{Scope.}
+The search combined web results and a scholarly search service. The public GitHub manuscripts were accessed separately. We checked source passages for mathematical relevance and inspected abstracts for related directions. In particular the search covered null designs, real low-degree functions on a cube, marginal indistinguishability, Gram mates, chain counts, incremental optimization, edge isoperimetry, signed cycles, Ising graph invariants and transverse spectroscopy. It includes some preprint-only sources. The release date and the date of our search differ.
+
+\para{What is reproducible.}
+\sourcefile{evidence/screening.json} contains the candidate result index. Each search record lists a batch identifier, retained query text when available, and the ordered list of result identifiers. Each result gives an identifier, a displayed title and a URL or database identifier. Queries with no results and irrelevant results are retained. Entries with the same normalized URL are combined. Different mirrors can survive. Some earlier query texts were not preserved. Counts here refer to returned records, not independent studies read or endorsed.
+
+For additional context see Bezrukov's \href{http://cs2.uwsuper.edu/sb/Papers/eip.pdf}{survey on edge isoperimetry}, the \href{https://jgaa.info/index.php/jgaa/article/download/paper644/2307}{linear arrangement study of generalized Sierpinski graphs}, Kuzmanovski on Macaulay posets \arx{2307.05094}, Sturmfels and Welker on statistical ranking \arx{1101.1597}, and Aref et al.\ on frustration \arx{1611.09030}.
+
+\para{Priority remains open.}
+This search neither certifies absence from specialist indexes nor rules out results under other terminology or in very recent preprints. No direct MathSciNet or zbMATH completeness claim is possible here. Before submission, ask specialists about the weakest equivalent formulations first. A theorem about an arrangement attaining the sum of profile bounds could settle exactly the recognition question. A table of a marked Ising polynomial could encode the square experiment. A result on sparse real trades might contain the restricted-cube assertion in different language.
+
+\displaybox{\key{Recommended first review.} Start with \emph{Eleven}, where the input fits on one page. Read \emph{Orders} independently for the complexity argument. Treat the general support theorem as a separate request for adversarial review.}
+\end{document}

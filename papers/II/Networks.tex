@@ -1,0 +1,395 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{A programmable ring}{NETWORKS\enspace / \enspace MATHEMATICS}
+\hypersetup{pdftitle={Minimum recurrent width for interval menus and the price of adding the writes},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\at}{\operatorname{atanh}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\dxtitle{REALIZATION AND CONVERSE}{Minimum recurrent width\\for interval menus}{
+A row of a table marks acceptable settings on a dial. Assume each row has at most $d$ runs of marks. We encode a row by a binary input history, give two copies of a recurrent network opposite cues, and ask which common state edits can make them respond differently. How many hidden coordinates are needed to realize \emph{every} such table?}
+\displaybox{\key{Width.} For exactly $k$ paid writes the answer is $\max\{d,k+1\}$. One fixed rational network suffices at every table size. Even when writes can take arbitrary real values, any successful menu can be read back as a cover of the original rows, without increasing its size.}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+With the additive ring & One write & $k\ge2$ writes\\\midrule
+Threshold tolerance & $\Theta(1/n)$ & $\Theta(k^{-n})$\\
+Fractional bits & $\log_2 n+O(1)$ & $n\log_2 k+O(1)$\\
+History length achieved & $O(\log(n+1))$ & $O(n)$\\\bottomrule
+\end{tabular}
+\figcap{Here $n$ is the number of named settings. Constants can depend on $d,k$. For the precision converses we use the ring and decoder conditions stated below. In particular, minima of width and of precision are different questions.}
+\end{center}
+The companion paper \emph{Edits} shows how interactions between writes can change this price. The mathematical constructions are designed networks. No learning or generalization claim is involved.
+\reviewline
+
+\newpage
+\section{The experiment}
+Fix positive integers $d,k$. On $[n]=\{1,\ldots,n\}$, allow each row $R$ to be the union of at most $d$ intervals of consecutive labels. Include singletons, the empty set and the full set. A table is any finite list of allowed rows. A cover meets each row.
+
+A width $w$ network starts at zero. It receives a cue $(c,1,0,0)$ with $c=\pm1$. For each row choose a common binary history with letters $(0,0,u,u)$, $u=\pm1$. After the history, overwrite at most $k$ distinct hidden coordinates, assigning the \emph{same} value in $[-1,1]$ to a given coordinate in the two copies. The edited coordinates need not receive the same value as one another. Feed a final challenge $(0,0,y,-y)$ with $y=\pm1$. Write $f_c$ for the resulting choice output.
+
+For threshold $\tau=1/10$ detection asks for $sf_+\ge\tau$ and $-sf_-\ge\tau$ for some sign $s$. Correct choice additionally requires $s=y$. A constant second output one also supplies a positive tag. A row succeeds for a menu if some permitted action with values from that menu succeeds, with its own choice of challenge and positions.
+
+\para{The exact-write condition.}
+We require that no action using fewer than $k$ writes succeeds, even for detection with the entire interval available. We require a common list of representatives $x_1,\ldots,x_n$ and a single decoding function $F$ on the whole dial. For each row,
+\begin{enumerate}
+\item if $i\in R$, writing $x_i$ to all $k$ selected coordinates works for a suitable choice of positions, even for correct choice,
+\item every successful action, even for detection with unequal values, uses at least one value $x$ with $F(x)\in R$.
+\end{enumerate}
+The representatives and decoder may depend on $n$, and the history may depend on the row. The network parameters are fixed.
+
+\newpage
+\section{What transfers from the table}
+Take one representative for each selected label. Every row hit by the labels succeeds. Conversely, decode each value of any finite successful menu. The labels meet each row on which the menu worked. Repetitions can be removed. This proves equality of minimum sizes, including impossibility for a table with an empty row. The same reasoning applies to every subfamily and to the number of rows served at each budget.
+
+There is a stronger observation about order. A sequence of real values whose prefixes are scored on the rows can be decoded once and for all. Earlier labels stay in the prefix. Redundant entries can be replaced by arbitrary unused labels when the allowed length is at most $n$. This replacement cannot turn a hit into a miss. Scores at every prefix can therefore be matched or exceeded by a single order of labels. The reverse simulation uses the representatives. This applies to deterministic and randomized orders, including stopping rules that compare the whole prefix score record by a coordinatewise nondecreasing objective.
+
+\begin{theorem}\label{net}
+Among fixed recurrent networks with a finite tanh challenge and linear readout, the minimum width for the above task is
+\[
+                         w=\max\{d,k+1\}.
+\]
+A rational ring of this width realizes the table at every threshold in $[\tau-\delta,\tau+\delta]$ with the same histories, representatives and decoder, where $\delta=c_{d,k}/n$ for $k=1$, and $\delta=c_{d,k}k^{-n}$ for $k\ge2$. Representatives may be dyadic with the bit bounds of the opening table.
+\end{theorem}
+
+The matching lower bounds on bits and upper bounds on $\delta$ for $k\ge2$ apply to the additive ring under a common scalar decoder, as specified in Section~\ref{bound}. We first prove the width lower bound, which needs no assumption about addition.
+
+\newpage
+\section{Why the width cannot be smaller}
+A successful action must leave at least one hidden coordinate intact. If the two copies coincide immediately after the writes, a common final input cannot separate them. Realizing a nonempty row under the exact-write rule therefore requires $w\ge k+1$.
+
+Fix a network of width $w$. With a single common value $x$ written on a given mask, the detection predicate is definable in the ordered real exponential field. Indeed the challenge is a finite composition of arithmetic and $\tanh$, with finitely many masks and sign choices. A pair of unedited incoming states gives $2w$ real parameters. The family of subsets of the dial obtained by varying those parameters has at most $O(n^{2w})$ traces on any $n$ points by the o-minimal VC density bound. The histories only restrict this family.
+
+For the table listing all rows, the first requirement applied to each singleton and the second requirement imply $F(x_i)=i$. A uniform write of $x_i$ can therefore succeed exactly on the rows containing $i$. The representatives are distinct. The number of required traces for fixed $d$ is
+\[
+              \sum_{j=0}^d\binom{n+1}{2j}=\Theta_d(n^{2d}).
+\]
+Choose the $2j$ boundaries of the nonempty runs. Comparison gives $w\ge d$.
+
+\para{An elementary robust version.}
+If $\delta\ge c/n$, each of two different row patterns needs a pair of incoming states separated from the other by at least $2\delta/L$ in maximum norm, where $L$ bounds the challenge's Lipschitz constant. Use a distinguishing representative and the successful mask. The state pairs lie in $[-1,1]^{2w}$. Packing gives the same exponent. At smaller tolerances this argument weakens, which is why the qualitative width statement uses definability.
+
+\newpage
+\section{The common ring}
+Let $w\ge2$. Number the hidden coordinates $0,\ldots,w-1$ cyclically. With input $(c,v,u_1,u_2)$ update all coordinates together by
+\[
+ A'_i=\tanh\left(hA_{i-1}+\theta c+
+                \ind_{i=0}\lambda_0(u_1+u_2)/2\right),
+\]
+where
+\[
+ h=1+\frac{1}{100w},\quad J=\ceil{100\sqrt{w}},\quad
+ \theta=\frac{17}J,\quad\lambda_0=\frac1{10^5J},\quad
+ D=\frac1{10^{14}J}.
+\]
+The second input is ignored. At the challenge each preterminal coordinate contributes $b(x)=\tanh(hx)$ to a sum, whether left natural or replaced. Let $(P_i,-Q_i)$ be the two natural contributions at that coordinate. Write $T=b(1)$.
+
+\begin{lemma}[Independent pairs]\label{tune}
+For each $w$ there is a rational $G$ with $10D<G<1/4$ such that every point of
+\[
+                    ([G-D,G+D]^2)^w
+\]
+is attainable to any accuracy $\varepsilon_0>0$ in all the $(P_i,Q_i)$ simultaneously. A binary word of length $O_w(1+\log^+(1/\varepsilon_0))$ suffices. The two preterminal states have positive entries in the positive copy and negative entries in the negative one throughout the encoding.
+\end{lemma}
+Here $\log^+ z$ denotes $\max(0,\log z)$. The paired reachability statement is the ingredient from the earlier ring construction. The rest of the construction specifies what to do with many possible overwrite masks. We give the estimates for reachability to keep its scope clear.
+
+\newpage
+\section{Why one sign can control a pair}
+Let $p$ be the positive fixed point of $b$, $\xi=hp$, and put
+\[
+ B(x)=\tanh(\xi x)/p,\quad F_0=B^w,\quad
+ \lambda=h(1-p^2),\ \rho=\lambda^w,\
+ A=hp^2\rho\sum_{j=0}^{w-1}\lambda^j .
+\]
+Here powers of functions denote iteration. Then $F_0'(1)=\rho$ and $F_0''(1)=-2A$, by the chain rule. In coordinates given by the preactivation divided by $\xi$, undriven evolution is $B$. Reflect the negative copy to the positive side. From one driven visit to the next a pair evolves by
+\[
+             (X,Y)\mapsto (F_0(X)+s\epsilon,F_0(Y)-s\epsilon),
+             \qquad\epsilon=\lambda_0/\xi,\quad s=\pm1.
+\]
+
+\para{Uniform estimates.}
+Set $a=h-1$. From $\at(p)=hp$ and the power series for $\at$,
+\[
+ \frac{3a}{1+3a}\le p^2\le3a,\qquad
+ 1-2a-3a^2\le\lambda\le1-\frac{2a}{1+3a}.
+\]
+Existence and uniqueness follow from strict increase of $\at(x)/x$ on $(0,1)$ from one to infinity. Bernoulli's inequality, also applied to the reciprocal, gives
+\[
+ .9795\le\rho\le.981,\qquad .028\le A\le.031,
+ \qquad 5\cdot10^{-7}<\epsilon<6\cdot10^{-7}.
+\]
+Indeed $.171<\sqrt{w}p<.174$, $.171<\sqrt{w}\xi<.175$, and $100\le J/\sqrt w<101$. Bound the sum of powers between $w\rho$ and $w$. In particular $R_0=p A\epsilon^2>10D$. Take $G$ a multiple of $D$ within $D$ of $p-35R_0$. This gives the stated bound on $G$.
+
+\newpage
+\para{A basin.}
+On $I=[.95,1.05]$, $B$ moves points toward one and does not overshoot. Using $B'=h(1-p^2B^2)$ gives
+\[
+ 1-.025/w\le B'\le1-.016/w,\quad
+ |B''|\le.065/w,\qquad |B'''|\le.062/w .
+\]
+For the last bound use $B'''=-2h^3p^2(1-p^2B^2)(1-3p^2B^2)$. Iterating the derivative estimates gives
+\[
+ .975\le F_0'\le.985,\quad |F_0''|\le.065,\quad |F_0'''|\le.08.
+\]
+Indeed the bound for $(B^j)''$ is $.065 j/w$ and the third derivative adds at most $.062/w+3(.065)^2j/w^2$ per step. The cue has normalized magnitude $\theta/\xi$ strictly inside $I$. The first kick after the cue stays inside by the cue clearance, and $F_0\pm\epsilon$ preserve $I$ since $.05\cdot.985+\epsilon<.05$.
+
+\para{Inverse coordinates.}
+Use
+\[
+ X=1+\epsilon u-A\epsilon^2v,\qquad Y=1-\epsilon u-A\epsilon^2v .
+\]
+For $|u|\le3$, $|v|\le50$, a specified last sign has a true preimage in $I^2$ by the derivative lower bound and continuity. The leading inverse formula is
+\[
+            U=(u-s)/\rho,\qquad V=(v-U^2)/\rho .
+\]
+For the estimates below only steps with $|u-s|\le3$ are needed. With $H=F_0^{-1}$, differentiation on this neighborhood gives $|H'''|<1$. Thus
+$H(1+y)=1+y/\rho+A y^2/\rho^3+e$, $|e|\le |y|^3/6$.
+Substitute $y=\pm\epsilon(u-s)-A\epsilon^2v$. The discarded terms in each inverse scalar have magnitude below $24\epsilon^3$, including the cross term. Hence the errors in $U,V$ are below $24\epsilon^2$ and $.00052$ respectively.
+
+\newpage
+\section{A short inverse table}
+The following leading inverse words take the closed rectangle $|u|\le2$, $30\le v\le40$ strictly inside itself. Read the most recent sign first. Reflect $u$ and all signs for negative $u$. Overlaps permit either choice.
+\begin{center}
+\begin{tabular}{cccr}
+\toprule
+$v$ & $u$ & Inverse word & Enclosure of final $V$\\\midrule
+$30$ to $38$ & $0$ to $1$ & $+-$ & $[30.05,39.61]$\\
+$30$ to $38$ & $1$ to $2$ & $++$ & $[30.05,39.61]$\\
+$38$ to $40$ & $0$ to $.8$ & $-$ & $[35.2,39.8]$\\
+$38$ to $40$ & $.8$ to $1.4$ & $-+$ & $[30.9,37.6]$\\
+$38$ to $40$ & $1.4$ to $1.9$ & $+-$ & $[34.6,39.6]$\\
+$38$ to $40$ & $1.9$ to $2$ & $+$ & $[37.5,39.98]$\\\bottomrule
+\end{tabular}
+\end{center}
+For the lower two tiles of the rectangle, $|U_1|\le1/.9795$, $|U_2|\le1.022$. Bound $U_1^2+\rho U_2^2$ by $1.08$ using convexity on each unit interval and checking the endpoints. Thus
+\[
+       \frac{30-1.08}{.981^2}\le V_2\le\frac{38}{.9795^2}.
+\]
+For each of the last four tiles, all involved $U_j$ are positive. Bound them successively by dividing their endpoint numerators by $.981$ or $.9795$, and use $V_{j+1}=(V_j-U_{j+1}^2)/\rho$. This gives the displayed enclosures. All final $|U_j|$ are below $1.97$ and the intermediate bounds meet the inverse hypotheses. The actual errors over at most two steps are below $.002$ in $V$ and $10^{-8}$ in $U$. Thus the true inverse returns to the rectangle too.
+
+\newpage
+\section{From the rectangle to independent contributions}
+Iterate the true inverse table for a single lane. Cut after $m$ signs, even if inside a word. Every intermediate scalar belongs to $I$. Starting in $I^2$ and applying the resulting signs in forward order then reaches the desired point to accuracy at most $.1(.985)^m$. One initial complete turn puts all lanes in their respective basins. Each full turn drives each lane once, so the $w$ independent sign lists interleave into a single binary history of length $w(m+1)$.
+
+At a boundary between turns, the lane now in position $i$ has had $i$ undriven steps since its last visit to zero. The actual hidden state and one more challenge activation turn the normalized pair after that visit into
+\[
+                   p B^{i+2}(X),\qquad p B^{i+2}(Y).
+\]
+The derivative of $B^{i+2}$ on $I$ lies between $.96$ and one. Indeed $(i+2)/w\le3/2$. To prescribe a contribution in $[G-D,G+D]$, invert this scalar map. The desired normalized deficit $(1-X)/(A\epsilon^2)$ lies between $33$ and $37/.96$, using $D<R_0/10$ and the definition of $G$. The same holds for $Y$. Their average gives $30<v<40$ and their difference gives $|u|<2$. This proves Lemma~\ref{tune}.
+
+\para{Effective choices.}
+A rational approximation to $(p-35R_0)/D$ within one quarter, rounded to a nearest integer, suffices for $G/D$. No exact comparison with an irrational boundary is required. At fixed width the target square admits arbitrary finite accuracy by continuity and the stated strict slack. One may also enumerate words of the indicated length and stop upon verifying the desired tolerance, having constructed to a tighter tolerance in the existence proof.
+
+\newpage
+\section{One write}
+Put $w=\max(d,2)$, $B_*=(w-1)G$, and use readout
+\[
+                       \frac{\tau}{B_*}\left(\tfrac12+\sum_i A'_i\right).
+\]
+Let $\eta=D/(32n)$. Write $Y(x)=-1/2-b(x)$ and mark $y_j=8j\eta$ for $1\le j\le n$. Represent a row by $w$ intervals $(l_i,r_i]$ on the integers, allowing $l_i=r_i$. Set
+\[
+ \begin{split}
+  t_i&=(8r_i+1)\eta,\quad s_i=(8l_i+7)\eta,\\
+  U&=\sum_i t_i/(w-1),\qquad V=\sum_i s_i/(w-1),\\
+  P_i&=G+U-t_i,\qquad Q_i=G-V+s_i .
+ \end{split}
+\]
+All targets lie in the square of Lemma~\ref{tune}. Realize them to error $\eta/(16w)$. Without edits, the negative output before scaling is at least $1/2-wG+V-\eta/16>-B_*+\eta/8$ since $G<1/4$. The order of the two outputs precludes reverse detection.
+
+Overwriting lane $i$ at normalized threshold $B_*+z$ gives, for the realized natural contributions,
+\[
+       B_*+z-\sum_{j\ne i}Q_j
+       \ \le\ Y(x)\ \le\ \sum_{j\ne i}P_j-B_*-z .
+\]
+For $|z|\le\eta/8$ the bounds differ by less than $\eta/4$ from $s_i,t_i$. Every marked value for $l_i<j\le r_i$ works even with error $\eta/2$. Every hit lies between $(8l_i+6)\eta$ and $(8r_i+2)\eta$, hence decodes to a label in the interval by a nearest mark. Empty slots stay empty. The range of $Y$ covers all the marks with room to spare. The derivative of $b$ is bounded above and away from zero, so rounding the representatives to $O(\log n)$ fractional bits suffices.
+
+\newpage
+\section{Many writes, one surviving sum}
+Now suppose $k\ge2$, $w=\max(d,k+1)$ and $t=w-k\ge1$. Use $B_*=tG$ and choose a fixed rational $H$ with
+\[
+        |c_0|<D/(100w),\qquad c_0=H-kT .
+\]
+Read out $(\tau/B_*)(H+\sum_i A'_i)$. For each write put $e(x)=T+b(x)\in[0,2T]$. With fewer than $k$ edits, say $a<k$, even the smallest negative-copy output before scaling is bounded below by
+\[
+ (k-a)T+c_0-(w-a)(G+D)
+    =-B_*+(k-a)(T-G)+c_0-(w-a)D .
+\]
+We can and will use the tighter per-lane target tolerance $D/(2w)$ in place of $D$ here, so the last term in the bound is at worst $-D/2$. The required negative threshold cannot be met. Reverse detection is impossible since natural pairs are positive in reflected coordinates and edits contribute the same quantity to both copies.
+
+After exactly $k$ edits let $S$ be the $t$ surviving lanes. Put
+\[
+      m_j=(P_j-Q_j)/2,\qquad g_j=(P_j+Q_j)/2-G .
+\]
+At normalized threshold $B_*$ the successful totals $z=\sum e(x)$ lie in the interval of center and half-length
+\[
+         M(S)=-c_0-\sum_{j\in S}m_j,\qquad
+         Z(S)=\sum_{j\in S}g_j .
+\]
+A negative half-length means the interval is empty. Raising the normalized threshold by $v$ simply subtracts $v$ from the half-length. In particular a network with $w$ lanes can exhibit up to $\binom wt$ different potential windows. We will program just $w$ and switch off the rest.
+
+\newpage
+\section{Choosing independent survivor sets}
+For this section number lanes from 1 through $w$. Let $S_0=\{1,\ldots,t\}$, $i_0=1$, $j_0=t+1$. Take the following $w$ subsets in order.
+\begin{enumerate}
+\item The base $S_0$.
+\item The swap of $i_0$ for $j_0$.
+\item All other single swaps $i\to j_0$ or $i_0\to j$.
+\end{enumerate}
+Here $i$ is always in the base and $j$ outside. We call these the designated subsets. Let $U_a$ be the desired sum of lane variables on designated subset $a$.
+
+\begin{lemma}\label{tree}
+The $w$ desired sums have a unique solution in the $w$ lane variables with magnitudes at most $5\max|U_a|$.
+\end{lemma}
+\begin{proof}
+Subtracting the base sum gives the lane differences along a spanning tree. More explicitly, each outside lane differs from lane $i_0$ by a difference of two $U$'s, and each inside lane differs from $i_0$ by the difference of the two corresponding swap sums with $j_0$. The base sum determines $i_0$ uniquely, with magnitude at most $3\max|U_a|$. Adding the differences proves the bound.
+\end{proof}
+
+In a missing single swap $i\to j$ the induced sum equals
+\[
+                       U_{i,j_0}+U_{i_0,j}-U_2 .
+\]
+For a multiple swap involving $b\ge2$ different lanes on each side, pair them arbitrarily. Its sum is the sum of the $b$ corresponding single-swap sums minus $(b-1)U_1$. These two identities will rule out all unintended windows without trying to control them independently.
+
+\newpage
+\section{Spacing the marks}
+Use
+\[
+ C=100(k+1)2^w,\qquad
+ \eta=\frac{(k-1)D}{10^5 w C k^n},\quad
+ s_0=0,\quad s_i=k s_{i-1}+C\eta\ (1\le i\le n).
+\]
+Then $s_n<D/(10^5 w)$. A representative for $i$ has $e(x_i)$ within $\eta/(8k)$ of $s_i/k$, which is feasible even close to the endpoint. Such representatives exist with at most $n\log_2 k+O_{d,k}(1)$ fractional bits by rounding on the original dial.
+
+For a nonempty row, sort its maximal runs $[l,r]$ by decreasing span $s_r-s_l$, with arbitrary ties. Let $q$ be their count, possibly zero. For the first $q$ designated subsets prescribe
+\[
+            M_a=(s_l+s_r)/2,\qquad
+            Z_a=(s_r-s_l)/2+2^{w-a+1}\eta .
+\]
+For the others prescribe $M_a=0$, $Z_a=-2^a\eta$.
+
+\para{An ordering property.}
+The positive $Z_a$ are strictly decreasing. In fact each exceeds the sum of all later positive $Z$'s by at least $2\eta$. A positive span ending at $r$ is larger than $s_{r-1}$, whereas the sum of all earlier disjoint spans is at most $s_{r-1}$. Thus every later nonzero span in our sorted list ends earlier. Singletons have zero span. The decreasing powers of two supply the stated extra clearance even when all spans vanish.
+
+\para{All other subsets.}
+The missing single-swap formula gives a negative half-length of magnitude at least $\eta$. If $Z_2$ is positive use its strict excess over the later positives. If it is negative, both summands are yet smaller. Each multiple swap likewise has negative half-length by the second formula and the strict excess of $Z_1$. When $Z_1<0$ every single swap is strictly smaller than $Z_1$ by at least $\eta$, which gives the same conclusion.
+
+\newpage
+\section{The decoder for arbitrary unequal writes}
+Use Lemma~\ref{tree} once for $M_a$ with desired lane sums $-c_0-M_a$, and once for $Z_a$ with desired sums $Z_a$. The resulting $G+g_j\pm m_j$ lie within $D/(4w)$ of $G$, by the bounds on $s_n$, $2^w\eta$ and $c_0$. Tune within $\eta/(16w)$ by Lemma~\ref{tune}. The center and half-length errors are at most $\eta/16$ each. An additional threshold error $|v|\le\eta/8$ leaves every unintended window and every dummy empty. All uniform intended hits survive. In particular they have the correct sign for $y=+1$.
+
+Set $L=(2^w+1)\eta$. Any hit for a run $[l,r]$ satisfies
+\[
+               s_l-L\le\sum_{j=1}^k e(x_j)\le s_r+L .
+\]
+Consequently a largest individual term belongs to
+\[
+                  [(s_l-L)/k,\ s_r+L].
+\]
+The singleton bands $[(s_i-L)/k,s_i+L]$ are pairwise disjoint and separated by open gaps, because $C\eta>(k+1)L$. Assign each band its own label. Assign each gap either of the two neighboring labels and extend at the outside arbitrarily. The entire displayed interval then decodes within $[l,r]$. This uses nonnegative summands, so a large term cannot be canceled by another write.
+
+\para{The resource accounting.}
+All network weights are rational and independent of $n$. The tolerance in output units can be taken to be $\tau\eta/(8B_*)$. Producing the natural contributions takes $O_{d,k}(n)$ binary steps. For one write the earlier value of $\eta$ gave $O_d(\log(n+1))$ steps. This completes Theorem~\ref{net}. The construction is highly tuned. In particular the constants in the small output tolerances should be kept when assessing any physical implementation.
+
+\newpage
+\section{A converse even with many masks}\label{bound}
+Assume $k\ge2$. Consider a fixed additive ring in which a write contributes $e(x)$, a fixed increasing bi-Lipschitz bijection from $[-1,1]$ to $[0,1]$. The normalization here divides the earlier $T+b(x)$ by $2T$ and absorbs the constant shift and gain in a fixed output scale $L_0>0$. Before deciding the sign, the two logits for a mask are
+\[
+      L_0\left(b_0+\sum_{i\in S}a_i^\pm+z\right),
+                 \qquad z=\sum_{\text{writes}}e(x_j).
+\]
+The bias $b_0$ is fixed, and all natural contributions $a_i^\pm$ lie in $[\gamma,1-\gamma]$ for some fixed $0<\gamma<1/2$. Bounded inputs, finite weights and the strict range of $\tanh$ give this for the ring. Its challenge has no effect on these logits. The precise converse below assumes these same properties and uniform representatives with a common decoder.
+
+\begin{theorem}\label{power}
+Suppose this device realizes every $d$-run table with positive threshold tolerance $\delta$ as in Theorem~\ref{net}. Assume $d\ge2$, or that $w=k+1$ if $d=1$. Then
+\[
+         \delta\le C_0 k^{-n}.
+\]
+If all representatives are multiples of $2^{-b}$, then $b\ge n\log_2 k-C_1$. Constants may depend on the fixed device and $k$. There is no assumption that masks produce at most $d$ distinct windows.
+\end{theorem}
+
+\para{The singleton condition.}
+Write $s_i=k e(x_i)$ and color each $z_0\in[0,1]$ by the decoded label of $e^{-1}(z_0)$. Every $k$-tuple with total within $\delta/L_0$ of $s_i$ must contain color $i$. Indeed use the successful mask for the singleton row at raised threshold. Any such change of total still works at the ordinary threshold. This argument also shows that the windows for different singleton colors are disjoint when tested on uniform tuples.
+
+\newpage
+\section{A bound on the middle and on one side}
+Remove at most two labels, those of the endpoints 0 and 1. Fix $0<\varepsilon<\min(1/4,k\gamma)$ and replace the working radius by $r=\min(\delta/L_0,\varepsilon/2)$. Every remaining target belongs to $(r,k-r)$. Otherwise the all-zero or all-one tuple is available.
+
+\para{Middle targets.}
+For $\varepsilon\le s_i\le k-\varepsilon$ fix $k-2$ entries at zeros and ones, leaving a required sum $v\in[\varepsilon,2-\varepsilon]$. This is possible since the translates by $0,\ldots,k-2$ of this interval overlap. For each $x$ in
+\[
+                    [0,1]\cap[v-1,v],
+\]
+one of $x,v-x$ lies in the relative interior of color $i$. If neither does, perturb both a sufficiently small distance into their complements. This gives a forbidden tuple. The interval has length at least $\varepsilon$, so the open interior of color $i$ has length at least $\varepsilon/2$ by reflection. The interiors are disjoint, hence there are at most $2/\varepsilon$ middle labels. This requires no measurability of a color class.
+
+\para{The two tails cannot both be long.}
+If each tail has at least two targets, let $a<a'<\varepsilon$ be its two smallest on the left and $b>b'>k-\varepsilon$ the two largest on the right. Ask for the row containing only the labels of $a,b$. For $d\ge2$ this is allowed regardless of their label order. The mask accepting $a$ must reject $a'$. Under the nominal threshold, the formal center of its acceptance interval is below $\varepsilon$. Indeed an interval centered at or above $\varepsilon$ containing $a$ would contain $a'$ as well. The mask accepting $b$ similarly has center above $k-\varepsilon$.
+
+\newpage
+The center for a successful mask is
+\[
+             -b_0-\frac12\sum_{i\in S}(a_i^++a_i^-).
+\]
+This is independent of the successful orientation. Truncating the interval of totals to $[0,k]$ does not change the preceding implication. Two masks on a common row differ by at most $k$ exchanged terms on either side, so their centers are at distance at most $k(1-2\gamma)< k-2\varepsilon$. This is a contradiction. For $d=1,w=k+1$, use just the two corresponding singleton rows. With a single survivor in each, even across different rows the formal centers are at distance at most $1-2\gamma$. The same contradiction applies.
+
+\para{What remains.}
+All but a constant number of the $n$ targets must therefore be on one side. If necessary reflect each position by $x\mapsto1-x$ and each sum by $s\mapsto k-s$. There are $h\ge n-3-2/\varepsilon$ target intervals of distinct labels
+\[
+       [a_i,b_i]=[s_i-r,s_i+r]\subset(0,1),\qquad
+       0<s_1<\cdots<s_h<\varepsilon .
+\]
+Here numbering is by increasing total, not by the supplied table labels. Every representation of every requested total as a sum of $k$ entries in $[0,1]$ must contain its color. The color of zero is excluded.
+
+\begin{lemma}[Counting on a short arm]\label{arm}
+Under these conditions,
+\[
+             1\ \ge\ k^{h-1}\left(2r+\frac{a_1}{2}\right).
+\]
+\end{lemma}
+This is the first-window estimate from the counting argument of \emph{Sums}. We recall the proof so the dependence on the first target is explicit.
+
+\newpage
+\section{The spacing calculation}
+On the lattice of step $1/M$, restrict to the integer totals in each rescaled interval. Take $M$ large enough that every interval contributes some. Write $u_i=\ceil{Ma_i}$ and $v_i=\floor{Mb_i}$. A representation with fewer than $k$ entries can be padded by zeros.
+
+\para{Integer separation.}
+For any two required totals of different colors $p<q$ we have $q>(k-1)p$. For $k=2$ this is automatic. Otherwise multiples $q=jp$ with $j\le k-1$ are excluded by repetition. If $q=mp+b$ with $1\le m\le k-2$ and $0<b<p$, call the colors of $p,q$ red and blue. Then $b$ is blue. From a red $x>b$ one gets $p+b-x$ blue by using $m-1$ copies of $p$ and $x$ in $q$. Thus $x-b$ is red by summing to $p$. Starting at $p$ and repeating gives a red value below $b$ or an immediate contradiction.
+
+Given red $x<b<y\le p$, the position $p+b-x-y$ is in $[0,p]$ and must be blue by using $m-1$ copies of $p$, $x$ and $y$. Hence $x+y-b$ is red and strictly between $x,y$. It cannot equal $b$. A closest red bracketing pair gives a contradiction.
+
+\para{Counting.}
+In the first interval there are $v_1-u_1+1$ compulsory positions of its color. Among $1,\ldots,u_1-1$, at least $(u_1-1)/2$ have that color by reflection about $u_1/2$. At a later stage let $A$ be all positive positions colored with previous required labels through $v_{i-1}$. For $j=0,\ldots,k-2$ the translates $A+jv_{i-1}$ are disjoint. Together with zero these are $(k-1)|A|+1$ sums of at most $k-1$ entries avoiding the new color. They are all below $u_i$.
+
+\newpage
+Their complements in $u_i$ are distinct positions of the new color. Counting $u_i+1,\ldots,v_i$ as well increases the running count from $|A|$ to at least
+\[
+                      k|A|+(v_i-u_i+1).
+\]
+In particular the final count is at least $k^{h-1}$ times the first one and is no larger than $M$. Divide by $M$ and pass to the limit to prove Lemma~\ref{arm}.
+
+\para{Consequences.}
+The bound implies $r=O(k^{-n})$, and the fixed cap $\varepsilon/2$ cannot govern for large $n$. Hence $\delta=O(k^{-n})$. The finite exceptional $n$ can be absorbed in a constant since the logits are uniformly bounded. Also
+\[
+                    s_1=a_1+r\le 2k^{1-h}.
+\]
+This label is distinct from the one at the relevant endpoint. A dyadic representative of denominator $2^b$ therefore has distance at least $2^{-b}$ from that endpoint in the original dial. The lower Lipschitz bound on $e$ gives $s_1\ge c k\,2^{-b}$ for a constant $c>0$. The bit bound follows, proving Theorem~\ref{power}.
+
+\para{One write.}
+The corresponding one-write upper bound on tolerance follows immediately by spacing. At the raised threshold a successful representative can be displaced by at least a constant times $\delta$ in the dial, clipped to its range, and still pass at nominal threshold. For singleton rows these neighborhoods are disjoint. For the bit bound use $n$ distinct representatives. The argument works for any fixed Lipschitz challenge, including interacting writes if all writes receive a common representative at the positive witness.
+
+\para{History length.}
+Already the number of rows forces at least $2d\log_2 n-O_d(1)$ binary steps in the worst case. This proves the logarithmic order for one write. The bit converse concerns settings and is not a matching history-length theorem for several writes.
+
+\newpage
+\section{Audit trail and scope}
+\para{Prior mathematical input.}
+The VC density bound is the o-minimal growth estimate for definable families with a fixed number of parameters. See A.\ Usvyatsov, \emph{On sample complexity of neural networks}, \arx{1910.11080}, Theorem 2.5 and the application to definable neural networks. Definability of real $\tanh$ is explicit from the exponential formula. The exponential field's o-minimality is a substantive external theorem. The use of this bound here converts the full table of low-run words into a width requirement.
+
+\para{Earlier project results.}
+The previous private checkpoint has Lean files \sourcefile{Independent.lean} and \sourcefile{RingWidth.lean} with statements \sourcefile{Mirror.independent} and \sourcefile{Mirror.universal}. The former supplies independent pair control, the latter the one-write row and cover statement. Check definitions of list reversal and half-open intervals when comparing. They are separate from this round's export.
+
+\para{What is added here.}
+The several-write argument uses a spanning tree to prescribe selected survivor sums. Geometric spacing both turns off unintended masks and permits a scalar decoder for unequal writes. The matching converse uses the restriction on centers induced by natural states, then counts reflected sums in the only potentially long tail. The written analytic proof includes new reductions beyond the earlier formal statements.
+
+\para{Boundaries.}
+The universal lower bound on width uses fixed finite challenge logic and two incoming state vectors. Allowing arbitrary extra state or an unbounded family of tests changes that argument. The precision converse uses additive dependence on writes, the common scalar decoder, a positive tolerance and the stated condition for $d=1$. The input record supplies a choice of actions for each row. Inferring that action without a search is another problem. The construction is a representability theorem. It supplies no evidence that a trained model spontaneously implements it.
+\end{document}

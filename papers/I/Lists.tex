@@ -1,0 +1,501 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.105}
+\dxmark{How many large atoms?}{MATCHED BINARY MARGINALS}
+\hypersetup{pdftitle={List concentration under matched Boolean marginals},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\La}{\mathcal L}
+\newcommand{\Uni}{\mathsf U}
+\newcommand{\Ent}{\mathcal E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\frob}{\mathrm{F}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tp}[2]{#1^{\otimes #2}}
+\newcommand{\Lg}{\log_2}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Ra}{D_s(f)}
+\begin{document}
+\dxtitle{PROBABILITY \enspace / \enspace A LIST BOUND}{List concentration under matched Boolean marginals}{Two distributions on binary strings agree when one inspects any $s$ positions. One distribution is spread over a large part of the cube. How much probability can the other put on an arbitrary short list of strings?}
+
+Let $\mu,\nu$ be the two laws on $f$ bits, $s\ge2$ fixed, $t=\floor{s/2}$. Suppose the density of $\mu$ relative to the uniform law is at most $2^b$. For every $\eps>0$ we obtain
+\[
+ \boxed{\displaystyle
+ \nu(\La)\ \le\ \frac{(1+\eps)|\La|}{D_s(f)}
+        + C_{s,\eps}\left(\frac{b}{f}\right)^t .}
+\]
+Here $D_s(f)$ is the classical binary Rao number, of order $f^t$. The bound holds simultaneously for all lists $\La$. A version for general $\mu$ uses the $t$th moment of its positive log density.
+
+\displaybox{The error is paid once for the entire list. Consequently the total mass of all atoms above $(1+2\eps)/D_s(f)$ is $O_{s,\eps}((b/f)^t)$. Bounding each atom separately would charge the error again for each string.}
+
+We give matching orders and an obstruction to dropping $\eps$. The main argument builds a positive polynomial detecting a subspace of tensor powers, while controlling all partial traces. A moment inequality of Adamczak and Wolff then bounds the cost of changing density.
+
+The companion paper \emph{Slack} turns this result into an identification theorem. This paper is self-contained apart from standard results and the stated Gaussian estimate.
+\reviewline
+
+\newpage
+\section{Statement and normalization}
+Work on $\{-1,1\}^f$ with uniform measure $\Uni$. Equality of marginals through order $s$ means agreement on the joint law of any specified $s$ or fewer positions. Equivalently the expectations of all monomials $X_I=\prod_{i\in I}X_i$, $|I|\le s$, agree. Repeated powers reduce by $X_i^2=1$. Write
+\[
+ D_{2t}(f)=\sum_{i=0}^{t}\binom fi,\qquad
+ D_{2t+1}(f)=2\sum_{i=0}^{t}\binom{f-1}i .
+\]
+We take $f\ge s$. Use natural logarithms for
+\[
+ \Ent_t(\mu)=\Ex_\mu\!\left[(\log_+(2^f\mu(X)))^t\right],
+ \qquad \log_+ x=\max(\log x,0).
+\]
+Zero mass points contribute zero.
+
+\begin{theorem}\label{th:list}
+If $\mu,\nu$ agree through order $s$, then for each $\eps>0$ there is a constant $C_{s,\eps}$ such that every list $\La$ satisfies
+\[
+ \nu(\La)\le(1+\eps)\frac{|\La|}{D_s(f)}
+        + C_{s,\eps}\,\frac{\Ent_t(\mu)}{f^t}.
+\]
+When $s=2,3$ one can replace $\Ent_1$ by relative entropy $\mathrm{KL}(\mu\|\Uni)$.
+\end{theorem}
+
+Applying the result to the list of atoms of mass greater than $(1+2\eps)/\Ra$ and absorbing the first term gives the assertion on the opening page. Equivalently the sum of all positive excesses over $(1+\eps)/\Ra$ is at most the error term.
+
+\para{Quantifiers.}
+The measures and list can all depend on $f$. Constants can deteriorate with $s$ and $\eps$. The theorem assumes exact equality of the inspected laws. It allows the two full distributions to be very different.
+
+\newpage
+\section{The classical endpoint}
+For $s=2t$ use the family $\mathcal I$ of subsets of $[f]$ of size at most $t$. For $s=2t+1$ choose a reserved bit, take sets of size at most $t$ on the others and include each both with and without the reserved bit. Thus $|\mathcal I|=\Ra$ and $|I\triangle J|\le s$ for all $I,J\in\mathcal I$.
+
+Let $v(x)=(x_I)_{I\in\mathcal I}$. If $\mu=\Uni$, then
+\[
+ \Ex_\nu v(X)v(X)^\top=\Ex_\Uni v(X)v(X)^\top=I .
+\]
+Each rank-one term is positive semidefinite and $\norm{v(x)}^2=\Ra$. Hence $\nu(x)\le1/\Ra$. This is the atom form of the Rao argument, with no slack in the coefficient. It is standard for distributions with limited independence \cite{Rao,GP}.
+
+\para{A first estimate for a general law.}
+For a single word $z$ use $F_z(x)=\langle z,x\rangle^{2t}$. Under $\Uni$ the inner product has tails at most $2\exp(-u^2/(2f))$ beyond magnitude $u$. A density ceiling $2^b$ multiplies this tail bound by $2^b$. Integrating it, capped at one, gives $\Ex_\mu F_z\lesssim_t ((1+b)f)^t$. Since $F_z(z)=f^{2t}$, matching expectations yields
+\[
+ \nu(z)\lesssim_t ((1+b)/f)^t .
+\]
+This estimate is sharp in order, but summing it over words loses a factor when many words are under consideration.
+
+\para{Why another argument is needed.}
+With a density ceiling even moderately above one, the covariance of $v(X)$ can have large eigenvalues. We will modify a projection onto the listed directions and recover what was removed by additional tests involving fewer underlying tensor positions.
+
+\newpage
+\section{A subspace version and proof plan}
+Let $z(x)=x/\sqrt f$. In the even case the list can be replaced by a condition on the component of $\tp{z(x)}t$ in a subspace.
+
+\begin{theorem}\label{th:space}
+Let $\mu,\nu$ agree through order $2t$ and let $P$ be an orthogonal projection of rank at most $j$ on $(\RR^f)^{\otimes t}$. For $0<\rho\le1$ and $\eps>0$,
+\[
+ \nu\{\norm{P\tp{z(X)}t}\ge\rho\}
+ \le\frac{(1+\eps)j}{\rho^2 D_{2t}(f)}
+     + C_{t,\eps,\rho}\,\frac{1+\Ent_t(\mu)}{f^t}.
+\]
+\end{theorem}
+Project onto the span of the powers of the listed words and take $\rho=1$ for exact matches. For the union of Hamming balls of radius $\delta f$ about $j$ words, $\delta<1/2$, one may use $\rho=(1-2\delta)^t$. Indeed correlation at least $1-2\delta$ with any center suffices. For exact lists we will also remove the additive one in the error and handle odd $s$.
+
+\para{Three parts of the proof.}
+\begin{enumerate}
+\item Modify $P$ to a positive matrix $W$ with trace at most $(1+\eta)j$. It still detects every indicated unit tensor power, and all of its partial traces have controlled operator norms. This part works over any finite-dimensional real Hilbert space.
+\item Convert $W$ to a degree-$2t$ polynomial on the signs. Its mean under $\Uni$ is at most $t!\,\tr W$. Partial trace bounds control every nonconstant level under a change of density.
+\item Apply equality of expectations. A small-density-deviation argument and conditioning on a single bit give Theorem~\ref{th:list}.
+\end{enumerate}
+Sections 4--9 prove the linear algebra statement. The order of multiplication matters in the proof. The projections used for different subsets need not commute.
+
+\newpage
+\section{Tensor notation and a projection lemma}
+Use $t$ labeled slots, each carrying the same real Euclidean space $\HH$. For an operator $Q$ on these slots write $\tr_U Q$ for the partial trace \emph{over} slots $U$, and $\tau_J Q=\tr_{J^c}Q$ for the operator retaining $J$. We silently lift an operator on a subset of slots by identities on the others when multiplying it into a larger operator.
+
+Say $Q\ge0$ obeys the partial trace bounds at scale $A\ge1$ with constant $C$ when
+\begin{equation}\label{eq:reg}
+ \norm{\tr_U Q}_{\op}\le C A^{|U|}\quad(U\subseteq[t]).
+\end{equation}
+This includes the operator norm and the full trace. A useful norm on any linear map $B$ out of the slots is
+\[
+ \N_U(B)=\norm{\tr_U B^*B}_{\op}^{1/2}
+ =\sup_{\norm v=1}\left(\sum_e\norm{B(v\otimes e)}^2\right)^{1/2}.
+\]
+Use an orthonormal basis $e$ on $U$ and a vector $v$ in the remaining slots, restoring the slot order. In particular $\N_U$ satisfies the triangle inequality.
+
+\begin{lemma}\label{lem:projection}
+Suppose $A\ge1$, $P$ is an orthogonal projection of rank at most $A^t$, and $0<\eta<\rho\le1$. There is a positive operator $W$ satisfying \eqref{eq:reg} with constant depending only on $t,\eta$, such that
+\[
+ \tr W\le\tr P+\eta A^t,
+\]
+and for every unit $z$ with $\norm{P\tp zt}\ge\rho$,
+\[
+ \langle\tp zt,W\tp zt\rangle\ge(\rho-\eta)^2.
+\]
+\end{lemma}
+Only pure powers are required in the last assertion. No approximation to $P$ on all vectors is claimed. For $t=1$ take $W=P$.
+
+\newpage
+\section{Cutting high marginal eigenvalues}
+For $t\ge2$ start with $Q=P$. For $0\le m\le t$ put
+\[
+ b_m=m(2t+1-m),\qquad L_J(\lambda)=A^{t-|J|}\lambda^{b_{|J|}} .
+\]
+Use decreasing dyadic levels $\lambda$, ending at a large fixed dyadic $\lambda_0$ to be chosen. Start so high that the initial bounds $\norm{\tau_J Q}_{\op}\le L_J(2\lambda)$ hold at the first level for every $J$. This is possible by the trace bound.
+
+At each level process each nonempty proper $J\subset[t]$ once, in any fixed order. Let $R$ be the spectral projector of $\tau_J Q$ on eigenvalues strictly greater than $L_J(\lambda)$. Make the replacement
+\[
+ Q\ \longleftarrow\ (I-R)Q(I-R).
+\]
+The trace and operator norm never increase. Immediately after the edit, $\norm{\tau_J Q}_{\op}\le L_J(\lambda)$. A marginal on $K\supseteq J$ has been compressed by a projection. If $K\subseteq J$, use the fact that the $J$ marginal decreased in positive order by the spectral choice of $R$, then take a partial trace. Thus nested marginal norms do not increase.
+
+\para{Incomparable subsets.}
+Suppose all current marginal norms are at most $C_0 L_K(\lambda)$. For incomparable $J,K$,
+\begin{align*}
+ \norm{\tau_K(R Q R)}_{\op}
+ &\le \norm{\tau_{K\cup J} Q}_{\op}\,
+            \norm{\tr_{J\setminus K}R}_{\op}\\
+ &\le C_0^2\, L_{K\cup J} L_{K\cap J}/L_J
+ \ \le\ C_0^2\lambda^{-2} L_K .
+\end{align*}
+First trace outside $J\cup K$, dominate the resulting matrix by a scalar identity and use $R^2=R$. Next use $R\le\tau_J Q/L_J$. Finally the deficit in the exponent of $\lambda$ is $2|J\setminus K|\,|K\setminus J|$. This strict deficit is why a concave sequence of exponents was chosen.
+
+\newpage
+\section{Uniform bounds throughout the edits}
+Applying the triangle inequality for $\N_{K^c}$ to $Q^{1/2}(I-R)$, the square root of $\norm{\tau_K Q}_{\op}/L_K$ increases by at most $C_0/\lambda$ in one edit. All $L$'s here refer to the current level.
+
+Take $C_0=8\cdot2^{b_t}$ and $\lambda_0$ so large that $2^t C_0/\lambda_0\le1/4$. At the start of each level the normalized marginal norms are at most $2\cdot2^{b_t}$, using the bounds at the preceding level. Within a level their square roots increase by at most $1/4$ in total. This verifies the provisional bound $C_0$ at every step by induction on edits. Each proper nonempty marginal is brought down to normalized norm one or less at its edit, so ends the level at most $(1+1/4)^2<2$. The empty and full marginals need no edit. This closes the induction on levels.
+
+Let $T$ be the chronological product of all the $I-R$ factors, with the earliest on the right. The final $Q=TPT^*$ thus satisfies \eqref{eq:reg} with a constant depending only on $t,\lambda_0$. Moreover \emph{each} projection $R$ on its own slots $J$, at level $\lambda$, satisfies
+\begin{equation}\label{eq:filter}
+ \norm{\tr_U R}_{\op}\le C_0 (A/\lambda)^{|U|},
+ \qquad \varnothing\ne U\subseteq J .
+\end{equation}
+Indeed take $\tr_U$ in $R\le\tau_J Q/L_J$ just before the edit. The consecutive differences of $b_m$ are at least one. If $A<\lambda_0$, the filters are all zero since every initial marginal is bounded by $A^t$ and $b_m\ge m$.
+
+\para{Remaining issue.}
+$TPT^*$ may miss some powers detected by $P$. We will use \eqref{eq:filter} to recover these at small extra trace cost. Counting every projection separately would introduce a dependence on the number of levels.
+
+\newpage
+\section{Recording the slots actually used}
+For $J\subseteq[t]$, let $T(J)$ be the ordered product using only filters whose supports are contained in $J$. Use $T(\varnothing)=1$. On the slots of $J$ set
+\[
+ B_J=\sum_{K\subseteq J}(-1)^{|J|-|K|}T(K),
+ \qquad T=I+\sum_{J\ne\varnothing} B_J .
+\]
+Identity factors are implicit. The second formula is subset inversion. Trivially $\norm{B_J}_{\op}\le2^t$.
+
+\begin{lemma}\label{lem:mob}
+For $\varnothing\ne U\subseteq J$ we have
+\[
+ \N_U(B_J),\ \N_U(B_J^*)\ \lesssim_t (A/\lambda_0)^{|U|/2}.
+\]
+\end{lemma}
+\para{Proof of Lemma~\ref{lem:mob}.}
+Fix $K\subseteq J\setminus U$. Consider the alternating sum
+\[
+ \sum_{V\subseteq U}(-1)^{|U|-|V|}T(K\cup V).
+\]
+Expand each product into selections of $-R$ or the identity. The sum retains precisely the selections supported within $K\cup U$ that together touch every slot in $U$. An unused slot makes the alternating sum zero. All factors keep their original order.
+
+Group the surviving selections by the times when a selected factor touches at least one previously untouched slot of $U$. There are at most $|U|$ such times. For a given list of times, the sets of fresh slots $D_i$ at these factors are determined, nonempty and partition $U$.
+
+Between those times, each eligible filter that would touch no new slot is optional. Summing over its two choices restores $I-R$. Other intervening filters must be skipped. Thus each interval contributes an ordered product of contractions acting trivially on all slots still untouched. This regrouping uses no commutations.
+
+\newpage
+\section{The trace cost of a selection}
+\para{Completion of Lemma~\ref{lem:mob}.}
+For one regrouped product write $B=L R V$ up to sign, with $R$ the last factor touching new slots $D$, $L$ a contraction and $V$ acting trivially on $D$. Then
+\[
+ \N_U(B)^2\le\norm{\tr_U(V^*R V)}_{\op}
+ \le\norm{\tr_D R}_{\op}\,\N_{U\setminus D}(V_0)^2 .
+\]
+Here $V=V_0\otimes I_D$. The first inequality uses $R L^* L R\le R$. For the second, trace over $D$ first. Repetition bounds the norm by
+\[
+ \prod_i C_0^{1/2}(A/\lambda_i)^{|D_i|/2}.
+\]
+By \eqref{eq:filter} and at most $2^t$ filters per level, summing over possible times costs $O_t((A/\lambda_0)^{|U|/2})$. Explicitly, for each fixed ordered partition of $U$ we can drop time ordering in the upper bound and sum each $\lambda_i^{-|D_i|/2}$ over dyadic levels independently. Every series converges. Sum over the bounded number of partitions and $K$'s. Reversing the original list gives the same proof for adjoints.\hfill$\square$
+
+\para{Consequence.}
+If $\norm{P\tp zt}\ge\rho$ and $\norm{(T^*-I)\tp zt}\le\eta$, the final $Q$ has response at least $(\rho-\eta)^2$. In the other case, for some nonempty $J$ of size $m$,
+\[
+ \norm{B_J^*\tp zm}\ge\eta/2^t .
+\]
+The operator $R=4^{-t} B_J B_J^*$ on $m$ slots satisfies $0\le R\le I$ and has response bounded below by a positive constant depending only on $t,\eta$. Its nonempty partial traces have norms $O_t((A/\lambda_0)^{|U|})$. We next lift this information back to $t$ slots.
+
+\newpage
+\section{Extending a lower-order test}
+For the preceding $R$, let $R_i$ act on slots $1,\ldots,m-1,i$ for $i=m,\ldots,t$, after identifying the $m$ slots with those of $J$. Put
+\[
+ C=R_t R_{t-1}\cdots R_m,\qquad W_J=C^* C .
+\]
+We claim that for every $U\subseteq[t]$,
+\[
+ \norm{\tr_U W_J}_{\op}\lesssim_t (A/\lambda_0)^{|U|}.
+\]
+Starting with $i=t$, if $i\in U$, trace over that slot first. Earlier factors are identities there and $\tr_{\{i\}} R_i^2\le\tr_{\{i\}} R_i$, costing $O_t(A/\lambda_0)$. If $i\notin U$ simply discard $R_i^2\le I$. Continue down to $R_m^2$ and apply its partial bounds on all remaining traced slots. This includes any of the first $m-1$ positions.
+
+For unit $z$ contract the last slot of $R$ against $z$ on both sides to get a positive operator $G$ on the first $m-1$ slots. The different last slots in the product give
+\begin{align*}
+ \langle\tp zt,C\tp zt\rangle
+ &=\langle \tp z{m-1},G^{t-m+1}\tp z{m-1}\rangle\\
+ &\ge\langle \tp zm,R\tp zm\rangle^{t-m+1}
+\end{align*}
+by scalar Jensen in an eigenbasis of $G$. This includes $m=1$ with scalar $G$. The response of $W_J$ is at least the square of this expression.
+
+Take $W=Q+C_{t,\eta}\sum_{J\ne\varnothing}W_J$, with a large enough coefficient for the required response. The added trace is at most $O_{t,\eta}((A/\lambda_0)^t)$. Choose $\lambda_0$ sufficiently large depending on $t,\eta$. All partial trace bounds hold at scale $A$ and $\tr Q\le\tr P$. This proves Lemma~\ref{lem:projection}.\hfill$\square$
+
+\newpage
+\section{Converting a matrix to a polynomial}
+Return to $\HH=\RR^f$. Let $\D$ be the diagonal projection retaining only tuples with distinct indices. Let $S$ be the orthogonal symmetrizer, the average of all permutations of the $t$ positions. They commute. Define
+\[
+ V=S\D W\D S,\qquad F(x)=\langle\tp xt,V\tp xt\rangle .
+\]
+Then $V\ge0$, $\tr V\le\tr W$, and \eqref{eq:reg} still holds up to a factor depending only on $t$. For $S$, use the triangle inequality for $\N_U(W^{1/2}S)$ and the permuted partial bounds. For $\D$ give each label independently one of $t$ uniform colors. A fixed tuple has all colors different with probability $t!/t^t$ if its indices are distinct and zero otherwise. Thus $\D$ is a constant times the average of a sum of $t!$ product projections. Right multiplication by any product of slot projections cannot increase $\N_U$. On the traced slots take a basis adapted to the projections and drop terms, and on the other slots restrict the input. This proves the bounds for both operations in succession.
+
+For every sign word and $z=x/\sqrt f$,
+\[
+ \norm{(I-\D)\tp zt}^2\le \binom t2/f ,
+\]
+by counting repeated labels. Since $S\tp zt=\tp zt$, the change in response on these powers is $O_{t,\eta}(f^{-1/2})$ by the operator norm bound. In particular
+\begin{equation}\label{eq:detect}
+ \frac{F(x)}{f^t}\ge(\rho-\eta)^2-O_{t,\eta}(f^{-1/2})
+ \qquad\text{if }\norm{P\tp zt}\ge\rho.
+\end{equation}
+
+\para{Uniform mean.}
+In a nonzero term of $F$ the indices within each half are distinct. The expectation under $\Uni$ vanishes unless the two halves have the same index set. Symmetry gives exactly
+\[
+ \Ex_\Uni F=t!\,\tr V .
+\]
+
+\newpage
+\section{The nonconstant levels}
+For $1\le l\le t$, let $V_l$ be the operator retaining $l$ slots of $V$ after tracing the others. By symmetry the slots retained are immaterial. Let $H_l$ be its coefficient array on $2l$ slots, set to zero unless \emph{all} $2l$ indices are distinct. The degree-$2l$ level of $F$ on the sign cube is
+\begin{equation}\label{eq:levels}
+ F_{2l}(x)=\binom tl^2(t-l)!\,\langle H_l,\tp x{2l}\rangle .
+\end{equation}
+Indeed choose $l$ unmatched positions in each half and a matching of the others. Each matched pair drops out since $x_i^2=1$. The partial trace sums over those common indices, with repetitions already excluded by $\D$. No odd levels occur.
+
+For a partition $\pi$ of $[2l]$, define the norm of an array $B$ by
+\[
+ \norm B_\pi=\sup_{\norm{u_D}_{\frob}\le1}
+ \left|\sum_{i_1,\ldots,i_{2l}} B_{i_1,\ldots,i_{2l}}
+ \prod_{D\in\pi} u_D((i_k)_{k\in D})\right|.
+\]
+Each block has its own test array with Euclidean entry norm at most one. We use the following estimate, with $C$ allowed to depend on the constant in \eqref{eq:reg} for $V$,
+\begin{equation}\label{eq:pnorm}
+ \norm{H_l}_\pi\lesssim_{t,C} A^{t-|\pi|/2}.
+\end{equation}
+First, restriction to all-distinct tuples costs only a constant in any partition norm. Apply the same random coloring argument, now with $2l$ colors. For each product restriction the coordinate conditions factor across blocks and only decrease each test norm. Thus it suffices to prove \eqref{eq:pnorm} for $V_l$ before masking.
+
+\newpage
+\section{Bounding a mixed contraction}
+A block of $\pi$ is mixed if it uses positions on both sides of the matrix $V_l$. Let $v,w$ be the numbers of positions in mixed blocks on the two sides respectively. Contract every other block against its test array. Their tensor products on the two sides have norm at most one.
+
+The remaining matrix on $v$ and $w$ slots has the form $L^* V_l R$, where $L,R$ insert the two fixed pure-side vectors in the appropriate positions. Its squared Frobenius norm is bounded by
+\[
+ \norm{V_l}_{\op}\min\{\tr(L^* V_l L),\,\tr(R^* V_l R)\}
+ \ \lesssim_{t,C} A^{2(t-l)+\min(v,w)} .
+\]
+The first inequality follows from $V_l^2\le\norm{V_l}_{\op}V_l$ and the contraction bounds on $L,R$. The second follows by tracing out the remaining $v$ or $w$ free slots, after the original $t-l$ traces.
+
+The product of all mixed test arrays has entry norm at most one. By Cauchy--Schwarz it costs at most the square root of the last display to contract those blocks. Finally
+\[
+ |\pi|\le2l-v-w+\min(v,w)\le2l-\min(v,w),
+\]
+since each mixed block uses at least one slot on both sides. This proves \eqref{eq:pnorm}, including the case of no mixed blocks.
+
+\displaybox{An estimate using only the full trace or only the operator norm would fail to give this bound for intermediate partitions. The proof of Lemma~\ref{lem:projection} keeps every partial trace under control for precisely this reason.}
+
+\para{Next step.}
+These are the partition norms appearing in the Gaussian polynomial moment estimate. The restriction to distinct labels ensures the polynomial at each level is multilinear, so only one derivative order will contribute.
+
+\newpage
+\section{A moment inequality and a density change}
+We use the upper half of Adamczak and Wolff \cite[Theorem 1.3]{AW}. For a polynomial $h$ of degree $d$ in a vector $G$ of independent standard normals and $k\ge2$,
+\[
+ \norm{h(G)-\Ex h(G)}_{L^k}
+ \lesssim_d \sum_{j=1}^d\sum_{\pi\in\mathcal P_j}
+ k^{|\pi|/2}\norm{\Ex\nabla^j h(G)}_\pi ,
+\]
+where $\mathcal P_j$ denotes all partitions of $j$ slots.
+
+Apply this to the multilinear polynomial in \eqref{eq:levels}. The mean and all derivative expectations below order $2l$ vanish, by independence and the distinct indices. The top derivative is a bounded sum, depending on $t$, of permutations of $H_l$. Equations \eqref{eq:levels}--\eqref{eq:pnorm} give
+\[
+ \norm{F-\Ex_\Uni F}_{L^k(\Uni)}
+ \lesssim_{t,C}\sum_{b=1}^{2t} k^{b/2} A^{t-b/2}.
+\]
+Here we compared each level with its Gaussian version. Indeed conditional on the signs of $G$, the expectation of a multilinear homogeneous degree-$d$ polynomial in $G$ equals $(2/\pi)^{d/2}$ times its value on the signs. Jensen gives the comparison.
+
+\para{Bounded density.}
+If the density of $\mu$ is at most $\exp(B)$, take $k=2+B$. H\"older bounds the change of mean by at most $\exp(B/k)$ times the last norm. Since $b\ge1$, each term on the right satisfies, for every $\delta>0$,
+\[
+ k^{b/2} A^{t-b/2}\le\delta A^t+C_{t,\delta}k^t.
+\]
+This follows by splitting according to whether $k/A$ is small. Thus the density penalty can have an arbitrarily small coefficient at $A^t$, at the expense of a larger constant at $(1+B)^t$.
+
+\newpage
+\section{Proof of the subspace bound}
+For arbitrary $\mu$, split into the events
+\[
+ h\le\log_+(2^f\mu(X))<h+1,\qquad h=0,1,\ldots
+\]
+of probabilities $p_h$ under $\mu$. On each nonempty event the conditional density is at most $e^{h+1}/p_h$. Apply the preceding bound to the same fixed $F$ and average. The extra sum $\sum p_h \log^t(1/p_h)$ is $O_t(1+\Ent_t)$. For $p_h\ge e^{-h}$ use $h^t$ for the power of the logarithm. Otherwise $p_h\log^t(1/p_h)\lesssim_t\sqrt{p_h}\le e^{-h/2}$.
+
+Combining the estimates, for any $\delta>0$,
+\begin{equation}\label{eq:mu}
+ \Ex_\mu F\le t!\tr W+\delta A^t+C_{t,\eta,\delta}(1+\Ent_t).
+\end{equation}
+The constants in the partial trace bounds of $W$ depend only on $t,\eta$.
+
+Assume $j\ge1$, since the other case is immediate. Use Lemma~\ref{lem:projection} with $A=j^{1/t}$. By moment matching $\Ex_\nu F=\Ex_\mu F$. Equations \eqref{eq:detect} and \eqref{eq:mu}, together with $F\ge0$, imply
+\[
+ \nu\{\norm{P\tp{z(X)}t}\ge\rho\}
+ \le
+ \frac{(t!(1+\eta)+\delta)j+C_{t,\eta,\delta}(1+\Ent_t)}
+      {f^t\big((\rho-\eta)^2-O_{t,\eta}(f^{-1/2})\big)}
+\]
+when the lower bound on the denominator is positive. Choose $\eta,\delta$ sufficiently small for $t,\rho,\eps$ and then $f$ sufficiently large. Use $D_{2t}(f)=(f^t/t!)(1+O_t(1/f))$. Bounded $f$ are covered by the one in the error term, with a larger constant. This proves Theorem~\ref{th:space}.\hfill$\square$
+
+\newpage
+\section{Odd orders and exact lists}
+Apply Theorem~\ref{th:space} with $\rho=1$ to a list, using the span of its tensor powers. We obtain Theorem~\ref{th:list} for even $s$ with $1+\Ent_t$ in place of $\Ent_t$.
+
+For $s=2t+1$, the entropy deficit in natural units satisfies
+\[
+ \sum_{i=1}^f \tfrac12(\Ex_\mu X_i)^2
+ \ \le\ \mathrm{KL}(\mu\|\Uni)\ \le\ \Ent_t^{1/t}.
+\]
+The first inequality follows from subadditivity of entropy and the binary relative entropy bound, the second from dropping the negative part and using H\"older. Choose a least biased bit. Unless $\Ent_t/f^t$ exceeds a fixed small constant, its two probabilities are within any prescribed small tolerance of $1/2$. The excluded case is trivial after enlarging the error constant.
+
+Condition on either value of this bit. The branch probabilities coincide, and the remaining laws agree through $2t$, by multiplying indicators with that of the chosen bit. On a branch of probability $p$ the density relative to the smaller cube changes by the factor $1/(2p)$. Thus each conditional positive log moment is $O_t(1+\Ent_t)$ since $p$ stays bounded away from zero.
+
+Split the list by the bit. If its two lengths are $j_+,j_-$, the weighted sum of the leading terms, using even-order tolerance $\eta$, is at most
+\[
+ (1+\eta)(1/2+\eta)\frac{j_++j_-}{D_{2t}(f-1)}
+ \le (1+\eps)\frac{|\La|}{D_{2t+1}(f)}
+\]
+when $\eta$ is sufficiently small. This gives the result for odd orders, still with the one in the error.
+
+\para{Why exact lists are special.}
+Each specified word belongs to just one branch. A Hamming ball can appear in both. We use the even-order denominator in the subspace and ball bounds.
+
+\newpage
+\section{Removing the extra one}
+Use the classical family $\mathcal I$ of Section 2 and write $D=\Ra$. For a fixed sign word $z$ put
+\[
+ H_z(X)=D^{-1}\left(\sum_{I\in\mathcal I} X_I z_I\right)^2 .
+\]
+It has $\Uni$-mean one, value $D$ at $z$, and degree at most $s$ on the signs. Its $L^k(\Uni)$ norm is at most $(C_t k)^t$ for $k\ge2$, uniformly in $f,z$. This follows by Boolean hypercontractivity \cite{Od} applied to the inner polynomial normalized by $\sqrt D$. For odd $s$ factor out $1+X_i z_i$ at the reserved bit, a bounded factor, before applying the degree-$t$ estimate.
+
+Consequently for a fixed $c_t>0$ small enough,
+\[
+ \sup_{f,z}\Ex_\Uni
+ \left[H_z e^{c_t H_z^{1/t}}\ind_{H_z>T}\right]\longrightarrow0
+ \quad(T\to\infty).
+\]
+Indeed Markov's inequality at $k$ proportional to the $t$th root of the threshold gives a uniform exponential tail in that root.
+
+Set $L=\log_+(2^f\mu(X))$. Total variation from $\Uni$ is at most $\Ex_\mu L\le\Ent_t^{1/t}$, using $1-u^{-1}\le\log u$ for $u\ge1$. On $H_z\le T$ the increase in expectation is at most $T\Ent_t^{1/t}$. On the remaining event with $L\le c_t H_z^{1/t}$ the last display bounds the contribution. Where $L>c_t H_z^{1/t}$, use $H_z\le c_t^{-t} L^t$.
+
+Choose $T$ large and then $\Ent_t$ sufficiently small, depending only on $t,\eps$. We get $\Ex_\nu H_z=\Ex_\mu H_z\le1+\eps$, so every atom is already at most $(1+\eps)/D$. Otherwise the one in $1+\Ent_t$ can be absorbed. When $t=1$ use $\Ent_1\le\mathrm{KL}+\mathrm{TV}\le\mathrm{KL}+\sqrt{\mathrm{KL}/2}$ to split at small relative entropy instead. This finishes Theorem~\ref{th:list}.\hfill$\square$
+
+\newpage
+\section{Matching orders for all list lengths}
+We give one pair for each large $f$ and $1\le a\le f$ whose first law has density at most $2^{C_s a}$ and whose second law has top-$j$ mass at least
+\[
+ c_s\min\{1,\ j/f^t+(a/f)^t\}\qquad(1\le j\le2^f).
+\]
+We mix two constructions in equal proportions.
+
+\para{A small array.}
+Use the uniform cube for the first law. For the second, take the field of $h=2^{\ceil{\Lg f}}$ elements, and $f$ distinct elements $c$. Write the vectors
+\[
+ (1,c,c^3,\ldots,c^{2t-1})
+\]
+in binary coordinates, retaining a single leading bit. A uniform binary linear functional on these vectors gives a word of signs by mapping bits to $(-1)^{\rm bit}$. There are at most $2h^t$ outputs. Any $s$ vectors are independent. A dependence has even length $d\le2t$ by the leading bit. All odd power sums through $d-1$ vanish, hence so do the even ones by squaring, including degree zero by parity. Vandermonde on the distinct elements contradicts the dependence. Thus all specified marginals are uniform. The top-$j$ mass is at least $\min(1,j/(2h^t))$.
+
+\para{An additional large atom.}
+We next use exchangeable laws of $X$ invariant under global sign reversal. To match all specified marginals it suffices to match the first $t$ moments of $S^2$ with $S=\sum X_i$. Odd moments vanish and the probability of a fixed pattern given $S$ is a polynomial in $S$ of degree at most the number of inspected positions, by sampling without replacement. We will put a small amount of mass at $S=\pm f$ in the second law and pay for it by adjusting weights at interior levels.
+
+\newpage
+\section{Moving mass to the endpoints}
+Write $w=\sqrt{af}/(8(t+1))$. For $i=0,\ldots,t$ use all integers of the parity of $f$ in
+\[
+ [(4i+2)w,(4i+3)w].
+\]
+For large $f$ each interval has $\asymp_t\sqrt{af}$ admissible points, all positive and at most $f/2$. Draw one $y_i$ uniformly from each interval independently. Initially give each $|S|=y_i$ mass $1/(t+1)$, with equal signs, and choose the word uniformly given $S$. Average over the draws to obtain the first law.
+
+The uniform cube probability of each such $S$ is at least $f^{-1/2}\exp(-O_t(a))$ by Stirling's formula. Indeed the entropy loss on the range $|S|\le f/2$ is $O(S^2/f)$. The first law therefore has density at most $2^{C_t a}$.
+
+With the same selected points use interpolation weights
+\[
+ \omega_i=\prod_{k\ne i}\frac{f^2-y_k^2}{y_i^2-y_k^2},
+ \qquad |\omega_i|\le C_t (f/a)^t .
+\]
+The gaps between squared nodes are $\gtrsim_t af$. Add total mass $\gamma=c_t(a/f)^t$ at $|S|=f$ and subtract $\gamma\omega_i$ at $|S|=y_i$. For sufficiently small $c_t$ these are nonnegative masses. Polynomial interpolation preserves the total and all powers of $S^2$ through degree $t$. Again use equal signs and average over draws. The all-one word now has mass $\gamma/2$.
+
+Mix this pair with the array pair of Section 17. The top-$j$ mass of the mixture is at least half the maximum of the two top-$j$ masses. This proves the claimed orders. The construction permits nonuniform word distributions. The additional constraints needed for uniform states, distinct and balanced tests and matching in both directions are treated in \emph{Slack}.
+
+\newpage
+\section{Why the coefficient needs some room}
+At orders $s=2,3$ the factor $1+\eps$ cannot be replaced by one with a uniform $O(1/f)$ additive error, even when $\mu$ is uniform on at least half the cube.
+
+Take $G=\mathbb F_2^m$, $m\ge2$, and a fixed $e\ne0$. For order three let $f=|G|$, with signs $X_g$ for $g\in G$. For order two let $f=|G|-1$, fixing $X_0=1$. Pair $g$ with $g+e$ and sum the $B=|G|/2$ pair products to form $S$. Under $\Uni$ the products are independent fair signs. Let $\mu$ be uniform conditional on $S\ge0$. Each pair has expectation
+\[
+ \delta=\frac{\Ex_\Uni |S|}{B(1+\Uni\{S=0\})}\asymp f^{-1/2}
+\]
+by the second and fourth moments of a sign sum. Cross-pair correlations vanish, since one can flip a free pair. In the order-two case the mean at $e$ is $\delta$, with all other means zero. In the order-three case odd moments vanish.
+
+Let $\chi_g(y)=(-1)^{g\cdot y}$ and give $y\in G$ probability $(1+\delta\chi_e(y))/|G|$. Under $\nu$ take $X_g=\chi_g(y)$, also multiplying all signs by a common independent fair sign in the order-three case. Character orthogonality gives exactly the same required marginals.
+
+There are $D=\Ra$ different resulting words. The heaviest $D/2$ have mass $1/2+\delta/2$. Since $\Ent_1\le\log 2$, the excess is too large for a uniform $O(1/f)$ error. Taking $f$ of order a sufficiently small multiple of $\eps^{-2}$ gives the necessary growth $C_{s,\eps}=\Omega(1/\eps)$ for small $\eps$.
+
+\para{Exact small case.}
+At $m=4$ the excess is $35/326$ for both orders, with 16 and 32 words respectively in the support of $\nu$.
+
+\newpage
+\section{A short proof at orders two and three}
+There is an elementary quantitative version of Theorem~\ref{th:list} at the first two orders. Let $K=\mathrm{KL}(\mu\|\Uni)$ in natural units. For $s=2$ and a list of size $j$,
+\begin{equation}\label{eq:small}
+ (f+1)\nu(\La)\le j+2\sqrt{Kj}+2K .
+\end{equation}
+Indeed project orthogonally onto the span of $(1,z)$ for $z\in\La$ and call this projection $P$. The score $F(x)=\norm{P(1,x)}^2$ uses only pair moments and equals $f+1$ on the list. Under $\Uni$ its law is unchanged if we multiply the augmented vector by a fair sign, making it uniform on $f+1$ signs.
+
+For $0<\theta<1/2$ linearize $\exp(\theta F)$ by an independent standard normal $G$ using $\Ex_G\exp\langle G,v\rangle=\exp(\norm v^2/2)$. Averaging the signs and using $\cosh u\le e^{u^2/2}$ gives
+\[
+ \Ex_\Uni e^{\theta F}\le \Ex_G e^{\theta\norm{P G}^2}\le(1-2\theta)^{-j/2}.
+\]
+Jensen's inequality under $\mu$ after division by its density then yields
+\[
+ \Ex_\mu F-j\le K/\theta + j\theta/(1-2\theta).
+\]
+Here $-\log(1-2\theta)-2\theta\le2\theta^2/(1-2\theta)$. Use $\theta=\sqrt K/(\sqrt j+2\sqrt K)$, with limiting or trivial cases as appropriate. This proves \eqref{eq:small}.
+
+For $s=3$ condition on a least biased bit as in Section 15. If $J$ is the branch-probability weighted average of the two list lengths, the entropy chain rule and Cauchy--Schwarz give
+\[
+ f\nu(\La)\le J+2\sqrt{KJ}+2K,\quad
+ J\le j/2+(j/2)\sqrt{2K/f}.
+\]
+One may assume $j\le2f$, so $J\le j/2+\sqrt{Kj}$ and $J\le j$. In either order Young's inequality gives the upper dependence $C_{s,\eps}=O(1/\eps)$ for $0<\eps\le1$, matching Section 19.
+
+\newpage
+\section{Checks and scope}
+The script \sourcefile{code/head\_mass.py} checks the matrix estimates at individual spectral edits, including overlapping subsets. Small thresholds are used to exercise multiple noncommuting edits. It compares the ordered expansion from Section 7 and its regrouping in both directions in 216 cases. It checks the lifting identity and Jensen bound in 140 instances, and the Walsh expansion by complete enumeration at three sizes. These are floating-point diagnostics.
+
+The probability examples use rational arithmetic. The script checks the entire required Walsh lists at $m=3,4$ for the preceding construction, and the polynomial moment equalities for 15 instances of the endpoint construction. It tests proofs on small cases and supplies no independent formal proof of either theorem.
+
+\para{Related questions.}
+Bounds for orthogonal arrays and limited independence \cite{Rao,GP,PYY,BE} describe the uniform endpoint and single-word moment problem. Work on indistinguishable distributions \cite{BM} studies how specified observations constrain other events. The emphasis here is an additive error shared by \emph{all} words in an arbitrary list, with the reference law allowed to be nonuniform. Our matrix lemma applies to powers $z^{\otimes t}$ and only requires a lower bound on detection. There is no assertion of simultaneous approximation of arbitrary multipartite states.
+
+\begingroup\small\linespread{1.02}\selectfont
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AW} R. Adamczak and P. Wolff. Concentration inequalities for non-Lipschitz functions with bounded derivatives of higher order. \arx{1304.1826}.
+\bibitem{BE} D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar. Exact expressions for the maximal probability that all $k$-wise independent bits are 1. \arx{2407.18688}.
+\bibitem{BM} A. Bogdanov, N. S. Mande, J. Thaler and C. Williamson. Approximate degree, secret sharing, and concentration phenomena. \arx{1906.00326}.
+\bibitem{GP} D. Gavinsky and P. Pudl\'ak. On the joint entropy of $d$-wise-independent variables. \arx{1503.08154}.
+\bibitem{Od} R. O'Donnell. \emph{Analysis of Boolean Functions}. Cambridge University Press, 2014.
+\bibitem{PYY} R. Peled, A. Yadin and A. Yehudayoff. The maximal probability that $k$-wise independent bits are all 1. \arx{0801.0059}.
+\bibitem{Rao} C. R. Rao. Factorial experiments derivable from combinatorial arrangements of arrays. \emph{J. Royal Statist. Soc. Suppl.} 9 (1947), 128--139.
+\end{thebibliography}
+\endgroup
+\end{document}

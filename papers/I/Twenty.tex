@@ -1,0 +1,309 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Uniform states}{TWENTY QUESTIONS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Twenty questions with identical pairwise geometry},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\parit}{\operatorname{par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hit}{\mathsf S}
+\begin{document}
+\dxtitle{A FINITE EXAMPLE AND AN INFINITE FAMILY}{Twenty questions with identical pairwise geometry}{
+Pick a state uniformly from $2^{20}$ possibilities. You know the table of all possible yes/no tests. In one experiment twenty adaptive questions always identify the state. In another, even the best randomized strategy with the same budget succeeds about $8.367\%$ of the time. Yet every test is balanced, no two tests are equivalent, and both Gram matrices agree entry by entry. We prove exact worst-case costs for both tables.}
+\begin{center}
+\begin{tikzpicture}[x=.092cm,y=.6cm]
+\foreach \j/\name/\score/\tone in {1/A/100/sea,0/B/8.3668/rust}{
+\node[anchor=east,font=\bfseries] at (-2,\j){$\name$};
+\fill[linec!47,rounded corners=1pt] (0,\j-.27) rectangle (100,\j+.27);
+\fill[\tone,rounded corners=1pt] (0,\j-.27) rectangle (\score,\j+.27);
+}
+\node[anchor=east,white,font=\bfseries\small] at (98,1){$100\%$};
+\node[anchor=west,ink,font=\small] at (10.5,0){$8.3668\%$};
+\end{tikzpicture}
+\end{center}
+\figcap{Optimal success at depth 20. Here we prove a narrow interval analytically. The companion paper \emph{How much can the next question buy?} gives the exact score with a finite computation.}
+
+\section{A concrete separation}
+Each experiment is a binary table with $1{,}048{,}576$ labeled rows and $36{,}925{,}256$ named tests. Entry $(i,j)$ gives the answer to test $j$ on state $i$. The state stays fixed. A fixed panel selects every test before observing answers. An adaptive tree can choose its next test after each answer.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Optimal cost for guaranteed identification & $A$ & $B$\\
+\midrule
+Worst-case adaptive depth $D$ & 20 & 520\\
+Fixed panel size $F$ & 577 & 32,140\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent A short panel can be scored on either table. Pairwise joint counts alone cannot tell us which table permits these twenty questions.
+
+\newpage
+\section{What is held fixed?}
+For any specified pair of states, count how often each of $00,01,10,11$ occurs across the tests. For any specified pair of tests, count the same four patterns across the states. Preserve all these counts on their original labels. Including one-coordinate counts, this says
+\[
+ AA^\top=BB^\top,\qquad A^\top A=B^\top B.
+\]
+Indeed a diagonal gives the number of ones, and an off-diagonal entry gives the $11$ count. Subtraction gives every other count. These equalities preserve Hamming distances on both axes and all singular values. Matrices with this property are called \emph{Gram mates} \cite{KK}.
+
+\para{Information available to the player.}
+The player knows the full table in use and may precompute a strategy. Only the state is hidden. We compare what is possible in each experiment. A strategy can exploit joint patterns involving many tests. It would be a different problem to infer the table from the two Gram matrices alone.
+
+\para{Success at a finite budget.}
+Let $\hit_T(b)$ be the greatest probability of a correct state guess after at most $b$ questions under a uniform state. A deterministic tree gets at most one state right at each occupied leaf and can attain that count by naming a representative. A randomized tree averages the performance of deterministic trees. Thus maximizing the number of occupied leaves solves this problem exactly. We prove the following bounds, also checked in Lean.
+\begin{equation}\label{eq:finite}
+ \frac{87{,}576}{2^{20}}\le\hit_B(20)\le
+ \frac{87{,}924}{2^{20}},\qquad \hit_A(20)=1.
+\end{equation}
+\displaybox{\key{Where the difficulty comes from.}
+Each state has an address and a label. In $A$, the address selects a group of tests that can read the label in binary. On most addresses in $B$, any one question about the label can isolate at most one possibility from the rest. Some exceptional addresses are much easier. We count them explicitly.}
+
+\newpage
+\section{Family and costs}
+Fix an even integer $v\ge4$ and an integer $m\ge3$. Define
+\[
+ h=2^v-1,\quad w=2^{v-2},\quad f=2v-2,\quad Q=2^f=(h+1)w,\quad n=2^m-1.
+\]
+Take row order $r=2$ or $3$. We require
+\begin{equation}\label{eq:room}
+ r(2m-2)\le Q-f-1 .
+\end{equation}
+The states are $(y,\ell,z)$, with an $f$-bit address $y$, an $m$-bit label $\ell$, and one pad bit $z$. Labels $0$ through $n-1$ are principal. Label $n$, the all-ones word, marks a special state at each address and pad.
+
+\begin{theorem}\label{th:family}
+The construction below gives two tables of distinct states and distinct tests even modulo complement. Every test is balanced. Both Gram matrices match. At $r=3$ even the full joint answer counts on any three named rows match. Their costs are
+\[
+\begin{array}{c|cc}
+ &A&B\\ \hline
+ D&f+1+m& f+n-1\\
+ F&f+hm& f+h(n-1).
+\end{array}
+\]
+Write $a=2^{m-2}$, $c=1+2^m(n/4-1)$, $J=2^r-1$. The dimensions are $N=2Q(n+1)$ states and $P=f+1+hV$ tests, with
+\[
+ V=2^{m+1}-2+\big[1+J(c-1)\big]+2n\big[1+J(a-1)\big].
+\]
+\end{theorem}
+The numerical example takes $v=6$, $m=9$, $r=2$. Then $h=63$, $w=16$, $Q=1024$, $n=511$ and $V=586{,}115$. Equation~\eqref{eq:room} leaves ample space for $32$ special addresses. The proof of the success bound~\eqref{eq:finite} uses these parameters. The asymptotic conclusion in Section~\ref{sec:limits} applies also at row order three.
+
+\newpage
+\section{How an address selects the tests}
+Identify an address with $(i,t)$, where $i\in\F_2^v$ and $t\in\F_2^{v-2}$. There are $h$ channels, one for each nonzero vector $j\in\F_2^v$. Let
+\[
+ \beta(i,j)=\sum_{u=1}^{v/2}
+ (i_{2u-1}j_{2u}+i_{2u}j_{2u-1})\pmod2 .
+\]
+This alternating form is nondegenerate since its matrix just swaps adjacent coordinates. Give each channel one of three statuses.
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Address & Plus channels & Minus channels & Count\\
+\midrule
+$i\ne0,\ t\ne0$ & $i$ alone & none & $h(w-1)$\\
+$i\ne0,\ t=0$ & $i$ alone & $\{j:\beta(i,j)=1\}$ & $h$\\
+$i=0$ & all & none & $w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every unlisted channel is off. At least one channel is plus. Exactly $Q-h$ addresses have no minus. We call these addresses hard.
+
+\begin{lemma}\label{lem:routes}
+At a uniform address the status law on any one or two specified channels is unchanged under simultaneous sign reversal.
+\end{lemma}
+\begin{proof}
+Each channel is plus at $2w$ addresses by the first column of statuses, and minus at $2^{v-1}=2w$ by nondegeneracy. For distinct $j,k$, both plus occurs $w$ times. Both minus occurs at the $w$ simultaneous solutions of $\beta(i,j)=\beta(i,k)=1$, with $t=0$. The forms are independent since $j,k$ are distinct and nonzero over the binary field. Plus at $j$ and minus at $k$ occurs $\beta(j,k)$ times. Symmetry gives the opposite count. Subtraction gives the cases with off statuses.
+\end{proof}
+This is a small part of the construction, yet it controls all pairs of tests coming from different channels. It does not assert sign symmetry given the address bits.
+
+\newpage
+\section{One signed catalogue, reused in all channels}
+Write $I=\{0,\ldots,n-1\}$. We use subsets $S$ of $I$ with positive or negative signs. Each occurrence will give a test in each channel. Start with these multiplicities.
+\begin{itemize}
+\item Include once with positive sign the support on $I$ of each nonconstant binary affine function of the $m$ label bits.
+\item Include $c$ positive occurrences of $I$.
+\item Include $a$ negative occurrences of each singleton and of each singleton complement in $I$.
+\end{itemize}
+For $m\ge3$, nonconstant affine functions have at least $2^{m-1}-1$ zeros and ones on $I$, so the three classes of supports are disjoint. Restriction to $I$ retains distinct functions since it contains zero and all unit vectors.
+
+\begin{lemma}\label{lem:signed}
+For any nonempty set $K\subseteq I$ of size $k\le3$, the signed count of occurrences containing $K$ is zero.
+\end{lemma}
+\begin{proof}
+Include first all $2^{m+1}$ affine functions, including constants. Any three distinct points over the binary field are affinely independent. Thus $2^{m+1-k}$ of these functions take value one on every member of $K$. The empty support is irrelevant and we must add $c-1$ further whole supports. The numbers of singleton or singleton-complement supports containing $K$ for $k=1,2,3$ are respectively $n,n-2,n-3$. The three required equalities reduce to
+\[
+ 2^m+c-1=an,\quad 2^{m-1}+c-1=a(n-2),\quad
+ 2^{m-2}+c-1=a(n-3).
+\]
+All follow from $c-1=a(n-4)$.
+\end{proof}
+The negative occurrences can only make small cuts among labels. The positive collection includes every ordinary bit of the label, and many other affine functions. We will preserve both features while making all tests different.
+
+\newpage
+\section{Making all tests distinct}
+Each original occurrence receives a binary word $u$ of length $2m-2$. Within each support these words are distinct and start with zero. There is room since $a,c\le2^{2m-2}$. For concreteness, use zero first, then unit words, then the remaining words in increasing order as integers.
+
+Allocate $r$ banks of $2m-2$ addresses apiece, using different addresses with at least two set bits, in increasing order. Condition~\eqref{eq:room} ensures this is possible. Each bank address specifies a bank and a bit position. These addresses affect only the marker label $n$.
+
+\begin{enumerate}
+\item For $u=0$ keep one test with the given support and sign. Its marker response is one at every address.
+\item For $u\ne0$ use one test for every nonempty subset $U$ of banks. Keep the support and multiply the sign by $(-1)^{|U|+1}$. Marker responses start at one. Flip them on set bits of $u$ within each bank in $U$.
+\end{enumerate}
+Call the resulting tests \emph{gates}. A gate has a support $S$, a sign $\sigma$, and a marker function $M(y)$. This gives exactly the count $V$ in Theorem~\ref{th:family}. Every negative gate is supported on a singleton, a singleton complement, or all of $I$. Nonconstant affine supports were never duplicated.
+
+\para{Cancellation with markers.}
+Fix a nonzero $u$ and any list of at most $r-1$ marker addresses. For a function $g(U)$ of their marker responses, the values depend on at most $r-1$ bank memberships. Toggling a missing bank shows
+\[
+ \sum_{U\ne\varnothing}(-1)^{|U|+1} g(U)=g(\varnothing).
+\]
+At the empty subset all marker responses are one. Thus every signed count in Lemma~\ref{lem:signed} is preserved even after multiplying each contribution by the product of the indicated marker responses. Lists involving only markers are common to both tables.
+
+\newpage
+\section{The full table and its two laws}
+Read the $f$ bits of $y$ directly and read $z$. In each of the $h$ channels take a copy of the $V$ gates. With channel status $p_j(y)$ and sign $\sigma\in\{+,-\}$, the raw value on a principal state is
+\[
+ A^0=[p_j(y)=\sigma][\ell\in S],\qquad
+ B^0=[p_j(y)=-\sigma][\ell\in S].
+\]
+On the marker label both raw values equal $M(y)$. The observed gate answers are $z\oplus A^0$ and $z\oplus B^0$.
+
+\para{Row law.}
+Fix at most $r$ states. Check the raw all-one count in one channel. A listed principal state with the channel off, or principals requiring opposite signs, gives zero on both sides. If the principal statuses are all equal and active, the difference is up to sign the signed count on the principal labels times the appropriate marker factors, summed over gates. This vanishes by the last two sections. Marker-only lists agree. Apply the same argument to all sublists and use inclusion--exclusion to obtain all patterns. Flipping the responses on prescribed rows by $z$ preserves the match. Common tests need no comparison.
+
+\para{Test law.}
+Fix a principal label. For any two gates, including two in the same channel, Lemma~\ref{lem:routes} pairs the joint raw distributions over addresses. Conditioning on $z$ preserves the result for observed answers. A gate paired with $z$ uses the one-channel law. A gate paired with an address bit is fair given the whole address because $z$ is independent and uniform. Markers give identical answers. The pad in this last argument matters. Direct counts on the raw principal statuses give 438 channel--bit pairs with unequal plus and minus counts at bit one in the numerical case.
+
+\para{Balance and simplicity.}
+The address and pad bits are independent fair bits. Every gate is balanced by $z$. On principal states its unpadded support is a nonempty product of label support and one of $2h$ distinct nonempty address sets, the plus and minus sets of the channels. These sets differ by the one- and two-channel counts. The marker function distinguishes any remaining copies.
+
+\newpage
+\section{Optimal adaptive depths}
+Every gate is one at the marker with $y=0,z=0$, excluding gate complements. A gate varies with $z$ and its raw answer is nonconstant, so it cannot be an address bit, the pad, or their complements. These facts finish the simplicity check.
+
+\para{Side $A$.}
+Read $y$ and $z$, pick a plus channel, and use its $m$ positive gates for the individual label bits. Remove the pad. The marker gives the unused all-one label. This uses $f+1+m=\log_2 N$ tests, optimal by binary leaf capacity.
+
+\para{Side $B$.}
+Read the $f$ address bits. In any plus channel, take $n-1$ negative gates. For each $0\le j\le n-2$ use $\{j\}$ for even $j$ and its complement for odd $j$, always with $u=0$. The raw principal transcript is the alternating word $0101\cdots01$ with bit $j$ flipped for label $j$, and no flip for the last principal label. Pad one complements the transcript. These two radius-one balls are disjoint and avoid both constants since $n-1\ge6$. The two constants identify the marker and its pad. This recovers every state in $f+n-1$ tests.
+
+\para{Why the latter cannot be shortened.}
+Keep only principal states with $z=0$, $t$ all ones and $i\ne0$. Initially all $h$ values of $i$ are possible with all $n$ labels. While two or more $i$ remain, answer an $i$ bit by its majority. For a gate in channel $j$, discard $i=j$ if present and give the inactive response, keeping all labels on every other address. Each step of these two kinds retains at least half the groups. At least $\ceil{\log_2 h}=v$ such steps are needed to reduce to one group.
+
+Within the surviving group at least $n-1$ further gate answers can be forced since each gate can cut off at most one label from the rest. Also each of the $v-2$ bits of $t$ is mandatory on any resulting path. Flipping just that bit leaves $t$ nonzero and preserves every other answer for this principal state. Counting these disjoint costs gives $f+n-1$.
+
+\newpage
+\section{Optimal fixed panels}
+\para{Lower bounds.}
+On both sides the marker at address zero with pad zero differs from the marker at unit address $e_k$ with pad zero only in address bit $k$. These $f$ tests are all forced. For each $i\ne0$ fix $t\ne0$ and pad zero, and keep all principal labels. Only gates in channel $i$ can separate them. In $A$ at least $m$ are needed by counting. In $B$ each gate cuts off at most one label, so at least $n-1$ are needed. Add over the $h$ channels.
+
+\para{Attainment in $B$.}
+Take every address bit and the alternating panel of the preceding section in every channel. The address tells the decoder which local answers to use.
+
+\para{Attainment in $A$.}
+Use the $f$ address bits. In each channel take $m$ positive gates. Write $x=\ell\oplus\mathbf1$ on principal labels. These are precisely the nonzero $m$-bit words. The selected affine functions in a plus channel output $x$, except that one designated channel outputs $Tx$, where
+\[
+ T(x_1,x_2,x_3,\ldots)=(x_1\oplus x_2,x_2,x_3,\ldots).
+\]
+Every selected function is nonconstant. On a marker all selected raw answers are one.
+
+If $i\ne0$, only one of the $h$ panels can give nonzero raw answers on principals. An inactive panel reveals the pad on a principal. The active raw word is nonzero, so a principal transcript can never be globally constant. Constants identify the markers. If $i=0$, compare an ordinary observed word $u$ with the special observed word $v'$. On principals
+\[
+ v'\oplus Tu=z(\mathbf1\oplus T\mathbf1)=z e_1.
+\]
+Thus the pad and $x$ can be read. The two constant marker transcripts would force $x=0$ by this same rule, so they are separate. This proves both fixed costs and completes Theorem~\ref{th:family}.\hfill$\square$
+
+\newpage
+\section{A strategy at twenty questions}
+Take the stated numerical parameters. With $f=10$, the $1024$ addresses split into $945$ singleton-plus hard addresses, $16$ all-plus hard addresses and $63$ addresses with a minus. One label per address is a marker, and every state has both pad choices.
+
+In $B$, read all ten address bits. If a minus exists, read the pad and the nine positive label gates of a minus channel. These work exactly as in $A$ on a plus channel. There are $2\cdot512$ correct states per such address. Otherwise read just the first ten gates of an alternating panel in a plus channel. On each pad, ten singleton exceptions, the ordinary outcome and the marker give twelve distinct transcripts. The two pads have disjoint sets of transcripts. Guess one representative on each. The count is
+\[
+ 63\cdot1024+(945+16)\cdot24=87{,}576.
+\]
+For an upper bound we will give full credit on all markers and all remaining principal states with a minus, a total of $66{,}434$. The rest requires a bound on leaves in a restricted decision problem.
+
+\para{A useful count.}
+For $b\ge0$ and $g\ge1$ let
+\[
+ G(b,g)=1+\sum_{j=0}^{b-1}\min(2^j,g),\qquad G(b,0)=0 .
+\]
+If $x+y=g$ and $b\ge1$ then
+\begin{align*}
+ G(b-1,x)+G(b-1,y)&\le G(b,g),\\
+ G(b,g)-G(b-1,g)&=\min(2^{b-1},g).
+\end{align*}
+The first follows by summing $\min(2^j,x)+\min(2^j,y)\le\min(2^{j+1},g)$ and accounting for the leading ones. In particular $G(b,g)=2^b$ for $g\ge2^{b-1}$. These facts account for how many decisions are spent learning the group as well as the label.
+
+\newpage
+\section{A leaf bound with a hidden pad}
+Consider $g$ nonempty groups of states. Within each group the varying field is the label. Allow any test constant on each group, and tests that are constant on each group apart from at most one exceptional label \emph{in total}. Restricting groups to subsets of labels is allowed.
+
+\begin{lemma}\label{lem:G}
+With these tests, a depth-$b$ tree has at most $G(b,g)+g-1$ occupied leaves. Suppose instead that each label has two copies, with a hidden bit $z$. Group-only tests ignore $z$. Every other test is a test of the preceding type XORed with $z$, including a test of $z$ itself. Then a depth-$b$ tree has at most $2G(b,g)$ occupied leaves.
+\end{lemma}
+\begin{proof}
+Use induction on $b$. Depth zero is immediate. In the first setting temporarily remove the one possible exception at the root, restoring it at the cost of at most one extra leaf. If the ordinary group values split the groups into two nonempty parts of sizes $x$ and $y$, the two induction bounds and the extra leaf sum to at most $G(b,g)+g-1$. If all groups go one way, charge the one possible exception against $G(b,g)-G(b-1,g)\ge1$. Empty groups after deletion can only reduce the bound.
+
+In the second setting a group-only split follows from the first inequality for $G$ and induction. At the first padded test, each branch receives at most one pad choice per label. Apart from the one possible exception in each branch, the pad on that branch is now constant within each group. Thus all further tests on the remaining labels obey the first setting, even if different groups retain different pads. The branch has at most $G(b-1,g)+g$ leaves after restoring its possible exception. When $g\le 2^{b-1}$ this is $G(b,g)$. For larger $g$ use binary capacity.
+\end{proof}
+On the $945$ hard addresses with one plus, after fixing $t$, the groups are the $63$ possible nonzero $i$. A gate has at most one exceptional label in just its own group. For the all-plus addresses there is one group at each fixed $t$ and the same conclusion holds.
+
+\newpage
+\section{Separating the independent address bits}
+Within either hard class restricted to principal labels, $t$ ranges over a full four-bit cube or the cube missing only zero. The other state variables are unrestricted within this class. Only the four direct queries of $t$ depend on it.
+
+\begin{lemma}\label{lem:front}
+For a product with an independent binary tag ranging over a full cube or a cube missing just zero, if the tag can be queried only by its individual bits and all other tests ignore it, some leaf-maximizing strategy asks tag bits first until the tag is known or the budget runs out.
+\end{lemma}
+\begin{proof}
+Induct on budget for arbitrary restrictions of the other factor. If the tag has at least two values, all unfixed bit choices give isomorphic splits. If a first test ignores the tag, each occupied child still has the original tag set. With at least one further query available, use the induction hypothesis in both children, choosing the same tag coordinate first by symmetry. Interchange that query with the root query. The four resulting subproblems are unchanged. With one query in total, a nonconstant tag bit already makes two leaves. Once a tag bit is fixed the residual set has one of the same forms, proving the assertion.
+\end{proof}
+A full four-bit cube takes four queries. With zero missing, fourteen values take four and one takes three. Apply the lemmas separately, allowing the player to know the class for free. On the singleton-plus class the upper count is
+\[
+ 2\big[14G(16,63)+G(17,63)\big]
+   =2(14\cdot694+757)=20{,}946.
+\]
+On the all-plus class it is $2\cdot16G(16,1)=544$. Thus the total is at most $66{,}434+20{,}946+544=87{,}924$, proving~\eqref{eq:finite}.
+
+\displaybox{\key{Closing the gap.}
+These two bounds differ by 348 states. The upper bound gives away which class contains the state. The companion \sourcefile{Score.pdf} retains the cost of distinguishing a hard state from its easy twin. A matching strategy scores exactly $87{,}732$. All four guaranteed identification costs in Theorem~\ref{th:family} are exact here.}
+
+\newpage
+\section{How the example scales}\label{sec:limits}
+A shorter upper bound suffices for scaling. Give away the address and pad. On any hard address, restricted to principal states, each $B$ test can isolate at most one label from the rest. After $b$ queries a deterministic tree can be right on at most $b+1$ of those $n$ labels. A list of size $l$ in place of a single guess changes this to $b+l$. In particular
+\[
+ \hit_B(b)\le 1-\left(1-\frac hQ\right)
+                  \frac{(n-b-1)_+}{n+1}.
+\]
+All estimates allow randomization. Put $m=v$ and take even $v\to\infty$. Then $N=\Theta(h^3)$, $P=\Theta(N)$, and $A$ identifies perfectly at $\log_2 N=3v-1$. The same budget in $B$ gives success $O((\log N)/N^{1/3})$. This tends to zero. More generally any $o(N^{1/3})$ budget on this sequence has success tending to zero. Taking $m$ a larger fixed multiple of $v$ increases the hard depth exponent and the number of tests.
+
+\para{An optimal order for the address construction.}
+Suppose a uniform list of $Q$ ternary status words has at least one plus in every word and sign symmetry on every pair and singleton. Let $T$ be the number with no minus and $J=Q-T$. Form the $T$-row incidence matrix $X$ of pluses there. Let $U,V$ be the $J$-row matrices of pluses and minuses elsewhere. By the laws,
+\[
+ X^\top X+U^\top U=V^\top V.
+\]
+Consequently $\operatorname{rank} X\le J$. Each column of $X$ contains at most $J$ ones. A basis of at most $J$ columns must collectively hit every row, since a row vanishing on them vanishes everywhere. Thus $T\le J^2$. A hard fraction $1-\delta$ requires $Q\ge(1-\delta)/\delta^2$. Our list has $J=h$, $Q=(h+1)^2/4$, attaining this order. This last lower bound is specific to the ternary list mechanism.
+
+\newpage
+\section{Verification and limitations}
+\para{How large is the check?}
+One literal table contains $38{,}718{,}937{,}235{,}456$ binary cells.\footnote{Storage figures here count one bit per cell before indexing or metadata.} Instead store the 1,024 status words, the 586,115 gate records for one channel, and the rules for copying them. Exact arithmetic on these factors suffices. We have not multiplied two full matrices of that size.
+
+\begin{itemize}
+\item \sourcefile{code/million.py --full} enumerates the gates, checks the signed support counts and all marker restrictions, and also computes the two packed local Gram products directly. It checks the status laws and tests the identifying panels across all $2^{20}$ states.
+\item \sourcefile{code/million\_check.cpp} reads the records and reconstructs the required signed supports, checks bank masks and status histograms, and independently verifies separating transcripts on every state. A subset of each selected fixed panel sufficient at the observed address is used for this check.
+\item \sourcefile{code/leaves.py} checks the recurrence inequalities and integer totals. It also compares optimal small trees with and without a forced tag prefix. The file \sourcefile{evidence/million.log} retains the earlier, weaker upper bound of 89,816. The improvement is recorded in \sourcefile{evidence/leaves.log}.
+\end{itemize}
+\para{Scope.}
+The two tables are intentionally constructed experiments. The player has noiseless repeatable access to named tests. Uniform states and equal query costs matter. These examples alone do not predict behavior in learned networks or physical measurements. For the finite case, \sourcefile{Twenty.result} in \sourcefile{proofs/Million.lean} proves both named laws, balance, simplicity, all four optimal costs and~\eqref{eq:finite}. It uses complemented principal labels and quantifies over admissible marker assignments. The asymptotic result and the exact score in \sourcefile{Score.pdf} are separate from that formal proof.
+
+The geometry at order two belongs to the Gram-mate setting \cite{KK}. Fixed identification is Test Cover \cite{cover}. The purpose here is to quantify how far these tasks can separate even at the exact information bound for adaptive search.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{KK} S. Kim and S. Kirkland. Gram mates, sign changes in singular values, and isomorphism. \arx{2304.07868}.
+\bibitem{cover} K. M. J. de Bontridder et al. \href{https://research.tue.nl/en/publications/approximation-algorithms-for-the-test-cover-problem-2}{Approximation algorithms for the test cover problem} (2003).
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

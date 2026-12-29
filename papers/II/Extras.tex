@@ -1,0 +1,252 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{The cost of a third case}{EXTRAS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Ten extra tests at the rank threshold},pdfauthor={Michael Jorgensen research project}}
+\begin{document}
+\dxtitle{A WIDTH OBSTRUCTION}{Ten extra tests at\\the rank threshold}{
+Two libraries agree on their small observations and on all their score histograms. In only one library can a single order of purchases match the best score at every budget. We ask how many tests outside the smallest complete menu are needed for such a pair.}
+
+\displaybox{\key{A sharp case.} Work at the least case count compatible with maximal benefit from randomizing. In a short range of horizons, at the least rank compatible with that range, observing any three named cases forces at least ten extra tests. Ten suffice for sufficiently large test observation order. With two named cases the corresponding cost is two.}
+
+\begin{center}
+\begin{tikzpicture}[x=.47cm,y=.47cm]
+\foreach \i in {0,...,3}{
+ \filldraw[fill=pale,draw=sea] (\i*1.4,1.5) circle (.42);
+ \filldraw[fill=sand,draw=rust] (\i*1.4,-1) circle (.42);}
+\filldraw[fill=pale,draw=sea,line width=1.2pt] (0,1.5) circle (.42);
+\fill[sea] (0,1.5) circle (.2);
+\draw[linec,thick](7,1.5)--(7,-1);
+\filldraw[fill=pale,draw=sea](7,1.5) circle (.42);
+\filldraw[fill=sand,draw=rust,line width=1.2pt](7,-1) circle (.42);
+\fill[rust](7,-1) circle (.2);
+\foreach \h in {0,1} \node[rectangle,draw=ink,fill=white,inner sep=3pt] at (10+1.5*\h,.25) {};
+\node[anchor=east,font=\small] at (-.8,1.5) {Side $A$};
+\node[anchor=east,font=\small] at (-.8,-1) {Side $B$};
+\node[font=\scriptsize] at (2,-2.5) {Trade};
+\node[font=\scriptsize] at (7,-2.5) {Matched};
+\node[font=\scriptsize] at (11,-2.5) {Outside};
+\end{tikzpicture}
+\figcap{One potential obstruction at three cases. Two tests indicated by center dots are primary. Eight extra tests remain in the circles. The histogram argument forces at least two more available choices. This diagram illustrates a lower-bound case, not the optimal construction.}
+\end{center}
+This note solves the minimum-width question in checkpoint note 86 at three cases, using the rigidity argument of \emph{Horizon}. We give further bounds when more cases can be inspected.
+\reviewline
+\newpage
+\section{Hypotheses}
+A table has $N$ named cases, each a nonempty set of detecting tests among $P$ labels. Repeated cases are allowed. Tests have distinct incidence columns. Write $f(S)$ for the number hit by the menu $S$, $g_k$ for its maximum at size $k$. A perfect order is an ordering of a minimum cover that reaches $g_k$ at every prefix.
+
+As in \emph{Horizon}, use two tables $E,H$ with the same unique smallest cover $T$, $|T|=n$, and $N=n^2$. Require the same maxima, with a perfect order in $E$ and none in $H$. At each budget $1,\ldots,n-1$ a permutation of $T$ in $H$ loses just one unit there and is tight everywhere else. Also require
+\begin{enumerate}
+\item for any $r$ or fewer named cases the same counts of all bit patterns over tests, and for any $s$ or fewer named tests the analogous counts over cases,
+\item equal score histograms for menus of each size and each number of extra labels outside $T$.
+\end{enumerate}
+Let $s\ge2$, $r\ge3$, and assume the following range and real rank in the original labeling:
+\[
+   2n-1<\tfrac52\,2^{s-2},\qquad \operatorname{rank}(E-H)=s+1.
+\]
+Set $m=2^r$, $p=P-n$.
+
+\begin{theorem}\label{width}
+We have $p\ge m+2$. Thus $p\ge10$ at $r=3$. For any fixed $r$, the construction in \emph{Horizon} gives $p=2m-6$ in the stated range for all sufficiently large $s$, attaining the bound when $r=3$. For odd $r$ sufficiently large the lower bound improves to $5m/4$.
+\end{theorem}
+The construction also excludes nonprimary optima through size $n$. No claim for the same width at other ranks follows. The comparison cost two at $r=2$ uses the width result of \emph{Timing} and the construction in \emph{Horizon}.
+
+\newpage
+\section{Two cancellations}\label{structure}
+We use the following conclusions from the paper proof of rigidity in \emph{Horizon}, Sections 1--5. Write $d=s+1$.
+
+\para{Canceling rows.}
+Subtract the two multisets of row supports on all physical tests. The remaining tests in their support form $d$ pairs of disjoint, nonempty classes $A_i,B_i$ of equal size. The two sides of this row difference consist of the nonempty unions of the $A_i$ with alternating unit signs by parity, and those of the $B_i$ with the opposite signs. Equivalently the support is two punctured cubes. In particular every single class is represented in $T$.
+
+In each pair the original physical row matching is of two types. An active row meets the pair in one entire class and switches to the other across tables. A neutral row is unchanged on that pair and meets the two classes in equal numbers. Unpaired labels do not change. This rule $\tau$ on full row supports preserves the common multiset after cancellation. Some active row switches the exact supports $A_i,B_i$ for each $i$.
+
+\para{Canceling columns in one pair.}
+Fix $A=A_i,B=B_i$ and take each label's profile on the rows neutral for this pair. Within a side all these profiles are distinct, since active rows do not separate tests on the same side. Cancel equal profiles across sides. By observing one row switching the exact classes together with up to $r-1$ neutral rows we see that all projections of the profile difference through $r-1$ positions vanish. Call it a trade of volume $h$, the number of uncanceled tests on each side.
+
+The integer small-trade lemma in \emph{Horizon} gives three possibilities. Either $h=0$, $h=m/2$, or $h\ge3m/4$. In the middle case the uncanceled tests are the words of a binary $r$-cube with the sides separated by parity. Every neutral row restricted to them is constant or reads a bit or its complement. For background on small trade volumes see Ghorbani et al., \arx{1810.02296}.
+
+\newpage
+\section{Which columns can be primary?}
+If all primaries of a pair have canceled profiles, swapping them with their mates preserves coverage by keeping both sides represented and preserving every neutral hit. Uniqueness of $T$ means that this exchange preserves the set. If that were true for every pair, the exchanges would transport all primary scores between the two tables. At least one pair therefore has a primary among its uncanceled tests. Fix such a pair as the target. Call its sides positive and negative and let $b_+,b_-$ count the selected uncanceled tests there. Write $b=b_++b_->0$.
+
+No canceled pair here has both members selected. One member could be dropped on a side still represented by an uncanceled primary, while its mate preserves every neutral hit. Also a selected canceled test must be the sole representative of its side. Otherwise replacing it by its mate preserves coverage. Thus at most one canceled test is selected and if present it is opposite all selected uncanceled tests.
+
+\subsection{When the trade is a minimum cube}
+In this case $b=1$. Indeed, for $b\ge3$ replace the selected uncanceled tests by at most three words covering every literal and both sides. Use an antipodal pair and a third word if needed, choosing a different set in case of equal size. There are multiple choices for $r\ge3$.
+
+If $b=2$ and $r$ is odd, use a new antipodal pair. For even $r$, two old words of opposite parity agree in some bit. Keep one such agreement and make all other bits complementary, in any of $2^{r-2}$ unordered ways. Such a pair has opposite parities and preserves every literal hit. If the two old words have the same parity there is a canceled primary of the opposite side. Use a different antipodal pair with the required common parity. These changes contradict minimality or uniqueness.
+
+Thus the target has one uncanceled primary and a canceled one of opposite color, costing $m-1$ uncanceled extras and one canceled extra, at least $m$ total.
+
+\newpage
+\subsection{When the trade is larger}\label{large}
+The cost is already at least $2h-b$. If $b\le2$ this is at least $m+2$. Otherwise put $u=m/8$ and orient the colors so $b_+\ge2$. We claim
+\[
+                      h-b+1\ge 3u.
+\]
+Keep the selected negatives, exchange the selected uncanceled positives for $b_+-1$ unused uncanceled negatives and one positive. If there are too few unused negatives, take all of them and a positive. Any neutral row hit by a removed positive has an uncanceled negative hit by the strength-one projection. This would be a different cover of no greater size.
+
+Otherwise consider those neutral rows that require a positive after these negative additions. Each has at least $2u$ negative hits, by restricting the trade to that row equal to one. The restricted trade is nonempty, has vanishing projections through $r-2$, and therefore has volume at least $2^{r-2}$. Likewise any nonempty directional difference of two such negative sets has size at least $u$, by pinning the two rows. If the leftover negative pool has size below $3u$, all these negative sets are identical. Their positive sets are identical too, by the projection on both rows. One positive suffices, again giving a different cover. When no such row remains any positive works. This proves the claim.
+
+Consequently the target costs
+\[
+              p\ge 2h-b\ge h+3u-1\ge 9m/8-1\ge m.
+\]
+The argument is local, so every pair with nonzero trade costs at least $m$ extras. For a pair with no uncanceled primaries this follows from $2h\ge m$ directly.
+
+\para{From now on assume $p<2m$.}
+Otherwise our claims are immediate. Thus every pair other than the target admits a permutation exchanging all its labels by neutral profiles, preserving $T$ and its complement. On the other paired blocks we can make this exchange simultaneously, holding the target and unpaired tests fixed. It transports scores whenever both sides of the target are represented. Any row active on the target is already hit in these menus.
+
+
+\newpage
+\section{The omitted-side comparison}
+The two sides of the target contain equally many primaries. If one contained strictly fewer, say $j$, inspect all choices of $n-j$ primaries with zero extras. The choices representing both sides already match as a family by the preceding exchange. Only one choice misses a side. In that choice all other primaries are present. Exactly one single-class support contributes to the difference of missed rows. Its coefficient is a unit, contradicting the histogram equality.
+
+For $b\ge2$ there can therefore be no selected canceled test, so $b$ is even. We can now finish the large-trade cases except for one small pattern. For $r\ge5$ the bound $9m/8-1$ is already at least $m+2$. At $r=4$, $p\le17$ would require $h=12$ and $7\le b\le7$, impossible. At $r=3$ and $p\le9$, one needs $6\le h\le7$. If $h=7$ then $5\le b\le5$, again impossible. This leaves $h=6,b=4$, with two selected on each side.
+
+\subsection{The four unused negatives}
+Repeat the replacement proof for these parameters, adding one of the four unused negatives. In the remaining triple, take the negative supports of all neutral rows still requiring coverage. Each has size at least two, and the corresponding positive sets have empty common intersection. Otherwise the insertion of one positive gives a second cover.
+
+An entire triple contains every pair in it and these containments transfer to the positives by equality of sizes and intersection sizes. With just one or two distinct pairs there would be a common positive. Thus all three pairs occur, and their positive versions form a triangle, since they are pairwise intersecting and have no common vertex. This holds on every triple among the four unused negatives. In particular every pair of those four appears as the exact negative support of a neutral row. Equal supports always have equal positive counterparts.
+
+\newpage
+The six positive pairs preserve intersections and triangles, so are induced by a permutation onto four positive vertices. To see this, label the first triangle $12,13,23$. A fourth vertex must extend edge $12$ to another triangle. The edges $14,24$ are identified by their intersections with $13,23$. The triangle on $1,3,4$ then determines $34$.
+
+For \emph{any} neutral row, its intersections with the six pairs transfer. Therefore all six pair sums of incidence bits agree on the corresponding four sites. They determine each bit, using twice the bit at $i$ as the sum for $ij$ plus that for $ik$ minus that for $jk$. This identifies an uncanceled negative column with its positive counterpart on every neutral row, a contradiction. This completes the $m+2$ bound in the large-trade case.
+
+\section{How many primaries can a large trade use?}\label{poly}
+For the stronger asymptotic statement we prove $b=O(r^3)$ whenever $h\ge3m/4$ and $p<2m$. The estimate above implies $h<2m$ in the nontrivial case $b\ge3$.
+
+View the $2h$ distinct profiles as points, their coordinates indexed by neutral rows. Write $P_j$ for the space of evaluations of real polynomials of degree at most $j$ on these points. The diagonal pairing weighted by the signs is nondegenerate. Products of a linear polynomial with a polynomial of degree at most $r-2$ have signed sum zero. Thus
+\[
+                    L=\dim P_1\le 2h-\dim P_{r-2}.
+\]
+
+Select a monomial basis of all evaluations in order of total degree and then lexicographically, keeping each evaluation independent of its predecessors. The chosen monomials are square-free and their sets of variables form a down-set $\mathcal D$ of size $2h$. Indeed a monomial rejected by dependence stays dependent after multiplication, by compatibility of the ordering. On Boolean points a repeated power is unnecessary. All point indicators have polynomial representatives.
+
+\newpage
+\begin{lemma}[Counting high degrees]
+For a down-set $\mathcal D$ of size $B$ and $q\ge1$,
+\[
+                \sum_{U\in\mathcal D} q^{|U|}\le B^{\log_2(1+q)} .
+\]
+\end{lemma}
+\begin{proof}
+Split on a coordinate. The two smaller down-sets with sizes $a\ge b$ according to absence and presence give the bound $a^\gamma+qb^\gamma$ by induction on the dimension, with $\gamma=\log_2(1+q)$. This is at most $(a+b)^\gamma$, since $(1+x)^\gamma-x^\gamma$ is nondecreasing for $x\ge1$ and equals $q$ at one. Use $x=a/b$ when $b>0$. The empty dimension and $b=0$ are immediate.
+\end{proof}
+
+As $2h<2^{r+2}$ we conclude
+\[
+ L\le \#\{U\in\mathcal D:|U|\ge r-1\}
+       \le\frac{(1+r)^{r+2}}{r^{r-1}}\le e(r+1)^3.
+\]
+Each row pattern on the profiles belongs to $P_1$. There can be at most $2^L$ such binary patterns, since $L$ evaluations suffice to distinguish elements of the space by a full rank minor.
+
+Every nonempty pattern has at least $m/4$ positive sites, more than one eighth of the $h$ available. Taking $8(L+1)$ independent uniform positives misses some nonempty pattern with probability bounded by
+\[
+                       2^L(7/8)^{8(L+1)}<1.
+\]
+For a successful choice, remove repetitions and add a single negative. These tests cover all the former neutral hits of the uncanceled primaries and retain both colors. If $b>8(L+1)+1$ this would improve the minimum cover. Thus
+\[
+                   p\ge 2h-b\ge 3m/2-O(r^3).
+\]
+This proof does not need the full classification of small trades.
+
+\newpage
+\section{A minimum cube with one selected word}
+Suppose $h=m/2$ and $b=1$. Denote the selected word by $a$. By flipping bit conventions we can make it the zero word, with side $A$ even and $B$ odd. The other selected test is a canceled $z_B$ with mate $z_A$.
+
+Choose $n-1$ primaries and $e$ extras. Menus representing both sides agree in aggregate by the exchange of other blocks. On each remaining menu either $a$ alone or $z_B$ alone is retained of these two primaries, with \emph{all} other primaries present. The menus come in two families with the following allowed extra lists.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Retained & In the cube and special pair & Other options\\
+\midrule
+$a$ & Nonzero evens and $z_A$ & $Z$\\
+$z_B$ & All odds & $Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $Z$ includes every extra outside the target and one representative of each other canceled pair in the target, on the permitted side. Such representatives agree on all neutral rows. Write $t=|Z|$. Then $p\ge m+t$.
+
+\para{A generating function forced by the histograms.}
+Count misses with variable $X$. In each family exactly the residual singleton of the omitted side can be missed among the uncanceled rows. Its sign is opposite in the two families. The difference of the histogram polynomials is therefore, up to sign, $1-X$ times the difference of the polynomials counting misses on the common rows. Thus at every $e$ the latter polynomials are equal.
+
+On the common rows active in the target the number missed depends only on the chosen $V\subseteq Z$. Denote it by $f_0(V)$. It is the same in both families. The transformation $\tau$ preserves the common multiset and interchanges active sides. A contributing row cannot switch in another block, since both sides there have a primary present. Its hits outside the target are therefore fixed. Further target labels on the retained side make no difference to an active miss.
+
+\newpage
+\para{Private rows.}
+The other possible misses are on neutral rows private to the omitted primary, meaning that precisely that test in $T$ hits the row. All such rows are common, since every residual support meeting the target uses a whole side. Write $a$-rows and $z$-rows for these groups. At $e=0$ their sizes agree. On the cube the $a$-rows read the constant one or $1-x_i$, and the $z$-rows read the constant zero or $x_i$. Every $z$-row meets $z_A$ and every $a$-row avoids it.
+
+Every negative literal $1-x_i$ occurs on an $a$-row. Otherwise replace $a,z_B$ by $z_A$ and the odd word supported only at $i$. All rows formerly hit by $z_B$ that are neutral there are still hit, all $a$-rows are still hit, and both active colors are present. This contradicts uniqueness. In particular both private groups are nonempty.
+
+\para{First moments.}
+For each allowed extra count $e$ the expected common misses agree. The contributions of $f_0$ cancel by matching $V$ and using the same number of core choices on each side. A private row hit by $j$ of the $h+t$ allowed extras contributes $\binom{h+t-j}e$ misses in the unnormalized sum. Thus the two groups have identical multisets of hit counts. Indeed the generating polynomial of these sums is a linear combination of $(1+y)^{h+t-j}$, with unique coefficients.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Row & Allowed list used & Number of hits before $Z$\\
+\midrule
+$a$-row, constant one & Odds & $h$\\
+$a$-row, $1-x_i$ & Odds & $h/2$\\
+$z$-row, constant zero & Nonzero evens and $z_A$ & $1$\\
+$z$-row, $x_i$ & Nonzero evens and $z_A$ & $1+h/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each final count can increase by zero to $t$. We will need more than the first moments to rule out an endpoint.
+
+\newpage
+\section{Odd and even numbers of observed cases}
+\para{Odd $r$.}
+There is a $z$-row constant zero on the cube. Otherwise the all-ones odd word can replace $z_B$ while retaining every required hit. The table therefore implies $1+t\ge h/2$.
+
+Suppose $t=h/2-1$. Each constant-zero $z$-row must be hit by every member of $Z$. Take $e=h-1$. Among the menus retaining $a$ the only selection that misses any $z$-row takes all the nonzero evens. It misses the $g>0$ constant-zero rows. Indeed there are at most $h/2-1+t=h-2$ allowable absences for a positive literal.
+
+For the menus retaining $z_B$, an $a$-row missed by $h-1$ choices must be a negative literal avoiding all of $Z$. The selection is precisely $Z$ and all $h/2$ odd words having its bit one. These selections are different for different bits. Write $a'_i$ for the multiplicity of that literal among rows avoiding $Z$. After subtracting the identical active-only enumerators, the polynomial identity becomes
+\[
+ X^{f_0(\varnothing)}(X^g-1)
+                = X^{f_0(Z)}\sum_{i=1}^r(X^{a'_i}-1).
+\]
+Some $a'_i$ is positive, and the lowest nonzero powers force $f_0(\varnothing)=f_0(Z)$. By monotonicity $f_0$ is constant. Take $e=1$. Adding $z_A$ to the side retaining $a$ attains this constant. On the other side every odd word misses a negative literal and each member of $Z$ misses one as well. This is impossible. Thus $p\ge m+h/2=5m/4$ in this case.
+
+\para{Even $r\ge4$.}
+If $t\le1$, the table and $h\ge8$ exclude both constants. At $e=1$, both $z_A$ and the all-ones even word attain $f_0(\varnothing)$. On the other side every odd word exceeds it and at most one additional option is available. Thus $t\ge2$.
+
+Together with Section~\ref{poly} and the finite cases, this proves Theorem~\ref{width}.
+
+\newpage
+\section{An additional even-order bound}
+Still take the minimum cube, now with even $r$. In fact
+\[
+                t\ge\min(r-1,h/4-1).
+\]
+Assume $t<h/4-1$. The table again excludes both constants. All positive literals occur on $z$-rows because each complement of a unit vector is an odd word and cannot replace $z_B$. Let $a_i(V),b_i(V)$ count the negative $a$-rows and positive $z$-rows at bit $i$ respectively that are still missed by $V\subseteq Z$. At $V=\varnothing$ abbreviate to $a_i,b_i$.
+
+Write $A_j(V)$ for the elementary symmetric polynomial of degree $j$ in the $r$ quantities $X^{a_i(V)}-1$, and similarly $B_j(V)$ with $b_i$. Mark chosen extras by $y$ and set $w=1+y$. For a group that remains missed use $X^a=1+(X^a-1)$ and expand over the groups. For $1\le j<r$, the number of odd words simultaneously missing any specified $j$ negative groups is $q_j=h/2^j$. For the other family the corresponding number is $q_j-1$, as the zero word is excluded and $z_A$ covers every positive group. For $j=r$ both numbers are zero. Summing over all submenus gives
+\begin{align*}
+0={}&\sum_{j=1}^{r-1} w^{q_j-1}\sum_{V\subseteq Z}
+ y^{|V|}X^{f_0(V)}\big(B_j(V)-w A_j(V)\big)\\
+ &+\sum_{V\subseteq Z}y^{|V|}X^{f_0(V)}(B_r(V)-A_r(V)).
+\end{align*}
+Here the terms with no selected group cancel. This expansion uses only the remaining private groups after the $Z$ choices. It does not assume options in $Z$ act uniformly on rows of the same literal.
+
+\newpage
+The term with $j=1$ uses powers of $w$ at least $h/2-1$. The remaining powers are at most $h/4+t<h/2-1$. Thus the first term vanishes separately. Evaluating that term at $y=0$ proves $\{a_i\}=\{b_i\}$ as multisets.
+
+Return to the one-extra comparison. With $C=f_0(\varnothing)$ and $A=\sum a_i$, the difference from just the in-block choices is
+\[
+              X^C\left(\prod_i(1-X^{a_i})-X^A+1\right).
+\]
+In fact on the side retaining $a$ one gets all even subsets of the positive groups as misses except the full one, with an additional empty one from $z_A$. The other side gives all odd subsets of negative groups. The $t$ other options in each direction must cancel this difference.
+
+Consequently $X^C\prod_i(1-X^{a_i})$ is a difference of two sums of $t+1$ monomials each. This is nonzero because all $a_i>0$. It vanishes to order $r$ at $X=1$. Differentiating there gives equal sums of falling factorials of the exponents through degree $r-1$, hence equal ordinary power sums through that degree. If $t+1\le r-1$ then Newton's identities give equal multisets of exponents, a contradiction.
+
+\para{Equal weights make a difference.}
+If all $a_i$ coincide, the coefficient norm of that product is $2^r$. Thus $t+1\ge 2^{r-1}$ under the assumed separation of powers, contradicting $t<h/4-1$. For such weights one can therefore retain the larger bound $t\ge h/4-1$.
+
+\para{Outstanding question.}
+The width $2m-6$ in \emph{Horizon} is an upper bound. At $r\ge4$ a better construction or a sharper obstruction is needed. Equal first moments alone do not imply equality of the common-miss histograms. That distinction eliminated the endpoint for odd $r$ and should be preserved in any search for examples.
+
+\sidenote{The arguments are on paper. They use the rigidity and construction in \emph{Horizon} and the observation protocol from \emph{Timing}. No Lean result is claimed for this theorem.}
+\end{document}

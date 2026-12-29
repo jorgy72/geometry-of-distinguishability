@@ -1,0 +1,444 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Ten settings in order}{CALIBRATION\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Four efficient trajectories for ten real-valued settings},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\Mt}{\mathsf M}
+\newcommand{\Vt}{\mathsf V}
+\newcommand{\bitsunit}{\text{ bits}}
+\newcommand{\pp}{\mathsf p}
+\begin{document}
+\dxtitle{A CERTIFIED FINITE BENCHMARK}{Four efficient trajectories\\for ten real-valued settings}{
+A technician installs one new scalar setting at a time. Each can be reused on hundreds of trained networks. With ten additions, all 207 cases that can benefit on this benchmark do so. How much is lost along the way if installed settings have to stay?}
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.023cm]
+\foreach \i in {0,50,100,150,200}{
+  \draw[linec] (0,\i)--(10,\i);
+  \node[left,font=\scriptsize,cool] at (0,\i) {\i};}
+\foreach \i in {0,...,10} \node[below,font=\scriptsize] at (\i,-3) {\i};
+\draw[sea,very thick] plot[mark=*,mark size=1.6pt] coordinates{(0,0)(1,104)(2,145)(3,173)(4,186)(5,193)(6,197)(7,202)(8,203)(9,205)(10,207)};
+\draw[rust,very thick] plot[mark=square*,mark size=1.5pt] coordinates{(0,0)(1,86)(2,123)(3,145)(4,165)(5,180)(6,188)(7,195)(8,202)(9,205)(10,207)};
+\node[anchor=west,font=\sffamily\small,sea] at (1.4,210) {Retune};
+\node[anchor=west,font=\sffamily\small,rust] at (4.8,95) {Keep earlier choices};
+\end{tikzpicture}
+\figcap{Cases reaching the real-interval optimum versus number of settings added to the two fixed endpoints. The orange curve minimizes worst loss among orders committed to complete success at ten.}
+\end{center}
+\displaybox{The best fixed order loses at most 28. A random order reduces worst expected loss to 26.2 if the stopping budget is chosen independently. A carefully designed noisy signal with about 0.5374 bits of mutual information already restores 28.}
+\reviewline
+
+\newpage
+\section{What changes in one experiment}
+Use the trained benchmark of \emph{Nine}. A model has 32 recurrent units with state update and two outputs
+\[
+           h^+=\tanh(hW+xE+b),\qquad (f,g)=h^+O+r .
+\]
+Start two copies at zero. Give each a cue $(c,d,0,0)$ with opposite instructions $c=-1,+1$ and a common tag $d\in\{-1,1\}$. Then give 96 identical input vectors to both copies, each $(0,0,u,v)$ with $u,v\in\{-1,1\}$. In training the choice target was $u$ for the positive instruction and $v$ for the negative one. The other output should retain the tag.
+
+\para{A scalar setting.}
+After the 96 inputs choose up to two distinct coordinates. Replace each chosen coordinate by one setting from a common menu in $[-1,1]$, making exactly the same replacement on both copies. Different coordinates can use the same value. Then give both copies a final challenge $(0,0,y,-y)$ for $y=\pm1$.
+
+The two final logits for choice are $f_-,f_+$. At threshold $1/10$ use three goals.
+\begin{itemize}
+\item Detection requires $-sf_-,sf_+\ge1/10$ for some sign $s$.
+\item Correct choice also requires $s=y$.
+\item The joint goal requires correct choice and $dg_-,dg_+\ge1/10$.
+\end{itemize}
+A case is a model, a history and a tag. Its cost at a goal is the minimum number of replaced coordinates, coded $0,1,2$ or infinity. The challenge, positions and assignments can vary between cases. The settings menu alone is common. This is a full-information existence problem.
+
+\newpage
+\section{The 207 gains}
+There are 288 networks in the earlier pooled experiment. Each was trained for 800 updates on length-12 streams, with 96 seeds in each group starting at 19123000, 26122600 and 27122600. The same trained networks are used on both sets of 640 histories with tags. The earlier \emph{Nine} report gives the complete context, including the failure of a prediction about the nine settings chosen on a smaller design set.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+History bank & Per input set, per model & Pooled\\
+\midrule
+Six common signs then constant &128&73,728\\
+Changing common signs &256&147,456\\
+Mixed signals &256&147,456\\
+\midrule
+All &640&368,640\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first bank has a six-sign prefix, then repeats a common sign. The two sets use opposite parities on that prefix. For the other banks use PCG64 seeds 2026122601 and 2026122689. Each set draws a $96\times128$ matrix then a $96\times128\times 2$ array of bits for the respective banks. Map bits to signs and use both tags. Cases are heavily dependent.
+
+\para{Where a setting could help.}
+Start with both endpoints $-1,1$. In just 207 cases detection can be achieved at lower cost by using the entire real interval. The remaining cases have no such gain. The two additional control rows numbered 81 and 82 in the evidence already succeed with the endpoints and earn no points in the score. Among the 207 gains, IDs 35, 39 and 115 concern detection alone. On the other 204, the applicable targets for the three goals require the same number of edits. IDs start at zero.
+
+\newpage
+\para{Two ways of scoring.}
+Give one point per gain for which a menu attains the target edit cost. For an upper bound offer the easiest goal, detection, for all 207 gains. For a lower bound require the strongest applicable goal in each case. A menu meeting the latter at the target cost meets the former. The calculated optimum scores and the efficient trajectories coincide under these two definitions. This is a sandwich argument. We make no inference about optimizing an objective that removes the three detection-only cases.
+
+Each point is a monotone function of the menu. It can require two new settings in combination, so ordinary single-test coverage and its submodularity need not apply. Every result here is based on the actual edit rules.
+
+\section{Three questions about the same settings}
+Let $S$ contain the extra values, with the endpoints understood. Denote the score by $F(S)$. Define
+\begin{align*}
+ g_k&=\max_{|S|=k}F(S),\\
+ c_k&=\max_{\substack{|S|=k,\ S\subseteq U\\|U|=10,\ F(U)=207}} F(S).
+\end{align*}
+Also consider a single chain $S_1\subset\cdots\subset S_{10}=U$ with $|S_k|=k$ and $F(U)=207$. Its score vector is $a_k=F(S_k)$. An efficient vector is one for which no other such chain increases any coordinate without decreasing another.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$k$ &1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$g_k$&104&145&173&186&193&197&202&203&205&207\\
+$c_k$&86&123&148&171&181&189&196&202&205&207\\
+$g_k-c_k$&18&22&25&15&12&8&6&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty addition scores zero. There are simultaneous optima at consecutive budgets $k,k+1$ exactly for $k=0,1,7,8,9$.
+
+\newpage
+\begin{theorem}[Calibrated profiles]\label{profiles}
+The table on the preceding page gives the exact two frontiers under either score definition. Exactly four efficient score vectors occur for full chains.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$k$&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+A&86&115&147&171&181&189&196&202&205&207\\
+B&86&116&148&171&180&189&196&202&205&207\\
+C&86&120&139&164&181&189&196&202&205&207\\
+D&86&123&145&165&180&188&195&202&205&207\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\noindent This is a computer-assisted statement about the frozen data. Sections~\ref{verify}--\ref{orders} give the certificate method. It relies on the earlier continuous cost classifications.
+
+\para{What completion costs.}
+If each prefix needed only to be extendable, its best total loss against retuning would sum to 107 and its highest loss would be 25. The best simultaneous totals are worse. A full order cannot realize all the separate $c_k$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Peak loss & Total loss & At step 2 & At step 3\\
+\midrule
+A&30&116&30&26\\
+B&29&115&29&25\\
+C&34&126&25&34\\
+D&28&119&22&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four have a use. Each is exposed by some nonnegative linear preference. In order, maximize $a_3+2a_5$, $a_3$, $a_2+4a_5$, or $a_2$. Each specified vector wins uniquely among the four. Sufficiently small positive weights on every other stage break any ties with dominated vectors.
+
+\newpage
+\section{Two exact final menus}
+Sort the ten additions increasingly, using indices 0 through 9. The following are all slot orders attaining an efficient vector. Each digit denotes one slot.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Vector&Orders\\
+\midrule
+A&\texttt{9275318406}\quad \texttt{9275381406}\\
+B&\texttt{9275138406}\quad \texttt{9275318406}\quad \texttt{9275381406}\\
+C&\texttt{9372518406}\quad \texttt{9372581406}\\
+D&\texttt{9427531806}\quad \texttt{9427538106}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two of the orders can realize two different vectors. The slot order alone is therefore insufficient to predict success.
+
+Use the following integers divided by the denominator at the top of each column, plus both endpoints. On that exact menu \emph{every} listed order for either indicated vector attains that vector.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Slot & A, C over $16{,}384$ & B, D over $131{,}072$\\
+\midrule
+0 & $-15972$ & $-127776$\\
+1 & $-15868$ & $-126992$\\
+2 & $-15471$ & $-123712$\\
+3 & $-14117$ & $-112945$\\
+4 & $-13180$ & $-105440$\\
+5 & $-11301$ & $-90408$\\
+6 & $-1232$ & $-10048$\\
+7 & $12775$ & $102272$\\
+8 & $13461$ & $107682$\\
+9 & $14728$ & $117728$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A necessary separation on the third-smallest addition $x$ is
+\[
+ \frac{x+1}2\le\frac{3677}{131072}\quad(\text{A,C}),\qquad
+ \frac{x+1}2\ge\frac{3678}{131072}\quad(\text{B,D}).
+\]
+Thus one final menu cannot support all four vectors. The separation applies to these efficient vectors only.
+
+\newpage
+\section{The geometry of feasible menus}
+Use the 1,024 closed intervals between points $-1+j/512$. Assign a boundary point to either incident bin. For a menu of ten additions attaining 207, all slots are in distinct bins. In fact the set of feasible bin vectors is exactly the product below with one forbidden joint event.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Slot & Permitted bin indices\\
+\midrule
+0 & $12,13$\\
+1 & $15,16$\\
+2 & $28$\\
+3 & $70,71$\\
+4 & $99,100$\\
+5 & $158,159$\\
+6 & $472,473,474,475,476,477$\\
+7 & $911$\\
+8 & $932$\\
+9 & $971,972$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.61cm]
+\foreach \x in {0,...,5}{
+ \node[font=\footnotesize] at (\x,2) {\the\numexpr472+\x\relax};
+ \foreach \y in {0,1}{\filldraw[fill=pale,draw=linec](\x-.45,\y-.44) rectangle ++(.90,.88);
+ \node[font=\footnotesize,sea] at (\x,\y) {32};}}
+\node[anchor=east,font=\footnotesize] at (-.65,0){972};
+\node[anchor=east,font=\footnotesize] at (-.65,1){971};
+\filldraw[fill=sand,draw=rust](4.55,-.44) rectangle ++(.90,.88);
+\node[font=\footnotesize,rust] at (5,0){0};
+\end{tikzpicture}
+\figcap{Slot 6 across, slot 9 down. Entries count possible bin vectors, summed over all other slots. The combination 477 and 972 is impossible.}
+\end{center}
+Each of the $11\cdot32=352$ surviving vectors has a strictly interior witness. The membership of a bin vector says that at least one choice of values in it works. It says nothing about the fraction of the box occupied by such choices.
+
+\newpage
+\section{Verification by enclosure}\label{verify}
+The claims are relative to the saved 207 targets. In the follow-up we regenerated the second and third batches of 96 networks from their seeds. Both archived parameter digests matched byte for byte. The original file was used for the first 96 networks. We regenerated the frontier using the earlier programs, including undefined-behavior checks. The case selection uses the earlier cost records in addition to the original weights. This replay did not repeat all 368,640 continuum classifications.
+
+The following file references are relative to \sourcefile{calibration/}. The proofs of the numerical error bounds are in the earlier \emph{Probe} and \emph{Nine}. We give the relevant interface here.
+
+\para{Weights and states.}
+Interpret stored binary64 weights as exact dyadic numbers. The C++ code checks exact representability with 80 binary fractional bits, recurrent column sums of absolute values below 12, output column sums below 24 and other stated size bounds. Input histories are generated from the specified seeds. The state verifier uses 448 fractional bits, performing the recurrence from the cue. In units of $2^{-448}$ it propagates an error bound $E_{j+1}=12E_j+256$ from zero. After 97 steps this is less than $2^{448-48}$. Flooring to the last-step precision gives radius at most $2/2^{48}$.
+
+\para{The last step.}
+On each possible pair of positions, challenge and sign, enclose the two margins by their affine tangents on a setting rectangle. The second derivative of tanh has absolute value at most one. A hidden coordinate with preactivation radius $v$ contributes at most $v^2/2$ times its absolute output weight to the remainder. Bound tag variation by the unit Lipschitz estimate. Use outward rounding and error allowance $(8192+288\cdot 2)/2^{48}$ for roundoff and incoming-state error.
+
+\newpage
+\para{Decisions.}
+A box is excluded for one orientation if either inequality cannot reach threshold, or if a convex combination of the two cannot do so. For a lower bound we need a single point with certified positive margins. Threshold ambiguities require further splitting or leave an unresolved record. For upper scores detection alone suffices. For the lower certificate use the strongest applicable target.
+
+\para{Coarse search.}
+For each required gain put a loop on every bin where one new setting could suffice, possibly used twice or with an endpoint. Put an edge between bins whose simultaneous use could suffice. Overestimating the possible gains is safe. Combine all 209 bit positions including the two automatic control successes in the coarse search. Coarsening takes unions of the possible-hit masks. In refining a partial assignment, grant both children of each undecided parent when computing an upper bound. The search keeps all occupied supports of at most $k$ bins still able to beat the proposed optimum. It also runs in a separate mode to retain every potential tie needed in adjacent comparisons.
+
+\para{Continuous refinement.}
+Enumerate all positive multiplicities of the occupied bins summing to $k$. This restores the possibility of several settings in one bin. Keep one interval per slot. Combine possible-hit masks over singleton slots and pairs of slots, and use actual midpoint hits as a lower bound. Split a slot into its two closed children as needed. For a consecutive optimum pair also require the earlier target after withholding one slot. A choice of removed slot can be represented once per equal starting interval by permutation symmetry.
+
+For $k=1,\ldots,9$ the refined upper and lower scores agree with $g_k$. All negative adjacent tests finish with zero pending branches. Positive witnesses come from the two adjacent menu files. The old frontier certificate also gives independent paths with the best peak or sum by dynamic programming on subsets. Those results can be derived again from the profile classification.
+
+\newpage
+\section{Certificates for all orders}\label{orders}
+For $k=10$ the coarse search returns 31,933 potential supports reaching all 209 bits, each on ten distinct bins. A split either rejects a box, finds a midpoint success, or retains the possibility. A parent vector is rejected only if both halves are rejected, and verified if either works. The run stopped unresolved on 27,285 subboxes but \emph{each} belongs to a coarse vector already witnessed elsewhere in the tree. The number of possible and the number of verified vectors are both 352.
+
+\para{Filtering the slots.}
+Use the individual bin lists on page 7, even allowing the forbidden combination as an overestimate. Hold one slot to one cell and allow all other positions their current domains. For each required case separately, offer any still-possible singleton or pair. If even one case fails, delete the cell. Repeat to stability, halve all remaining domains and continue through depth 16. This keeps every genuine solution, since its values show that none can be the first deleted cell. Implementations are in \sourcefile{arc\_cover.cpp} and \sourcefile{profiles.cpp}.
+
+\para{Computing $c_k$.}
+For each of the 1,024 subsets of slots take the union of possible cases. The only possible improvement after propagation is at four slots, mask 676 (slots $2,5,7,9$), with an upper score of 172. It would need every one of those 172 gains. Add precisely that requirement to the full-menu condition. Propagation leaves no solution. The resulting upper bounds all have witnesses in \sourcefile{reserve.txt}. Its rows optimize separately, so taking one as a chain requires additional verification. An earlier attempt to use its fifth row for A gave only 85 at budget one, one case short.
+
+\newpage
+\para{Computing the four vectors.}
+Apply the slot subset bounds at every prefix of each of the $10!=3,628,800$ permutations. Of the resulting optimistic vectors, 3,625,440 are already dominated weakly by a listed vector. For each of the other 3,360, the fifth score is bounded by 181. Split on whether it reaches that value. The branch at most 180 is dominated. Reaching 181 requires every case in the fifth prefix's possible set. Of three candidate masks only 684 survives. Recompute all subset bounds subject to that requirement. The refined optimistic vectors for the remaining 1,680 branches are dominated as well.
+
+Any actual efficient vector must equal one of these bounds since the four displayed vectors are incomparable and attained. There are ten candidate profile-order pairs. For each, require every case whenever an optimistic prefix set has just the required size. Propagation with those simultaneous constraints, including another refinement of slots 2 and 9, excludes \texttt{9427513806} for D and gives the third-slot separation stated earlier. All nine remaining candidates have rational witnesses.
+
+\para{Independent positive check.}
+The 180-digit replay in \sourcefile{footprint\_direct.py} starts again at the parameters and histories, with a different implementation of tanh. It tests every coarse witness and the individual frontier points. Float64 can suggest moves. Only recomputed margins count. The record covers 75,403 positive requirements, grouped to reuse identical moves. The smallest observed successful margin is about $0.10000001300927$. This replay checks positive witnesses; all exclusions and the profile comparisons use the integer calculation.
+
+\para{Logical limits.}
+All these checks are finite. A different training stack may change the weights, and an interval branch left open without a witness would weaken the conclusion. The old fitted frontier gives no uniform generalization guarantee. See the separate frozen transfer experiment.
+
+
+\newpage
+\section{Who decides when to stop?}
+Take loss $L_k=g_k-a_k$. The designer announces a distribution on orders, all of which have to finish. The stopper chooses a stage to maximize expected loss. First suppose the stopper does not see the draw.
+
+\begin{proposition}
+The value is $131/5$. Use a single fixed final menu, B and D with probabilities $3/5,2/5$, and randomize only their installation orders. If total expected loss must also be small, the efficient pairs (maximum expected loss, total expected loss) are
+\[
+                  (29-7p,\ 115+4p),\quad 0\le p\le2/5.
+\]
+\end{proposition}
+\begin{proof}
+The mixture with probability $p$ on D realizes the entire segment. For a lower bound choose stage two with probability $3/10$ and stage three otherwise. Every one of A through D incurs at least $131/5$ against this rule. Also every one satisfies $7\sum_k L_k+4L_2\ge921$ and $\sum_kL_k\ge115$. Dominance extends these inequalities to all paths. Expectations preserve them and the peak of expectations bounds the second expectation from above. These are matching bounds.
+\end{proof}
+
+Other objectives can select different points. The best worst fraction of retuned score is $43/52$, attained by D and limited by the very first stage. If the stopper can see the draw, use D alone. The value becomes $28$. One real-time observation suffices. Stop at two if $a_2\le117$, when $L_2\ge28$. Otherwise only C or D can dominate this path, and $L_3\ge28$ for \emph{every} continuation that finishes. This argument even allows fresh private coins after stage two.
+
+\newpage
+\section{One observation with mistakes}
+For the remainder take a precommitted random path. Encode it by $Y=\ind\{a_2\le116\}$. The maximum value of $a_2$ is 123. Examination of the four profiles gives the following lower bounds on losses.
+\[
+\begin{array}{c|cc}
+                 &2 &3\\ \hline
+Y=1 &29&25\\
+Y=0 &22&28
+\end{array}
+\]
+Indeed $L_3\ge25$ always, and for $Y=0$ only C or D can dominate the path. Equality in both entries of a row is attainable, respectively by B and D. All other columns on these two paths have smaller entries than either displayed column on the same path.
+
+Thus we have an exact binary problem whenever the stopper can use a channel from $Y$ for the lower bound and the designer can play just B and D for the upper bound. For mutual-information constraints the realized path, $Y$, message and chosen stage in the lower bound form a Markov chain. Since $Y$ is a function of the path, the information the message contains about the path is exactly its information about $Y$.
+
+\para{A prescribed noisy bit.}
+Suppose the stopper receives $Y$ flipped independently with probability $0\le e\le1/2$. The exact value and a minimizing probability of D are
+\[
+                 28-\frac{9e}{2+e},\qquad p=\frac{2(1-e)}{2+e}.
+\]
+For the lower bound, on seeing a one, choose two with probability $u=3/(4+2e)$. In every other event choose three. Both $25+4u(1-e)$ and $28-6ue$ equal the displayed value. Against the stated mixture the unnormalized gain of switching from three to two on a received one is $4(1-p)(1-e)-6pe=0$, and on a zero the gain is nonpositive. This proves optimality, including the endpoints.
+
+\newpage
+\section{The price of a designed signal}\label{signal}
+Now let the stopper choose \emph{any} channel after the designer has announced the path distribution. Charge mutual information in bits, with budget $b\ge0$. The action can itself be the message. Any further processing only decreases mutual information. This model concerns average information, not a guaranteed number of accurate bits per trial.
+
+\begin{lemma}[Finite game]\label{tilt}
+For a finite loss matrix $L_{ij}$ let $d=\min_i\max_j L_{ij}$, $a=b\ln 2$, and put
+\[
+             v_\theta=\max_{q\in\Delta}\min_i\sum_j q_j e^{\theta L_{ij}}.
+\]
+Here $\Delta$ is the probability simplex on actions. The value and the smallest budget giving value $d$ are
+\begin{align*}
+ \Vt(b)&=\inf_{\theta>0}\frac{\ln v_\theta+a}{\theta},\\
+ b_*&=\sup_{\theta>0}(\theta d-\ln v_\theta)/\ln2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Fix the row distribution $p$ and let $P_i$ be the conditional action law. Mutual information in nats is
+\[
+                 I=\min_q\sum_i p_i\,D_{\rm KL}(P_i\Vert q).
+\]
+Subtracting $I$ from the sum leaves the divergence of the marginal action law from $q$. In particular the minimum is attained.
+
+For $a>0$ an independent channel is strictly feasible. The objective is linear in $P$ and $I$ is convex there by the log-sum inequality. Strong Lagrange duality gives the maximum as the infimum over prices $\lambda\ge0$ of
+\[
+               \lambda a + \max_P\{\Ex L-\lambda I\}.
+\]
+
+\newpage
+For $\lambda=1/\theta>0$, the inner expression after maximization is
+\[
+       \frac1\theta\max_{q\in\Delta}\sum_i p_i
+                  \ln\left(\sum_j q_j e^{\theta L_{ij}}\right).
+\]
+Indeed, maximize over both $P$ and $q$ using the divergence identity. At fixed $q$ the conditional action masses are proportional to $q_j e^{\theta L_{ij}}$. Any departure subtracts a nonnegative divergence times $\lambda$. Zero price is included as a limit since $I$ is bounded.
+
+Now take the infimum also over $p$ and exchange the two infima. At fixed $\theta$ the expression is linear in $p$ and concave continuous in $q$. Finite-dimensional convex minimax allows the minimum over $p$ to pass inside the maximum. Minimizing over rows and using monotonicity of the logarithm gives the first formula. At zero budget the same expression upper-bounds the independent game by weak duality and tends to its value at $\theta\downarrow0$, by uniform Taylor expansion.
+
+For every budget playing a deterministic minimizing row gives value at most $d$. Equivalently $\ln v_\theta/\theta\to d$ as $\theta\to\infty$, by putting uniform mass on all actions for the lower estimate. The infimum reaches $d$ exactly when every term is at least $d$, proving the second formula.
+\end{proof}
+
+\para{The role of a finite matrix.}
+Even though settings range over a continuum, loss vectors here are integers from a finite set. We can work directly with the two-row matrix by the binary reduction. In general one may identify identical loss vectors. A channel depending only on the vector gives the lower bound. Selecting one representative of each vector gives the upper bound.
+
+\newpage
+\section{An exact threshold for the fitted experiment}
+\begin{theorem}
+For the two-stage decision above, the least information budget that restores worst loss 28 satisfies
+\[
+   0.53741103273729 < b_* < 0.53741103273730\quad\text{bits}.
+\]
+It is $\log_2 R(z_*)$ for the unique stationary point $z_*$ in $(0,1)$ of
+\[
+ R(z)=\frac{1+z+z^2+z^3+z^5}{1+z^2+z^4+z^6+z^8}
+     =\frac{N(z)}{D(z)} .
+\]
+\end{theorem}
+\begin{proof}
+Divide the exponential payoff matrix by $e^{28\theta}$ and put $z=e^{-\theta}$. The entries are
+\[
+                      \begin{pmatrix}1/z&z^3\\ z^6&1\end{pmatrix}.
+\]
+Each player equalizes the opposite actions. With $U=1+z-z^4-z^7$ the masses on D and on stopping at two are
+\[
+             p=(1-z^4)/U,\qquad q=(z-z^4)/U .
+\]
+Both are interior. The value of this scaled game is $(1-z^{10})/U=1/R(z)$. Lemma~\ref{tilt} gives the maximization of $R$.
+
+Write $F=N'D-ND'$, $H=ND$. The coefficients of $(1+u)^{12}F(u/(1+u))$ in ascending order are
+\[
+1,12,68,236,552,904,1033,762,227,-210,-315,-180,-45 .
+\]
+A single sign change and the endpoint signs give the unique maximum. Rational bisection gives $0.59169756887865<z_*<0.59169756887866$.
+
+\newpage
+Bound $N$ and $D$ separately by monotonicity. To enclose a logarithm of $x>1$ set $h=(x-1)/(x+1)$. Use
+\[
+   0<\ln x-2\sum_{j=0}^{21}\frac{h^{2j+1}}{2j+1}
+           \ \le\ \frac{2h^{45}}{45(1-h^2)} .
+\]
+Apply this to both ends and to $2$ to obtain the stated rational interval. The integer checks and the exact fractions are implemented in \sourcefile{code/signal.py} within the calibration directory.
+\end{proof}
+
+\para{Every intermediate budget.}
+Let $f(\theta)=\ln R(e^{-\theta})$, $\theta_*=-\ln z_*$. Then $f(0)=0$, $f'(0)=9/5$ and $f$ is strictly concave on $[0,\theta_*]$. To verify the last claim,
+\[
+       f'=-zF/H,\qquad f''=zG/H^2,\qquad G=(zF)'H-zF H'.
+\]
+For $(1+u)^{25}G(u/(1+u))$ the coefficients of degrees $0$ through $10$ are positive and all others negative, as checked in the same script. Thus there is one root on $(0,1)$ for $G$. Since $G(1/2)<0$ and $z_*>1/2$, we have the required strict sign.
+
+For $0<b<b_*$ find the unique $\theta\in(0,\theta_*)$ with
+\[
+                       f(\theta)-\theta f'(\theta)=b\ln 2 .
+\]
+The left side increases from zero to $f(\theta_*)$. By differentiation this maximizes $(f(\theta)-b\ln2)/\theta$ up to $\theta_*$. Beyond $\theta_*$ the numerator is bounded by its positive maximum and the denominator is larger. The game value is therefore $28-f'(\theta)$.
+
+\newpage
+\para{Recovering the players' choices.}
+Use the displayed $p,q$ at the solution. With $x,y$ the probabilities of choosing stage two on B and D, take
+\[
+                  x=\frac{q}{q+(1-q)z^4},
+       \qquad    y=\frac{qz^6}{qz^6+1-q}.
+\]
+This is the exponential channel in Lemma~\ref{tilt}. The two row sums agree, and average over the equalizing row law gives $(1-p)x+py=q$. Differentiate the log value of the exponential game. The derivatives of the equalizing weights sum to zero and their terms cancel because the opposite actions have equal payoffs. The derivative is exactly expected loss under this channel, $28-f'(\theta)$. Hence its information in nats equals $\theta(28-f')-\ln v_\theta=f-\theta f'$. It is feasible and attains equality in the price bound. Concavity in $q$ and equal derivatives there give the dual upper bound for this $p$. At zero take the earlier independent mixture and at or above the threshold the designer can simply play D.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Budget in bits & Loss & $\Pr(\mathrm D)$ & $x$ & $y$\\
+\midrule
+0 &26.200&.400&.300&.300\\
+.10 &27.031&.478&.490&.148\\
+.25 &27.489&.525&.615&.080\\
+.40 &27.792&.568&.709&.043\\
+.50 &27.949&.596&.775&.025\\
+$b_*$ &28.000&.608&.797&.020\\
+\bottomrule
+\end{tabular}
+\figcap{Values rounded. The last row gives the limiting mixed strategy. Accuracy relative to one putative correct bit is not the cost function. The two conditional probabilities can be highly asymmetric.}
+\end{center}
+
+
+\newpage
+\section{Context and replay}
+An installation problem, a finite zero-sum game with a noisy observation and an information budget are three different layers here. The first gives a loss matrix from neural-network interventions. The second and third use existing decision theory.
+
+\begin{itemize}
+\item K.\ Sun, S.\ M.\ Perlaza and A.\ Jean-Marie,
+\href{https://doi.org/10.1109/ISIT54713.2023.10206806}{\emph{$2\times2$ Zero-Sum Games with Commitments and Noisy Observations}}, ISIT 2023.
+This is the leader and observed binary action model in our prescribed-channel calculation.
+\item F.\ Mat\v ejka and A.\ McKay,
+\href{https://doi.org/10.1257/aer.20130047}{\emph{Rational Inattention to Discrete Choices}}, American Economic Review 105 (2015), 272--298. See Theorem 1 for the conditional exponential weights with an endogenous marginal.
+\item The mutual-information minimization and exponential reweighting are standard in rate-distortion theory. We give the derivation because the stage losses and the outer choice of prior matter. We make no claim of a new theory of information cost.
+\end{itemize}
+
+\para{What we propose for checking.}
+The finite profile certificate, reduction to an exact binary experiment, resulting information threshold and comparison with new data can be checked separately. The threshold belongs to a stopper who can optimize the signal at each prior. It gives no bound on the fidelity of a physical instrument or on an agent's memory.
+
+\para{Reproduction.}
+Work in the calibration directory. Check the three hashes using the supplied checksum list. Use original, repeat and third in that order for the three weight paths $A,B,C$.
+{\footnotesize\begin{verbatim}
+python3 code/frontier.py A B C --sanitize
+python3 code/footprint_direct.py evidence A B C
+python3 code/signal.py
+\end{verbatim}}
+Use the first command for the exclusions and profiles. The second checks witnesses. The game uses only Python's standard library.
+\end{document}

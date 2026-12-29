@@ -1,0 +1,286 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Fixed multiples}{RESTRICTION\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={A restriction theorem for sparse signed arrays},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\ch}{\chi}
+\newcommand{\nor}{\rho}
+\newcommand{\prj}{\pi}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\dxtitle{A STRUCTURAL RESULT FOR SMALL CATALOGUES}{A restriction theorem\\for sparse signed arrays}{
+Two lists of possible worlds give identical probabilities for every short list of questions. Suppose the combined number of worlds is within a fixed factor of the smallest possible. Is there always a large collection of worlds on which each answer only reads one bit?}
+
+\displaybox{\key{Proposed answer.} Yes, after fixing a bounded number of answers. The number of independent binary coordinates is within a constant of the first order at which the laws can differ. Almost all bit strings occur. The difference of the probabilities has a rigid form on this grid. It is a parity sign times a polynomial of bounded degree.}
+
+The factor above minimum can be any fixed constant. The dimensions of the product and the sizes of its alphabets are unrestricted. We count support, allowing real weights, either sign, and cancellations. The result is asymptotic in the vanishing order. We do not obtain a useful bound on the necessary number of fixed answers.
+
+The proof combines polynomial anti-concentration, an extremal choice of projection, and a second use of the original question on a smaller signed array. We include the last step because recovering deterministic signed marginals does not rule out cancellation inside their fibers.
+
+A consequence for \emph{Parity} is the same leading cost of hiding an optimal order under any fixed multiple of the smallest possible catalogue size. The special cases in \emph{Support} can be read separately.
+
+\reviewline
+
+\newpage
+\section{Statement}
+A nonzero real array $\sg$ on a finite product of finite alphabets has \emph{order at least $h$} if every marginal on fewer than $h$ named coordinates is identically zero. Its support consists of its nonzero atoms. Assume $h\ge1$. A \emph{pin} fixes one coordinate to a chosen value and removes it. Pinning $t$ coordinates leaves order at least $h-t$ if the restriction is nonzero. It does not involve summing or rescaling any surviving entries.
+
+At order $h$ the support has at least $2^h$ atoms. At order zero a nonzero array has at least one. For positive order the total sum vanishes, so there is a varying coordinate. Slice it in at least two ways and induct. This also gives at least $2^{h-1}$ of each sign, starting at $h=1$.
+
+On $\bits^u$ write $\ch(x)=(-1)^{\sum_i x_i}$. A \emph{literal} is a bit or its complement. For a nonconstant multilinear polynomial $P$, let $m(P)$ be the maximum number of nonzero monomials of highest degree with pairwise disjoint variable sets. Set $m(P)=\infty$ for a nonzero constant.
+
+\begin{theorem}[Restriction]\label{thm}
+Fix $K\ge1$, $L\ge1$ and $0<\eps<1/2$. For all sufficiently large $h$, suppose $\sg$ has order at least $h$ and support at most $K2^h$. There is a nonzero restriction fixing $t=O_{K,L,\eps}(1)$ coordinates with these properties. Put $k=h-t$.
+\begin{enumerate}
+\item Some $u=k+d$ remaining coordinates serve as binary coordinates, with $0\le d\le\floor{\log_2 K}$. Recode their two values as $0,1$.
+\item There is a real multilinear polynomial $P$ on them of degree at most $d$, with $m(P)\ge L$ and $\Pr_x(P(x)=0)<\eps$ for uniform $x$.
+\item Over each $x$ with $P(x)\ne0$ there is exactly one atom, of weight $\ch(x)P(x)$. All other fibers are empty. Each further coordinate is constant or a function of just one base bit on these atoms.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\section{What the conclusion allows}
+The degree allowance is necessary. Use $u=h+d$ binary coordinates. Partition many of them into $d$ disjoint blocks and take $P$ to be the product of one strictly positive affine sum on each block, with all slopes nonzero. This has support $2^{h+d}$ after multiplication by $\ch$, and gives an array of order $h$. Fixing a bounded number of coordinates leaves degree $d$ when each block grows. No remaining binary coordinate can be a literal of another since the support is full.
+
+A graph as in Theorem~\ref{thm} automatically has order at least $k$. Indeed the indicator of an assignment of $a<k$ answers is a product of $a$ affine terms on the base. After multiplication by $P$ the degree is below $u$. Its alternating sum vanishes, including the zero sites of $P$.
+
+\para{Why use signed arrays?}
+For two disjoint laws on answer vectors the array is the difference of the two probability masses. A nonzero restriction still contains both signs for $k\ge1$. The signs can be class labels. Vanishing moments of such an array should be distinguished from independence under its absolute weights or under the uniform law on its support.
+
+\para{A guide to the proof.}
+If the assertion fails, choose failures at a minimal limiting ratio of support to $2^h$. Almost-full binary projections have a useful consequence. The \emph{counts} of atoms under boundedly many base pins must be asymptotically uniform. Choose a projection of largest possible surplus $d$. Its signed marginal is $\ch P$. If any single answer splits this signed projection on a substantial grid, one can increase $d$. The same holds for any fixed number of answers. This leaves individual answers that are functions of a bounded number of bits, then literals after further pinning.
+
+The main remaining risk is a discrepancy first visible at a number of answers tending to infinity. Such a discrepancy requires an enormous fiber wherever it occurs. Removing the proposed graph and locating a first discrepancy produces another array with a strictly smaller support ratio. A restriction of that smaller array forces the enormous fibers to be concentrated on too few patterns of a bounded number of base bits.
+
+\newpage
+\section{Three polynomial facts}\label{poly}
+Use multilinear representatives on the binary cube, so $x_i^2=x_i$. A function has degree at most $a$ precisely when its alternating sums on all $(a+1)$-faces vanish. Indeed such sums are iterated differences with all remaining bits fixed. Inversion recovers every coefficient containing the differenced variables. A nonzero polynomial of degree at most $a$ is nonzero at some site of weight at most $a$, by the same inversion at the origin.
+
+\begin{lemma}[Qualitative polynomial anti-concentration]\label{anti}
+For any fixed degree bound, as $m(P)$ tends to infinity the probability that a nonzero $P$ vanishes on uniform bits tends to zero.
+\end{lemma}
+This is a standard consequence of the polynomial Littlewood--Offord theory. We give an elementary proof of the qualitative form.
+\begin{proof}
+Take a fixed positive degree $a$ by passing to a subsequence. For $a=1$, flip bits so all nonzero coefficients are positive. Every level is an antichain on those bits, of proportion at most $\binom{m}{\floor{m/2}}2^{-m}$ by Sperner's theorem. This tends to zero.
+
+For $a>1$, choose $m$ disjoint degree-$a$ monomials and put one variable of each in $X$, leaving all other variables in $Y$. Let $X'$ be an independent copy. Cauchy--Schwarz conditional on $Y$ gives
+\[
+       \Pr(P=0)^2 \ \le\ \Pr(P(X,Y)-P(X',Y)=0).
+\]
+The difference has degree at most $a-1$ in $Y$. For the $m$ disjoint remainders of the chosen monomials its coefficients are linear forms $R_i$ in $X-X'$. Each $R_i$ uses its own selected variable with nonzero coefficient.
+
+For any group of $q$ indices a linear combination of its $R_i$ uses all $q$ corresponding variables. Avoid the finitely many proper hyperplanes of coefficient choices. Conditioning on $X'$ and the other $X$ bits, the chance that all these forms vanish is at most the affine level bound for $q$ bits.
+
+\newpage
+Partition the indices into any fixed number of groups of sizes tending to infinity. With probability tending to one, a nonzero coefficient survives in each group. Thus the matching size of the difference in $Y$ tends to infinity in probability, with degree $a-1$ with probability tending to one. Applying the induction bound conditional on $X,X'$ proves the claim. More explicitly, take the fixed group count large enough for any chosen induction error, and then let $m$ grow.
+\end{proof}
+
+\begin{lemma}[Pinning to a dense support]\label{dense}
+For a sequence of nonzero polynomials of bounded degree, after passing to a subsequence one can pin a bounded number of variables to keep a nonzero polynomial, either constant or with $m$ tending to infinity. Its nonzero fraction tends to one.
+\end{lemma}
+\begin{proof}
+Fix the degree by a subsequence. If a highest-degree matching can be taken arbitrarily large along the sequence, apply Lemma~\ref{anti} on a subsequence. Otherwise the union of a maximal matching has bounded size and meets every top term. Fix those bits to an assignment retaining a nonzero value somewhere. The degree drops strictly. Iterate.
+\end{proof}
+
+\begin{lemma}[Disjoint polynomials]\label{junta}
+If $A,B$ have degree at most $a$ and $AB=0$ on the cube, there is a Boolean function $b$ of at most $J(a)$ variables with $A=b(A+B)$ and $B=(1-b)(A+B)$.
+\end{lemma}
+\begin{proof}
+If one polynomial vanishes identically, take a constant. Otherwise at least one is nonzero on at most half the sites. Its top-degree matching has bounded size depending only on $a$ by Lemma~\ref{anti}. Fix the union of a maximal matching, considering \emph{all} assignments as branches. On each branch the chosen degree drops or the polynomial vanishes. Neither degree can increase. After at most $2a+1$ stages on each branch we have a constant choice. Each stage uses a bounded number of variables, so their union across this finite tree is bounded as well. Values at common zeros may be chosen freely.
+\end{proof}
+
+\newpage
+\section{Near a smallest failure}\label{minimal}
+Fix the three parameters in Theorem~\ref{thm} and suppose the assertion is false. The pin cost of an array at stated order $h$ is the fewest pins giving the conclusion with $k>0$, allowing cost infinity. This definition uses the fixed cap parameter $K$ for the allowance on $d$ even if the array is smaller. There exist sequences with $h\to\infty$ and pin cost tending to infinity, with support ratio $|\supp\sg|/2^h\le K$.
+
+Among such sequences with limiting ratio choose one with smallest limit $\rho$. This minimum exists. Take the infimum of the limits, then choose the $i$th example with order and pin cost at least $i$ and ratio within $2/i$ of the infimum, from a sequence whose limit is within $1/i$ of it. Here $1\le\rho\le K$. We pass to subsequences freely.
+
+\begin{lemma}[Minimality and counts]\label{stable}
+Every nonzero restriction by a bounded number $t$ of pins has ratio at least $\rho-o(1)$ at order $h-t$. If a projection to binary coordinates has a nonzero signed marginal on a fraction tending to one of its cube, all restrictions by boundedly many of those bits have ratio $\rho+o(1)$.
+\end{lemma}
+\begin{proof}
+The first assertion holds uniformly for each fixed bound on $t$. Otherwise a subsequence of restrictions has limiting ratio strictly smaller than $\rho$, hence eventually below $K$. Their pin cost still diverges, because prepending the initial pins would give the same remaining $k$. This contradicts minimality.
+
+For the second assertion, all assignments to any fixed number of the projected bits have nonzero slices eventually. Their average ratio is the initial ratio. Apply the first assertion to each of this fixed number of choices. The proof also applies after any preliminary bounded pins retaining ratio $\rho+o(1)$.
+\end{proof}
+
+All coordinates take at most two values on the support eventually. Otherwise pin the least frequent of at least three values, obtaining ratio at most $2(\rho+o(1))/3$. Drop constants and use binary labels for the others.
+
+\newpage
+\section{A maximal projection}
+At any point $k$ denotes the current guaranteed order, the initial $h$ minus all pins so far. For a chosen binary base of $u=k+d$ coordinates write
+\[
+       P(x)=\ch(x)\sum_y\sg(x,y),\qquad
+       P_{I,a}(x)=\ch(x)\sum_{y:y_I=a}\sg(x,y).
+\]
+Here $y$ records the coordinates outside the base. The degree of $P$ is at most $d$ and that of $P_{I,a}$ at most $d+|I|$ for $d\ge0$. An alternating sum on a face of dimension $d+|I|+1$ is, up to sign, a marginal value after fixing $k-1$ coordinates. When there are too few variables for the face the degree bound holds automatically.
+
+Choose the largest integer $d\ge0$ for which along a subsequence, after boundedly many pins retaining ratio $\rho+o(1)$, one can obtain such a base with $P$ nonzero on a fraction tending to one. This choice allows all subsequences and all bounded pin counts subject to that ratio condition.
+\begin{itemize}
+\item A candidate exists. Before any pins take a shortest list with nonzero signed marginal. It has length $u\ge h$. All its proper marginals are zero, so every edge has opposite endpoint weights and the projection is a nonzero parity array.
+\item Every candidate has $d\le\floor{\log_2\rho}$. Indeed the support contains at least $(1-o(1))2^{k+d}$ atoms. We require the retained ratio condition because a pin with only one available value could double the normalized ratio.
+\end{itemize}
+
+
+Work with a maximizing choice. Pinning a bounded number of base bits preserves $d$ since $u$ and $k$ drop equally. It preserves density tending to one since the missing fraction grows by at most a bounded factor. It preserves the limiting support ratio by Lemma~\ref{stable}. Up to a constant sign, $P$ simply restricts. By Lemma~\ref{dense} we may assume $P$ has fixed degree $e\le d$ and $m(P)\to\infty$. These features also survive further bounded base pins. For positive $e$ each pin meets at most one of the chosen disjoint top monomials, and a surviving top coefficient cannot change.
+
+\newpage
+\section{Eliminating bounded discrepancies}
+\begin{lemma}\label{single}
+For all sufficiently large indices, for every further coordinate $i$ there is a Boolean function $b_i$ of at most $J(d+1)$ base bits such that $P_{\{i\},1}=P b_i$ and $P_{\{i\},0}=P(1-b_i)$.
+\end{lemma}
+\begin{proof}
+If the two polynomials for some $i$ are simultaneously nonzero somewhere along a subsequence, apply Lemma~\ref{dense} to their product, of degree at most $2d+2$. After bounded base pins, both are nonzero on a common fraction tending to one. Adjoin $i$ to the base, increasing $d$ by one. This contradicts maximality. Otherwise apply Lemma~\ref{junta}. All arguments allow $i$ to vary with the index.
+\end{proof}
+
+\begin{lemma}\label{joint}
+For every fixed $a_0$, eventually all $I$ with $|I|\le a_0$ satisfy
+\[
+                  P_{I,a}=P\ind\{b_I=a\}
+                   \qquad\text{for every }a\in\bits^I .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise take a subsequence on which a smallest violating size is a fixed $j\ge2$. For each base point, the difference of the two sides as an array of $a$ has every proper marginal zero. Hence for some nonzero $Q$,
+\[
+              P_{I,a}(x)=P(x)\ind\{b_I(x)=a\}
+                              +(-1)^{\sum a_i} Q(x).
+\]
+The degree of $Q$ is bounded independently of the sequence index by Lemma~\ref{single}, since $j$ is fixed. Pin the bounded union of the variables of $b_I$ to a pattern keeping $Q$ nonzero. Then use Lemma~\ref{dense} on $Q$. These are base pins. The answers $b_I$ are now constants and both $P$ and $Q$ have nonzero fraction tending to one.
+
+\newpage
+Fix one outside coordinate of $I$ to the value \emph{opposite} its constant. Its slice is nonempty by the formula for $Q$. The other value also occurs, since its one-coordinate marginal over the base is $P$. The normalized support ratios at order $k-1$ on these two slices average to $\rho+o(1)$ and each is at least $\rho-o(1)$ by Lemma~\ref{stable}. Thus the chosen outside pin is admissible in the maximization.
+
+Adjoin the other $j-1$ coordinates of $I$ to the base. Over each site with $Q\ne0$ all $2^{j-1}$ projected weights are nonzero. The base size grew by $j-1$ and the order fell by one, increasing the surplus by $j$. This is impossible.
+\end{proof}
+
+\begin{lemma}\label{linear}
+After a bounded number of further base pins, every $b_i$ is a literal or constant.
+\end{lemma}
+\begin{proof}
+Set $J=J(d+1)$. Consider pairwise disjoint variable sets of $d+1$ nonlinear $b_i$, if possible. Their product has degree at least $2(d+1)$ by disjointness. Multiplication by $P$ adds exactly $e$ to this degree. Indeed a top monomial of $P$ avoids all the chosen variables, by $m(P)\to\infty$ or constancy. The product of this term with a highest term of the other factor cannot cancel. To get that same monomial at full degree requires all $e$ variables outside the chosen sets from $P$, leaving a unique contribution. But Lemma~\ref{joint} bounds the degree by $d+(d+1)$, a contradiction.
+
+A maximal disjoint collection therefore has at most $d$ members. Pin all their variables, at most $dJ$. Every remaining nonlinear function loses at least one relevant variable. Repeat at most $J$ times. The lower bound on $m(P)$ survives, and earlier joint identities restrict to give the same identities for the pinned system up to the common parity sign. This proves the lemma.
+\end{proof}
+
+No conditional distribution was assumed positive in these steps. The functions $b_i$ have been recovered from signed moments. The next step is needed to establish that the actual support agrees with them.
+
+\newpage
+\section{A discrepancy at diverging order}\label{residual}
+We now have $u=k+d$, ratio $\rho+o(1)$ and literals $b_i$. Define
+\[
+            G(x,y)=\ch(x)P(x)\ind\{y=b(x)\},\qquad R=\sg-G .
+\]
+Here $\sg$ denotes the current restricted array. Both $\sg$ and $G$ have order at least $k$, by the degree argument in Section 2. If $R=0$ along a subsequence we have achieved Theorem~\ref{thm} with bounded cost, contradicting our choice. Suppose then that $R\ne0$.
+
+Choose a least number $j$ of outside coordinates for which some assignment has nonzero signed sum in at least one fiber $R(x,\cdot)$. The whole list suffices in a nonzero fiber. By Lemma~\ref{joint} and its persistence under the bounded pins, $j\to\infty$. For each $x$ with nonzero residual the outside array $R(x,\cdot)$ has order at least $j$. In particular
+\[
+        |\supp R(x,\cdot)|\ge2^j,\qquad
+        |\supp\sg(x,\cdot)|\ge 2^j-1 .
+\]
+The number of such $x$ is $o(2^k)$. At every other $x$ the graph and the array coincide. As $G$ has at most one atom per fiber and support $(1-o(1))2^{k+d}$, counting support gives
+\begin{equation}\label{saving}
+                      |\supp R|=(\rho-2^d+o(1))2^k .
+\end{equation}
+Indeed outside the exceptional fibers subtraction removes the graph. Within them the discrepancy from subtracting its support size is at most two per fiber.
+
+Choose a witnessing set $I$ and assignment $a$ and write
+\[
+                  H(x)=\sum_{y:y_I=a} R(x,y).
+\]
+This is a nonzero signed array on the base, with no parity sign removed. It has order at least $k-j$ when positive, since any further assignment of fewer than $k-j$ coordinates gives a vanishing margin of $R$. By the fiber bound,
+\[
+                   |\supp H|\le(\rho-2^d+o(1))2^{k-j}.
+\]
+The reduction in the leading constant is essential.
+
+\newpage
+\subsection{The concentration contradiction}
+By Lemma~\ref{stable}, for any event $E$ specified by a bounded number of base bits (a union of assignments), the number of atoms of $\sg$ above it is
+\[
+                   (\rho\Pr_{\rm unif}(E)+o(1))2^k .
+\]
+Here the uniform probability is on all base words. If $k-j$ stays bounded above on a subsequence, even one site of $H$ costs a positive fixed fraction of $2^k$ atoms of $\sg$. Fix sufficiently many, but a bounded number of, base bits to that site's values to contradict the display. Thus $k-j\to\infty$.
+
+By minimality of $\rho$ applied to $H$ at order $k-j$, its pin cost is bounded along a subsequence. Otherwise its limit ratio on a further subsequence would contradict minimality, by \eqref{saving} and the support bound for $H$. The cap is eventually met because the ratio is strictly below $\rho\le K$. Apply the conclusion of Theorem~\ref{thm} there with the same fixed parameters. Say $t'$ bits of $H$ have been pinned. There remain $k+d-t'$ coordinates. The number of base bits for this restriction of $H$ is at most
+\[
+                         k-j-t'+\floor{\log_2 K}.
+\]
+Thus at least $j+d-\floor{\log_2 K}$ coordinates are redundant. Each is constant or a function of one of the new base bits. Choose any fixed $b$ of these redundant coordinates. The event consisting of the $t'$ pins and the $b$ literal or constant constraints is specified by at most $t'+2b$ original base bits. Its uniform probability is exactly $2^{-t'-b}$ since each constrained coordinate is different and its right side uses only unconstrained bits.
+
+The nonzero restriction of $H$ has at least $2^{k-j-t'}$ sites. Every one belongs to this event and requires at least $2^j-1$ atoms of $\sg$. Hence
+\[
+       (1-2^{-j})2^{k-t'} \ \le\
+                         \big(\rho\,2^{-t'-b}+o(1)\big)2^k .
+\]
+Take $2^b>\rho$. As $t'$ is bounded this is impossible. The contradiction proves Theorem~\ref{thm}. \hfill$\square$
+
+\newpage
+\section{Repair at missing sites}\label{repair}
+A missing word need not give a valid experiment. The next observation controls the cost of correcting negative multiplicities there.
+
+\begin{lemma}\label{repairlemma}
+Let $P$ be as in Theorem~\ref{thm}, let $L>2(d+1)$ and suppose affine functions $c_A(x)$ sum identically to $N$. Suppose each $c_A$ is nonnegative at every site with $P\ne0$. One can add nonnegative constants of total at most
+\[
+                    C=\frac{2(d+1)N}{L-2(d+1)}
+\]
+to make every $c_A$ nonnegative throughout the cube. For integer coefficients one can take integer corrections.
+\end{lemma}
+\begin{proof}
+For constant $P$ nothing is needed. Otherwise take a function with negative minimum $-a$. By flipping bits at its minimizer, write it as $-a+\sum b_i x_i$ with $b_i\ge0$. These flips preserve the top matching of $P$. Fix at zero every variable with $b_i\ge a/(d+1)$. If the remaining polynomial $P$ were nonzero somewhere it would be nonzero on an input with at most $d$ ones, where the affine function is strictly negative. Thus the fixed variables meet every top monomial of $P$ and number at least $L$. Its corresponding affine function has mean at least
+\[
+                      \left(\frac{L}{2(d+1)}-1\right)a .
+\]
+All other means are nonnegative as well. Sum and add the exact magnitude of each negative minimum.
+\end{proof}
+
+\para{Integrality.}
+If the $c_A$ are affine and integer-valued on occupied sites with density greater than $1/2$, each coordinate direction contains a fully occupied edge. An edge difference gives its integer slope. Any occupied site then gives the integer intercept. The same observation extends any affine identity valid on the occupied sites to the whole cube.
+
+\newpage
+\section{Application to coverage}
+Use the model of \emph{Parity}. There are $N$ unit cases detected by a library of named tests. A menu's score counts cases hit. A common unique smallest cover $T$ has size $n$, and the maximum scores $g_j$ at all budgets are public. The pattern counts on any $r$ named cases and on any $s$ named tests are separately public. In one law a perfect order attaining all the maxima exists, in the other none does. Every $h-1$ joint score queries have identical law. The catalogue counts the distinct score functions used by both sides combined.
+
+\begin{corollary}[Fixed catalogue multiple]\label{price}
+Fix any $K\ge1$. As $h\to\infty$, uniformly for $r,s\ge2$, $n\ge s+2h-1$ and total catalogue caps between $2^h$ and $K2^h$, the minimum number of cases is
+\[
+                     (1+o_K(1))\big(n+r+h(h+1)+h2^s\big).
+\]
+\end{corollary}
+\begin{proof}
+We give the interface to the counting arguments of \emph{Parity}. Put $D=2^s$ and $B=n+r+h(h+1)+hD$. The explicit upper bound there uses $2^h$ functions and gives $N\le(1+o(1))B$. For a minimizing pair apply Theorem~\ref{thm} to the signed difference of the laws on full answer vectors with $\eps=1/4$ and arbitrarily large fixed $L$. This leaves order at least $k=h-O_{K,L}(1)$. Every primary score extends as a constant or an affine function of one bit to the entire remaining grid.
+
+By missed-count inversion on $T$, the multiplicities $c_A(x)$ of each primary support $A\subseteq T$ extend affinely. By integrality above, all coefficients are integers. The empty multiplicity stays zero and the sum stays $N$. Apply Lemma~\ref{repairlemma}, writing $C'$ for the actual correction, at most $C$. Corrected scores differ from the extended scores by offsets depending only on the menu, so all bit differences are unchanged. No extra named-case hypothesis is required on the corrected library.
+
+\newpage
+At least $k$ bits affect primary scores, since otherwise one query per used bit would determine whether there exists a perfect order, contrary to the vanishing signed marginals. Indeed a nonempty answer cell of fewer than $k$ queries must have both signs. Choose an actual yes instance before correction. The private-case argument in \emph{Parity} gives a primary with at least $r$ private cases there. It retains them after correction.
+
+The purchase lemma there applies to $k$ affecting bits. It uses only integer primary multiplicities, the one-bit property, constancy on menus through size $s$ and the private-case count. A menu of at most
+\[
+           1+\ceil{16\ln k}\big(1+\floor{\log_2(N+C')}\big)
+\]
+tests hits at least $r+k(D-2)-6D$ corrected cases, so hits at least that many minus $C'$ on the actual instance. The original budget ceiling still has its full $h$-boundary tail from \emph{Parity}, since it was defined before restriction. The two bounds give
+\[
+ N\ge B-C'-O_{K,L}\big(D+h+(h+1)(1+\log h)\log(2N)\big).
+\]
+Here take $L>4(1+\floor{\log_2 K})$. The error term is $o_{K,L}(B)$ uniformly since $B\ge h^2$, $B\ge hD$ and $N=O(B)$. First send $h$ to infinity for fixed $L$. Then send $L$ to infinity, using $d\le\floor{\log_2 K}$ in the repair bound. This proves the corollary.
+\end{proof}
+
+\para{Quantifiers.}
+The result allows a million times the minimum if the million is fixed before the asymptotic limit. It gives no specific threshold at such a multiple. The compactness argument supplies no estimate supporting an arbitrary growing multiple. An unrestricted lower bound remains open here.
+
+\newpage
+\section{Checks on the argument and antecedents}
+\para{Three places to look for errors.}
+First, bounded pins need not preserve the limiting support ratio. At the only outside pin in Lemma~\ref{joint} both branches occur and near minimality controls each. Second, multiplication by a polynomial can remove a leading term. Lemma~\ref{linear} uses a top monomial disjoint from \emph{all} variables involved in the competing product. Third, signed information does not infer pointwise determinism. Section~\ref{residual} uses the full array and the smaller ratio of a second array to address this.
+
+\para{Established ingredients.}
+For null designs and functions of strength $t$, see Frankl and Pach, \emph{On the number of sets in a null $t$-design} (1983), and Deza, Frankl and Singhi, \emph{On functions of strength $t$} (1983). For trades see Ghorbani et al., \arx{1810.02296}. For a broader perspective on equal low-order laws see Bogdanov et al., \href{https://doi.org/10.4230/LIPIcs.ITCS.2022.26}{ITCS 2022, paper 26}. The minimum-size induction is classical.
+
+Lemma~\ref{anti} needs only a qualitative consequence of Meka, Nguyen and Vu, \arx{1507.00829}, Theorem 1.6. One can rescale the selected coefficients and change from bits to signs. See also the sharper preprint of Grebennikov, \arx{2610.08708}. We rely on neither quantitative estimate. The ratio $A/(A+B)$ in Lemma~\ref{junta} is related to exact rational degree, compare \arx{2310.08004}. We use polynomials with disjoint supports on the \emph{whole} cube, even at common zeros.
+
+\para{Scope of contribution.}
+The proposed step for review is the bounded restriction to a single polynomial-weighted graph at \emph{any fixed support ratio}, including the treatment of diverging residual order. We do not infer priority from the search. The proof here is on paper. Finite checks cannot certify the subsequence argument. The application depends on the separate elementary purchase and construction arguments in \emph{Parity}.
+\end{document}

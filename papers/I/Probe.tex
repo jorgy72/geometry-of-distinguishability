@@ -1,0 +1,500 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Network experiments}{EMPIRICAL REPORT}
+\hypersetup{pdftitle={Matched copies and a selected six-probe coincidence},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\ddet}{\mathsf D}
+\newcommand{\both}{\mathsf B}
+\newcommand{\hit}{\operatorname{hit}}
+\begin{document}
+\dxtitle{INTERVENTIONS\quad / \quad EMPIRICAL REPORT}{Matched copies and a selected six-probe coincidence}{When two copies of a network received different instructions long ago, can a common intervention reveal the difference now? And does a table of pairwise similarities tell us how many interventions we need?}
+
+\para{A practical test.} In 192 small recurrent networks we studied 122,880 network--context pairs at a 96-step delay. An unaided conflicting input separated 100,378 pairs at a fixed margin. Allowing common overwrites of one or two hidden coordinates by $\pm1$ raised this to 107,353. A few probes selected on constant-ending histories transferred especially well to other constant endings. They missed more cases under different histories.
+
+\para{An existence result.} On a selected bank of 256 contexts, two ordered lists of six probes on the \emph{same} network have identical context and probe Gram matrices. One needs three tests to detect every discrepancy and the other needs four. Four rows change. The abstract eight-row extremal example occurs literally inside them.
+
+\displaybox{\key{Two controls limit that claim.} Two individual probes outside the lists each solve the entire selected bank. Both Gram equalities also fail on the full population of 8,388,608 tagged histories. The selected example establishes realizability under menu restrictions and gives a poor guide to frequency.}
+
+The network task, calibration, selection and negative results are separated below. The companion \emph{Nine} varies the numerical settings. The paper \emph{Alphabet} treats designed examples with provable complexity.
+\reviewline
+
+\newpage
+\section{What counts as a detectable instruction?}
+
+The network starts at zero. Its inputs have four coordinates. A cue $(c,d,0,0)$ sets an instruction $c=\pm1$ and an unrelated tag $d=\pm1$. Subsequent inputs $(0,0,u,v)$ have signed signals. The target first output is $u$ for $c=+1$ and $v$ for $c=-1$. The target second output is the tag. With row states of width 32,
+\[
+    h^+=\tanh(hW+xE+b),\qquad o=h^+O+r.
+\]
+Every probe starts from fresh copies of two states reached with opposite instructions but a common tag and common history. Before a final conflict $(0,0,y,-y)$ overwrite zero, one or two coordinates, using the same positions and same values in both copies. Denote the two pairs of logits by $(f_-,g_-)$ and $(f_+,g_+)$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Criterion & Score, success at $\ge1/10$\\
+\midrule
+Correct choice $\cc$ & $\min(-yf_-,yf_+)$\\
+Detection $\ddet$ & $\max(\cc,\min(yf_-,-yf_+))$\\
+Choice and tag $\both$ & $\min(\cc,dg_-,dg_+)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These indicators are nested. Detection can count a reversed dependence. Identical copies give a null with no detection. An absolute error strictly below $1/10$ on each successful first logit cannot erase its sign. Such an error could still move it below the margin criterion.
+
+\para{The observation is deliberately restricted.} Neither a linear decoder nor direct access to the early cue is scored. A hit can reflect a fragile or unnatural edit. A miss can coexist with other forms of memory. Common overwrites can put the state outside any naturally attained set.
+
+\newpage
+\section{Networks and test lists}
+
+The original arm uses 96 archived networks, seeds 19123000--19123095. A direct retraining reproduced the archive byte for byte in the working environment. A new arm uses 96 further seeds, 26122600--26122695, with the same recipe and no exclusions.
+
+\para{Training.} Use 800 Adam steps, learning rate $.006$, moment factors $.9,.999$, stabilizer $10^{-8}$ and joint gradient norm clipped at 1. Each batch contains 96 independent random tasks at length 12 after the cue. Signs are independent. The loss averages logistic losses of both logits over all 12 steps. Initial $W$ is an orthogonal matrix scaled by 1.05. See \sourcefile{train.py} for initialization, PCG64 draws and explicit differentiation. A small finite-difference gradient check had maximum error below $10^{-10}$.
+
+All 192 reached perfect sign accuracy on the common fixed training-length sample of 256 evaluation sequences, including conflict steps and tags. That finite sample says little about much longer delays.
+
+\para{Endpoint probes.} Positions are numbered from 0. Enumerate first the size, then the increasing tuple of positions, then the signs in lexicographic order with $-1$ first, then $y=-1,+1$. Probe IDs start at 0. This gives
+\[
+       2\left(1+2\cdot32+4\binom{32}{2}\right)=4,098.
+\]
+There are 2 unaided probes and 130 with at most one overwrite. A panel is a subset of this list. For each network and history bank we record all reachable contexts, meaning contexts detected by at least one allowed probe.
+
+\sidenote{Coordinate labels need not align between networks. A panel is always selected separately for each network. All counts refer to the stated copies, steps and allowed probes.}
+
+\newpage
+\section{History banks and test chronology}
+
+\para{Constant endings.} The first six inputs have agreeing signals $u=v$ with all 64 possible sign words. Follow with a constant agreeing sign, either polarity, to total lengths 12, 24, 48 or 96 after the cue. Both tags give 256 contexts at each length. For selection use the 128 with an even number of positive signs in the six-letter prefix. Test on those with odd parity.
+
+\para{Changing agreement.} Persistently agreeing signals can vary on every step. Draw a $96\times128$ bit array using NumPy PCG64 seed 2026122601. Convert to signs and use both tags, giving 256 histories. Use the same bank for all networks.
+
+\para{Mixed.} Continue that random generator with $96\times128\times2$ independent bits. The two streams can disagree during the delay, so ordinary behavior may already reveal the instruction. Again use both tags.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+At delay 96 & Cases/model & Models & Total\\
+\midrule
+Odd constant &128&192&24,576\\
+Changing agreement &256&192&49,152\\
+Mixed &256&192&49,152\\
+\midrule
+Main comparisons &640&192&122,880\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Chronology.} Prior work on the original networks guided the design. Notes 02 and 03 precede their respective sweeps. Note 15 is a subsequent prediction on a new search, after seeing other outcomes for the second set of networks. Note 18 freezes a later selected case. These are internal time-ordered plans. None is an independent public preregistration. Distinct networks share streams, and contexts share weights and tags.
+
+\newpage
+\section{What survives a longer delay?}
+
+The first sweep keeps every context in each of the 96 archived networks. Each row has 24,576 cases. Counts are cumulative up to the indicated edit budget. Raw uses only opposite signs.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Steps & None & One & Two & Raw, two & Full networks\\
+\midrule
+12&24,556&24,576&24,576&24,576&96\\
+24&21,032&23,298&23,978&23,995&82\\
+48&17,955&20,348&21,038&21,121&54\\
+96&17,242&19,513&20,079&20,211&47\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts networks where all 256 contexts are detectable at margin with at most two overwrites. At length 96 editing recovers 2,837 cases beyond the unaided probes. Relaxing the sign margin then adds just 132 more. A long delay can leave a deficit even in the enlarged menu.
+
+\para{How large is a fully informed panel?} On each network, minimize the number of probes covering \emph{all detectable} rows. Discard duplicate and dominated detection columns. Pick a required row and branch over surviving columns that hit it. Memoize the remaining set. Any optimum must take one of those columns. This is exact set cover with unrestricted knowledge of the incidence table.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Steps / optimal size &1&2&3&4&5\\
+\midrule
+12&96&0&0&0&0\\
+24&81&12&2&1&0\\
+48&79&16&1&0&0\\
+96&87&7&1&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Greedy on the full reachable set was suboptimal for archived index 85 at both 24 and 96 steps. The next experiment withholds rows from the selection rule.
+
+\newpage
+\section{When a tiny panel travels badly}
+
+Select greedily on the even constant prefixes at step 96. Repeatedly take the probe covering most uncovered detectable rows, breaking ties by earliest ID. Stop when all reachable training rows are covered. Apply the exact same panel to each test bank for that network.
+
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+Arm & Test bank & None & Full & Panel & Miss\\
+\midrule
+Old&Constant&8,622&10,047&10,036&11\\
+&Agreement&18,172&20,162&19,502&660\\
+&Mixed&22,628&22,813&22,670&143\\
+\midrule
+New&Constant&8,816&10,222&10,219&3\\
+&Agreement&19,538&21,269&20,334&935\\
+&Mixed&22,602&22,840&22,729&111\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each arm has 12,288 constant cases and 24,576 cases per changing bank. Full denotes all 4,098 probes. The last column is Full minus Panel. The panel need not contain either unedited probe. In 179 of 192 networks it contained one probe, in 12 it contained two, and in one it contained three.
+
+\para{Relative misses.} Pooling the two arms, omissions among detectable cases were $14/20{,}269$ on constant endings, $1{,}595/41{,}431$ under changing agreement and $254/45{,}653$ under mixed inputs. The long constant suffix makes the first split an easy transfer test.
+
+\para{A different question.} The unconditional fraction detected by the panel can rise on a changing bank even while it misses a larger share of the reachable cases. In the new arm, for example, mixed inputs yielded 22,729 panel detections of 24,576 against 10,219 of 12,288 on constant endings.
+
+\newpage
+\section{Dependence and secondary criteria}
+
+For each arm the primary comparison is the change in the pooled miss fraction among detectable cases. Resample 96 network indices with replacement, keeping each network's three banks paired. Recompute ratios of sums and take the 2.5th and 97.5th percentiles over 50,000 samples. A network with zero detections contributes zero to both totals on that bank.
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Arm & Versus constant & Change, pp & Interval & $+\,/\,=\,/-$\\
+\midrule
+Old &Agreement&3.16&[1.51,5.17]&33 / 60 / 2\\
+New &Agreement&4.37&[2.28,6.85]&32 / 60 / 1\\
+Old &Mixed&0.52&[0.16,0.96]&24 / 69 / 2\\
+New &Mixed&0.46&[0.13,1.02]&22 / 72 / 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rightmost column counts networks where the individual miss share increased, stayed tied, or decreased among those with nonzero denominators on both banks. Most were tied. The intervals describe variation across seeds under these particular stream banks. They do not include uncertainty over a population of tasks, architectures or streams.
+
+\para{Direction and side effects.} Over the 122,880 main cases the maximum attainable coverage with endpoint values was
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Requirement & No edit & Up to one & Up to two\\
+\midrule
+Detection&100,378&106,317&107,353\\
+Correct&100,346&106,317&107,349\\
+Correct and tag&99,956&105,886&106,820\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are separate searches. Different probes can witness different goals. The four-case difference in the last column between detection and correctness does not measure how often individual probes give reversed answers.
+
+\newpage
+\section{A coincidence worth trying to break}
+
+Turn to a different question. Select two ordered menus of six distinct probes each, giving binary hit tables $A,B$ on exactly the same contexts. Ask for
+\[
+   AA^\top=BB^\top,\qquad A^\top A=B^\top B
+\]
+in the named order, but unequal minimum costs for panels hitting all reachable rows. Equality of row diagonals already forces the same reachable set. A zero row can be added in both for the null.
+
+\para{Search strategy.} Store each response column as a set. Look for disjoint row sets $p,q$ of the same size, with four outside sets $a,b,c,d$ where $a+b=c+d$ as indicator vectors. Try the following four columns, swapping $p$ and $q$ for the other menu,
+\[
+              p\cup a,\quad p\cup b,\quad q\cup c,\quad q\cup d .
+\]
+Outside rows have equal sums of their first two and next two entries. On switched rows the first four bits exchange two complementary weight-two patterns. These facts preserve the row Gram. Disjointness from the outside and $|p|=|q|$ preserve the four-column Gram. Augment by two common probes, each meeting $p$ and $q$ in equal counts. This preserves the entire column Gram as well.
+
+\para{Selection limits.} Additional filters favor a cover gap and high coverage under these menus. We recompute both Gram matrices directly and enumerate all 64 subpanels on each side for a kept example. Search failure only describes this procedure. It would not rule out all pairs.
+
+\para{Initial negative.} No qualifying pair emerged from the 384 original network--horizon tables with constant endings. The attempted subset searches and several shorter versions were also negative. One later 20-step constant-ending example had partial reach and lost the coincidence of detection with the stricter criteria.
+
+\newpage
+\section{A repeated search under changing agreement}
+
+At length 24, use the first 24 rows of the agreement bank and all 256 contexts in each network. A qualifying case uses no row deletions. The objective here covers the common reachable subset. The two denominators are important.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Seed & Menu reach & Library reach & Changed rows\\
+\midrule
+19123010&198&254&4\\
+19123015&158&203&4\\
+19123023&127&201&6\\
+19123027&242&254&4\\
+19123084&242&250&4\\
+\midrule
+26122610&220&256&4\\
+26122619&233&256&4\\
+26122630&211&256&4\\
+26122658&119&241&6\\
+26122662&163&200&4\\
+26122692&216&240&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Five of the first 96 and six of the next 96 yielded such witnesses. The second search followed a written prediction that at least one would qualify. The chosen pairs all give three versus four. On these menus the full entrywise tables coincide across the three criteria. The minimum distance from a threshold in the pair for 19123027 exceeds $.0428$.
+
+\para{A strong negative.} None achieved the full library reach and none covered all 256 contexts. Every count keeps the uncovered rows in both Gram matrices. Changing the test list with the model means the result is a replication of the search for existence, not transfer of a common six-probe list.
+
+\sidenote{The first two columns after seed use floating-point discovery counts. The menu hits and comparisons of the kept examples also have interval checks. The limit of 256 is an absolute count for this bank.}
+
+\newpage
+\section{A selected complete bank at length 22}
+
+We then tried other models, horizons and banks. A targeted sweep of 640 combinations had no complete example, reaching 255. We focused on network 19123084 at length 22. In the next 40 bank draws one was skipped for a repeated history and draw 40 gave a complete example. Its PCG64 seed is 20261226779. Use the first 22 rows of a $96\times128$ bank, then both tags. No row was removed in that draw.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Slot& A ID & Action in A & B ID & Action in B\\
+\midrule
+1&3932&$25-,26+\mid-$ &257&$0+,16+\mid+$\\
+2&2079&$9+,10-\mid+$&55&$13-\mid+$\\
+3&1271&$4+,29-\mid+$&669&$2-,9+\mid+$\\
+4&1139&$4-,13-\mid+$&2137&$9+,17+\mid+$\\
+5&1552&$6+,13+\mid-$&1552&$6+,13+\mid-$\\
+6&923&$3-,13-\mid+$&923&$3-,13-\mid+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Numbers preceding signs are zero-based coordinates. The sign after the vertical line gives the challenge $y$. The slot labels here start at one.}
+
+\para{Minimum panels.} In A only slots $\{4,5,6\}$ attain cost three. In B the three optimal panels take slots 5 and 6 and any two of $\{1,2,4\}$. With $\ell$ slots in increasing order from 0 through 6, the counts of successful subpanels are
+\[
+  (0,0,0,1,3,4,1),\qquad(0,0,0,0,3,4,1).
+\]
+The selected ten distinct probes have certified distances above $.000446$ from the cutoff on this bank. This protects the example from small logit perturbations under fixed labels. It does not protect it from new histories.
+
+\newpage
+\section{All 256 rows, grouped without information loss}
+
+The following is the joint histogram of \emph{ordered pairs} of rows. Each letter position is a probe slot. Multiplicity is common. The ten patterns can be expanded to recover both tables up to a simultaneous row permutation.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+A & B & Multiplicity\\
+\midrule
+\texttt{000001}&\texttt{000001}&2\\
+\texttt{000010}&\texttt{000010}&3\\
+\textcolor{rust}{\texttt{001100}}&\texttt{110000}&1\\
+\textcolor{rust}{\texttt{001111}}&\texttt{110011}&1\\
+\texttt{010100}&\texttt{010100}&1\\
+\texttt{100100}&\texttt{100100}&1\\
+\textcolor{rust}{\texttt{110001}}&\texttt{001101}&1\\
+\textcolor{rust}{\texttt{110010}}&\texttt{001110}&1\\
+\texttt{111110}&\texttt{111110}&1\\
+\texttt{111111}&\texttt{111111}&244\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four changed rows exchange $\texttt{0011}$ and $\texttt{1100}$. Their differences are parallel. The unchanged rows see equal dot products with either, and each common slot has one hit in each direction of the exchange. This proves both Gram equalities and rank one of $A-B$.
+
+\para{Hand check of the gap.} Singleton rows force slots 5 and 6. Three rows still need a hit. In A their remaining supports are $34,24,14$ with common slot 4. In B these supports are $12,24,14$, the edges of a triangle. Two more slots are necessary and sufficient there.
+
+\para{Extremal core.} Take the eight zero-based contexts $6,176,126,119,174,58,9,4$ in tag-major indexing. Order the slots $4,3,1,2,5,6$ in both. This gives the eight-alternative construction in \emph{Width} up to labels. The controls on the next page keep all 256 contexts.
+
+\newpage
+\section{Two ways to lose the coincidence}
+
+\para{Keep the bank, broaden the menu.} In the full list of 4,098 probes there are 1,049 distinct columns on the selected bank. The challenges without edits cover 245 and 250 contexts, with union 250. Exactly two probes cover all 256 on their own, each with $y=+1$,
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+ID&First overwrite&Second overwrite\\
+\midrule
+963&$h_3\gets-1$&$h_{18}\gets-1$\\
+987&$h_3\gets-1$&$h_{21}\gets-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the three versus four answer is specific to the allowed menus. A researcher free to choose from the whole library would need only one probe. The criteria agree on both winners. Across the library, probes 619 and 989 account for 31 reversed hits among 1,007,590 detections. All 1,007,559 correct hits keep the tag.
+
+\para{Keep the menus, broaden the bank.} Exhaust all $2^{22}$ possible agreeing sign streams and both tags. For each stream, store the ten distinct probe outcomes for each tag. There are 732 joint profiles. For these probes every hit in the population is correctly directed and preserves both tag margins.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Tagged cases & Count\\
+\midrule
+Both menus have a hit &8,251,801\\
+A alone &10,278\\
+B alone &3,910\\
+Neither &122,619\\
+\bottomrule
+\end{tabular}
+\end{center}
+Row weights differ in 218,618 cases. The first probe has 7,963,136 hits in A and 7,988,218 in B. These diagonal entries disprove both Gram equalities. The optimal panel sizes on the two \emph{different} reachable subsets are three and five.
+
+\newpage
+\section{How unusual is a repeat?}
+
+Freeze model, length and both menus. Sample 128 independent uniform streams, each contributing both tags. Call a bank a repeat if both Gram equalities hold, both menus cover every row, and the minimum costs differ in either direction.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Condition & Banks out of 100,000\\
+\midrule
+Row equality &77\\
+Column equality &5\\
+Both equalities &4\\
+Full reach in both &1,552\\
+Full reach at costs three and four &36\\
+Full reach and both equalities &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Full reach alone has probability $(4{,}059{,}919/2^{22})^{128}$, about 1.548\%. Even a very large simulation would struggle with the joint event. Integer counting gives the following results to nine significant figures.
+
+\displaybox{\key{Probability of repeating the fixed pair}\\[3pt]
+With replacement \hfill $1.48189111\cdot10^{-11}$\\
+Uniformly choosing distinct streams \hfill $1.48181820\cdot10^{-11}$}
+
+\para{What these tiny numbers mean.} They describe the fragility of a \emph{specific, already selected} pair. One can search over many networks, horizons, samples, slot orderings and probe choices. Every successful search fixes its own target. Applying the above probabilities to that search would be a serious selection error. No significance level for finding some pair follows from them.
+
+\para{Reproduction.} The simulation uses seed 20261226890. Two counts with replacement agree as rational numbers. The distinct-stream count uses unordered subsets. The next three sections give details so the rare-event computation can be challenged directly.
+
+\newpage
+\section{Which outcomes can contribute?}
+
+Remove the last two common slots. The four remaining bits have matching row Grams in a repeat. Their weights must agree by the diagonal. If a row has weight one, its dot products align one column across all rows. Weight three works as well, since subtracting from each known row weight gives the dot product with its complement. Delete that column and repeat. With at most three columns, every nonconstant row works. If all rows are constant, the tables already agree. Thus an odd residual weight would force a column permutation and equal panel costs.
+
+Discard zero full rows, unequal weights and odd residual weights. Use the ten bits in the order A followed by the first four of B, first bit least significant. Of 103 observed single-tag profiles, these 19 pass.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{rrcc@{\hspace{6mm}}rrcc}
+\toprule
+ID&Code&A&B&ID&Code&A&B\\
+\midrule
+0&16&000010&000010 &10&666&010110&010110\\
+1&32&000001&000001 &11&787&110010&001110\\
+2&204&001100&110000 &12&803&110001&001101\\
+3&250&010111&110011 &13&810&010101&001101\\
+4&252&001111&110011 &14&819&110011&001111\\
+5&425&100101&011001 &15&826&010111&001111\\
+6&441&100111&011011 &16&991&111110&111110\\
+7&585&100100&100100 &17&1007&111101&111101\\
+8&601&100110&100110 &18&1023&111111&111111\\
+9&650&010100&010100 &&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Compatible pairs of rows.} Write their two six-bit outputs as $x_i,y_i$. Include $i,j$ together only if $x_i\cdot x_j=y_i\cdot y_j$. Once every pair passes, row equality holds regardless of multiplicities. Column equality requires the sum of $x_i x_i^\top-y_i y_i^\top$ with those multiplicities to be zero, viewing rows here as vectors in $\RR^6$. The nine unchanged types contribute zero.
+
+\newpage
+\section{A finite classification of admissible banks}
+
+Loop over the $2^{10}-1$ nonempty subsets of changed types. Check compatibility. On each surviving subset form the matrix of the 21 distinct column equations, with one column per type. Discard if the rational kernel forces a type to have count zero. The following are all remaining kernels. Type IDs in the left column give the order of the coordinates on the right.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Support & Basis\\
+\midrule
+$2,4,11,12$ & $(1,1,1,1)$\\
+$4,14$ & $(1,1)$\\
+$2,11,12,14$ & $(-1,-1,-1,1)$\\
+$2,4,11,12,14$ & $(1,1,1,1,0),\ (0,1,0,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third support has no positive solution. On the others the multiplicities in order $2,4,11,12,14$, inserting zeros where appropriate, must be
+\[
+                  (t,t+j,t,t,j).
+\]
+Here $t,j$ are nonnegative integers, not both zero. The displayed bases show that these conditions also suffice for the column equations.
+
+\para{Adding unchanged types.} All nine are compatible with every feasible changed support. For each of the three supports and each of the $2^9$ subsets of unchanged types, test all 64 subpanels in both menus. A subpanel succeeds exactly when its bit mask has nonzero intersection with every present row on that side. Cost depends only on presence. The result, also checked in \sourcefile{probability.py}, is
+\[
+ \text{different costs}\quad\Longleftrightarrow\quad
+ t>0 \ \text{and types }0,1,7,9\text{ all occur}.
+\]
+The unequal costs are always three and four, in that order. In particular, we need not separately assume the direction of the effect.
+
+\newpage
+\section{Counting streams with two tags}
+
+A useful property of the actual data is that among the 3,808,397 histories whose \emph{two} tags belong to the remaining fourteen types, no history supplies two changed types. This is a scan of the 732 joint profiles. The tags remain paired throughout.
+
+Use inclusion--exclusion over the four required unchanged types. For a subset $S$ of them, discard any history supplying a type from $S$. Let $a,b,c,d,e$ be the numbers of retained histories supplying a changed type $2,4,11,12,14$, respectively. Let $f$ count histories with both types unchanged. For $S=\varnothing$ these numbers are
+\[
+ 4{,}087,\ 1{,}375,\ 6{,}741,\ 15{,}379,\ 8{,}600,\ 3{,}772{,}215.
+\]
+For $n$ draws consider $t\ge1,\ j\ge0,\ h=n-4t-2j\ge0$. Count ordered lists with replacement by the multinomial formula
+\[
+ W_S=\sum_{t,j}
+ \frac{n!\,(acd)^t b^{t+j}e^j f^h}
+ {t!^3 (t+j)!\, j!\, h!}.
+\]
+For sets of distinct histories use instead
+\[
+ V_S=\sum_{t,j}\binom at\binom b{t+j}\binom ct
+                      \binom dt\binom ej\binom fh .
+\]
+Sum with signs $(-1)^{|S|}$ and divide respectively by $2^{22n}$ and $\binom{2^{22}}n$. This gives the two answers at $n=128$.
+
+\para{Independent count.} The second script fixes slots for the three size-$t$ classes. On the remaining $n-3t$ draws it extracts the coefficient of $z^t$ in $(bz+e/z+f)^{n-3t}$ by an integer recurrence. Both scripts use the same exhaustive population. The second conditions directly on the allowed row patterns above, so it checks the arithmetic separately from the kernel enumeration.
+
+\newpage
+\section{How the six-probe classifications were checked}
+
+Treat the stored binary64 parameters as exact rationals and evaluate the stated real recurrence. A margin or a maximum over probes is 1-Lipschitz in the vector of participating logits in sup norm. An enclosure for each logit thus gives a safe decision when the error is smaller than the gap to threshold.
+
+\para{Short histories.} Use scale $S=2^{220}$. For $u\le64$ approximate $\exp(u/2048)$ by 30 positive Taylor terms after the constant, with each recurrence term floored in $S$ units. The omitted tail is at most $2\cdot32^{-31}/31!<1/S$. Each term accumulates less than two floor units of error by contraction. Add 64 units for an upper bound. Square outward twelve times to reach $\exp(2u)$, then bound the increasing quotient $(z-1)/(z+1)$ and restore the sign. At each step, multiply the previous sup error by the maximum absolute column sum of $W$, add one unit for the affine floor and the maximum tanh enclosure width.
+
+This verifies the selected menus, including the 24-step examples. In 43 batches the same test verifies all 4,098 probes at length 22 on the selected bank for all three outcomes. The smallest certified gap in that extended check exceeds $.0000084$.
+
+\para{Exhaustive population.} After 14 agreement steps switch to $Q=2^{59}$, with incoming radius at most $2/Q$. For each of four 16-bit pieces tabulate a downward approximation to its $\exp(-2u)$ factor, by the preceding high-precision calculation. The checked error is at most $2/Q$ per piece. A product of four factors in $[0,1]$ then costs at most 11 units with floors. The final fraction has slope at most two and costs at most 23 units with its floor.
+
+The affine parameters here can be used exactly. The remaining eight agreement steps and probe have radius update $R\gets8R+24$ in $Q$ units. The final radius is 728,610,520. Both output norms are below 22. After error subtraction the least gap exceeds $745\cdot10^{-9}$. The paired profile census agrees exactly with the initial floating-point pass.
+
+\newpage
+\section{Independent checks through step 96}
+
+A second implementation verified the large endpoint tables independently of the floating-point trajectory. It uses exact parameters at scale $2^{80}$, scaled integer products and a different exponential enclosure. We give the constants also used in \emph{Nine}.
+
+\para{Fine stage.} Let $S=2^{448}$ and $G=2^{1024}$. Enclose $\exp(-2/S)$ by the alternating polynomial $1-2/S+2/S^2$ and that value minus $1/G$. The omitted term is at most $2/S^3\le1/G$. Compute tables by outward rounded squaring and multiplication on the $G$ scale. Clamp upper bounds to one. This certifies a downward approximation for each factor $\exp(-2u)$ at the 35 base-8192 digit positions of the absolute preactivation, with error at most $2/S$ per digit.
+
+The product error is at most $(3\cdot35-1)/S$. Double this for the final fraction, add one floor unit there and one in the affine sum. The total is below $256/S$. The checked recurrent column norm is below 12. Starting from zero, $R\gets12R+256$ for the cue and up to 96 steps gives $R/S<2^{-48}$.
+
+\para{Probe stage.} Floor states to $Q=2^{48}$ with resulting error below $2/Q$. Floor weights, the combined bias for each challenge, and the output constants to the same scale. The absolute preactivation error in $Q$ units is at most
+\[
+                12\cdot 2+32+1+1=58.
+\]
+Four digit factors below absolute value 16 cost at most 23 more units for tanh. Above it use the sign, with error below $8/Q$ by the degree-80 positive Taylor lower bound $\exp(32)>Q/4$. The logit error is at most $(24\cdot81+33)/Q<4096/Q$ since both output column norms are below 24.
+
+\sidenote{These bounds concern the mathematical function at saved parameters. They do not certify training dynamics, compiler correctness, or an arbitrary implementation of floating-point tanh.}
+
+\newpage
+\section{Coverage of the numerical checks}
+
+The C++ checker compares each final threshold decision to a separately supplied answer. The Python packet generator checks saved digests for all step-96 three-criterion tables and the earlier archive's packed constant-bank hits. The following totals count probe--context cells once, regardless of how many criteria were checked.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Arm & Banks & Cells & Gap floor, $10^{-9}$\\
+\midrule
+Archived &576&604,274,688&24\\
+New &288&302,137,344&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each bank has $256\times4098$ cells. The archived arm uses four constant horizons and the two changing banks at horizon 96. The new arm uses the three banks at 96 alone. Both parity halves are present. Every margin decision passed. At 96 we include correctness and tag, and for the archived constant banks also the raw sign comparison at all four horizons. The last column already deducts the error allowance.
+
+\para{Using the same trajectories for other settings.} The largest observed upper bounds on the error of the floored Python states in $2^{-48}$ units were 374 and 8,449. These bounds include the error of the reference integer trajectory. Both fit inside the 65,536 units allowed in the continuous search. This avoids treating the floating-point traces as exact.
+
+\para{Replicating the counts.} See \sourcefile{enclose-original.log} and \sourcefile{enclose-fresh.log} for per-seed records. The selected witness checks use \sourcefile{interval-final.log}, \sourcefile{interval-whole.log} and \sourcefile{exact-population.log}. The arithmetic uses GCC-compatible signed 128-bit products and GMP on little-endian 64-bit Linux. The programs stop on undecided classifications.
+
+\displaybox{A finite numerical enclosure answers a specific question about a fixed real function. The inference from that function to a memory mechanism is still an experimental and conceptual question.}
+
+\newpage
+\section{Interpretation and points of contact}
+
+\para{Two resources.} In a matched-copy experiment a menu of allowed probes is part of the model. If the task is to detect a difference from the common null, coverage is sufficient. To identify the instruction under a fixed orientation, reversals matter. To identify which \emph{context} produced the answers, one needs a different decision problem, as in the companion \emph{Twenty}. For instance, 244 equal rows of the six-probe example cannot be distinguished from one another by those probes.
+
+\para{Interventions.} Zhang and Nanda (\arx{2309.16042}) discuss metric and corruption choices in activation patching. Makelov, Lange and Nanda (\arx{2311.17030}) give cautionary examples for subspace patching. See also Grant et al.\ (\arx{2511.04638}) on divergent representations and Kadu et al.\ (\arx{2611.39166}) on reachable states. Testing the same overwrite in both copies keeps the probe from explicitly coding the changed instruction. Common interventions still can push both copies away from their natural states.
+
+\para{Verification.} For recurrent verification see Ryou et al.\ (\arx{2005.13300}) and for differential verification see Mohammadinejad et al.\ (\arx{2007.10135}). The direct checks used here exploit the small width and restricted intervention family. Branching over continuous values in \emph{Nine} has an additional cost.
+
+\para{What might be worth citing.} The reusable items are a completely specified incidence-table example with an exact post-selection control, and a test of how short panels transfer when histories change. This example alone would be weak evidence for a general claim about trained models. It supplies a way of falsifying overly broad claims about the sufficiency of pairwise summaries for these experiments.
+
+\para{Limits.} The test uses small supervised recurrent networks and privileged access to state copies. No large language model was exercised. A persistent cue effect does not imply the formation of an autonomous goal.
+\end{document}

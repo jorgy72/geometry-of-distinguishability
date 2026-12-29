@@ -1,0 +1,447 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Rank and horizon}{THRESHOLDS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={How rank changes the shortest experiment},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\dd}{\Delta}
+\newcommand{\wv}{\mathcal W}
+\newcommand{\wo}[1]{\texttt{#1}}
+\begin{document}
+\dxtitle{SHARP SIZE, SMALL LIBRARY}{How rank changes the\\shortest experiment}{
+How short can two incremental coverage experiments be if they have the least possible number of cases and tests and still conceal opposite answers to the perfect-order question? The answer depends strongly on the rank of the change.}
+
+\displaybox{Write $r,s$ for the maximum number of named cases and named tests in the public comparisons. Put $M=2^{s-2}$. At rank one the minimum horizon, up to an absolute additive constant, is
+\[
+              \max\left\{ M+\frac r2,\ \frac{5M+r+1}4\right\}.
+\]
+At rank at most $s$ but at least two allowed, the dependence on $r$ drops to the universal constraint $r\le2n-4$. With $s+3$ directions of change a horizon of $M+16$ suffices whenever that constraint holds.}
+
+\para{What a direction means.}
+Subtract the two binary incidence matrices in their given physical labeling. The rank counts linearly independent patterns of change in rows. The rank in these results is before any attempt to relabel the experiments.
+
+\para{Where this fits.}
+This article develops the uniform estimates of checkpoint notes 88--90. It uses the rank obstruction in \emph{Horizon}. That paper also studies rank exactly $s+1$ at a different width. The earlier \emph{Square} handles $s=2$, including the few small exceptions, and \emph{Timing} gives the general width lower bound.
+\reviewline
+
+\newpage
+\section{Experiment and results}
+There are $N$ unit cases. Each has a nonempty support of tests detecting it, and supports may repeat. Let $f(S)$ count the cases hit by $S$, $g_k$ be the best score at size $k$, and $n$ the smallest $k$ hitting all cases. A perfect order is a list of $n$ tests attaining all targets at its prefixes.
+
+Require a pair $E,H$ with the following properties.
+\begin{itemize}
+\item They have the same $g_k$ and unique smallest cover $T$. Their $P$ tests are distinct within each table. Maxima through size $n$ use only primary tests in $T$. Score histograms agree at each size and each number of extras outside $T$.
+\item The counts of binary patterns on at most $r$ named cases over all tests agree, and separately the counts on at most $s$ named tests over all cases agree. We take $r\ge2$ and $s\ge3$.
+\item A perfect order exists in $E$ and none exists in $H$. At each size $1,\ldots,n-1$ there is a permutation of $T$ in $H$ losing one case at that size and zero elsewhere. These are the single-loss witnesses.
+\end{itemize}
+The unrestricted width minimum from \emph{Timing} is $P=n+p_r$ with $p_2=2$ and $p_r=2^r-1$ for $r\ge3$. Every construction below uses this width. Set
+\[
+ M=2^{s-2},\qquad D=2n-1,\qquad d=s+1,\qquad
+                  \eta=(r-2n+4)_+.
+\]
+\begin{theorem}[Rank one]\label{one}
+At $N=n^2$ and rank one, even with unrestricted width, necessarily
+\[
+ n\ge L_1=\max\left\{M+\ceil{r/2},\ \ceil{(5M+r+1)/4}\right\}.
+\]
+For every $n\ge L_1+7$ all requirements can be met.
+\end{theorem}
+
+\newpage
+\begin{theorem}[From two up to $s$]\label{two}
+If the rank is at most $s$ and $N=n^2$, then
+\[
+         n\ge\max\left\{\ceil{(5M+2)/4},\ \ceil{(r+4)/2}\right\}.
+\]
+For every $n\ge \ceil{(5M+2)/4}+9$ there are examples at rank at most two with $N=n^2+2\eta$. This is the minimum case count in this range.
+\end{theorem}
+
+\begin{theorem}[Above the transition]\label{upper}
+For $r\ge3$ and $n\ge M+16$ there are examples with $N=n^2+2\eta$ at rank at most $s+3$. For $n\ge M+18$ and
+\[
+                        3\le r\le 2n-4-4(s-3)
+\]
+the square is attainable at rank $s+2$. At $r=2$ and $n\ge M+14$ rank $s+2$ also suffices at the square.
+\end{theorem}
+
+\para{Consequences for fixed $r$.}
+At a rank cap from one to $s$ the least horizon at the square is $5M/4+O_r(1)$. At the minimum width and $r\ge3$, \emph{Extras} rules out rank $s+1$ throughout $D<5M/2$. Hence at the next cap, $s+2$, the least horizon is $M+O(1)$ for fixed $r$. In particular for large $s$ in the overlap of these ranges one more rank beyond $s+1$ is both necessary and sufficient. At $r=2$, rank $s+1$ already suffices at minimum width, but \emph{Horizon} gives an unbounded second term.
+
+\para{Small test orders.}
+The case $s=2$ is treated separately in \emph{Square}. For example, at $n=5$ and $r=2$ the square is possible at rank two and minimum width. Rank one at that width costs a further case. The large-parameter formulas here do not extrapolate to all small exceptional sizes.
+
+\newpage
+\section{Lower bounds on the case count}
+A perfect order cannot fail on the other table through size $s$, by the test law. At size $n$ both cover. Thus $n\ge s+2\ge5$. Put $a_i=g_i-g_{i-1}$ and $c=a_n$. In a single-loss order at step $i$, swap the two consecutive purchases $i,i+1$. The new $i$th score must also be below its target, or the new order would be perfect. Submodularity gives
+\[
+             h_i=a_i-a_{i+1}-2\ge0,\qquad
+             N=nc+n(n-1)+\sum_{i=1}^{n-1} i h_i.
+\]
+In particular $N\ge n^2$, with $g_k=n^2-(n-k)^2$ at equality.
+
+\para{The role of private hits.}
+Every primary test has at least one row private to it within $T$. If it has at most $r-1$ such rows, their common intersection among all test columns is exactly this test. Otherwise another column could replace it in $T$. The row law identifies the same single column in the other table, and including each remaining row in turn identifies its full vector. If this worked on every primary in either table, the corresponding set on the other side would be $T$ by uniqueness and all primary scores would transfer up to permutation. Thus in either table some primary has at least $r$ private hits.
+
+In $H$ the number $m_z$ of private hits of any primary $z$ is at most $a_2-1$. Indeed if $m_z>a_3$, every tight primary set of size $2$ or more must contain $z$, since adding it otherwise gains more than the next increment. Both members of the tight pair on the first-loss witness are suboptimal singletons by the swap. Hence in the second-loss witness $z$ occurs second or third. Move it to second if needed. Its gain cannot exceed $a_2-1$, again by absence of perfection, so neither can $m_z$. Smaller $m_z$ already meet the bound.
+
+\newpage
+Set $\epsilon=a_2-1-r\ge0$. Eliminating $a_2$ gives
+\[
+ N=2r+(n-2)c+n^2-5n+10+h_1+
+              \sum_{i\ge3}(i-2)h_i+2\epsilon .
+\]
+Together the two bounds imply $N\ge n^2+2\eta$. At equality in the square bound, each column hits at most $D$ cases.
+
+\section{A lower bound from rank one}
+Cancel the multisets of row supports on the \emph{primary} labels. The nonzero difference $\mu$ has vanishing marginals through $s$ tests. A signed integer array vanishing through $t$ coordinates has at least $2^t$ distinct positive and as many distinct negative supports if nonzero. Project onto a shortest distinguishing list. The projection has zero line sums so alternates on a cube of at least $t+1$ dimensions. Pinning any incident coordinate to one preserves nonzero difference and loses at most one order. Thus every incident primary hits at least $2M$ distinct positive residual supports. In particular $n\ge M+1$ at any rank.
+
+At rank one, every changed physical row switches between the same two disjoint sign classes with unchanged outside entries. This follows by taking a nonzero difference row as a generator. Every other nonzero difference must equal it up to sign, and its coordinate sum is zero by the case law. Cancel unchanged rows first. At a fixed outside primary pattern, the two changed primary patterns have opposite residual counts. Every changing primary is therefore incident to the nonzero residual. The two sign classes together have at least one primary, since $\mu\ne0$.
+
+Choose a primary $z$ of $E$ with no vector match in $H$. The private-hit argument gives at least $r$ private cases. It changes and so hits the $2M$ distinct supports above, at most one of which can be private. Hence
+\[
+                       D\ge r+2M-1.
+\]
+
+\newpage
+Suppose $D<3M$. Take a prefix of a perfect $E$ path that loses in $H$. At least $s+1$ of its choices must be incident to the residual, since all other choices have no influence on the difference and smaller menus have equal scores. Truncate just after the first two incident choices.
+
+Restriction to rows missed by those two is still nonzero, since a later discrepancy occurs. It vanishes through $s-2$ further positions, so at least $M$ distinct positive residual supports remain unhit. A physical test from each changing sign class hits all the $E$ residual rows together, using actual changed rows to realize the residual. Such a pair may use an extra. That is allowed in a challenge to the optimum.
+
+If $z$ is already present, exchange the other incident choice for an opposite-sign test. At most $D-2M<M$ common hits are lost, a contradiction. Otherwise exchange both choices for $z$ and an opposite test. Repeated selections can be padded. The gain is at least $M+r-1$, because every private row of $z$ was missed and among the $M$ distinct projected supports at most one is private. The common loss is at most $2(D-2M)$. Thus
+\[
+              2(D-2M)\ge M+r-1,\qquad
+                         4n\ge 5M+r+1 .
+\]
+If $D\ge3M$ the last inequality follows immediately when $r\le M+1$, and from $D\ge r+2M-1$ otherwise. This proves the lower bound in Theorem~\ref{one}.
+
+\para{Ranks through $s$.}
+For $D<5M/2$ the paired-cube obstruction proved in Sections 3--5 of \emph{Horizon} forces rank at least $s+1$ on the full physical labels. This gives the other rank lower bound in Theorem~\ref{two}. That proof uses the physical row difference. Using only the primary projection in the rank obstruction would require a separate argument.
+
+
+\newpage
+\section{Small seeds and a baseline extension}
+For primary menus measure loss by the number of missed supports minus the square of the number of missing primaries. This definition also tests the upper bound on scores before an optimum curve has been proved.
+
+Write a support as a word, with a terminal integer for multiplicity. Use either of the following seeds in $H$, with names $a,g,b,c,t,e$ and also $f$ in the second seed. The letter $g$ in a word is a test name.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Size & Supports in $H$\\
+\midrule
+6 & \wo{a2 g3 ag2 b2 agb c ac gc bc2 abc t3 at2 gt2}\\
+  & \wo{bct2 abct e7 ge2 ace}\\[2mm]
+7 & \wo{a6 g4 ag b3 agb c2 ac gc3 bc t2 bt2 abt ct2}\\
+  & \wo{bct e2 ge be2 agbe ce2 f bf cf tf atf gtf2 ef4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $E$ exchange $b,c$ on one copy each of $b,ac,gc,agb$ only. Call these the active cases. The remaining neutral cases are symmetric under the same exchange once $a,g$ are present in the menu. On six labels the only asymmetric neutral case is $ace$.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Size & Perfect in $E$ & Single-loss in $H$, in order\\
+\midrule
+6&\wo{gceatb}&\wo{tegbac gbeatc aegbtc aetgbc gcetab}\\
+7&\wo{caegbtf}&\wo{teagbcf gteabcf gbaectf}\\
+ &&\wo{caegbtf caetgbf bcfagte}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each seed and each world, evaluate every subset on the given word list. Losses are nonnegative. Mark the empty set, then mark tight sets with a marked immediate predecessor. The full set is unmarked in $H$. On six labels any tight set containing $t$ contains $e$ in both tables. This check takes just $64$ and $128$ subsets per world. The code function \texttt{corepaths} also checks all the displayed witnesses.
+
+\newpage
+\para{Baseline.}
+When adding labels to a square system, give each new label one singleton and each unordered pair involving any new label two copies. The loss on a menu is unchanged from the loss on its old part. Indeed the missed count rises by exactly the increase in the square of the number of missing labels. Ordinary fillers can always be appended by this rule.
+
+\para{A helper of demand $D_0$.}
+This is a new label linked to a fixed set $S$ of controls. Remove both baseline pairs to each control in $S$, and add $2(|S|-D_0)$ copies of the helper singleton. When $k$ controls are bought, the change in misses is
+\[
+                2(k-D_0)\ind\{\text{helper absent}\}.
+\]
+In particular this is at least $-2(D_0-k)_+$. Buying each helper at its demand, before the next control, attains the lower bound along every prefix. The change is zero at its moment of purchase.
+
+\section{A steering construction for small rank}
+Put $l=s-2$, so $M=2^l$. Use the six-label seed for $r\ge3$ and the seven-label seed for $r=2$. Write $m$ for its size. Add steering tests $W=(w_1,\ldots,w_l)$ and put $R=\{a,g\}\cup W$. Extend the active family in $H$ by including
+\[
+       S\cup\{b\}\ \text{for even }|S|,\qquad
+       S\cup\{c\}\ \text{for odd }|S|,\qquad S\subseteq R.
+\]
+The four original active rows are included once. For $E$ exchange $b,c$ on this family. These are primary support multisets. Physical row matching is deferred.
+
+Choose $Q=\max(6,2\floor{r/2})$ when rank one is needed at $r\ge3$, and $Q=6$ otherwise. Set $C=\max(Q,2\ceil{(M+Q)/4})$. Use the baseline extension, remove both copies of every pair between a steering label and any other steering label or $a,g,b,c$, then add $C$ singleton copies at each steering label except the last, which gets $Q$.
+
+\newpage
+\section{Choosing all helper demands}
+For $u=l-k>0$ define
+\[
+          F_k=4(2^u-1),\qquad
+          G_k=F_k+(u-1)C+Q-u(u+7).
+\]
+For $k\ge l$ both are zero. Use $(G_{k-1}-G_k)/2$ helpers of demand \emph{at least} $k$ for $1\le k\le l$, with control set $W\cup\{a,g,b,c\}$. These numbers are nonincreasing nonnegative integers. Indeed the differences before halving are
+\[
+                  4\cdot2^{l-k}+C_k-2(l-k)-8,
+\]
+where $C_k=C$ except $C_l=Q$. Thus the total favorable adjustment from helpers after $k$ controls is $-G_k$. The number of primaries before any fillers is
+\[
+ n_0=m+l+(G_0-G_1)/2
+     = m+M-3+
+       \begin{cases}Q/2&l=1,\\ C/2&l\ge2.\end{cases}
+\]
+
+\para{Checking an arbitrary menu.}
+Suppose it contains $j$ steering tests and $i$ of $a,g,b,c$. Write $k=i+j$, $u=l-j$, $v=l-k=u-i$. Before the new active rows and helper corrections, the adjustment to misses is
+\[
+ V=\text{extra singleton copies of missing steering tests}
+                          -u(u+7-2i).
+\]
+If $v\le0$, this is nonnegative since $u\le i$ and, when $u>0$, $u+7-2i\le6$. If $v>0$, it is at least
+\[
+                     G_k-F_k+iC-i(7-i).
+\]
+Indeed the missing copies number at least $(u-1)C+Q$ and $u(u+7-2i)=v(v+7)+i(7-i)$. The final extra is nonnegative.
+
+\newpage
+\para{When $b,c$ are both bought.}
+There are no additional active misses, so we need $V\ge G_k$. For $v>0$ we have $F_k\le M-4$. At $i=2$ use $2C-10\ge M-4$. At $i\ge3$ use $iC-12\ge M-4$. Both follow from $2C\ge M+Q$ and $Q\ge6$.
+
+\para{Otherwise.}
+Only $v>0$ requires a check. Write $y_a,y_g,y_b,y_c$ for omission indicators. Counting assignments with even and odd parity on the $u>0$ missing steering labels gives additional active misses
+\[
+         2^{u-1}(1+y_a)(1+y_g)(y_b+y_c)-J,
+\]
+where $J$ is the number of old active misses in the appropriate seed. This is at least $2^{u+2-i}-4=F_k$, since $J\le4$ and at most one of $b,c$ is bought. Thus the total correction is nonnegative and cannot undo any seed loss.
+
+\para{Orders.}
+Take the $w_j$ in order and install all helpers at their demands. The correction vanishes on the entire block. Indeed with the seed controls still absent the active count is $F_k$ and the steering adjustment is $G_k-F_k$, using the fact that the $Q$ label is taken last. This includes the empty menu and proves the count is the square. After the block, the corrections vanish for any seed choices.
+
+This block can precede the perfect order or a single-loss witness from the seed. To put the loss in the block itself, interrupt it at the desired gap by $t,e$ from the first witness, then finish that witness after the block. These labels have no effect on the correction. To move the final loss later, insert any number of ordinary fillers before the final two labels of the last witness, leaving the other fillers until the end. Projection to the seed prevents perfection in $H$.
+
+\newpage
+\section{Rank one at \texorpdfstring{$r\ge3$}{r at least three}}\label{maskone}
+Let $x=w_l$. The extra copies give at least $Q+1\ge r$ private cases on $x$. Replace $x$ by all binary masks of length $r$, with mask zero primary. Use $r$ of those cases as guards, one per bit, hit by masks with that bit zero. On every other neutral row a hit by $x$ extends to the full block.
+
+Index the active rows in $H$ as before. On each row, mask zero reads the original inclusion of $x$ and odd masks read its opposite, even masks its original value. In $E$ toggle precisely these mask entries. All other positions are identical in the physical matching. The result has rank one. On the primary multiset of active supports this is exactly the earlier exchange of $b,c$, by reindexing each $S$ to $S\mathbin{\triangle}\{x\}$.
+
+\para{Public counts.}
+In a selection of $r$ named rows involving an active row, at least one guard bit is unobserved. Flip that bit to match all observed responses across columns in this block. For a physical menu, there can be a score change only if a mask is present, all $R\setminus\{x\}$ are bought and the menu distinguishes $b$ from $c$. Indeed if a steering position in $R\setminus\{x\}$ is missing, toggle its membership and that of $x$ in the row index to pair the active contributions, keeping their $b,c$ choice. With neither or both $b,c$ the pairing is immediate. Hence through size $s$ all scores agree, proving the named test law by inclusion--exclusion.
+
+\para{Menu histograms.}
+If every index in $R$ is touched, counting the mask block for $x$, exchange the menu's $b,c$ choices. All active contributions transfer by toggling $x$ in the row index. The neutral part is symmetric since $a,g$ have been bought. Use the identity otherwise. The involution preserves menu size and number of extras.
+
+\newpage
+\para{Strict exclusion of masks.}
+A nonprimary single mask loses a guard against the same primary choice in one of the worlds. Several masks of one parity cannot do better than their primary collapse in the appropriate world and cost more positions. For a mixed selection collapse all masks to primary $x$. Write $q$ for the number of missing primaries after collapse. At budgets at most $n$ we have $q\ge1$. The next ceiling step gives $2q-1$ more hits.
+
+All active cases can be hit by the mixed masks. Thus relative to the ceiling after collapse, allow the removal of \emph{all} new active misses and at most four old ones. For $k=i+j\ge l$, $V\ge0$ and all helper costs are nonnegative. So $q\ge3$ suffices. At $q=2$ the old supports contained in two omitted labels number at most two, by the seed lists. At $q=1$ every nonmask primary still has an absolute singleton, forbidding full coverage.
+
+Suppose $k<l$. There are $u+4-i$ missing controls. In the step $2q-1$ use a further two units for each missing helper to raise its charge from $2(k-D_0)$ to $2(k+1-D_0)$. The sum is bounded below by $-G_{k+1}$. Since the last steering label is represented, the missing steering copies number $uC$. A sufficient strict inequality is
+\[
+             V+2(u+4-i)-1-4-G_{k+1}>0.
+\]
+If $k+1<l$, the left side equals
+\[
+                (i+2)C-Q-F_{k+1}+i^2-7i-3.
+\]
+Use $2C-Q\ge M$, $F_{k+1}\le M-4$ because $k\ge1$, and $i(C+i-7)\ge0$. For $k+1=l$ it equals $(i+1)C+i^2-7i-3>0$. This proves strictness for every mixed menu. All primary columns are distinguished by their singleton rows and all mask labels by the guards.
+
+\newpage
+\section{Two shadows at \texorpdfstring{$r=2$}{r equal to two}}
+Use the seven-label seed. Reserve an additional singleton each of $b,c$ to form a complementary pair of active rows, swapped across worlds. There remains at least one other neutral singleton of each. Introduce extra tests $u,v$. On the active family and this new pair replace $b$ by $bv$ and $c$ by $cu$, exchanging these two groups across tables. On neutral rows with just one of $b,c$, extend $b$ to $bu$ and $c$ to $cv$. Leave a row meeting both as is.
+
+All row differences now use the single direction with signs on $bv$ against $cu$. Every active choice has size two on the quartet, intersects any neutral nonempty quartet entry in one, and active intersections with one another are preserved. This gives the row law through two. On any menu missing one position of $R$, pairing active rows differing at that position preserves total hits, even with shadows. Otherwise swapping $b,c$ and also $u,v$ in the menu transports scores, since the neutral asymmetry is covered. A score difference requires all $s$ labels in $R$ and a further purchase. Thus both public laws and the stratified histogram equality hold.
+
+A single shadow from the quartet costs at least the neutral $bc$ row compared with its owner ($b$ for $u$, $c$ for $v$) in the other table. All other neutral hits are dominated, and the active readings agree. Any two quartet labels are dominated by the two owners together. Two from one owner group lose the other's neutral singleton. Two shadows lose $bc$. One owner and the other shadow miss one of the complementary active pair. Larger choices are strict by collapse and increasing ceiling. The four columns are distinguished by their neutral and active rows.
+
+The formula for $n_0$ in Section 6 now proves the upper bound of Theorem~\ref{one}. To see the uniform slack, $C/2=\max(Q/2,\ceil{(M+Q)/4})$ with $Q/2\le\max(3,r/2)$, and $m\le7$. At $r=2$ the same bound suffices for Theorem~\ref{two}.
+
+\newpage
+\section{A general extension by three labels}\label{wrap}
+We give a separate way to handle arbitrarily large $r$. It applies to both the six-label construction with $Q=6$ and a second base below. Assume a square base with a first witness starting $t,e$, its last witness containing $e$ before its last two entries, and no tight menu containing $t$ but omitting $e$. There is a neutral support $U$ containing $e$ but not $t$. For the six-label construction this is $ace$. Its image $U'$ under exchanging $b,c$ is $abe$. Both contain $a$. Except for $U$ the neutral multiset is invariant under that exchange.
+
+Add ordinary fillers as desired, then two labels $w,v$ by the baseline, giving size $m'$. Replace the one neutral $U$ by $Uv$, one $ve$ by $e$, and one $we$ by $wet$. Add $wt$. The number of cases is now $(m')^2+1$. The miss count minus $(m'-|S|)^2$ equals the old loss plus
+\begin{align*}
+ &\ind\{v\in S,\ e\notin S,\ S\cap (U\setminus\{e\})\ne\varnothing\}\\
+ &+\ind\{w,t\notin S\}-\ind\{t\in S,\ w,e\notin S\}.
+\end{align*}
+The first line counts the changes to $U$ and $ve$ together. The second counts the two other changes. This expression including the old loss is nonnegative since a negative term forces at least one old loss. With $w$ present no negative term occurs.
+
+Set $n=m'+1$. Add $z$ with $2n-4$ private cases and supports $zvw$ and $zvU'$. The total is $n^2$. When $z$ is bought the new square loss is exactly the preceding adjusted loss on the other labels. At $z$ alone it is one. Without $z$, at size $k\ge2$ the score is at most the square target plus $3-2k$, since there were $(m')^2+1$ cases and at most two new hits. Only $v,w$ are tight singletons. Indeed $v$ gains both hits at adjusted loss one, $w$ gains one at loss zero. Any other label in $U'$ also pays for $w,t$ absent.
+
+\newpage
+\para{Orders and excess cases.}
+A perfect order in $H$ would start with $v,z$ or $w,z$. The former loses one at the pair. The latter would project to a perfect base order since $w$ precludes the negative term. In $E$ take $w,z$, the perfect base order, then $v$ and ordinary fillers. In $H$ the first two witnesses begin respectively
+\[
+                  z,t,e,w,v \qquad\text{and}\qquad v,z,t,e,w
+\]
+and continue with the first base witness after $t,e$ and then the fillers. For later losses start $w,z$ and use the appropriate base witness shifted by two. On the last one insert $v$ and then any fillers before the final two base purchases, moving the loss one position at a time. Here $e$ is already present. Unused labels are appended at the end.
+
+For $\eta>0$ add $\eta$ cases on $z$ alone and $\eta$ cases on the complement of $z$ among primaries. The optimum gains $\eta$ at size one and $2\eta$ from size two onward, since all displayed orders have $z$ among their first two choices. No other menu can improve by more. The same witnesses work and no new perfect order in $H$ can result.
+
+\para{Physical implementation.}
+Inflate $z$ to $2^r$ masks as before with $r$ guarded private rows. The private row count is now $2n-4+\eta\ge r$. Let $\sigma$ be the exchange of $b,c$. Match the full primary tables by applying $\sigma$ to every row and, on the exceptional pair
+\[
+                         vU,\quad zvU',
+\]
+also toggling $z$. These two supports simply trade places, while the active rows switch. Read $z$ on masks of even parity and its opposite on odd parity on the two exceptional rows. Other occurrences extend to all masks. The physical exceptional multiset remains identical. A free guard bit and $\sigma$ on the other columns match every named row list. The column law follows from the active family, the only difference of support multisets. Its first possible discrepancy needs all positions in $R$ and one of $b,c$. The independent directions are the sign change and the mask toggle.
+
+\newpage
+\para{Histograms and strictness.}
+With some position of $R$ untouched the identity preserves scores by pairing active rows. Otherwise swap $b,c$ in the menu, keeping masks. Both exceptional rows are hit by $a$. A single odd mask before guard cost has the primary $z$ score at the same choices when $a$ is present. If $a$ is absent it has the primary score at choices swapped by $\sigma$, since the active contributions agree under that swap and the two exceptional rows exchange the mask reading. A wrong mask always loses a guard. A menu with several masks of one parity is dominated by the corresponding primary comparison with fewer positions.
+
+Mixed parities can gain at most one case over collapse to $z$. The ceiling increases by at least $2q-1$ at the next step for $q$ missing primaries. For $q\ge2$ this exceeds the gain. When $q=1$ the exceptional supports already receive their available hits since both include several other labels. Thus all the strictness requirements hold. Nonmask tests are distinguished by private cases, masks by guards.
+
+This gives the rank-two construction of Theorem~\ref{two}, since with $Q=6$ the six-label base has $n_0+3=M+6+\max(3,\ceil{(M+6)/4})$ for $l\ge2$ and $n_0+3=11$ at $l=1$. The stated bound leaves room for ordinary fillers.
+
+\section{A base closer to the minimum horizon}\label{fastbase}
+For the higher-rank comparison we use a different base with $d=s+1$ pairs of controls. The first two pairs are $(a,b),(c,d')$ with first elements on side $A$, second on side $B$. Write $d$ for $d'$ only in support words. The active family in $H$ has one row per nonempty set of pair indices, using all corresponding $A$ labels for odd cardinality and $B$ labels for even. Exchange sides for $E$. Thus at two pairs the active supports in $H$ are $a,c,bd$.
+
+\newpage
+The seven-label seed in $H$ from \emph{Horizon} is
+\begin{center}\small
+\begin{tabular}{l}
+\wo{a2 b ab2 c3 ac bc abc d2 ad bd2 abd t2 at bt}\\
+\wo{ct2 dt2 e9 ce de f2 af bf cf df cdf2 atf2 btf2 bcdef}.
+\end{tabular}
+\end{center}
+Replace one copy of each active row according to the rule above. The perfect $E$ order is \wo{becdtfa}. The six $H$ witnesses in order are
+\begin{center}
+\wo{teacdfb caedtfb fecdatb feacdtb featcdb becadtf}.
+\end{center}
+The same subset recursion as for the small seeds verifies the required path data. Both tables have the implication from $t$ to $e$ for tight sets. The exceptional neutral row for exchanging all pairs is $U=\wo{bcdef}$ with $U'=\wo{acdef}$. Both contain $c,d'$, and the neutral family is exactly symmetric under exchanging $c,d'$ alone.
+
+\para{A ten-label base.}
+Add a third control pair and one helper of demand two connected to all six controls. Use the baseline, then extend the active family to three pairs. With $k$ controls bought the helper discount is $2(2-k)_+$. The added active rows number four. If only one control is selected, it hits at most two of them. Thus the adjustment is nonnegative and vanishes at the empty menu. Buy the added pair and then the helper before the seed, attaining equality throughout that block. The $t,e$ insertion and projection arguments from the steering construction apply.
+
+\para{For $d>3$.}
+Write $l=d-3$, so $M=2^l$. Add $l$ further control pairs, selectors $X,Y$ and $M-2d+7$ helpers. Use the baseline and extend the active family to all $d$ pairs. The total number of labels before wrapping is $M+13$. The following changes will offset the added rows while retaining that square cost.
+
+\newpage
+\section{Using selectors}
+Write $i,j$ for the numbers missing on sides $A,B$ among the three old pairs, $u,v$ for the numbers missing among the additional pairs, $c_0=i+j$, $x=i+u$, $y=j+v$, $q=x+y$. Let $k=2d-q$ be the number of controls bought.
+
+\begin{enumerate}
+\item Remove all baseline pairs between controls involving an additional control. Give each additional control 13 singleton copies in total. The change to misses is $13(u+v)-q^2+c_0^2$.
+\item Remove both copies of each pair between $X$ and a new $A$ label, and between $Y$ and a new $B$ label. Add $2l$ copies of $XY$. The change to misses is
+\[
+ -2u\ind_{\bar X}-2v\ind_{\bar Y}+2l\ind_{\bar X}\ind_{\bar Y}
+                                      \ge-2\max(u,v)
+\]
+where a bar means absence.
+\item Link each new helper to all $2d$ controls. The desired discount $B(q)$ vanishes through $q=6$. Its increments at $q=2j'-1,2j'$ for $j'=4,\ldots,d$ are
+\[
+                     I_{j'}=2^{j'-2}-4j'+14.
+\]
+Set $I_3=0$. Use $(I_{j'}-I_{j'-1})/2$ helpers of demand $2(d-j'+1)$. The list is nonnegative and integral, and its total length is $I_d/2=M-2d+7$. Comparing differences gives exactly $2\sum_h(D_h-k)_+=B(q)$.
+\end{enumerate}
+
+\para{Active misses.}
+On one side with $i$ old and $u$ new controls missing, they are bounded below by $F(i+u)$ for $F(z)=(2^{z-1}-4)_+$. Indeed if $i>0$, parity gives $2^{i-1}(2^u-1)$, with equality to the bound at $i=3$. When $i=0$ use at least $2^{u-1}-1$ and nonnegativity. This count concerns only the active rows added after the third pair.
+
+\newpage
+\para{Total comparison.}
+For $q\le6$ use
+\[
+  11(u+v)-q^2+c_0^2=(q-c_0)(11-q-c_0)\ge0.
+\]
+In the case $q=c_0$ the zero factor matters. For $q\ge6$, if $u\ge v$ the lower bound on the correction before helper discounts is
+\[
+ F(x)+F(y)+11x+13y-q^2+c_0^2-11i-13j .
+\]
+For $u<v$ interchange the sides. The final three terms involving old counts have minimum $-36$ at $i=j=3$, since increasing either count up to three never increases the expression. For fixed sum $q\ge6$, $F(x)+F(y)+11x+13y$ is minimized at $x=\ceil{q/2}$, $y=\floor{q/2}$. Indeed the increments of $F$ are zero through three, then $4,8,16,\ldots$. Transferring one unit toward this balanced pair is favorable, and the smaller coefficient favors $x$ when $q$ is odd.
+
+The resulting lower bound is zero at $q=6$ and has increments exactly $I_{j'}$ at the specified two positions. Thus it is $B(q)$. This pays for the helpers and proves the nonnegative adjustment. At the empty menu everything is exact.
+
+\para{The order.}
+Buy $Y$ first, then the extra controls in alternation $B,A$, buying helpers upon reaching each demand, then $X$. Throughout, $i=j=3$ and $v\le u\le v+1$, and the selector estimate is tight. Finish with the ten-label base. As before, insert $t,e$ at any gap of the leading block for the early witnesses. Projection prevents a perfect $H$ order.
+
+\para{Symmetry.}
+The neutral supports other than $U$ are invariant as a multiset when all paired controls and $X,Y$ are exchanged together. They are also invariant under exchanging all these labels except the first pair $a,b$, now including $U$, since it contains both $c,d'$.
+
+\newpage
+\section{Completing the higher-rank examples}
+\para{For $r\ge3$.}
+Apply the extension of Section~\ref{wrap} with $\sigma$ the simultaneous exchange of all controls and $X,Y$, using $U,U'$ of Section~\ref{fastbase}. All order arguments are unchanged. A menu missing a whole index in the control pairs has identical active hit counts across worlds. Indeed toggle that unused index in the subset indexing the active row. The empty subset can be included on both sides as a dummy with no hits. Hence scores through $d-1$ tests agree. The only possible score differences require touching every index. Exchange the paired controls and selectors in that case to match histograms, since $c$ or $d'$ then hits both exceptional rows. The odd-mask comparison also applies, using presence of $c$ or $d'$ in place of $a$. For a missing index the active total is invariant under full control exchange.
+
+Physical row matching uses $\sigma$ everywhere and toggles $z$ on the exceptional pair. The case law uses that permutation and a free mask bit. Thus the rank is at most $d+2=s+3$, one direction per control pair and one each for selectors and masks. The horizon is $M+16$ before fillers.
+
+\para{For $r=2$.}
+Apply the baseline to one additional guard label $g_0$ and any fillers. Remove the two copies of each pair between $g_0$ and $a,b$ respectively and replace each pair of copies by two singletons of the corresponding owner. This costs two misses per unbought owner while $g_0$ is present. Append $g_0$ after both owners on the witnesses. In the last witness both have been purchased before its penultimate step, so the final loss can still be shifted.
+
+Use one of the two new singleton copies per owner as a further complementary active pair, leaving one neutral singleton each. Introduce shadows $u,v$ of $a,b$. On active rows expand $a,b$ to $av,bu$ respectively. On neutral rows extend a hit of either owner to its own shadow, except on the two original supports exactly $ab$, which keep no shadows.
+
+\newpage
+Match physical active rows by full control exchange, including the new complementary pair. On neutral rows exchange all other control pairs and the selectors. This preserves the neutral multiset by the preceding symmetry. Outside the quartet $a,b,u,v$ the exchanges are a fixed permutation. Inside, an active two-set meets each neutral two-set that occurs in one. Neutral rows such as $abc,abd$ expand to all four and meet either active two-set in two. Empty intersections stay empty. This proves the row law through two. The test law and histogram symmetry follow by the unused-index argument and full exchange, carrying each shadow to the other.
+
+Two quartet choices are dominated by the two owners and, if wrong, lose an exclusive neutral singleton, the $ab$ rows or one complementary active row. Larger choices collapse strictly. For a single shadow, the neutral hits can only decrease from the owner's and the two $ab$ rows are lost. On the original three active rows the effective side can gain at most one, since either owner appears just once. On the additional active rows use the altered side in the lower bounds, which allowed either balance. In detail, in the ten-label step the count $k$ of selected controls is unchanged, so its nonnegative comparison holds. In the subsequent selector step use the altered old side counts $i,j$, with $c_0$ and all the new counts unchanged. Thus the seed penalty is strictly positive and is never canceled by the remaining terms. All four tests are distinct by their active and neutral responses.
+
+The result has rank at most $d+1$, with $d$ control directions including the first quartet and one selector direction. One guard suffices here because there is only one complementary active pair beyond the initial active family. The resulting horizon is $M+14$ before fillers.
+
+\para{What remains to prove.}
+For $r\ge3$ the selectors used one direction in addition to the masks. The last part reuses the masks to achieve the smaller rank with the same minimum width. It needs a reserve of private $z$ cases.
+
+\newpage
+\section{Reusing the mask direction}\label{reserve}
+Suppose $d\ge5$, so $l=d-3\ge2$. Keep the first of the $l$ additional pairs, $A_*,B_*$, out of the selector rule. Call the other $l-1$ additional pairs inner. Thus the $XY$ increment falls to $2(l-1)$ and neither of the paired baseline connections from the reserved pair to its corresponding selector is removed. Add two further copies each of $A_*, B_*$ and $A_* B_*$. Add two helpers of demand two, linked to all controls. The horizon after adding $w,v,z$ is now $M+18$.
+
+Let $a_*,b_*$ indicate absence of $A_*,B_*$. Relative to the previous lower bound on misses before the helper discount the available increase is at least
+\[
+ 2\big(\max(u,v)-\max(u-a_*,v-b_*)\big)
+                         +2(a_*+b_*+a_*b_*).
+\]
+This is nonnegative. It is eight when both are absent, and four when just one is absent and no other additional control has been bought. The new discount costs eight at zero controls bought and four at one. If a single old or inner control is bought the two reserved labels are still absent, so the increase also suffices. Hence the entire adjustment remains nonnegative. In particular there is slack of at least four whenever some inner control but no reserved control has been purchased.
+
+Buy $B_*,A_*$ before either selector. Through those purchases the inner counts stay equal and the selector correction attains its lower bound. Install all demand-two helpers, take $Y$ and continue as before with the inner pairs and other helpers. Take $X$ once all additional controls have been purchased. There are at least $2(l-1)$ demand-two helpers. At $d=5$ the two new helpers suffice. For $d\ge6$ the old count is $(I_d-I_{d-1})/2=M/2-2$. Including the two new helpers gives $M/2\ge2(l-1)$.
+
+\newpage
+\para{Partner helpers.}
+Give $X$ and $Y$ disjoint groups of $l-1$ demand-two helpers, paired by index. For each such partner turn both copies of its baseline pair with its selector into the helper alone. These pairs were available, since the selector is not a control. This adds a nonnegative penalty two when the selector is purchased before its partner, and vanishes on the intended paths.
+
+\para{Additional paired rows.}
+Use the extension by $w,v,z$ and fix $r\le 2n-4-4(l-1)$. For each inner pair $A_i,B_i$ there are two copies each of $XB_i$ and $YA_i$. Pair them with four private $z$ rows, changing the latter to two copies each of $zXA_i$ and $zYB_i$. This uses $4(l-1)$ private cases, leaving at least $r$ for guards. With $z$ present all primary losses in the previous proof stay as they were apart from the partner penalties. Without $z$ the new cases can yield other hits, so we must check the scores again.
+
+\para{Omitting $z$.}
+Let $k$ be the number bought. Each selected inner control can gain at most two. A selected selector can gain at most two per partner, and each missing partner already charges two. Thus the gain net of the new partner penalties is at most $2p$, where $p$ counts selected inner controls and partner helpers. At $k\ge2$ the previous deficit was at least $2k-3$. If there are at least two purchases outside those counted by $p$, strictness follows.
+
+If no selector is bought, only the inner controls can generate gains. Thus in the remaining cases without selectors all but at most one purchase must be inner, with at least one inner purchase. When the reserved pair is absent we have slack at least four as above. If instead one reserved test is present, we give the precise estimate next.
+
+\newpage
+With one reserved control present, at least one inner control, and no selector, the extra increase from the reserved pair is at least two, and no new helper discount remains at $k_{\rm controls}\ge2$. Here at most $k-1$ purchases are inner, so the former deficit plus two exceeds $2(k-1)$. This handles that boundary without assuming the reserved pair is entirely absent. If the sole outside purchase is a selector, neither of the original supports $zvw,zvU'$ is hit. The old deficit is at least $2k-1$, exceeding $2p$. At singletons an inner control already pays at least four before any added gain. A selector gains nothing net and no other new gain is possible. Only $v,w$ are still tight.
+
+\para{Physical matching.}
+Exchange all controls on the rows and leave the selectors and partners fixed. Use the original exceptional pair and the new pairs
+\[
+                 (XB_i,zXA_i),\qquad (YA_i,zYB_i)
+\]
+with their multiplicities. Toggle $z$ in each paired row under that control exchange. As before, even masks give the primary reading, odd masks reverse it on every exceptional pair, and all guards use one bit. Each exceptional pair simply swaps its two physical supports. Outside these rows the remaining neutral multiset is invariant under control exchange alone. In fact the asymmetric selector-to-control pairs were all removed to form these exceptional pairs, and the two reserved connections are unchanged. This proves the case law and the rank upper bound $d+1$ by using only the $d$ control directions and the mask direction. The active family is again the only support multiset difference.
+
+For the histogram mapping, when every control index is touched exchange all controls, both selectors and their two partner groups, keeping the mask choices. The original exceptional rows are already hit. The new pairs exchange with one another under this combined mapping. With a missing index use the identity as before.
+
+\newpage
+\para{The odd-mask comparison.}
+If $c,d'$ are both absent, a single odd mask before guard loss gives the primary $z$ score on control-swapped choices. The old and new pairs read their other support while the active hit sum is invariant. If $c$ or $d'$ is present, both old exceptional rows are already hit. In that case exchange only $X,Y$ and their partner groups, holding all controls fixed. For example the odd reading leaves the $XA_i$ row to be hit by other labels, and the exchanged primary reading leaves $YA_i$ in the other selector family. All remaining neutral terms transfer. The active family is unchanged. Thus either way the guard makes a wrong single choice strictly suboptimal.
+
+For mixed parity masks collapse to $z$. The added paired rows can improve by two per missing associated inner control only when the appropriate selector is also missing. If $q$ primary labels are missing after collapse and there is such a gain, it is at most $2(q-1)$. A simultaneous gain on the old pair needs omissions including $v,e$, neither a selector nor an inner control, so this extra unit does not threaten the strict comparison with $2q-1$. If only the old pair gains, several omissions are needed and again the gain is smaller. At $q=1$ there is no gain. This proves the remaining strictness and width requirements.
+
+\para{The case $d=4$.}
+Use the two-pair seed and expand directly to four pairs without selectors as in Section 10 of \emph{Horizon}. Two linked helpers have demands two and four. On buying $k$ controls their discount is $2(2-k)_++2(4-k)_+$. The active misses on the two sides with $x,y$ controls missing are bounded below by $(2^{x-1}-2)_++(2^{y-1}-2)_+$, minimized by balancing the counts. At the balanced counts this equals the helper discount. Alternate the added controls and buy helpers at demand. The base size is 13 and the wrapped size 16, within the stated slack. The selector-free rank is at most $d+1$.
+
+This completes Theorem~\ref{upper}. The reserve construction has the advertised restriction on $r$. The simpler version with one more direction applies without it.
+
+\newpage
+\section{Checks, failed approaches and scope}
+\para{What the regression tests cover.}
+The checkpoint generators and the separate C++ subset classifier are included in \sourcefile{code/thresholds}. The current run used the archived implementations, with assertion checks enabled. See \sourcefile{evidence/lowrank.log}, \sourcefile{offset-sweep.log} and \sourcefile{offset.log} in that evidence directory.
+
+\begin{itemize}
+\item The small-rank run includes 21 parameter choices with the C++ classifier. The selector and reserve runs include 12. The classifier uses subset summation over the actual row masks, counts reachable optimal prefixes, checks score ceilings and tests the histogram comparisons. At wide mask blocks it uses the four possible parity categories and treats guard hits separately.
+\item The steering inequalities were also tested at selected parameters through $l=40$. These trials sample the parameters and exhaust the indicated omission cases. They are independent of the asymptotic claim only as finite evidence.
+\item Large-mask runs check the primary realization and formulas. A table with $2^{101}$ masks was not expanded in memory. Some larger ranks and orders were checked on prescribed paths and sampled menus only.
+\end{itemize}
+
+\para{Two cautions.}
+An early attempt to use half as many outer helpers of demand two did not pay for all the new active rows. Another attempted physical matching relabeled only the first control pair and did not preserve the neutral support multiset. The paired exceptional rows and the additional selector checks matter. In the reserve argument an order almost entirely of inner controls can include a single reserved control. The explicit two-unit estimate above addresses that case separately.
+
+\para{What remains open here.}
+The additive constants may be reducible. The companion \emph{Boundary} studies the interval $2n-4-4(s-3)<r\le 2n-4$, where a constant additive offset at rank $s+2$ can fail at minimum width. The tests do not prove a minimum rank for every parameter triple. These are mathematical coverage constructions with exact unit counts. They have no implied empirical or physical interpretation.
+\end{document}

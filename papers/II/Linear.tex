@@ -1,0 +1,436 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{A linear obstruction}{LINEAR\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Linear obstructions to nesting in regular graphs},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\TC}{\Theta_2^{\mathrm P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\CP}{\#\mathrm P}
+\newcommand{\NAE}{\operatorname{NAE}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\dxtitle{HOW MANY BUDGETS MUST DISAGREE?}{Linear obstructions to nesting\\in regular graphs}{
+A graph has an optimal set of every size. Can the choices be made nested? If they cannot, how many sizes do we have to name before incompatibility becomes visible?}
+
+\displaybox{\key{A proposed sharp growth rate.} There are regular graphs on $n$ vertices in which any list of at most $cn$ sizes is compatible, yet no order works at every size. The constant $c>0$ is absolute and can be very small. Thus in the worst case the smallest conflicting list has linear size.}
+
+The same promise allows complete problems for parallel NP queries, NP and counting, even if both graph diameters are two. Here the graph is given in full. The issue is the compatibility of its maximizing subsets.
+
+The main device is a fixed number of copies of each choice. A complete multipartite graph rewards even use of the copies. Carefully removed edges force agreement within a group. A short path tests a list of conditions. At alternate points the best score forces a particular condition. One can pick which test to miss. Most of the proof is devoted to arbitrary partially filled groups, where this description could fail.
+
+\reviewline
+\sidenote{This paper gives a separate construction strengthening the square-root bound in \emph{Orders}. That draft remains useful as a simpler weighted reduction, and records failed attempts at small replacements.}
+
+\newpage
+\section{Statement}
+Write $e(S)$ for the number of edges induced by a set in a finite simple graph, $g_k=\max_{|S|=k}e(S)$, and $S_k(\pi)$ for the first $k$ vertices of a permutation. Call $\pi$ \emph{perfect} if $e(S_k(\pi))=g_k$ at every $k$. A list $I$ of sizes is compatible if some permutation achieves these equalities at all $k\in I$. The permutation may depend on the list. For a graph without a perfect order put
+\[
+                    \lambda(G)=\min\{|I|: I\text{ is incompatible}\}.
+\]
+
+\begin{theorem}\label{main}
+For some absolute $c>0$, each of the following hardness statements holds even on simple regular graphs $G$ on $n$ vertices, with $G$ and $\overline G$ of diameter two, in which every list of $\floor{cn}$ or fewer sizes is compatible.
+\begin{enumerate}
+\item Existence of a perfect order is $\TC$-complete, where $\TC=\mathrm P_{\parallel}^{\NP}$.
+\item Given integer thresholds for each size, deciding if a permutation meets them is NP-complete. Counting these permutations is $\CP$-complete under metric reductions. Hardness already holds when the supplied thresholds equal the true maxima.
+\end{enumerate}
+There are rejecting graphs of unbounded order satisfying the promise. In particular the maximum of $\lambda(G)$ over these regular graphs of order \emph{at most} $n$ is $\Theta(n)$.
+\end{theorem}
+
+We assert ordinary upper bounds without the promises. Reductions produce instances satisfying all indicated promises. A metric counting reduction computes its answer from the input and one evaluation of the target count. The supplied-profile case does not ask us to certify a claimed profile.
+
+On a $d$-regular graph the edge boundary has size $d|S|-2e(S)$. Thus the same assertions apply to minimizing every edge boundary. The complementary graph with the permutation reversed gives the version maximizing the number of edges covered at every size, since the edges it misses at size $n-k$ number $\binom{k}{2}-e(S_k)$.
+
+\newpage
+\section{Source problems and the logic layer}
+For membership of the first problem ask in parallel all NP questions $g_k\ge j$, and all questions $\max_\pi\sum_k e(S_k(\pi))\ge j$. The scores lie between zero and $n^3$. A perfect order exists precisely when this last maximum equals $\sum_k g_k$. Checking a permutation against thresholds is polynomial, also giving the counting upper bound with unique encodings.
+
+For hardness use independent verifier circuits $Q_i(y_i)$ for $1\le i\le R$ and a controller $F$ on $R$ bits. Deciding $F(t)$ with $t_i=\ind\{\exists y_i,\ Q_i(y_i)=1\}$ captures parallel NP queries by unrolling polynomial-time computations. For the threshold and counting problems use $R=0$ and a circuit $F(w)$ on free bits instead. Deciding existence and counting such inputs are the usual circuit problems, with unique accepting inputs counted, including any unused input bits.
+
+Choose an integer $q\ge2$ at least the total circuit description length, of polynomial size. Introduce report bits $e_i$ and $q$ further bits $x_j$. Use hard requirements
+\[
+             e_i\Rightarrow Q_i(y_i)=1,\qquad
+             F(e)\ \lor\ \bigvee_{j=1}^q\neg x_j .
+\]
+Use $F(w)$ in the free-input version. Write $T=\sum_i t_i$. A truthful report means $e=t$. For every $j$ one can meet the hard requirements truthfully using $x_j=0$ and all other $x$ equal to one. We call this \emph{escape $j$}.
+
+\para{Bounded occurrences.}
+Implement the requirements with pinned zeros and triples $\NAE(a,b,c)$ of signed literals whose values may repeat but cannot all agree. For a fresh Boolean output $z=a\lor b$, use
+\[
+ \NAE(\neg a,z,0),\quad\NAE(\neg b,z,0),\quad\NAE(a,b,\neg z).
+\]
+A true input forces $z=1$ and two false ones force $z=0$. Use fresh pinned zeros and signed wires for negations. Require a true output $u$ by $\NAE(u,0,0)$. No auxiliary choices are introduced on a satisfying input.
+
+\newpage
+Give each occurrence its own copy along an equality chain $\NAE(a,a,\neg b)$. Retain one separate designated variable per pin and per port (a report or an $x_j$). All designated variables are distinct. The copies of each report used by its private verifier come first after its designated variable, followed by the controller copies. Keep the verifier blocks otherwise disjoint, including their witnesses and pins. Every variable occurs in at most four positions, counting repetitions. An interior copy contributes one original occurrence, one incoming and two outgoing equality positions.
+
+Let $V$ be the number of variables, $J$ the number of triples. Both are $O(q)$. The following facts hold.
+\begin{itemize}
+\item Truthful escapes exist. A hard assignment with truthful reports and all $x_j=1$ exists exactly on a yes input.
+\item Any assignment reporting one on a false query violates at least one pin or triple in its private block. Those failures are distinct for distinct such queries.
+\item In the free-input case each satisfying $w$ has exactly one hard extension with all $x_j=1$. The designated values, all gate values and all equality copies are fixed.
+\end{itemize}
+
+\section{A graph with unary bonuses}
+Fix integers
+\[
+                  C=2001,\qquad B=400,\qquad C-1=5B .
+\]
+Every row below contains one vertex of each color in $\mathbb Z/C\mathbb Z$. A group consists of $h$ alternative rows. The basic unary bonus is per vertex.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Group & Number & $h$ & Basic bonus\\\midrule
+Variable, rows $0,1$ & $V$ &2&$5B$\\
+Local triple, six satisfying patterns & $J$ &6&$4B$\\
+Markers $A_1,D_1,\ldots,A_q,D_q$ & $2q$ &1&$3B$\\
+Reports $U_i$ & $R$ &1&$2B$\\
+Releases $W_i$ & $R$ &1&$B$\\\bottomrule
+\end{tabular}
+\end{center}
+Every marker, report and release is its own group. There are $m=C(2V+6J+2q+2R)$ vertices. We have $m\ge8C$.
+
+\newpage
+Start with all edges between different colors. In each group remove all edges between different rows. Thus the remaining cross-color edges in a group are exactly those in its separate rows. Use the following further changes.
+
+\begin{enumerate}
+\item For a local row, and each position $k=1,2,3$ in its triple, delete the two matchings from that row to the variable row that would give the wrong literal value. Send color $c$ to $c+2k-1$ and $c+2k$ respectively. The distinct shifts work even when a variable repeats.
+\item At each pinned variable lower the unary bonus of its one row by two.
+\item Within each color add all edges between positions of distance one or two in the marker list. Increase the unary bonuses for the first two positions by two and one respectively, as if positions $-1,0$ were always present before position one.
+\item From $A_j$ delete a shift-one matching to row zero of $x_j$, and from $D_j$ to row one. From $U_i$ delete a shift-one matching to row zero of $e_i$, and from $W_i$ to row one.
+\end{enumerate}
+
+All specified deletions are disjoint. The unary bonuses after correction are denoted $b_i$, now indexed by individual vertices. The objective on a set $S$ of these vertices is
+\[
+                         f(S)=e(S)+\sum_{i\in S}b_i .
+\]
+Write $f_1$ for the corrections in steps 1--4 alone, with deleted edges contributing negatively when both endpoints are present.
+
+\begin{lemma}\label{lip}
+Adding or removing a vertex changes $f_1$ by at most 27.
+\end{lemma}
+\begin{proof}
+A variable row conflicts with three of the six patterns per occurrence, by two matchings each. Four positions cost at most 24. Allow a pin and one port charge. A local vertex has six possible charges. A marker vertex has at most four incident rewards including virtual predecessors and one charge. The remaining cases cost at most one.
+\end{proof}
+
+\newpage
+\section{Concentration and repair}
+For a group with $t=aC+z$ selected cells, $0\le z<C$, let $P$ be the number of selected pairs in different rows and different colors. These are the within-group deletions from the initial graph. Define
+\[
+              P_0(t)=(C-1)\left(C\binom a2+az\right).
+\]
+\begin{lemma}\label{rook}
+We have $P\ge P_0(t)$, attained by full rows and one partial row. When $z=0$ equality requires whole rows. A configuration with surplus $Q=P-P_0(t)$ can be changed to one whole row and nothing else in at most
+\[
+                   9Q/C+6|t-C|
+\]
+individual additions and deletions.
+\end{lemma}
+\begin{proof}
+Minimizing $P$ maximizes induced edges in the rook graph, adjacent for common row or common color. The rows are cliques of size $C$ with at most $5<C/4$ exterior neighbors per vertex. If partial rows have counts $a'\ge C/2\ge b'$, transfer $d=\min(C-a',b')$ from the latter to the former. The row gain is $d(a'-b'+d)\ge dC/2$, strictly more than the possible exterior losses.
+
+If all partial counts are below $C/2$ but their total is at least $C$, fill a largest one of size $a'$ from the others. The average row gain there is $(C+a'-1)/2$ per moved vertex, at cost at most $a'-1$ within donor rows. Again the difference exceeds $C/4$. For total below $C$, concentrate all these partial rows into one. Edges to full rows stay constant and among the concentrated population all possible edges are now present. This partial total is impossible at a multiple of $C$ unless zero.
+
+If all partial counts are above $C/2$, apply the argument to the complement of the selection, using regularity of the rook graph. This gives the claimed maximizers and the equality condition at multiples. Counting deleted pairs for the concentrated choice gives $P_0$.
+
+\newpage
+For the edit bound let $x$ be the largest row occupancy, $y=t-x$. The number of pairs in distinct rows is at least $ty/2$ by bounding the sum of squared occupancies by $tx$. At most $5y$ such pairs share a color, since each has an endpoint outside a fixed largest row. Thus
+\[
+              P\ge(t/2-5)y,\qquad
+              C+t-2x=C-t+2y .
+\]
+The second expression is the number of edits to fill a largest row and empty the rest. For $t\le C/2$ or $t\ge2C$ it is at most $3|t-C|$. For $C/2\le t\le C$, $P=Q$ and $2y\le9Q/C$. For $C\le t\le2C$ we have $2y\le5P/C$ and $P=Q+(C-1)(t-C)$. These inequalities imply the stated estimate.
+\end{proof}
+
+\subsection{Ideal priorities}
+A group with basic bonus $\beta$ contributes $\beta t-P_0(t)$ before the surplus. Its successive marginal slots are constant for $C$ units at a time, with values $\beta-a(C-1)$ in rounds $a=0,\ldots,h-1$. In decreasing order the phases are
+\begin{enumerate}
+\item first variable rows, first local rows, markers, reports, releases,
+\item second variable rows,
+\item local rounds two to six.
+\end{enumerate}
+Omit empty phases. In units of $B$ the values are $5,4,3,2,1,0$ and then $-1,-6,-11,-16,-21$. The gaps are at least $B$. Each comma in the first line separates two phases.
+
+Let $K(k)$ be the sum of the highest $k$ basic slots. At a given size $k$ a \emph{priority count} fills all phases before the current one, possibly part of that phase, and nothing later. Either convention at a common endpoint is allowed. Let $w$ be the minimum number of occupied slot units that must change to reach a priority count. It refers only to group sizes.
+
+\newpage
+For clarity, assign slots in natural order within a group. In all higher levels take any missing units, and in all lower ones discard all occupied units. In the active level keep as many occupied units as possible, filling a prefix of available units per group. Then the sum of the absolute differences in group counts is $2w$. Each exchange gains at least $B$ since no active-to-active exchange is needed. For original color occupancies $n_c$ write $Q$ for the sum of group surpluses. It follows that
+\begin{equation}\label{budget}
+  f(S)\le \binom k2-\sum_c\binom{n_c}2+K(k)-Bw-Q+f_1(S).
+\end{equation}
+
+\para{Correction of an arbitrary competitor.}
+Choose a closest priority count. When a variable or local group is required by the completed phases to have \emph{exactly one row} filled, edit its set to a single whole option row by Lemma~\ref{rook}. This applies to the first local choices during the second variable phase. The variables being doubled in that phase need no agreement correction. In all other groups just reach the prescribed count by the fewest edits. There exists a resulting $S'$ with
+\[
+                 d=|S\mathbin{\triangle} S'|\le 9Q/C+12w .
+\]
+The selected first option can have any label. No general claim that $S'$ has zero surplus is needed.
+
+For every phase except markers use the elementary bound that $\sum_c\binom{n_c}2$ is minimized by balanced counts (differing by at most one). We bound $f_1(S')$ by a quantity depending only on $k$. By Lemma~\ref{lip} the cost of returning to $S$ is at most $27d$. The marker phase needs one additional unit per edit for color accounting. In every case
+\begin{equation}\label{absorb}
+           28d\ \le\ (252/C)Q+336w\ <\ Q+Bw
+\end{equation}
+if $Q+w>0$. Once the claimed score is attained, this excludes all wrong-priority or positive-surplus maximizers.
+
+\newpage
+\section{The marker inequality}
+Fix a common assignment encoded by one full row per variable. In one color let $\ell$ markers be selected. A selected position has two possible earlier rewards, counting the virtual positions. A complete pair $A_j,D_j$ always pays one variable charge.
+
+\begin{lemma}\label{marks}
+In one color the marker contribution is at most
+\[
+                              2\ell-\floor{\ell/2}.
+\]
+At odd length $\ell=2j-1$, equality requires exactly the first $\ell$ positions and $x_j=1$. A prefix attains the bound at even length, and at odd length if $x_j=1$.
+\end{lemma}
+\begin{proof}
+Let $u$ be the number of positions selected without their mate. There are $(\ell-u)/2$ complete pairs. Write $b$ for the number of missing earlier rewards among selected positions. The run starting at one, if present, has at most one unpaired position. Each other run of length $s$ contains at most $\min(2,s)$ unpaired positions and misses at least $\min(2,s)$ rewards. Its first position lacks the immediate predecessor, and the second, if present, lacks the predecessor at distance two. Hence $u\le 1+b$. For even $\ell$, $b\ge u/2$ since $u$ is even. For odd $\ell$, $b\ge (u-1)/2$, strictly if $b>0$. Equality in the odd case therefore forces the prefix and no charge on its final $A_j$. The prefix assertions follow by counting.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=.82cm]
+\foreach \i/\lab in {1/A_1,2/D_1,3/A_2,4/D_2,5/A_3,6/D_3,7/A_4}{
+ \ifodd\i\def\fc{pale}\def\sc{sea}\else\def\fc{sand}\def\sc{rust}\fi
+ \node[draw=\sc,fill=\fc,rounded corners=3pt,minimum width=.86cm,minimum height=.64cm] (v\i) at (\i,0) {$\lab$};}
+\foreach \i in {1,...,6}{\pgfmathtruncatemacro{\j}{\i+1}
+ \draw[cool] (v\i)--(v\j);}
+\foreach \i in {1,...,5}{\pgfmathtruncatemacro{\j}{\i+2}
+ \ifodd\i \draw[sea] (v\i.north) to[bend left=32] (v\j.north);
+ \else \draw[rust] (v\i.south) to[bend right=32] (v\j.south);\fi}
+\end{tikzpicture}
+\figcap{Within one color, the second-neighbor edges are essential to this proof. With only first neighbors and one virtual predecessor, selecting positions $1,4,5$ for bits $(1,0,1)$ misses just one reward and pays no charge. It ties the odd target at length three despite $x_2=0$.}
+\end{center}
+
+\newpage
+\subsection{The effect of balance}\label{balance}
+Let $H=V+J$. At a marker-phase budget $k=CH+L$, use the corrected set $S'$ from Section~4, with $\ell_c$ markers of color $c$. All variables and local choices are single rows. Hard penalties are nonpositive in the score. Lemma~\ref{marks} gives
+\[
+             f_1(S')\le 2L-\sum_c\floor{\ell_c/2}.
+\]
+The integers $n_c-H$ can be negative for the original set. Nevertheless
+\[
+ \sum_c |n_c-H-\ell_c|\le d,\qquad
+ f_1(S)\le 2L-\sum_c\floor{(n_c-H)/2}+28d ,
+\]
+since the floor term changes by at most one per edit. Use this bound with \eqref{budget}. The function
+\[
+                       p(z)=\binom z2+\floor{(z-H)/2}
+\]
+is convex on the integers. In fact $p(z+1)-p(z)=z+\ind\{z-H\text{ odd}\}$. Its slope increases strictly at $z-H$ odd and stays constant across $z-H$ even. Thus $\sum_c p(n_c)$ is minimized by balancing the counts. Together with \eqref{absorb} this bounds even a selection with no coherent assignment.
+
+\begin{lemma}\label{band}
+For
+\[
+     k\in I_j=\big(C(H+2j-2),\, C(H+2j)\big)\cap\mathbb Z
+\]
+every maximizing set has a hard assignment with $x_j=1$ and the matching first local patterns, provided such an assignment is possible for each $j$. At each marker budget the upper bound is attained. At the center of $I_j$ every color has exactly the prefix through $A_j$.
+\end{lemma}
+\begin{proof}
+Use a hard assignment. At a multiple of $C$ take equal-length marker prefixes in every color. Between multiples take lengths differing by at most one. At most one odd length is involved. Choose $x_j=1$ for that length if present. This realizes the bounds with $Q=w=0$.
+
+\newpage
+Equality therefore forces $Q=w=0$. There is a whole row per variable and per local group, so no edits are needed. It forces zero hard losses and equality in every color. If the average marker count is strictly between $2j-2$ and $2j-1$, no minimizing vector can have an entry above $2j-1$. Transferring from such an entry to one below $2j-1$ strictly lowers the sum by the strict kink there. Thus some entry equals $2j-1$. The same argument from below applies to the second half of $I_j$. At the center all counts are $2j-1$. Apply Lemma~\ref{marks}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.93cm]
+\foreach \j/\name in {0/1,1/2,2/3}{
+ \pgfmathtruncatemacro{\h}{4*\j}
+ \draw[sea,very thick](\h,0)--(\h+2,1.4)--(\h+4,0);
+ \draw[cool,densely dashed](\h+2,.02)--(\h+2,1.4);
+ \node[above,ink] at (\h+2,1.43) {$x_{\name}$};
+ \node[below,cool] at (\h,0) {$\ifnum\j=0 0\else\ifnum\j=1 2C\else 4C\fi\fi$};
+}
+\draw[cool](0,0)--(12,0);
+\node[below,cool] at (12,0) {$6C$};
+\foreach \x in {0,4,8,12}{\fill[white] (\x,0) circle(.07);\draw[sea] (\x,0) circle(.07);}
+\end{tikzpicture}
+\figcap{Horizontal coordinate is the marker budget $L$. Use successive full rows, adding colors in order within each. A bit $x_j=0$ gives precisely the triangular loss on its own interval, peaking at $C$. Every interior point of that interval forces $x_j=1$ for any maximizing set. Ends are free.}
+\end{center}
+
+\para{Before the markers.}
+In both first-choice phases $f_1(S')\le0$ because no marker rewards are available. Take any hard assignment, its matching local options and each full row one color at a time. This achieves zero secondary score, balanced counts, priority and zero surplus at all those budgets. At completion we have one whole row in each group and zero penalty, hence a hard assignment. Such choices persist by inclusion through the releases, since the counts for their groups cannot change.
+
+\newpage
+\section{All later phases}
+Each complete marker pair has reward four and charge one per color, hence the net marker contribution is $3Cq$. In the following bounds first use the corrected $S'$, then \eqref{budget} and \eqref{absorb} to account for arbitrary competitors. In each case take balanced row-by-row choices for attainment.
+
+\subsection{Reports and releases}
+There is a common variable assignment in $S'$. Write $a$ for its number of one reports. Its hard penalties cost at least $2C(a-T)_+$, since each false positive requires a distinct failed private condition and every failed triple mismatches at least one position. With $v$ report vertices selected the charges, including hard penalties, are at least
+\[
+             2C(a-T)_++(v-Ca)_+ \ \ge\ (v-CT)_+ .
+\]
+With all reports and $u$ releases they are at least
+\[
+ \begin{split}
+  2C(a-T)_++ C(R-a)+(u-C(R-a))_+\\
+                    \ge C(R-T)+(u-C(R-T))_+ .
+ \end{split}
+\]
+For the second bound the last two terms give $\max(C(R-a),u)$. Reducing their first argument by one cannot reduce that maximum by more than one. The remaining checks follow directly.
+
+Truthful hard choices attain the bounds by taking reports of ones first and releases of zeros first, in full rows. At $v=CR$, equality requires $a=T$ and zero hard failures. This implies $e=t$ since hard feasibility forbids false positives. Combined with Lemma~\ref{band}, any perfect order must therefore encode a truthfully accepting hard assignment.
+
+\subsection{Doubling the variables}
+At this phase all markers, reports and releases are present. All local groups in $S'$ have one whole row. A variable group has $C+d_i$ vertices where $0\le d_i\le C$. For each occurrence, at least $d_i$ selected vertices give the wrong value for the local row, regardless of how they are divided between zero and one. Each costs two. A pin similarly charges at least $2d_i$.
+
+\newpage
+For a port, every selected vertex incurs one charge, since both of its testing rows are now complete. The marker rewards are fixed. Hence
+\[
+ f_1(S')\le C(3q-R)-\sum_i c_i d_i.
+\]
+Here
+\[
+ c_i=2\#\{\text{occurrences of }i\}
+          +2\ind\{i\text{ pinned}\}+\ind\{i\text{ a port}\}.
+\]
+The best upper bound at this budget uses the $C$ copies of each $c_i$ in increasing order, including all ties. It is attained by retaining the initial hard choices and taking second variable rows in that order. The agreement of the retained first choices with the local rows gives precisely the indicated number of wrong vertices, and every original pin was zero.
+
+\subsection{Remaining local rows}
+Once all variable rows are complete, each local vertex has exactly six mismatch charges, two per position. Marker and report terms and pin charges are fixed. Thus $f_1$ changes by $-6$ per additional local vertex. Visit each remaining local row in its prescribed round. This achieves all bounds, again including intermediate budgets.
+
+\section{Exact profile and perfect orders}
+We collect the formulas to specify the profile unambiguously. Start with the complete multipartite contribution $\binom{k}{2}-\sum_c\binom{n_c^*}{2}$ where $n_c^*$ are balanced, and add the first $k$ basic slots, in the order given above. Make the following adjustments per slot unit. Each row below represents $C$ consecutive units.
+\begin{center}
+\begin{tabular}{lp{.53\linewidth}}
+\toprule
+Phase& Adjustment to the basic slot\\\midrule
+First choices & zero\\
+Markers & $+2,+1$ alternately for the $2q$ rows\\
+Reports & zero on first $T$ rows, then $-1$\\
+Releases & zero on first $R-T$ rows, then $-1$\\
+Second variables & $-c_i$ in order of increasing $c_i$\\
+Further local rows & $-6$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+For markers, this expression uses balanced lengths and includes the floor contribution by giving one less on each even row. Some unbalanced length vectors also attain the optimum there. The formulas hold also on rejecting inputs because truthful escapes supply every individual optimum. In particular when $R=0$ the entire profile is efficiently computable without knowing any satisfying input to $F$.
+
+\begin{proposition}\label{core}
+A perfect order of $f$ exists exactly for a yes input. For each $j$ there is an order optimal except on $I_j$, with loss $\min(b,2C-b)$ at offset $b$ from the left endpoint. For $R=0$ the number of perfect orders equals the number of satisfying inputs of $F$ times
+\[
+ \begin{split}
+ B_*={}& (C!)^{2V+6J+2}\ ((2C)!)^{q-1}\ (V!)^C\\
+       &{}\cdot (J!)^{6C}\ (5!)^J\prod_b (m_b!)^C ,
+ \end{split}
+\]
+where $m_b$ is the multiplicity of $b$ among the $c_i$.
+\end{proposition}
+\begin{proof}
+Necessity follows by persistence from the marker centers and the end of the reports. For sufficiency use an accepting hard assignment and take full rows in the attaining orders above. For escape $j$ only the unpaired marker in its row pair changes the score. Adding all $A_j$ then all $D_j$ vertices gives the stated loss.
+
+For counting, every satisfying input fixes the initial variable rows and their matching local rows uniquely when all $x_j=1$. Outside the marker phase strict balance is necessary at every size, by \eqref{budget}--\eqref{absorb} and strict convexity of $\binom z2$ on the integers. In a span of $r$ fixed rows with equal priority and equal secondary cost, all colors are used once in each group of $C$ consecutive additions starting at a balanced boundary. The order of colors gives $(C!)^r$ possibilities. Each color may assign its $r$ row labels in any order, giving $(r!)^C$. There is zero surplus as each group is adding vertices of just its one next row.
+
+\newpage
+At the end of every local round each group is full to a multiple of $C$, and Lemma~\ref{rook} forces whole rows. Inclusion therefore permits exactly one new row per group per round. This justifies the fixed-row argument even if other shapes can tie at intermediate sizes. There are $5!$ orders of the remaining rows of each triple. Use $r=V$ for the first variable phase, $r=J$ six times for local rounds and $r=m_b$ per cost class for doubling. The strict differences of $c_i$ force the class order.
+
+For the markers every odd center fixes every color's prefix. At the start and end there are $C!$ choices each. Between two consecutive odd centers we must add $D_j,A_{j+1}$ in each color. Either order for these two is possible. Taking $A_{j+1}$ first loses one reward but saves the charge on $D_j$, tying the even optimum. The function $p$ in Section~\ref{balance} is affine in integer steps between those odd values, so any interleaving of the $2C$ vertices attains the optimum. This gives the additional $(C!)^2((2C)!)^{q-1}$ and proves the formula.
+\end{proof}
+
+\section{From bonuses to a regular simple graph}
+We give the details since even one unwanted tie at a phase boundary could change the count. The constants prioritize ease of verification.
+
+\subsection{One half}
+Write $K_0=2(C+1)$. For each of the $m$ objects add $t_i=K_0-b_i$ anchors owned by it, so
+\[
+ C\le t_i\le 2C,\quad a=\sum_i t_i\ge Cm,\quad N=a+m .
+\]
+All $a$ anchors form a clique. Each anchor sees every object except its owner. Take the object graph just constructed, without unary bonuses. Up to size $a$ a clique is attainable. At size $a$ and above, every densest set includes all anchors.
+
+\newpage
+To prove the last assertion suppose $b>0$ anchors are absent and the selected objects form $S$. There are at least $b$ objects. Relative to a clique, at least $\sum_{i\in S}t_i-b$ object--anchor edges are missing, since an absent anchor removes at most one of these holes. Put back the $b$ anchors and discard any $b$ objects. The missing object--anchor count is at most $\sum_{i\in S}t_i-Cb$ and missing object--object edges cannot increase. The improvement is strict.
+
+With all anchors and $k$ objects the score is exactly
+\begin{equation}\label{half}
+                  \binom a2+(a-K_0)k+f(S).
+\end{equation}
+At size $a$ the anchors are forced. Thus any perfect order first takes the anchors in any order and then a perfect object order.
+
+\subsection{Cross edges}
+Use two identical halves. Target degree $\delta=N-1+2m$. An object needs $2m$ plus its internal nondegree in cross edges, between $2m$ and $4m$ since $m\ge8C$ and it misses at most $m-1+2C$ internal neighbors. An anchor needs $2m+1$.
+
+Place no cross edge between objects. Send each left object's required edges to consecutive right anchors in a cyclic list, continuing from the previous stopping point. Repeat with the sides reversed in identical order. The load at any anchor is at most $\ceil{4m^2/a}\le\ceil{4m/C}$. The remaining demands per anchor lie in $[m,3m]$. Their totals on the sides agree.
+
+On anchor--anchor cross pairs forbid linking a left anchor to any right anchor already linked to its left owner. There are at most $4m$ forbidden partners per left anchor. On the right there are at most
+\[
+                         2C\ceil{4m/C}\le9m
+\]
+per anchor. Fill the demands on the allowed pairs with a unit-capacity bipartite flow.
+
+\newpage
+\begin{lemma}
+An integral flow meeting these demands exists and can be obtained in polynomial time.
+\end{lemma}
+\begin{proof}
+Let $D$ be the common total and $d(X)$ the sum of demands in a set. For left $X$ and right $Y$, of sizes $x,y$, the cut condition is
+\[
+             d(X)+d(Y)-D\ \le\ e_{\mathrm{allowed}}(X,Y).
+\]
+Indeed take $X$ and the right complement of $Y$ on the source side of a cut. If the left expression is positive, then $3m(x+y)>D\ge ma$, so $\max(x,y)>a/6$. The required excess is at most $3m\min(x,y)$ and the right side is at least $(\max(x,y)-9m)\min(x,y)$. This suffices since $a\ge Cm$. Integral max flow proves the assertion.
+\end{proof}
+
+\subsection{Both diameters}
+The resulting graph $G$ has $n=2N$ vertices and degree $\delta>N$. Any two vertices have a common neighbor, and the graph is incomplete. For the complement we need only give a common nonneighbor for the endpoints of each original edge.
+
+\begin{itemize}
+\item On the same side, choose an object on the opposite side. An object excludes no such choice, an anchor excludes at most $\ceil{4m/C}$, and $2\ceil{4m/C}<m$.
+\item On a cross edge from an object to an anchor choose an object on the anchor's side, namely its owner. The cross object--object pair is absent.
+\item On a cross edge between anchors the left anchor's owner is a common nonneighbor by the forbidden-pair condition.
+\end{itemize}
+This proves diameter two on both sides of complementation.
+
+\subsection{Where optimizers lie}
+At sizes $a$ through $N$ any maximizing set lies entirely in one half. Suppose its parts have sizes $x\ge y>0$. Move the smaller part to unused vertices in the other side alongside the larger part. Each moved vertex has at least $x-m-2C$ neighbors among the retained vertices, versus at most $4m$ before. Among themselves the moved vertices lose at most $y(m+2C)/2$ edges. Thus the gain is positive since $x\ge a/2$.
+
+\newpage
+Up through $a$ the clique bound is attainable by anchors in one half. At $a$ a whole anchor set in one side is forced. From $a$ through $N$ use \eqref{half}. At larger sizes use regularity, which gives for any set of size $k$
+\[
+                   e(S^c)=e(S)+\delta(N-k).
+\]
+Consequently the entire curve is explicit given the object curve. In a perfect order the first half is fixed as a set and the second half is filled by the reverse of any perfect order of the other half. The choices are independent. With $P$ perfect object orders the count is
+\[
+                               2(a!P)^2.
+\]
+
+\section{Conclusion and exact obstructions}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The reduction has size linear in $q$ in vertices, since $C$ is fixed, $m=O(q)$ and $a\le2Cm$. It is constructible in polynomial time. The decision equivalence follows from Proposition~\ref{core} and the half construction. In the supplied-profile case $R=0$ and computing the profile requires just the stated slots and graph parameters. The number $A$ of satisfying inputs is recovered from the count $Z$ by
+\[
+                           A=\frac{\sqrt{Z/2}}{a! B_*}.
+\]
+All integers have polynomial bit length.
+
+For escape $j$ use the same assignment on both sides of the midpoint, reversing the second order. Loss is confined to the two bands
+\[
+          L_j=a+I_j,\qquad L'_j=2N-a-I_j .
+\]
+For different $j$ these unions are disjoint. Every request for at most $q-1$ sizes misses one union. There is an absolute $K$ with $n\le Kq$, so $c=1/(2K)$ works for $q\ge2$. Taking a fixed false circuit and every $q$ above a constant gives rejecting examples. For a size bound $s$ use $q=\floor{s/K}$ when this is large, giving a lower bound linear in $s$. The trivial upper bound is $s+1$.
+\end{proof}
+
+
+\newpage
+\subsection{Exactly which lists fail?}
+The intervals give a more precise answer for the free-input branch. If the circuit is false for every input, a list is incompatible \emph{exactly} when it hits all $L_j$, or all $L'_j$. Thus $\lambda=q$. Indeed, every requested first-side interior budget forces an entire half choice for that set, all anchors, and a hard assignment by Lemma~\ref{band}. Along a nested chain these choices agree, since the vertex sets are nested in the same half and the variable groups keep their first rows. Hitting all $q$ bands forces acceptance. For the reflected side use suffixes. Conversely a list missing at least one band on each side is attained by independently choosing those two escapes. The two escapes may differ.
+
+For the query version put $h$ equal to the largest number of one reports among hard assignments with all $x_j=1$, with $h=-1$ if no such assignment exists. When $h=-1$ the preceding description applies verbatim. When $h=T$ all lists work. In the remaining case $0\le h<T$ add one more band to each side. With $k_0=a+C(H+2q)$ the left one is
+\[
+             \big(k_0+Ch,\ k_0+2CR-Ch\big)\cap\mathbb Z.
+\]
+Reflect it about $N$ for the right one. A list fails exactly when it meets all $q+1$ bands on one side, and then $\lambda=q+1$ for the graph.
+
+To see this, an assignment with all $x_j=1$ and $a_0\le h$ one reports has at least $(v-Ca_0)_+$ charge in the report phase and at least $\max(C(R-a_0),u)$ in the release phase, even with no hard losses. Both expressions strictly exceed the relevant optimum inside the displayed interval. Hitting all the markers fixes such an assignment along any putative nested chain up to those tests. Conversely, a hard assignment attaining $h$, with sorted tests, meets every budget outside the new band. All later phases still work by their cost formulas. A missed marker band instead allows the corresponding truthful escape. This covers both directions.
+
+\newpage
+\section{Tests, limits and literature}
+\sourcefile{code/colors.py} implements the graph before the anchors, the profile and paths. It also implements a direct integral-flow construction of the final graph from a small object graph with anchor multiplicities. The tests in \sourcefile{code/check\_colors.py} give the following checks, recorded in \sourcefile{evidence/colors.jsonl}.
+\begin{itemize}
+\item The rook inequalities were checked at 2,435,057 sorted row-length vectors, using nested color sets to maximize simultaneous pair overlaps. The edit bound was checked for the two- and three-row tests with $C=2001,91$ respectively. The six-row test uses $C=21$ for concentration only.
+\item Single-color marker masks and all bit patterns were checked through $q=6$. Three full marker subset recursions on 16, 18 and 16 vertices give the predicted counts of optimum permutations. The first-neighbor failure in Section~5 is included.
+\item For the full $C=2001$ construction, 15 particular object paths gave $9{,}536{,}781$ prefix scores including empty prefixes. Every loss matches the triangular prediction. Forty shuffled paths check the sparse score implementation against pairwise edge evaluation on a small scaled example.
+\item The wrapper was constructed on 18 separate small inputs, checking all degrees, $705{,}450$ vertex pairs for diameter and $3{,}024$ object sets augmented by all anchors for the scoring and complement identities.
+\end{itemize}
+The direct test with one triple, two marker bits and a pinned zero uses $32{,}016$ objects. The wrapped graph would have $150{,}791{,}358$ vertices. We do not enumerate that graph or all competitors on the 32,016 objects. The general argument, including complexity and counting, is a paper proof.
+
+The setting is the classical nested edge-isoperimetric problem. See \arx{2307.05332}, \arx{2307.05289} and \arx{2401.08299} for constructions, structure and product questions. Our use of a list concerns cardinalities in a single graph. \emph{Sources} records a targeted search. \emph{Compatibility} extends the same device to arbitrary downward-closed families. Neither mathematical novelty nor formal verification of these reductions is claimed.
+\end{document}

@@ -1,0 +1,307 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Fifteen shared values}{POOLED\enspace / \enspace FINITE BENCHMARK}
+\hypersetup{pdftitle={Fifteen real settings suffice and fourteen cannot work},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\fn}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\aT}{\mathcal T}
+\begin{document}
+\dxtitle{A FINITE OPTIMUM\enspace / \enspace A CHECKABLE OBSTRUCTION}{Fifteen real settings suffice\\and fourteen cannot work}{
+Imagine a dial that can write any real value between $-1$ and $1$ into a network. Can we replace it with a handful of presets without ever paying for another edit? For a specified collection of 480 trained networks, one menu of fifteen values works. Even if all the settings are free to move, fourteen cannot match it.}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Earlier & Fresh & Combined\\\midrule
+Trained models &288&192&480\\
+Cases &368,640&147,456&516,096\\
+Cases with any gain &207&110&317\\
+Gains over three goals &615&319&934\\\bottomrule
+\end{tabular}
+\figcap{A gain means that using the full interval instead of just its endpoints reduces the minimum number of edits. We count a case separately for each goal in the last line.}
+\end{center}
+\displaybox{\key{The small part that proves necessity.} It suffices to look at 83 cases on 43 models and ask only for detectable separation. A cover problem on a deliberately generous collection of intervals is already impossible with fourteen settings. The archive includes a short proof checker and a computer-generated refutation.}
+
+The menu was fitted using all five cohorts. For the distinct, prospective test of earlier menus, including their failures, see \emph{Transfer}. None of these experiments establishes an optimum for other models or tasks.
+\reviewline
+\newpage
+\section{The statement}
+Use the exact binary64 values stored in the five weight files. Evaluate the resulting real functions. Let $\aT$ be the finite set of cases defined below. For a menu $V\subseteq[-1,1]$ let $k_V(t,g)$ be the least number of edits, limited to zero, one or two, which meet goal $g$ in case $t$. Count a failure as $\infty$. Write $R=[-1,1]$.
+
+\begin{theorem}[Computer-assisted, finite population]
+There is a single $V$ of size 15 for which
+\[
+          k_V(t,g)=k_R(t,g)\qquad (t\in\aT,\quad g=D,C,J).
+\]
+Any menu satisfying these equalities for detection $D$ alone has size at least 15. No requirement to include either endpoint is imposed in the lower bound.
+\end{theorem}
+
+A common menu is the only restriction across cases. Each successful action can use its own positions, values from the menu and challenge sign. Two positions may use the same setting. For the three goals one can use separate actions. Thus this theorem does not ask for a common policy which selects the actions given partial observations.
+
+\para{A useful distinction.}
+The upper bound treats $-1$ and $1$ as two ordinary entries in the menu. The lower bound makes a stronger concession than fixing them. It uses two cases to force a setting close to either end. It then lets the decoder use \emph{every} value in both end intervals at no further cost. Even with this concession, a further twelve settings cannot suffice.
+
+\para{What counts as evidence.}
+The proof combines elementary reductions, controlled numerical evaluation of finitely many analytic functions, integer code, and a propositional refutation. These calculations are auditable with the supplied source. They are outside the accompanying Lean developments. The lower bound can be checked independently of the complete score ledgers apart from identifying the specified cases.
+
+\newpage
+\section{An experiment with one common menu}
+Use row vectors and elementwise activation. For each network the two outputs are choice and tag.
+\[
+      h^+=\tanh(hW+xE+b),\qquad (f,g)=h^+O+r .
+\]
+The state has 32 coordinates. Make two copies at zero and give each one input $(c,u,0,0)$, for cues $c=\pm1$ and common tag $u=\pm1$. Follow this with the same 96 inputs $(0,0,a_i,b_i)$ in both copies. Select at most two distinct coordinates. For each selected coordinate replace its value in both copies by a common element of $V$. Then evaluate the outputs at the next step with $x=(0,0,y,-y)$ for one $y=\pm1$ shared between copies.
+
+The three goals use threshold $1/10$. With $s=\pm1$ consider
+\[
+       p_s=\min(-sf_-,sf_+),\qquad q=\min(ug_-,ug_+).
+\]
+Detection $D$ requires $\max_s p_s\ge1/10$. Correct choice $C$ requires $p_y\ge1/10$. The joint goal $J$ requires $\min(p_y,q)\ge1/10$. In particular $J$ implies $C$, and $C$ implies $D$, for the same action.
+
+\para{The model identifiers.}
+Each row lists the first seed of a consecutive run of 96. The tensors for a stored model of seed $i$ begin with \fn{s}, the decimal seed and an underscore. The suffixes \fn{w,e,b,o,r} correspond to $W,E,b,O,r$.
+\begin{center}\small
+\begin{tabular}{rlcr}
+\toprule
+Seed & File under \fn{weights/} & Splits & Cases per model\\\midrule
+19123000 & \fn{original.npz}&0,1&1,280\\
+26122600 & \fn{repeat.npz}&0,1&1,280\\
+27122600 & \fn{third.npz}&0,1&1,280\\
+28122600 & \fn{arm0.npz}&2&768\\
+29122600 & \fn{arm1.npz}&3&768\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{The history ledger}
+In each bank use indices 0 through 127 for the negative tag, then 128 through 255 for the positive tag on the same histories. Use NumPy PCG64, fresh for each split. Draw default signed 64-bit integers. Map bit 0 to $-1$ and 1 to $+1$. For streamed draws always vary time slowest, history number next, and input channel fastest.
+
+\para{Splits 0 and 1.}
+Use seeds $2026122601$ and $2026122689$, respectively.
+\begin{itemize}
+\item Bank 0 uses no random draws. In history $i$ read its seven-bit binary expansion from most significant to least. Repeat the last bit for the remaining steps. Use that sequence on both input channels. Omit the histories whose first six bits have sum congruent to the split index modulo two. Use both tags on the remaining 64 histories.
+\item In bank 1 draw $96\cdot128$ unbiased bits, using each on both channels.
+\item In bank 2 draw $96\cdot128\cdot2$ unbiased bits for separate channels.
+\end{itemize}
+Here the two splits partition bank 0. In the audit, regenerating every row of that bank on both splits is an extra consistency test.
+
+\para{Splits 2 and 3.}
+Use seeds $2026122715$ and $2026122716$, respectively. Banks 0 and 1 use the draws of the preceding banks 1 and 2 in that order. Then for bank 2 draw 128 initial bits and 95 rounds of 128 uniform integers in $\{0,\ldots,15\}$. Flip each running sign on a zero. Both channels take this same persistent sign.
+
+\para{Why specify the banks so carefully?}
+The numbers 0, 1 and 2 index different history laws across phases. The tag is part of the case. A change of bank order, a different interpretation of parity or generating fresh histories for each model changes the finite set $\aT$ and the optimization problem.
+
+\newpage
+\section{Reducing the upper bound to 317 cases}
+Let $E_0=\{-1,1\}$. For $E_0\subseteq V\subseteq R$,
+\[
+                 k_R(t,g)\le k_V(t,g)\le k_{E_0}(t,g).
+\]
+Thus an endpoint tie settles the case and goal. Compare the two outer costs for each of the $3\cdot516096$ pairs. There are 934 strict inequalities on 317 distinct cases, arising on 71 models. Here are the nonempty classes, grouped by \emph{exactly} which goals gain.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Gain set & Required edits & Earlier & Fresh & Cases\\\midrule
+$D,C,J$&1&8&1&9\\
+$D,C,J$&2&196&103&299\\
+$D$&2&3&5&8\\
+$C,J$&2&0&1&1\\\midrule
+All&&207&110&317\\\bottomrule
+\end{tabular}
+\figcap{Detection has 316 gains, and each other goal has 309. When several goals improve in a row, they happen to have the same target cost. This equality was checked on the ledgers. It is not a general implication of the ordering of the goals.}
+\end{center}
+
+For each row it therefore suffices to give one action for the strongest improving goal at the indicated cost. Each simultaneous gain then follows for all the weaker improving goals. An unlisted goal is settled by the endpoint tie. The two additional rows 81 and 82 in the data are controls discussed later. Their witnesses are extra checks and add no gains.
+
+\para{An exception worth keeping.}
+Row 301, seed 29122678 on split 3, bank 2, negative tag and history 22, improves correct choice with and without the tag but has no detection gain. On this case reverse detection is already possible with one endpoint edit. Counting just the 316 detection rows would give an incomplete proof for all three objectives.
+
+\newpage
+\section{The menu}
+Here is one solution. Divide all numerators by $2^{23}=8388608$. The use counts include the two controls. Alternative choices can give different counts.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Slot & Numerator & Approximate value & Rows using slot\\\midrule
+0&$-8388608$&$-1.000000$&144\\
+1&$-8290745$&$-0.988334$&24\\
+2&$-8170497$&$-0.973999$&25\\
+3&$-8036587$&$-0.958036$&25\\
+4&$-7649565$&$-0.911899$&27\\
+5&$-6455561$&$-0.769563$&53\\
+6&$-6174721$&$-0.736084$&14\\
+7&$-5778704$&$-0.688875$&19\\
+8&$-5224449$&$-0.622803$&9\\
+9&$-622080$&$-0.074158$&4\\
+10&$6177050$&$0.736362$&58\\
+11&$7396066$&$0.881680$&144\\
+12&$7828478$&$0.933227$&21\\
+13&$8208896$&$0.978577$&27\\
+14&$8388608$&$1.000000$&10\\\bottomrule
+\end{tabular}
+\figcap{For a row using the same value twice count it once. The six-place decimals are for orientation only. Using the exact integers matters. The denominator in the machine-readable file is $2^{48}$, so the file entries are these numerators times $2^{25}$.}
+\end{center}
+
+\para{The closest positive witness.}
+Take row 140, seed 26122610, split 1, bank 1, positive tag and history 74. Write slot 10 to zero-based coordinate 17 and slot 12 to coordinate 31. Use $y=-1$. The stricter joint score starts $0.1000000506825170$. The first implementation gives a lower bound $28147511928159/2^{48}$ for the choice score. All 319 positive witnesses, including the controls, were replayed at 180 decimal digits.
+
+\newpage
+\section{What a proof of necessity has to handle}
+The search space contains all real numbers up to the budget. Checking a dense grid for failure is insufficient. Instead, give the solver more solutions than are analytically possible, and refute the relaxed problem.
+
+\para{The finite selection.}
+Take the identifiers in \fn{joint_subset.txt}. Of these 83 cases, seven are gains requiring one edit, 74 are gains requiring two edits and two are controls at cost one. The same-file numbering convention places the 209 earlier records first and the 110 new records last. All the lower-bound questions use detection. The check excludes detection at every smaller cost using the full interval, and the 15-setting actions attain the stated targets. This establishes the necessary condition on a small sample even without the endpoint ties elsewhere.
+
+\para{Outer cells.}
+Let $N=4096$ and consider the closed cells
+\[
+            I_j=[-1+2j/N,-1+2(j+1)/N],\quad 0\le j<N .
+\]
+For each one-edit obligation put a loop at every cell where an action might work. For each two-edit obligation keep each pair of cells where an action might work in either assignment, including loops. A loop in the two-edit problem can use two distinct values from the same cell. The relaxation gives these for the price of one. This is safe in a lower bound.
+
+\begin{lemma}
+If a menu realizes the stated costs, one can select at most as many cells as menu entries, whose induced graph contains an edge or loop for every required case.
+\end{lemma}
+\begin{proof}
+Place each value in one cell containing it. Assign boundary points consistently, for example always to the cell of smaller index. Each successful action places its edited values in a box where success must remain possible. Such boxes are retained, including those touching a shared boundary. Taking the union over all actions proves the claim.
+\end{proof}
+
+\newpage
+\section{Why the outer cells are safe}
+Fix an edited set, an assignment of writes $x,z$ to its positions, a challenge and a detection orientation. Each of the two signed choice outputs is of the form
+\[
+       H(x,z)=b_0+\sum_m a_m\tanh(b_m+u_m x+v_m z).
+\]
+The two cues can have different $b_m$. With one edit omit $z$. On a rectangle of side lengths $l_x,l_z$, let $L$ be the bilinear interpolation from the corners. Since $|\tanh''|\le1$,
+\[
+   |H-L|\le \frac18\sum_m |a_m|
+                          (u_m^2 l_x^2+v_m^2 l_z^2).
+\]
+The one-dimensional error follows from the interpolation remainder or comparison with a quadratic through the endpoints. Apply first one interpolation and then the other. Convex averaging preserves the supremum norm bound.
+
+Let $P,Q'$ denote the two signed scores. For every $\theta\in[0,1]$ the required minimum is bounded above by $\theta P+(1-\theta)Q'$. Its bilinear interpolant is a convex average of the same corner combinations. Thus a single $\theta$ for which all four rounded corner combinations plus a common interpolation and numerical allowance are strictly below $1/10$ excludes the box for that orientation. We try the two endpoints, one half, and rational breakpoints where two corner combinations meet. The list need not be exhaustive. Only successful exclusions are used.
+
+\para{Subdivision.}
+Start at the whole interval or square. Discard only on a valid exclusion for \emph{both} orientations. Otherwise bisect a longest side until reaching cell scale. The code can also accept an entire remaining block early, for example if each corner passes some orientation. Such an acceptance is only a decision to retain every cell of the block. It need not guarantee a successful point in each of them. Take the union over all masks and challenges.
+
+\newpage
+\section{Forcing both ends without fixing either}
+Let $L$ be cells 0 to 3, and $H$ cells 4092 to 4095. The one-edit possibilities of row 81 are contained in $L$. Those of row 82 are contained in $H$. These are the cases
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+ID&Seed&Split&Bank&History&Tag\\\midrule
+81&19123081&0&0&3&$+1$\\
+82&26122684&0&2&8&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+Both need one edit even on the continuum. The assertions on their loops are checked on the original outer arrays before granting the end intervals. Any successful menu must pay at least two entries here. This leaves at most twelve other occupied cells from a hypothetical fourteen-setting solution.
+
+\para{An extra advantage to the decoder.}
+Grant every cell of $L\cup H$ and any number of writes in them. Simplify each obligation independently.
+\begin{enumerate}
+\item Drop an obligation if it can be met entirely by granted cells.
+\item A loop, or an edge to a granted cell, makes its other endpoint sufficient on its own. Record a loop on that endpoint.
+\item For the remaining pairs keep a symmetric edge. Edges incident to sufficient loops can be discarded since selecting both vertices already selects the loop.
+\end{enumerate}
+On the 83 rows, the two controls alone are free. The code keeps all 4096 selectable positions as formal names, even those in the granted bands. This cannot obstruct a legitimate solution.
+
+\para{Relaxations go in one direction.}
+Different obligations may use different points of the same paid cell. They can also choose arbitrary points of either end band. A feasible cell assignment may be spurious. This happened in exploratory tests at lower resolution. The impossibility result uses the unsatisfiable system at 4096 cells.
+
+\newpage
+\section{Turning the cover into clauses}
+Use one perfect binary tree with $N$ leaves for the possible paid cells. At a node $p$, variable $x_{p,i}$ means at least $i$ chosen leaves in its interval. Use $1\le i\le12$, also bounded by subtree size. Index 0 means true. Whenever the left and right children reach $i,j$ respectively, require their parent to reach $i+j$ for positive sums up to 12. Forbid sums of 13. Require monotonicity in the count and require a nonempty parent to have a nonempty child. We may require at least one paid position since a solution using none can always add an arbitrary one.
+
+For each remaining obligation sort an edge as $a\le b$. At each depth represent it by the pair of dyadic prefixes of $a$ and $b$. The list $B(p)$ contains all possible second prefixes when the first prefix is $p$. Introduce $y_p$ for a possible chosen first prefix, separately for each obligation.
+\begin{itemize}
+\item Require the root $y$. A chosen $y_p$ above leaf level requires at least one available child $y$.
+\item Require $y_p\Rightarrow x_{p,1}$. Also require that $y_p$ imply the disjunction of $x_{q,1}$ over $q\in B(p)$. If $p\in B(p)$ the latter is redundant.
+\end{itemize}
+
+\begin{lemma}
+A cover by at most twelve paid cells satisfies the clauses.
+\end{lemma}
+\begin{proof}
+Set the count variables to the true threshold counts. For each obligation choose an actual covered edge. Make the $y$ variables true on the path of its first endpoint and false elsewhere. The prefixes of its second endpoint satisfy every neighbor disjunction.
+\end{proof}
+Only this implication is needed. At the leaves a neighbor is an actual graph neighbor, so the same encoding also allows useful diagnostics from small satisfying examples.
+
+\newpage
+\section{A refutation that can be replayed without a solver}
+The clause generator \fn{cover_sat.py} emits 115,875 variables and 300,205 clauses. The solver used to discover a contradiction was CaDiCaL 2.1.3 with textual LRAT output. After removing unused steps the retained proof uses only reverse unit propagation with positive hints.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Input clauses reached by the derivation&19,389\\
+Derived clauses retained&16,007\\
+Hint references processed&533,715\\
+Identifier of the empty clause&647,648\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{How to check a step.}
+Start from the generated clauses. For a proposed new clause, temporarily set all its literals false. Read the listed earlier clauses in order. In each, after discarding literals known false, a sole remaining unassigned literal must be true. Propagate it. When no literal remains, the negation of the proposed clause has led to a contradiction. Consequently the clause follows. Retain it and clear the temporary assignment. The empty clause at the end proves inconsistency.
+
+The checker \fn{rup.py} tracks the integer identifier of each new clause, rejects missing references and requires an actual conflict. Deletion lines are unnecessary. There is no need to trust the search order or the optimizing program. Rebuilding the graph, generating the clauses and passing the refutation suffice for this part of the proof.
+
+\para{The conclusion.}
+A fourteen-setting menu on the original real interval would give a cell cover and therefore a satisfying assignment. The refutation excludes it. The exact fifteen settings attain every target. Both statements concern these models, histories, edits and threshold, with each case free to choose a successful action.
+
+\newpage
+\section{Numerical certificate conventions}
+The storage format of the weights is part of the question. The discrete task concerns exact dyadics followed by real arithmetic. To see why the error estimates are adequate, put $Q=2^{48}$. All norms in this section on matrices are maximum absolute column sums for row-vector inputs.
+
+\para{History.}
+One implementation starts at zero with integer dot products, 448 fractional state bits and an outward-rounded exponential table at 1024 bits. An independent full replay starts from the dyadics times $2^{80}$, computes dot products with GMP, and uses MPFR for $\tanh$ with 416 fractional state bits after rounding. The input to $\tanh$ loads exactly at 502 bits. The nearest rounding at 426 bits followed by state rounding costs at most two state units. The recurrent norm is below 12 and $\tanh$ is 1-Lipschitz. Thus the propagated error in state units after the cue and the history is bounded by
+\[
+                  2\sum_{i=0}^{96}12^i<2^{416-48}.
+\]
+Flooring to the final grid leaves an error at most $2/Q$. The first implementation uses the analogous allowance of 256 units at 448 bits. Details of its table and the independent last step appear in \emph{Transfer}.
+
+\para{Selected rows.}
+A third reconstruction is helpful for the critical rows. Use 180-digit Decimal arithmetic and compute $\tanh(x)$ by $(e^{2x}-1)/(e^{2x}+1)$. Recurrent entries have magnitude below two, readout norms below 24, and preactivations have magnitude below 20. For example, an absolute allowance of $10^{-150}$ per complete update before propagation is ample with these bounds. Through 97 updates this is below $1/Q$. For the 319 upper witnesses even one further update and the readout at this precision leave the rounding error far below $10^{-30}$. Input and sign conventions are checked by comparing these scores with the first implementation's lower bounds.
+
+\newpage
+\para{Rounded interpolation check.}
+For a corner evaluation the preactivation error in $Q$-units is at most $2\cdot12+32+1+1=58$. This allows two units of hidden-state error, one per recurrent coefficient, one for the combined offset and one for the dot-product floor. Overwrites are exact dyadics for these corner tests. Evaluate $\tanh$ with four digits of $|x|$ in base $2^{13}$ on this grid. Each digit contributes a factor to $e^{-2|x|}$. Decimal at 76 digits, or MPFR at 240 bits, followed by flooring the scaled factor costs at most two $Q$-units each. Three downward multiplications cost at most three more. The final ratio has absolute derivative at most two and adds one last floor. Saturating at $|x|\ge16$ costs at most $2e^{-32}<8/Q$.
+
+A choice or tag output therefore has error in these units at most
+\[
+                  24(58+23)+32+2<4096 .
+\]
+The last term accounts for the output bias and final rounding. The corner interpolation check uses this larger allowance 4096, and the error for curvature uses upward bounds on the absolute coefficients. All comparisons used to discard a box are strict. An unresolved smaller-cost query stops the check. Retaining unresolved cells at target cost is deliberate.
+
+\para{Scope of trust.}
+The routines rely on the stated elementary error arguments, parsing and indexing, arithmetic libraries and implementations. The independent lower run uses integer interpolation and a separate Boolean argument in place of the original derivative-based subdivision and search. It shares the model objects and definitions, and its own last-step code with part of the transfer audit. A solver-independent refutation does not verify the neural arithmetic or the translation into clauses.
+
+\newpage
+\section{What can move?}
+There is some slack in the interior placements. The smallest certified positive choice margin in the upper ledger is at least
+$28147511928159/Q$. Check the tag lower bounds on the joint rows as well. These bounds exceed $1/10$ by more than $5.06\cdot10^{-8}$. If each scalar is perturbed by at most $\rho$, the induced change of a final preactivation at these witnesses is at most $4\rho$, since there are at most two overwritten coordinates and the weight entries have magnitude below two. Either logit moves by at most $96\rho$.
+\begin{corollary}
+Keeping both endpoints, the thirteen interior settings may be displaced independently by up to $2^{-31}$, all at once. The resulting menu is still optimal.
+\end{corollary}
+\begin{proof}
+The displacement is smaller than half of any gap in the menu, and $96/2^{31}<5.06\cdot10^{-8}$. Thus every designated action still succeeds. Endpoint ties remain settled. The size lower bound is independent of the placements.
+\end{proof}
+
+This radius uses a conservative global Lipschitz bound. It concerns a known fitted menu. It neither proves the best tolerance nor grants new histories, changes to weights or uncertainty in the optimal cost.
+
+\para{What the number 15 measures.}
+Menu length, stored numerical precision, and the information needed to select coordinates and values for a particular history are different resources. A four-bit index can identify any one of fifteen settings in an agreed table. This gives no four-bit code for a successful two-coordinate action on an unknown case. The theorem does not assume that a network, another model or a technician can infer which action works from a partial observation.
+
+\newpage
+\section{How discovery differed from checking}
+The pooled task was opened after scoring both new cohorts with the two frozen lists. The primary search used the earlier box engine and a graph of possible pairs. At coarse resolution, two bands near the endpoints could be granted. Conversely a search for a small number of movable settings gave candidates that were tested with actual point witnesses. Exploratory branches were stopped once they ceased to be needed. Their stopping times do not certify an optimum.
+
+\para{Two original negative calculations.}
+With all simultaneous obligations, the initial multiscale exclusion on 1024 bins discarded the last 568 nodes at the final scale for twelve paid bins beyond the granted bands. With detection alone the corresponding coarse search left 2,262 candidate envelopes. A further movable-interval argument explored 19,476 nodes to depth 18 and left no unresolved envelope. The field called \fn{best} in this last log was initialized to the failure cutoff, 317 out of 318 rows including controls. It does not report a measured optimum of 317. Neither calculation is required by the separate 4096-cell proof.
+
+\para{The skeptical replay.}
+Regenerate the selected histories and the positive scores from the weight files. Independently reconstruct outer cells, check both controls, regenerate the formula, and verify the reverse unit proof. The recorded outer calculation visited 1,538,198 boxes with 6,138,034 corner evaluations counting the lower-cost calls as well. A second run with undefined-behavior checking enabled produced the same recorded grid, statistics and formula. The reproducibility notes in the calibration directory separate this check from the much larger replay needed to verify the full upper-bound population.
+
+\para{Keep the failed predictions in view.}
+The old twelve-setting lists both missed 21 of 109 new detection opportunities. The present refit establishes the price of matching all 480 particular models after seeing the test set. Its transfer to even one further cohort remains unknown.
+\end{document}

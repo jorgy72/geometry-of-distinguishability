@@ -1,0 +1,427 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Hiding large losses}{SCALES\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={The cost of hiding a large loss at an unknown budget},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\lgp}{\log_2}
+\newcommand{\scale}{\mathscr L}
+\newcommand{\bitsum}{\bigoplus}
+\newcommand{\ceildiv}[2]{\left\lceil\frac{#1}{#2}\right\rceil}
+\begin{document}
+\dxtitle{INCREMENTAL COVERAGE AT SEVERAL SCALES}{The cost of hiding\\a large loss}{
+An experimenter must buy tests one at a time. Suppose every order falls at least $d$ cases short of the best possible score somewhere. How many cases are needed if randomizing can reduce the worst expected loss to $d/b$?}
+
+\displaybox{\key{Our proposed answer, up to absolute constants.}
+If a smallest cover has $n$ tests, the required number of cases \emph{beyond} the first $n$ is of order
+\[
+             d b\left(1+\frac{b}{1+\lgp\min(d,n/b)}\right).
+\]}
+
+\begin{center}
+\begin{tikzpicture}[x=.32cm,y=1.95cm]
+\foreach \a/\j in {0/1,2/1,4/2,8/2,12/4,20/4}{
+ \fill[sea!18] (\a,0)--(\a+\j,1)--(\a+2*\j,0)--cycle;
+ \draw[very thick,sea](\a,0)--(\a+\j,1)--(\a+2*\j,0);
+ \fill[rust] (\a+\j,1) circle (2pt);}
+\draw[->,ink] (-.4,0)--(29,0);
+\draw[ink] (0,0)--(0,1.1);
+\node[font=\small,left] at (0,1) {$d$};
+\node[font=\small,below] at (14,-.03) {Budget};
+\end{tikzpicture}
+\figcap{Six different orders, each losing on one interval. The intervals have different lengths. The red points form a common list of budgets where every order suffers at least one large loss.}
+\end{center}
+
+Repeating each case of a one-unit construction can waste a logarithmic factor. The saving comes from using short steep changes early and longer shallow changes later. We also give pairs of experiments in which public observations agree and a hidden parity decides whether any loss is necessary.
+\reviewline
+\sidenote{The numerical constants in the constructions are deliberately generous. The order of growth, including the logarithm, is the claim.}
+
+\newpage
+\section{Three parameters}
+A case is a nonempty set of detecting tests. Cases have unit weight and repetitions are allowed. Write $N$ for the number of cases, $f(S)$ for the number hit by tests in $S$, $g_i$ for the maximum of $f$ over all $i$-sets, and $n$ for the size of a minimum cover. Write $G=N-n$.
+
+An order is a list of $n$ distinct tests covering all cases. For its prefixes $S_i$ define $D_i=g_i-f(S_i)$. The best fixed order minimizes the largest $D_i$. Denote that minimum by $d$. The best distribution on orders minimizes the largest $\Ex D_i$, obtaining $v$. We assume $d>0$ and call $R=d/v$ the improvement. An observer choosing the stopping budget knows the distribution, with no access to the realized draw.
+
+\begin{theorem}[Size at fixed loss]\label{size}
+For all $n\ge3,\ d\ge1,\ 1\le b\le n-1$ integers, let $G_*(n,d,b)$ be the minimum $G$ among libraries with deterministic loss $d$ and improvement at least $b$. Then, with absolute implicit constants,
+\[
+  G_*(n,d,b)=\Theta\left(db+\frac{db^2}{1+\lgp\min(d,n/b)}\right).
+\]
+The examples achieve $R=b$ exactly, with a unique minimum cover. For $b\ge2$ we use only the $n$ required tests. The lower bound holds without restrictions on the library size or uniqueness. One can use the actual real $R$ in place of $b$ there.
+\end{theorem}
+
+\para{How this differs from the exact size theorem.}
+\emph{Stopper} proves $R\le a$ for the largest integer $a$ with $a(a+1)\le G$, with equality possible when $n\ge a+1$. That theorem maximizes over positive $d$. Here $d$ itself must be reached. As an example, with $d=b$ and $n=b^2$ the excess cost grows as $b^3/\log b$. Simply scaling up the unit example gives order $b^3$.
+
+\newpage
+\section{An observation constraint as well}
+We can add a first part to the experiment. Fix $h\ge1$ and $r,s\ge2$. Use the same labels for all input strings $\theta\in\bits^h$. Make public, separately,
+\begin{itemize}
+\item for any set of at most $r$ named cases, all counts of test answer patterns on that set,
+\item for any set of at most $s$ named tests, all counts of case answer patterns on that set,
+\item the common unique minimum cover, the optimum curve and the whole distribution of $f(S)$ for each size and number of tests outside that cover.
+\end{itemize}
+After that, a query can name any physical menu and learn $f(S)$.
+
+\begin{theorem}[Joint construction]\label{matched}
+For $b,d\ge1$ integers and $n\ge s+3h+8b$, there are libraries on $n+h(2^r-1)$ tests sharing these data. Every maximum through budget $n$ uses only primary tests in the cover. Write
+\[
+ L=1+\floor{\lgp \min\{\sqrt d,(n-s-3h)/(8b)\}}.
+\]
+Their excess case count is
+\[
+ G=O\left(d\left(h2^s+h^2+b+\frac{b^2}L\right)+(s+h)r\right).
+\]
+On even inputs a perfect order exists. On odd inputs the deterministic and randomized values are $d$ and $d/(h+b)$. Every physical query reads at most one specified input bit. Conversely each bit can be read by a single predetermined query. The real rank of the difference of two labeled incidence matrices is their input Hamming distance.
+\end{theorem}
+
+In particular take uniform distributions on the two parities. Any $h-1$ adaptive score queries have identical joint laws. Exactly $h$ suffice with certainty. At fixed $r,s,h$ the cost order in Theorem~\ref{size} is retained as $b$ grows in this regime. We do not assert joint optimality for all growing parameters.
+
+\newpage
+\section{The lower bound by slopes}
+Here is the list argument in a form independent of the exact finite refinements in \emph{Stopper}. Set $w_i=g_i-i$, nondecreasing integers between zero and $G$. Let $K$ be an integer from zero to $d-1$. Scan the slopes $G,G-1,\ldots,1$ in order. At slope $t$ consider $w_k-tk$.
+\begin{enumerate}
+\item If either endpoint $0,n$ or the last selected site is within $K$ of the maximum, skip this slope.
+\item Otherwise choose the rightmost \emph{exact} maximizer and record both the site and the slope.
+\end{enumerate}
+Write the resulting list as $(x_j,t_j)$, $1\le j\le B$. Each new site lies to the right of the preceding one, since a decrease in slope favors larger sites. Set $x_0=0$, $\ell_j=x_j-x_{j-1}$ and $\delta_j=t_{j-1}-t_j$ for $j>1$. Comparing adjacent sites at each of the two defining slopes gives
+\begin{align}
+   w_{x_j}-w_{x_{j-1}} &\ge t_j\ell_j+K+1, \label{pay}\\
+               \delta_j\ell_j &\ge K+2\qquad(j>1).\label{drop}
+\end{align}
+Indeed the preceding site lost by at least $K+1$ at the new slope. At the old slope the new site lost by at least one, since the rightmost maximum was used.
+
+\begin{lemma}\label{list}
+Every order has loss at least $d-K$ at a selected site.
+\end{lemma}
+\begin{proof}
+Append $0,n$ with slopes $G+1,0$. On an interval between consecutive sites, at each integral slope an endpoint comes within $K$ of the maximum on that interval. For slopes at or above the left selection slope use the left site. For slopes at or below the right one use the right site. At intermediate slopes this follows by the scan, since global endpoints qualify only at the start or end, respectively.
+
+\newpage
+Freeze the sets of a given order at these sites. Greedily reorder the interval from $i$ to $j$ by largest gain among the labels in that interval. The gains are nonincreasing integers by diminishing returns. So are the gains less one. For $z_i=f(S_i)-i$, let $q$ be the integer part of $(z_j-z_i)/(j-i)$. Balanced integral interpolation gives
+\[
+ z_k\ \ge\ \min\{z_i+(q+1)(k-i),z_j-q(j-k)\}
+ \qquad(i\le k\le j).
+\]
+In fact if the partial sum of the gains less one fell below this guarantee, its last term would be at most $q$. Even gaining $q$ in every remaining step would then be insufficient. The two lines have slopes $q+1$ and $q$, and each dominates both actual endpoints. So the endpoint property bounds all reordered losses by $K+\max(D_i,D_j)$. If every chosen loss were below $d-K$, we would improve on $d$.
+\end{proof}
+
+Take $K=\floor{d/2}$. Hence $Bv\ge d-K$ and $B\ge R/2$. Also
+\[
+       G\ge Bd/2+\sum_{i<j}\ell_i\delta_j
+\]
+by expanding the slopes in \eqref{pay}. For $B\ge4$ discard the first index and those with $\ell_i>4n/B$. At least $B/2$ indices remain. Group their lengths by $\floor{\lgp\min(\ell_i,d)}$. The number of groups is
+\[
+                         O(1+\lgp\min(d,n/R)).
+\]
+Each pair in the same group in chronological order contributes at least $d/4$ to the sum, by \eqref{drop} and the factor-two range, or directly from $\delta_j\ge1$ when $\ell_i\ge d$.
+
+With $m$ remaining indices in $J$ groups there are at least $(m^2/J-m)/2$ such pairs by Cauchy--Schwarz. For $m<2J$, or $B<4$, the term $Bd/2$ suffices by itself. This proves the lower bound of Theorem~\ref{size} since the expression is nondecreasing in $R$.
+
+\newpage
+\section{Examples when few tests are available}
+We construct libraries with deterministic loss $d$ and improvement $b$. If $b=1$, take $n$ required tests. Let $y=\ceil{(d+1)/2}$ and $x=2y-d\ge1$. Give each of the first three tests its own $x+y$ cases, each of the others one. An extra test hits exactly $y$ from each of the three groups. The $x$ untouched cases force all three original tests. At size one every complete order loses at least $3y-(x+y)=d$. Buying the three groups first meets this bound, loses at most $(y-x)_+$ at size two, then loses nothing. The excess count is $3(x+y-1)=O(d)$.
+
+For $b\ge2$ and $n<8b$, take $b+1$ required tests including a distinguished pair. Give every test one private unit and each of the distinguished tests another $d$ private units. Give every pair other than the distinguished pair $2d$ cases. Add the other $n-b-1$ tests with one separate unit each. This gives $G=db(b+1)$, acceptable since $n/b<8$.
+
+Among the first $b+1$ tests, the score at any fixed count $j$ falls below its own maximum by $d$ exactly when the pair splits. This follows by comparing with all pairs present at multiplicity $2d$ and only the single private units. In any order a split occurs. Keeping the number of fillers unchanged and retuning the other choices then gains $d$. Even a path interrupted by fillers cannot do better in peak loss.
+
+The first $b$ optimum gains on those $b+1$ tests exceed one, the last is one. Hence a distribution placing the distinguished pair consecutively at a uniformly chosen split location in $1,\ldots,b$, and taking all fillers last, attains $d/b$. To see the lower bound for any order, if the first $b$ choices stay among the original tests there is a split by then. Otherwise the first filler among those $b$ steps costs at least $2d$. Thus the first $b$ budgets suffice to force $d$.
+
+\newpage
+\section{Construction for many tests}\label{layout}
+Assume $b\ge2$ and $n\ge8b$. There are $b$ blocks. Choose nondecreasing positive integers $\ell_i$ with
+\[
+       \ell_1=1,\quad \ell_i\le\ell_{i+1}\le2\ell_i,\quad
+                \ell_b\le\sqrt d,\quad 8\sum_i\ell_i\le n.
+\]
+We give the efficient choice in Section~\ref{cost}. In block $i$ there are $\ell_i$ pairs of slots, a high and a low slot in each pair. A slot is a group of at most four different tests, indexed by a state $(u,v)\in\bits^2$. Require $u=1$ in the first block and $v=0$ in the last. Fill out to $n$ tests with ordinary labels. Every test, including every version in a slot, has its own private case. The cover is unique and uses all tests.
+
+\para{The intended order.}
+Choose one common state in each block. Require $v$ in one block to agree with $u$ in the next. A change from $u$ to $v$ is unavoidable somewhere, and a single change can be placed in any specified block. Buy one test in each slot, in block order, according to the chosen states. Then buy everything else.
+
+\begin{center}
+\begin{tikzpicture}[x=1.93cm,y=1cm,>=Latex]
+\foreach \i/\st/\bg in {0/11/pale,1/11/pale,2/10/sand,3/00/pale}{
+\filldraw[fill=\bg,draw=linec,rounded corners=3pt] (\i,-.54) rectangle (\i+.79,.54);
+\node[font=\bfseries] at (\i+.395,0) {$\st$};
+\node[font=\scriptsize] at (\i+.395,-.83) {Block \the\numexpr\i+1\relax};}
+\foreach \x in {0,1,2}{\draw[->,sea,thick] (\x+.79,0)--(\x+1,0);}
+\end{tikzpicture}
+\figcap{A consistent sequence with its only change in block three. Both bits are chosen before the next block. An arbitrary order need not behave this way. The proof forces consistency at the middle budgets if all their losses are small.}
+\end{center}
+
+Everything below counts gains beyond the private unit at each purchase. Put
+\[
+           h_i=\ceil{d/\ell_i},\qquad V_i=10000\sum_{j=i}^b h_j .
+\]
+We set each pair's ideal gains to $V_i+y$ and $V_i-y$ for a suitable positive integer $y$.
+
+\newpage
+\section{Cases inside and between blocks}\label{wires}
+\para{Gains in a slot pair.}
+Distribute $d$ as evenly as possible over the $\ell_i$ pairs in block $i$. Write $y$ for a pair's share. Thus $\sum y=d$ and $1\le y\le h_i$. Use two disjoint groups of $y$ cases, with detection rules
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & High test & Low test\\
+\midrule
+Same bits $u=v$ & Both groups & Neither\\
+Different bits $u\ne v$ & First group & Second group\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only tests in this pair can hit these groups. A change of state from equal bits to different bits balances the two gains.
+
+\para{Enforcing agreement.}
+A wire compares one specified bit at two distinct slots. In block $i$ place wires for both bits on each unordered pair of slots. Between consecutive blocks use all pairs of slots, comparing the earlier $v$ with the later $u$. For a wire between blocks $i,j$, allowing $i=j$, set
+\[
+                  W_{ij}=100\ceil{d/(\ell_i\ell_j)} .
+\]
+Use two piles of $W_{ij}$ cases. The first endpoint hits the pile indexed by its bit, the second the pile indexed by one minus its bit. Either orientation can be used. One purchase at each end covers everything precisely at agreement. The nominal gain per represented endpoint is $W_{ij}$.
+
+\para{Equalization.}
+The sum $D$ of incident wire weights per slot is at most $1600h_i$. Indeed $W_{ij}\le 200d/(\ell_i\ell_j)$ since $\ell_i\ell_j\le d$. Inside there are fewer than $4\ell_i$ wires per slot, and at most two other blocks with $2\ell_j$ wires each. Add
+\[
+                             V_i-y-D
+\]
+cases hit by every test in this slot alone. This quantity is positive. A fixed-bit internal wire can equivalently be included in these counts for its endpoints.
+
+\newpage
+\section{Retuning and the price of deviations}\label{exchange}
+Let $Q=2\sum_i\ell_i$. Form a list of all $Q$ ideal gains $V_i\pm y$ in decreasing order and append zeros. It is already sorted between blocks. The proposed optimum at $k$ is $k$ plus the sum of the first $k$ entries.
+
+At $k\ge Q$ all nonprivate cases can be covered by one purchase per slot in a consistent sequence. The sum of the ideal gains counts exactly those cases. For a smaller budget put the one required change in a block different from the block cut by that budget. In every unchanged block buy the high slots by decreasing $y$, then the low slots by increasing $y$. The changed block, once completed, gives exactly its full allocation. Thus these scores are attainable.
+
+\para{Why other menus cannot win.}
+Fix a cutoff in block $c$, including its last step if desired. Write $q_i$ for the number of represented slots in block $i$ and $e=k-\sum q_i$ for the number of repeated purchases in slots and ordinary purchases. Define
+\[
+ L_0=\sum_{i<c} h_i(2\ell_i-q_i),\qquad
+ L_1=h_c\left(e+\sum_{i>c} q_i\right).
+\]
+In each block count the actual local cases hit plus the nominal bonuses at all represented wire endpoints. This amount is at most the sum of the $q_i$ largest ideal entries in that block. Indeed a pair with one represented slot can gain at most $V_i+y$, even on repeating that slot. Two represented slots gain at most $2V_i$. Let $J_i\ge0$ denote the gap in this comparison.
+
+Count $M$ as the sum of wire weights on disagreeing endpoints for which exactly one purchase has been made at each end. Such wires lose one pile each. The only wires that can beat their nominal payments have a repeated slot at one end and an unrepresented slot at the other. They can gain at most their wire weight each.
+
+\newpage
+\begin{lemma}[Loss accounting]\label{margin}
+The actual loss from the proposed optimum is at least
+\[
+                      1000(L_0+L_1)+M+\sum_i J_i.
+\]
+\end{lemma}
+\begin{proof}
+Compare the selected ideal entries, using $e$ zeros, with the first $k$ entries of the fully sorted list. Exchange missing entries for surplus ones. A missing entry of an earlier block $i<c$ pays at least $9998h_i$ compared with any replacement in block $c$ or later. This uses $V_i-V_{i+1}=10000h_i$ and $h_{i+1}\le h_i$. Each replacement by a later block or zero also costs at least $9998h_c$. Split each exchange cost in two to allow both charges. Thus sorting alone loses at least $4999(L_0+L_1)$.
+
+Charge any wire excess with an unrepresented earlier slot to that slot. The total is at most $1600 L_0$. All remaining excess is attributable to repeated slots with an unrepresented neighbor in block $c$ or later. Such a repeated slot is at earliest in block $c-1$ and its total incident weight is at most $3200 h_c$, using $h_{c-1}\le2h_c$ when this previous block exists. So this excess is at most $3200 L_1$. The claimed bound follows after subtracting both excesses.
+\end{proof}
+
+The proposed optimum is now proved. Define midpoint budgets
+\[
+                  k_c=2\sum_{i<c}\ell_i+\ell_c .
+\]
+A consistent order with a single changed block $c$ has loss $d$ there. It has zero loss outside the interior of this block's range, and loss at most $d$ everywhere. The gain throughout the changed block is $V_c$ at each step, giving a peak equal to $\sum y=d$.
+
+\sidenote{All choices used to attain the separate optima are possible with the stated endpoint restrictions. In particular any single change suffices to go from one to zero.}
+
+\newpage
+\section{A large loss is unavoidable}
+Suppose an order loses strictly less than $d$ at every midpoint. Look at $k_c$.
+\[
+ L_0+L_1<d/1000,\qquad
+ \sz{q_c-\ell_c}\le (L_0+L_1)/h_c\le \ell_c/1000.
+\]
+There are at most $\ell_c/1000$ slots with repeats in this block, so at least $0.998\ell_c$ slots have exactly one purchase. Choose a most frequent state on these singly represented slots. At least $0.24\ell_c$ have that state. Each other singly represented slot disagrees with every one of these on some bit, costing at least $24d/\ell_c\ge12h_c$ in wire weight. Hence fewer than $\ell_c/24$ others occur. In particular more than $0.94\ell_c$ singletons share the chosen state.
+
+\para{The states must connect.}
+At the next midpoint at most $\ell_{c+1}/1000\le0.002\ell_c$ additional repeats can have appeared among those slots, by the bound on $e$ there. The rest are still singletons with the same state. If the earlier outgoing bit and next incoming bit disagree, their connecting wires at the next midpoint alone cost more than
+\[
+               0.93\ell_c\cdot0.94\ell_{c+1}\cdot
+                       \frac{100d}{\ell_c\ell_{c+1}}>d.
+\]
+Therefore the chosen states give a consistent sequence. Some block must have different bits because of the boundary conditions.
+
+\para{Return to its midpoint.}
+In this block $c$ write $m$ for the number of minority singletons and $z$ for the number of repeated slots. The sum of the top $q_c$ ideal gains exceeds $q_cV_c$ by at least $d-h_c|q_c-\ell_c|$. Any singleton in the majority state contributes at most $V_c$ including its nominal wires. An exceptional slot can add at most $h_c$ above that. Hence
+\[
+                J_c\ge d-h_c\big(|q_c-\ell_c|+m+z\big).
+\]
+Lemma~\ref{margin} pays both the first and last errors from $1000(L_0+L_1)$, and the wire losses pay for $m$. The result is at least $d$, a contradiction. Thus some midpoint always costs $d$ or more.
+
+\newpage
+\section{The cost of many scales}\label{cost}
+The uniform distribution over the $b$ orders with one changed block has worst expected loss at most $d/b$, since the loss intervals have disjoint interiors. Conversely the uniform distribution over midpoint budgets forces at least $d/b$ against any order. This proves both claimed values.
+
+Set $L=1+\floor{\lgp\min(\sqrt d,n/(8b))}$. Distribute the $b$ lengths as evenly as possible over the first $\min(L,b)$ powers of two beginning at one, in sorted order. There are no empty intermediate levels. Thus all requirements in Section~\ref{layout} hold. Within each level there are at most $\ceil{b/L}$ blocks. The number of nonprivate cases is exactly
+\[
+ G=\sum_i 2\ell_i V_i
+           \le40000 d\sum_{i\le j}\frac{\ell_i}{\ell_j}
+           \le80000 db\ceil{b/L}.
+\]
+For the last inequality sum the lengths relative to the current one by levels, using the geometric series. This is the point of allowing several scales. Also $L$ is within absolute factors of $1+\lgp\min(d,n/b)$ for $n\ge8b$. Together with the smaller examples this proves Theorem~\ref{size}.
+
+\para{One lower-bound interpretation.}
+Take $b$ disjoint intervals and demand an order for each interval that is tight elsewhere. Suppose every order suffers loss $d$ somewhere, and the exhibited peaks are at most $d$. The uniform mixture already implies the lower price in Theorem~\ref{size}. The construction shows that achieving this price requires no assumption of independent subproblems and that high losses can be forced on a fixed list of $b$ individual budgets.
+
+\para{Extra cases.}
+Adding a case hit by all tests shifts every nonempty menu equally. Hence any larger case count is possible. The estimates do not treat the least number of \emph{distinct} row types, which ignores multiplicities.
+
+\newpage
+\section{Prepending the hidden tests}\label{matchedstart}
+We now prove Theorem~\ref{matched}. In this variant $b$ can be one. Use the length rule of Section~\ref{cost} with room $n-s-3h$ for the blocks. Drop the restriction on the first incoming bit. Keep the last outgoing bit fixed at zero.
+
+There are $s$ anchors $A_i$, $h$ pairs $X_j^0,X_j^1$ and $h$ checks $B_j$. These $s+3h$ labels together with all block tests and enough ordinary fillers form the primary set $T$ of size $n$. We work with primaries first. Every primary still has one private unit.
+
+A planned order begins with anchors in order, one sign $X_j^{x_j}$ per pair in order, then checks in order. Take $x_0=0$. At the $j$th check require
+\[
+              e_j=x_{j-1}\oplus x_j\oplus\theta_j=0 .
+\]
+The outgoing sign $x_h$ must connect to the incoming bit of block one. Add a wire of weight $100d$ from the last sign pair to each of the two first-block slots, comparing those bits by the same rule as before. Adjust the pads of those slots accordingly. These wires take the place of a previous block and still respect the $1600h_i$ bound there.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\foreach \x/\w/\bg/\name in {0/1.55/pale/Anchors,1.85/1.45/pale/Signs,3.6/1.62/sand/Checks,5.52/2.35/pale/Slot blocks,8.17/1.4/pale/Rest}{
+\filldraw[fill=\bg,draw=linec,rounded corners=2pt] (\x,0) rectangle (\x+\w,.85);
+\node[font=\sffamily\small] at (\x+\w/2,.42) {\name};}
+\foreach \x in {1.55,3.3,5.22,7.87}\draw[->,ink] (\x,.41)--(\x+.29,.41);
+\draw[->,sea,thick] (2.6,0) to[bend right=27] node[below,font=\small] {$x_h$} (6.3,0);
+\end{tikzpicture}
+\figcap{The signs can be chosen before the checks in a perfect order. Once the order has chosen them, a later decision can only add more tests. The last sign is tied to the first block.}
+\end{center}
+
+The first part uses the active lists of the companion \emph{Circuit}, with multiplicities and a common way of ending their influence on any menu.
+
+\newpage
+\section{Active lists and priorities}
+Take $I_1=\{1\}$, $I_j=\{j-1,j\}$ for $j>1$. For every $F$ contained in the anchors and each assignment $z\in\bits^{I_j}$ include $d$ copies of one case. It is hit by
+\begin{itemize}
+ \item every member of $F$ and each $X_i^{1-z_i}$ for $i\in I_j$,
+ \item all $B_l$ with $l>j$ and every block-slot test,
+ \item $B_j$ itself exactly when $e_j(z,\theta)$ equals $|F|$ modulo two.
+\end{itemize}
+There are $2^s R_0$ active cases, where $R_0=d(4h-2)$. Once the first slot test is purchased every active case is hit.
+
+Use the following nonprivate bonuses. $H=V_1+d$ is the largest ideal slot gain. Give the checks $C_j$ cases apiece, hit only by that check. Each sign pair gets a first-purchase bonus $F_j$ hit by either test, counting the $200d$ nominal wire gain in $F_h$. Deduct that amount when making its pair cases. Anchors get bonuses $U_i$ as singletons. Put
+\begin{align*}
+ C_j&=H+10000d+R_0+2d+r+2d(h-j),\\
+ F_j&=C_1+R_0+2d+10d(h-j),\\
+ U_i&=F_1+2^{s-i}R_0+2d .
+\end{align*}
+
+\para{Active misses on the planned path.}
+After $i$ anchors the number is $2^{s-i}R_0$. With all anchors bought the only remaining $F$ is empty. Each sign first chosen eliminates exactly the local assignments it contradicts. In order, sign $j$ earns $d$ in its own list and another $2d$ in list $j+1$ if present. After all signs there are $d$ misses per list. Buying the first $j$ checks leaves
+\[
+                         (h-j)d+e_jd
+\]
+misses. This holds even if earlier checks failed.
+
+\newpage
+\section{Verification of the early budgets}
+The proposed scores use the planned prefix with the current check, if any, satisfied. The sign choice affects no earlier planned scores before the checks. These scores are attainable. We can ignore the private unit in comparisons at equal budgets.
+
+\para{Bounding unplanned gains.}
+Count $U_i$ per purchased anchor, $F_j$ on the first sign chosen at $j$, and $C_j$ per purchased check. The remaining nonactive gains are bounded above by $H$ per additional purchase. Count nominal wires and local slot allocations as in Lemma~\ref{margin}. Slots can gain at most $H$ per represented slot, in total. A repeat can give at most $1600d$ on edges with absent neighbors. A second sign at $h$ can add at most $200d$. Both are below $H$. Ordinary labels have no nonprivate bonus. These estimates apply to totals without a chronological assumption.
+
+\para{Anchors.}
+At an anchor budget $i$, an omitted first-$i$ anchor replaced by a nonanchor costs at least $U_i-F_1$, exceeding the $2^{s-i}R_0$ possible active improvement by $2d$. Substituting only other anchors keeps the active count fixed. After the anchor phase a missing anchor similarly costs at least $U_s-F_1$ against at most $R_0$ possible active gain.
+
+\para{Signs.}
+With all anchors present, a lost first sign in favor of a check, repeat or slot costs at least $F_h-C_1>R_0+d$. Among sets using one sign from each of $j$ different pairs, an earlier pair can replace any later pair at an increase of at least $10d$ in bonus. Removal of the later sign costs at most $4d$ active hits, since after the anchors its sign occurs on at most two lists, on at most two remaining assignment words each. Hence the first $j$ pairs in order are optimal.
+
+\newpage
+\para{Checks.}
+At budget $s+h+j$ a missing sign pair similarly costs at least $F_h-C_1$. A missing check position filled with an item below all checks costs at least $C_h-H>R_0+d$. Hence loss below $d$ forces the anchors, all pairs singly represented and exactly $j$ checks. If the last chosen index is $l>j$, the bonus loss is at least $2d(l-j)$. Lists beyond $l$ still miss $d$ apiece, so the active gain over the proposed score is at most $d(l-j)$. Thus loss below $d$ forces the first $j$ checks and $e_j=0$.
+
+\para{Budgets in the blocks.}
+For each size after $s+2h$ through the block phase use all active cases, all nominal early bonuses and the sorted ideal gains for the corresponding slot budget. These targets are attainable. Choose signs so the first block can start at zero and make no change thereafter. Since a slot is present, prior check failures cost nothing at this budget.
+
+To bound an arbitrary menu, count missing anchors, missing sign pairs and missing checks together as $m_0$. At a cutoff in block $c$, add $d m_0$ to $L_0$ and include second signs in $e$. Lemma~\ref{margin} holds with these definitions. Indeed the sorted bonus list places all early entries above $V_1+d$ by at least $10000d$. Each missing early entry can pay the earlier-slot charge with weight $d$. It gives at least the cutoff charge when exchanged against a later entry as well. The only new wire excess to an absent early entry is covered by its incident weight $200d$ at the last sign pair. If a repeat in that pair has a neighbor absent in the cutoff block or later, the cutoff must be block one and $200d\le3200h_1$. All active contributions are bounded by their already saturated target. At and beyond the end of this phase a consistent choice covers all nonprivate cases.
+
+Thus all proposed primary optima hold. Their curve is strictly increasing through $n$ and does not depend on the input.
+
+\newpage
+\section{The simultaneous values}
+Besides the $b$ block midpoints, now shifted by $s+2h$, use the $h$ check budgets. Suppose the loss is below $d$ at all these locations in one order. Through all checks the same signs must have been retained. By the check calculation,
+\[
+                       x_h=\theta_1\oplus\cdots\oplus\theta_h.
+\]
+At the first block midpoint the last sign cannot already be doubled. Its repetition would alone cost at least $1000h_1=1000d$ in the margin bound. The chosen state on the singletons there must have incoming bit $x_h$ by the wires to the sign pair. In fact $\ell_1=1$ gives exactly one singly represented slot there.
+
+Apply the same majority argument as before to the block midpoints, including the cost of missing early entries in $L_0$. Indeed the number of displaced earlier slots or early entries bounds the upward deviation of $q_c$ from $\ell_c$, and the downward deviation is bounded by repeats, fillers and later entries. All the majority states connect, and a change block forces loss at least $d$. Avoiding all such losses requires $x_h=0$ since the last outgoing bit is fixed at zero. This proves that odd parity forces at least one loss of size $d$ or more on the designated list.
+
+\para{Sharpness.}
+At even parity, take the signs satisfying all checks and make no change in the block phase. This gives a perfect order. At odd parity, one may break any one check and choose all other signs accordingly, allowing all block states to be $00$. The failed check costs exactly $d$ at its sole budget. Even if it is the final check, the first slot clears its list. Alternatively satisfy all checks and put the unique state change in any one block. Again all losses are at most $d$ with the designated midpoint at $d$. The $h+b$ positive loss sets are disjoint.
+
+Mixing these orders uniformly yields $v\le d/(h+b)$ at odd parity. Testing a uniformly chosen designated budget gives the reverse inequality against every distribution. This proves the two values among complete primary orders.
+
+\newpage
+\section{Physical tests and public observations}
+Replace $B_j$ by labels indexed by $r$-bit masks, with the all-zero mask primary. The block is the entire set of these masks. The private unit and all but $r$ of its $C_j$ cases now see the entire mask block. Use the other $r$ as guards, one per bit, detecting masks with that bit zero. In earlier active lists the whole block replaces $B_j$. In list $j$ toggle the original incidence of $B_j$ on masks of odd parity. All other entries are fixed.
+
+\para{Row patterns.}
+At most $r$ cases are named. Within a changed mask block, if any of the observed cases is from its own active list, some guard bit is unobserved. Flip that bit to match the responses and preserve all named guards and all other named rows. If no active case from the list was observed, the block needs no change. Apply these permutations in disjoint blocks.
+
+\para{Test patterns and reading one bit.}
+Any menu containing a slot test saturates all active lists. Otherwise only the last represented check $j$ can read an input bit. Earlier lists are saturated, later ones give input-independent totals and mixed parities saturate list $j$ as well. A single parity responds just as on the input $\theta_j$ possibly reversed. For a menu of at most $s$ tests containing a check, some anchor is missing. Toggling it in $F$ pairs all active rows for the same local assignment and cancels the input dependence. Thus all those scores agree, and inclusion--exclusion gives every test pattern count.
+
+Conversely, the menu at the $j$th planned check with all signs chosen zero has two possible scores separated by $d$, directly reading $\theta_j$. Each changed input alters the corresponding mask block on its own active list by a nonzero rank-one difference, with sign on a mask given by its parity up to an overall sign. Disjoint row and column sets give the Hamming rank assertion.
+
+\newpage
+\para{Histograms.}
+Fix menus with no slot test and last represented check $j$. When $\theta_j$ flips, exchange the two signs of $X_j$ in those menus. On its own list the exchange matches totals by flipping the corresponding assignment bit. Later lists have no selected flags and depend only on how many signs of each pair were used. Earlier lists are saturated. The wire counts also stay fixed because no slot is selected. This bijection preserves the number of extras. Menus outside the changing strata already have invariant scores.
+
+\para{Strict exclusion.}
+Collapse represented mask blocks to primaries. No guard count decreases. If the collapse frees a position, ensure a slot is present using one such position if necessary. This saturates all active lists and adding a new primary earns at least a private unit. Complete arbitrarily to the old budget, which here is at most $n$. If no slot had to be added, one can still gain a unit with a missing primary since there are fewer than $n$ labels after collapse.
+
+If no position is freed, compare the collapsed menu on the input obtained by reversing the bits corresponding to odd masks selected. This preserves active responses. At least one guard is gained if the original menu used any extra. All primary ceilings are the same across inputs, so neither case permits an extra at an optimum through $n$. In particular the full primary set is the unique minimum cover.
+
+\para{Query laws.}
+Uniform strings of a given parity agree on every choice of at most $h-1$ bits. A fixed leaf of an adaptive query protocol specifies its menu list. The transcript event at that leaf depends on at most that many input bits, even for physical menus. Condition on the random seed to include randomized protocols. The $h$ explicit readouts give a matching upper bound. The two sides use $2^{h-1}$ distinct score functions each.
+
+\newpage
+\section{Size with hidden observations}
+The exact case count for the matched construction is
+\[
+   N=n+2^sR_0+\sum_{i=1}^s U_i+
+       \sum_{j=1}^h(F_j+C_j)+\sum_{i=1}^b 2\ell_iV_i .
+\]
+Wire piles are counted once by their two nominal endpoint contributions. Splitting a check into a mask block did not add any case. By the geometric sum for the lengths,
+\[
+  H=O\big(d(1+b/L)\big),\qquad
+  \sum_i2\ell_i V_i=O\big(db(1+b/L)\big).
+\]
+Thus the additional costs have order at most
+\[
+            O\big(dh2^s+(s+h)(H+dh+r)\big).
+\]
+Use $s^2=O(2^s)$ and twice the product is at most the sum of the squares to obtain the bound in Theorem~\ref{matched}.
+
+\para{What can be proved without a catalogue restriction?}
+In any two distributions on a finite collection of tables with common retuned scores and minimum cover, let the yes side have perfect orders and the no side have loss at least $d$. If every $h-1$ query law agrees, take a particular perfect order in the support. Apply the slope construction with $K=d-1$. At least $h$ selected sites are necessary, since an answer match on them in a no table would allow interpolation to peak at most $d-1$. Applying the same length grouping to this list gives
+\[
+                G=\Omega\left(dh+\frac{dh^2}{1+\lgp\min(d,n/h)}\right).
+\]
+The companion \emph{Parity} proves a different price involving $2^s$ under a bound on the number of score functions. Whether larger deterministic losses can be hidden at the latter price multiplied by substantially less than $d$ is unresolved here. Optimal constants for variable-length losses are also unknown.
+
+\newpage
+\section{Checks and boundaries}
+Run \sourcefile{python3 code/check\_scales.py --large} with NumPy 2 and assertions enabled. The library generator in \sourcefile{code/scales.py} uses integer multiplicities without expanding each repeated row. The checker computes all scores on small examples by subset summation over supports. It uses a dynamic program on the primary subset lattice to minimize the largest loss \emph{just on the specified checkpoints}. Thus for the lower bound a missed path outside the intended order family would count against the construction.
+\begin{center}
+\begin{tabular}{r r r r l}
+\toprule
+$h$ & $d$ & $n$ & $P$ & Minimum checkpoint peak by input\\
+\midrule
+0&7&12&12&7\\
+1&3&9&12&0, 3\\
+2&5&12&18&0, 5, 5, 0\\
+3&4&15&24&0, 4, 4, 0, 4, 0, 0, 4\\
+\bottomrule
+\end{tabular}
+\figcap{Selected runs. Zero hidden bits denotes the separate, unconditional construction. The inputs are in binary counting order.}
+\end{center}
+
+The ten exhaustive runs checked 172,306,688 input-menu combinations. They checked all public score histograms, readout dependencies and strict exclusion, and 35,980 row intersections sufficient for the stated pattern laws. The three larger examples used 14,330 checks along specific paths and 6,900 menu perturbations. The largest had 460 physical labels. Those examples were not exhaustively searched. See \sourcefile{evidence/scales.jsonl}.
+
+\para{What to challenge.}
+In the proof look for a repeated slot whose extra wire gain is uncharged, a change of majority between two consecutive midpoint budgets or a mixed-parity mask purchase that can tie the primary optimum. The upper bounds concern exact integer case counts, with no observation error. The rows with large multiplicities are deliberate. Distinct-row or noisy versions would require separate results.
+
+\sidenote{The general scenario bound and incremental optimization context are discussed in \emph{Stopper} and \emph{Sources}. The query interface adapts the companion \emph{Circuit}. Neither the scale construction nor the upper and lower comparison has been formally verified.}
+\end{document}

@@ -1,0 +1,355 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Two diamonds}{ELEVEN\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Two diamonds, eleven vertices and the first transverse Ising distinction},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\good}{G_+}
+\newcommand{\bad}{G_-}
+\newcommand{\negG}{\textcolor{rust}{\ensuremath{G_-}}}
+\newcommand{\posG}{\textcolor{sea}{\ensuremath{G_+}}}
+\begin{document}
+\dxtitle{A SMALL EXPERIMENT IN DISTINGUISHABILITY}{Two diamonds, eleven vertices\\and the first transverse\\Ising distinction}{
+Two regular graphs have the same adjacency spectrum. Count the number of edges inside a uniformly chosen set of any given size. Its entire distribution is the same on both graphs. Even the joint response to varying two more vertices agrees.}
+
+\displaybox{\key{One graph admits 1,728 vertex orders maximizing the induced edge count at every size. The other admits none.} The two alternatives can be distinguished by how their densest four-vertex sets intersect.}
+
+\begin{center}
+\begin{tikzpicture}[scale=.82,pt/.style={circle,fill=white,draw=ink,inner sep=1.3pt,minimum size=5.5mm,font=\sffamily\scriptsize}]
+\foreach \x/\a/\b/\c/\d/\col in {0/1/6/2/8/sea,3/3/7/4/10/sea,7/8/3/9/5/rust,9/9/1/10/4/rust}{
+  \begin{scope}[xshift=\x cm]
+  \draw[color=\col,line width=1.05pt] (0,0)--(1,.8)--(2,0)--(1,-.8)--cycle (1,.8)--(1,-.8);
+  \node[pt] at (0,0) {\a};\node[pt] at (1,.8) {\b};\node[pt] at (2,0) {\c};\node[pt] at (1,-.8) {\d};
+  \end{scope}}
+\node[font=\sffamily\bfseries\small,color=sea] at (2.5,-1.6) {Disjoint in $G_+$};
+\node[font=\sffamily\bfseries\small,color=rust] at (9,-1.6) {Shared vertex in $G_-$};
+\end{tikzpicture}
+\figcap{Only the two densest sets in each graph are shown. Each induces a diamond, the graph on four vertices with one missing edge. The other graph edges are omitted.}
+\end{center}
+
+We give a finite minimality certificate, compute the best two-query experiment, and identify the first unequal trace moments of the transverse-field Ising Hamiltonians. The distinction persists when both graphs are joined to an arbitrary common exterior. Repeated joins give arbitrarily many different transverse spectra inside a single classical class.
+
+\reviewline
+
+\newpage
+\section{The pair}
+For a simple graph $G$ let $e(S)$ count edges with both ends in $S$ and let $g_k$ be its maximum on $k$ vertices. Call an order \emph{perfect} if its first $k$ vertices attain $g_k$ for every $k$. This is the nested-solutions property for the induced-edge version of the edge-isoperimetric problem. On regular graphs it is also equivalent to minimizing the edge boundary at every size.
+
+Here is the complete input, with vertices $0,\ldots,10$. List each edge at its higher endpoint.
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+Vertex&Earlier neighbors in \posG&Earlier neighbors in \negG\\\midrule
+$0,1,2$&none&none\\
+3&0&none\\
+4&1&0,1\\
+5&0,2&2,3\\
+6&0,1,2&0,1,2\\
+7&2,3,4&0,2,3\\
+8&1,2,3,6&0,3,5,6\\
+9&0,1,4,5&1,3,4,5\\
+10&3,4,5,7&1,2,4,7\\\bottomrule
+\end{tabular}
+\end{center}
+Both are connected, 4-regular and of diameter three. Both have adjacency characteristic polynomial
+\begin{align*}
+ \lambda^{11}-22\lambda^9-12\lambda^8+147\lambda^7+96\lambda^6
+  -402\lambda^5-240\lambda^4\\
+ {}+437\lambda^3+204\lambda^2-116\lambda-48 .
+\end{align*}
+Their common maxima and counts of maximizing subsets are
+\begin{align*}
+ g&=(0,0,1,3,5,6,8,11,13,15,18,22),\\
+ a&=(1,11,22,6,2,31,31,2,6,22,11,1).
+\end{align*}
+An explicit perfect order in $\good$ is
+\[
+                 10,\ 7,\ 4,\ 3,\ 9,\ 5,\ 0,\ 2,\ 8,\ 6,\ 1 .
+\]
+
+\newpage
+\section{The obstruction and the common histogram}
+\begin{theorem}\label{pair}
+The graphs above are cospectral and agree in the distribution of $e(S)$ at every size. The counts of perfect orders are $1{,}728$ and zero. Among simple regular graphs, eleven is the least number of vertices for such a difference even if one requires only equal maxima and equal counts of maximizing sets at every size, dropping cospectrality and the rest of the distributions.
+\end{theorem}
+\begin{proof}
+For the two graphs the common counts at sizes up to five are given below, each entry obtained by taking the indicated edge count in the input list. A dash means zero.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$|S|$ & $e=0$&1&2&3&4&5&6\\\midrule
+0&1&--&--&--&--&--&--\\
+1&11&--&--&--&--&--&--\\
+2&33&22&--&--&--&--&--\\
+3&27&84&48&6&--&--&--\\
+4&2&52&127&112&35&2&--\\
+5&--&--&26&122&171&112&31\\\bottomrule
+\end{tabular}
+\end{center}
+Since $e(S^c)=22-4|S|+e(S)$, this gives all the counts. At size four the two maximizing subsets in $\bad$ are
+\[
+                       \{3,5,8,9\},\qquad \{1,4,9,10\}.
+\]
+They intersect at $9$. A maximizing seven-set must be the complement of a maximizing four-set. No maximizing four-set can lie in such a seven-set. In $\good$ the only maximizing four-sets are $\{1,2,6,8\}$ and $\{3,4,7,10\}$. They are disjoint, and the exhibited order works.
+
+Compute the exact count by $c(\varnothing)=1$ and
+\[
+                   c(S)=\ind\{e(S)=g_{|S|}\}
+                              \sum_{v\in S}c(S\setminus\{v\})
+\]
+for nonempty $S$. The characteristic polynomials follow by integer matrix recursion. The exhaustive minimality certificate is given next.
+\end{proof}
+
+\newpage
+\subsection{An independent small-order certificate}\label{minimal}
+The witness file \sourcefile{data/regular-through-10.g6} has 133 representatives on 2 to 10 vertices of degrees at most $(n-1)/2$. They were generated with \emph{nauty} 2.9.3, \sourcefile{geng}. The separate \sourcefile{code/verify\_graphs.py} checks the list without calling the generator or relying on its completeness. Order one is immediate.
+
+For each $(n,d)$ it counts adjacency-preserving bijections of vertices between copies of each representative by matching vertices in correspondence classes. On matching a pair, refine every remaining class by adjacency to that pair. Incompatible class sizes prune the branch. In particular this gives the order of each automorphism group. Any two representatives with the same characteristic polynomial are checked for isomorphism as well. Now sum $n!/|\operatorname{Aut}G|$ over the distinct representatives.
+
+Independently count all labeled realizations of a specified degree list. Remove the first label and sum over all subsets of the remaining labels of size its prescribed degree. Decrement the degrees of the chosen neighbors. Reject negative or excessive degrees. Sorting a residual list for memoization preserves the count, and separate choices of labels still contribute separately. The total agrees for every class.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$&All regular classes&With a perfect order&Labeled graphs\\\midrule
+2&2&2&2\\
+3&2&2&2\\
+4&4&4&8\\
+5&3&3&14\\
+6&8&8&172\\
+7&6&5&932\\
+8&22&20&45,936\\
+9&26&22&1,084,414\\
+10&176&133&155,862,512\\
+\bottomrule
+\end{tabular}
+\end{center}
+Degrees above the midpoint follow by complementation of the graphs. On all 249 classes the program compares the \emph{exact} vectors $(g,a)$ to the Boolean existence of a perfect order. No same-vector pair disagrees. The proof uses finite computation in this small-order claim and several numerical identities below. None relies on equality of numerical eigenvalues or of search hashes.
+
+\newpage
+\section{Local responses and two remote questions}
+Suppose the graph is selected with equal prior odds. Apply one uniform permutation of its labels and keep that permutation for all queries. A query specifies any subset and returns the induced edge count.
+
+For a base set $S$ and distinct free labels $u,v$ outside it, the four simultaneous answers
+\begin{equation}\label{face}
+             e(S),\quad e(S+u),\quad e(S+v),\quad e(S+u+v)
+\end{equation}
+have identical joint law on both graphs at every $|S|$. Here $S+u$ denotes adjoining $u$. To check, enumerate the $2^{11}$ base sets. For each ordered pair outside the set add one to the bin indexed by its size and the four displayed integers. Both arrays are identical, with $56{,}320$ entries counted before grouping. Using unordered directions and recording the sorted middle two values gives 302 distinct bins. See \sourcefile{code/check\_faces.py} and \sourcefile{code/ising.py}.
+
+This equality also applies to an adaptive strategy whose queried sets on each branch have union differing from intersection by at most two elements. Each output history uses a fixed sublist of one such square, so its probability is the same. Randomizing the strategy preserves equality.
+
+\para{Where equality stops.}
+Four consecutive scores, at sizes $4,5,6,7$, can all be maximal in $\good$ and cannot in $\bad$. There are 12 such ordered chains in $\good$, including the four-set as an unordered initial menu. The probability is $12/(\binom{11}{4}7\cdot6\cdot5)=1/5775$. The two nonconsecutive endpoint queries alone suffice to exhibit a discrepancy. This shows why counting all proper neighborhoods or all two-query laws would be a stronger requirement than \eqref{face}.
+
+\begin{theorem}\label{two}
+For two arbitrary queries, including adaptive choices, the optimal probability of a correct decision under equal prior odds is $1171/2310$. It is attained by querying disjoint sets of sizes five and three and choosing $\good$ exactly when the sum of the answers is even.
+\end{theorem}
+
+\newpage
+\begin{proof}
+For two queries $A,B$ write $a=|A|$, $b=|B|$, $c=|A\cap B|$. Both may be reduced to sizes at most five by the complement identity. At fixed $a,b,c$ enumerate all pairs in each graph. Write $p_\pm(i,j\mid a,b,c)$ for the resulting fractions at scores $(i,j)$, with denominator $\binom{11}{a}\binom{a}{c}\binom{11-a}{b-c}$.
+
+Fix a first query of size $a$. Conditional on its answer being $i$, the law for a second query depends only on $b,c$ by invariance under stabilizers of the first set. The largest possible total variation of the two transcript laws is therefore
+\[
+              \sum_i\max_{b,c}\sum_j
+                 \big(p_+(i,j\mid a,b,c)-p_-(i,j\mid a,b,c)\big)_+.
+\]
+Indeed choose each branch separately. Under a randomized strategy condition on the seed. The enumeration in \sourcefile{code/hidden\_graph.py} gives
+\[
+\begin{array}{c|cccccc}
+ a&0&1&2&3&4&5\\\hline
+ \TV&0&0&0&16/1155&41/3465&16/1155.
+\end{array}
+\]
+For $a=5,b=3,c=0$, the \emph{counts} on $\good$ minus those on $\bad$ have generating polynomial
+\[
+         \sum_{i,j} \Delta_{ij}x^i y^j
+                          = 2x^2(1-x)^4(1-y)^3.
+\]
+This can be checked by the same loop. Its positive mass is $128$ out of $9{,}240$, exactly $16/1155$. The coefficient is positive just at even $i+j$ within the indicated rectangle. Deciding by this parity attains accuracy $(1+\TV)/2$.
+\end{proof}
+
+\para{A different question.}
+If one had all the named two-vertex answers at once, they would be the adjacency matrix. Matching spectra, random subset measurements and two free directions does not give equality under arbitrary named measurements. The decision calculation here concerns a uniformly hidden labeling and a fixed cap on the number of answers.
+
+\newpage
+\section{Transverse-field moments}\label{spin}
+Let a spin configuration be the subset $S$ of negative spins. On the real vector space with one basis vector per configuration define two diagonal matrices
+\[
+ D_G(S)=\sum_{ij\in E(G)}s_i s_j,\qquad
+ M(S)=\sum_i s_i,\qquad s_i=1-2\ind\{i\in S\}.
+\]
+Let $X$ be the adjacency matrix of the configuration cube, allowing one spin flip at each step. We use the sign convention
+\[
+                      H_G=J D_G+uM+zX .
+\]
+All trace moments here are unnormalized. Put $\Delta_\ell=\Tr H_{\good}^\ell-\Tr H_{\bad}^\ell$. For the two graphs $D_G=22-8|S|+4e(S)$ and $M=11-2|S|$. Thus the entire spectra at $z=0$ agree for every $J,u$, or equivalently the classical bivariate Ising polynomials agree under the usual changes of variables.
+
+\begin{theorem}[First unequal moments]\label{mom}
+For real $J,u,z$, all $\Delta_\ell$ through $\ell=14$ vanish. The next two are
+\begin{align*}
+ \Delta_{15}&=45{,}801{,}799{,}680\,J^7 z^6(136J^2-429u^2),\\
+ \Delta_{16}&=14{,}092{,}861{,}440\,J^8 z^6\\[-2pt]
+ &\hspace{13mm}{}\cdot(36{,}152J^2+13{,}780u^2+589z^2).
+\end{align*}
+Consequently for $Jz\ne0$ the Hamiltonians always have different spectra. The first unequal moment has order 15 except when $429u^2=136J^2$, in which case it has order 16. If $Jz=0$ their spectra agree.
+\end{theorem}
+We give two finite verifications. The second explains why words involving very few edges or flips can be discarded. The $15$th-moment coefficient of $z^6$ can also be recovered directly from the differing three-dimensional faces in the preceding experiment.
+
+\newpage
+\subsection{First verification by integer matrices}
+Homogeneity reduces the identity to $J=1$ by polynomial continuation. The $J=0$ case is also immediate. Global spin reversal changes $u$ to $-u$, and conjugation by $(-1)^{|S|}$ changes $z$ to $-z$. The moments are therefore even in both fields. The constant term in $z$ is already common. Every remaining coefficient for $\ell\le16$ is a polynomial of degree at most seven in $u^2$. It suffices to use $u=0,\ldots,7$.
+
+For every starting configuration $S$, set $v_{0,0}$ equal to the corresponding unit vector. Use the recurrence
+\[
+ v_{a,j}=(D_G+u M)v_{a-1,j}+Xv_{a-1,j-1}
+\]
+through $a=8$, with invalid indices zero. This gives the coefficient of $z^j$ in $H_G^a$ applied to that unit vector. For even powers $2a$ sum the squared polynomial norms over the starts. For odd powers $2a-1$ take the corresponding inner product at powers $a,a-1$ and sum. Symmetry gives the trace. At these parameter values the absolute row sum with $|z|=1$ is at most 110. The integer vector entries are bounded by $110^8$ and the summed products by $2^{11}110^{16}$, within signed 64 and 128 bits respectively.
+
+The following are all the nonzero coefficient polynomials after interpolation. Each line reports the coefficients in ascending powers of $u^2$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$\ell$&power of $z$&constant&linear in $u^2$\\\midrule
+15&6&$6{,}229{,}044{,}756{,}480$&$-19{,}648{,}972{,}062{,}720$\\
+16&6&$509{,}485{,}126{,}778{,}880$&$194{,}199{,}630{,}643{,}200$\\
+16&8&$8{,}300{,}695{,}388{,}160$&0\\\bottomrule
+\end{tabular}
+\end{center}
+The complete 256 parameter and power rows for the two graphs are included in the matrix logs. See \sourcefile{code/ising\_matrix.cpp} and \sourcefile{code/moments.py}. The table proves Theorem~\ref{mom} by finite arithmetic.
+
+\newpage
+\subsection{Two cancellations for general words}
+The following facts also apply to individual noncommutative words in $D_G,M,X$, without summing over the position of each letter.
+\begin{lemma}\label{words}
+The traces on $\good$ and $\bad$ agree for any word with at most four copies of $X$ or with at most six copies of $D_G$.
+\end{lemma}
+\begin{proof}
+A closed walk with at most four flips uses at most two coordinates. Its diagonal readings are determined on the corresponding face. For each size of the base and ordered directions use \eqref{face}, with the one-dimensional and zero-dimensional versions. This proves the first assertion.
+
+For the second, expand each $D_G$ as a sum indexed by individual edges. A choice of up to six edges with ordering and possible repetitions gives a trace contribution depending only on the incidence pattern of those edges with their positions marked. Indeed relabeling vertices permutes configurations and preserves $M$ and $X$. Thus it suffices to count copies of each unlabelled edge subgraph with up to six distinct edges, omitting isolated vertices. The fixed ordering and repetition factors are the same on either side.
+
+By direct enumeration of edge subsets, the common counts of subgraphs of minimum degree at least two, with at least one and at most six edges, are
+\begin{center}\small
+\begin{tabular}{lr@{\quad}lr}
+\toprule
+Type&Count&Type&Count\\\midrule
+$C_3$&6&$C_4$&9\\
+$C_5$&30&$C_6$&63\\
+Diamond&2&$K_4$&0\\
+Two disjoint triangles&10&Two triangles sharing a vertex&3\\
+Theta of lengths $1,2,3$&16&$K_{2,3}$&0\\\bottomrule
+\end{tabular}
+\end{center}
+These are subgraphs without an induced condition. To reproduce the table, keep subsets with every incident degree at least two. Two degree-three vertices distinguish the last two types by their adjacency when there are five vertices and six edges. The cycle case is separated by connectedness. See \sourcefile{code/check\_faces.py}.
+
+\newpage
+These counts determine the rest by the standard relation between injective and ordinary graph homomorphisms. Here is a short justification. The ordinary count of a graph $F$ is the sum of the injective counts on its quotient graphs, over equality partitions of its vertices. Loops contribute zero, and repeated edges can be collapsed. Any nontrivial partition reduces the vertex count. An isolated vertex multiplies the ordinary count by eleven, and removing a leaf divides it by four since both targets are 4-regular. Thus by induction on vertices the injective counts agree for all the remaining graphs. For a minimum-degree-two graph the initial table gives its injective count upon multiplying by the automorphism count. This proves the lemma.
+\end{proof}
+
+\subsection{Second verification by local walks}
+For $\ell\le16$, a term with ten flips or more has at most six copies of $D_G$. Odd flip counts cannot close, and counts through four cancel. It remains to check six or eight. Put $V=D_G+uM$. For a closed rooted cube walk $w$ of length $r$ let $v_1,\ldots,v_r$ be the diagonal values at its successive sites before each move. Repeated visits are repeated entries. For $r>0$,
+\begin{equation}\label{walks}
+ [z^r]\Tr(V+zX)^\ell
+  =\frac{\ell}{r}\sum_w [t^{\ell-r}]
+                      \prod_{i=1}^r(1-v_i t)^{-1}.
+\end{equation}
+Indeed mark one of the $r$ flips. Cyclically starting at that mark gives a rooted walk and nonnegative counts of diagonal steps between flips. There are $\ell$ placements for the marked position. Equivalently use the trace expansion of the formal log determinant.
+
+Group the walks by their exact free directions, that is, the set they actually flip. Six flips can use three directions, and eight can use three or four after the cancellations. Each walk belongs to a unique smallest face. In computing differences it suffices to keep the face types whose counts disagree. Permuting directions of a face preserves its sum over walks.
+
+\newpage
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Directions&Flips&Rooted walks per face&Visit multisets\\\midrule
+3&6&720&72\\
+3&8&10,080&385\\
+4&8&40,320&2,440\\\bottomrule
+\end{tabular}
+\end{center}
+To obtain this short table, for each of $2^b$ starts list the $b^r$ words in $b$ possible directions, retaining exactly those with each direction used a positive even number of times. Sort the visited sites as multisets to share the product in \eqref{walks}. When enumerating faces, include the number of negative spins outside the face in its key. Take the smallest lexicographic list of induced edge counts on the face over permutations of its directions. Of the signed differences in face counts, 368 types survive for three directions and 1,408 for four.
+
+Use $u=0,\ldots,\floor{(16-r)/2}$. The resulting 111 integer differences from \sourcefile{code/face\_trace.cpp} agree with the corresponding entries from the full configuration matrices. This calculation avoids powers of a $2{,}048$ by $2{,}048$ matrix. It explains the order $z^6$ directly in terms of the first faces on which the graphs differ.
+
+\para{Interpretation.}
+For all words of transverse order through four the coincidence holds at \emph{every} total length. For terms with ten or more flips, the second cancellation in Lemma~\ref{words} was used only through length 16. The all-length result concerns the flip count through four. No inference about equality of all higher traces follows from it.
+
+
+\newpage
+\section{Changing a module inside a larger graph}
+Fix an exterior graph $F$ on $b$ vertices. Choose $R\subseteq V(F)$, $|R|=r$, and join each vertex of $R$ to all eleven vertices of $G_\pm$. There are no other cross edges. Denote the resulting graphs by $F[G_\pm]$. Use the same uniform couplings and fields as in Section~\ref{spin}.
+
+\begin{theorem}\label{module}
+The two replacements have the same adjacency spectrum, joint histogram of size and induced edge count, and classical Ising polynomial. The plus graph's trace moments minus those of the minus graph vanish through order 14. At order 15 their difference equals
+\[
+  2^b\,45{,}801{,}799{,}680\, J^7 z^6
+       \big((136-429r)J^2-429u^2\big).
+\]
+If $r\ge1$ and $Jz\ne0$, the first differing moment is exactly 15 for \emph{every} real longitudinal field $u$.
+\end{theorem}
+\begin{proof}
+The all-ones direction in the module has adjacency eigenvalue four. Its orthogonal complement does not interact with the exterior. On this orthogonal complement the spectra agree, and the remaining block is common.
+
+Fix an exterior subset or spin configuration. The cross edge count inside a set is its number of module vertices times the number selected in $R$. The spin interaction across the boundary is the product of the module magnetization with $M_R=\sum_{i\in R}s_i$. The common histogram proves both classical assertions after summing over exterior configurations.
+
+For the trace split the Hamiltonian into module-only, exterior-only and interaction terms. On the module the interaction acts as $M$, and on the exterior as $M_R$. Products of simple tensors have factored traces.
+
+\newpage
+First group all terms having no exterior flip. On each exterior configuration one obtains the module Hamiltonian with field $u+J M_R$, plus a scalar. Through power 14 the difference is zero. At power 15 the scalar affects only lower moments. Thus sum the expression of Theorem~\ref{mom} over exterior configurations with this shifted field. Under the uniform average $M_R$ has mean zero and second moment $r$. This gives exactly the displayed formula.
+
+A term with exterior flips must use at least two for a nonzero trace. By Lemma~\ref{words} a difference in its module trace needs at least six module flips and at least seven module edge letters. These consume thirteen places. Through total length 15 this leaves only one possibility, at length 15, with exactly two exterior flips and no interaction or field terms. These exterior flips commute with the module-only letters. Summing over arrangements gives a multiple of the difference at degree $J^7 z^6$ in the thirteenth module moment, which vanishes by Theorem~\ref{mom}. This proves the formula.
+\end{proof}
+
+\para{Boundary assumptions.}
+The exterior graph and set $R$ can be arbitrary. Each individual exterior vertex must see the whole module or none. The proof uses the same longitudinal field, the same transverse coefficient and a common interaction strength. Individually varied edge couplings and localized probes of one named module spin require new calculations.
+
+\section{An infinite family}
+For $p\ge2$ take the complete join of $p$ modules, each chosen to be either $G_+$ or $G_-$. Add every edge between distinct modules. Write $G(p,t)$ when $t$ of the modules are of type $G_+$. Each graph is connected and regular of degree $4+11(p-1)$ on $11p$ vertices.
+
+\newpage
+\begin{corollary}\label{many}
+At every fixed $p\ge2$ these $p+1$ graphs have the same adjacency spectrum and classical Ising polynomial. They also agree in the full square response law \eqref{face} under hidden labeling. For $Jz\ne0$ all $p+1$ transverse-field spectra are different, with the first difference between any two occurring at order 15. Exactly $G(p,p)$ admits a perfect order.
+\end{corollary}
+\begin{proof}
+Replace one module at a time. Use Theorem~\ref{module} with $b=r=11(p-1)$. Consecutive values of $t$ give the same nonzero step in the fifteenth moment. For the face law, condition on how the base size and free positions are distributed among the modules. Choices within modules are independently uniform given the allocation. Each uses the zero-, one- or two-direction law. All cross counts are determined by the allocation.
+
+At any optimal set, restriction to a single module is optimal for its local size. Replacing that restriction leaves all cross counts unchanged. Thus a perfect order induces a perfect order inside each module.
+
+For the converse let $b_j=\binom j2-g_j$ be the minimum number of missing edges at size $j$ inside a module. Its successive differences from Section 1 are
+\[
+                      0,\ 0,\ 0,\ 1,\ 3,\ 3,\ 3,\ 5,\ 6,\ 6,\ 6 .
+\]
+They are nondecreasing. In the join one minimizes the sum of these local missing-edge counts at fixed total size. Balancing two sizes that differ by at least two never increases the sum. Thus taking turns around the modules with each following a local perfect order attains the global optimum at every size.
+\end{proof}
+
+\para{Distinguishability.}
+The result allows an unbounded number of distinct transverse spectra inside one adjacency and classical Ising class. A transverse spectrum singles out the number of plus modules in this known family. No conclusion about identifying arbitrary graphs from a Hamiltonian spectrum follows.
+
+\newpage
+\section{How one could refute or test this}
+\para{An inexpensive test.}
+The graphs have only 22 edges each. Label their vertices as in Section 1, enumerate all subsets, and check the two diamonds, the common histogram and the perfect-order counts. Anyone finding a third maximizing four-set in the minus graph or a disjoint maximizing pair there would refute the stated certificate.
+
+\para{A test of the spin calculation.}
+At $J=1,u=0$ the coefficient of $z^6$ in the fifteenth trace difference is $6{,}229{,}044{,}756{,}480$. Setting $u=1$ reverses its sign. A calculation with the opposite convention for the whole Hamiltonian reverses odd traces, so conventions must be aligned. One can also use the six-flip part of \eqref{walks} without constructing the full matrices. For every $Jz\ne0$ the sixteenth difference is positive in the stated order. The code tests the power sums directly, avoiding subtraction of approximate eigenvalues.
+
+\para{What would a laboratory measure?}
+The trace difference is a property of the Hamiltonians. For example the derivatives of $\Tr\exp(-\beta H)$ at zero are the signed power traces. Access to low-temperature samples does not generally give these derivatives. The leading high-temperature difference carries a factor $\beta^{15}/15!$ away from the exceptional field. Coupling calibration, sample size and readout affect practical sensitivity. We performed no experiment on a spin device. Controlled exact arithmetic is the most direct verification proposed here.
+
+\para{Relation to coverage.}
+The number of edges of $\overline{G}$ touched by a set of purchases $S$ is $|E(\overline{G})|-\binom{|S^c|}{2}+e_G(S^c)$. Thus reversing the order converts the example to ordinary edge coverage. The joint law in \eqref{face} transfers by complementation. The hidden permutation protocol is distinct from a public list of all named pair answers. Such a list would recover the graph.
+
+\newpage
+\section{Prior work and verification boundary}
+Andr\'en and Markstr\"om, \href{https://doi.org/10.1016/j.dam.2009.02.021}{\emph{The bivariate Ising polynomial of a graph}}, Discrete Applied Mathematics 157 (2009), 2515--2524, study what the classical polynomial determines. See also Markstr\"om, \arx{1401.6335}, on homomorphism polynomials and the transverse question.
+
+Vinci et al., \arx{1307.1114}, already compare classical and transverse spectra and report a numerical search including all regular graphs through 11 vertices. Gonzalez Izquierdo et al., \arx{2005.01241}, study experimental discrimination of non-isomorphic graphs on a quantum annealer. These are substantive precedents. The mere existence of classically indistinguishable graphs with a transverse distinction is established. We make no claim to first discovery of either graph.
+
+On nesting see Bezrukov, Bulatovic and Kuzmanovski, \arx{2307.05332}, and Bezrukov, Kuzmanovski and Lim, \arx{2307.05289}. The counting software used for generation is McKay and Piperno's \href{https://pallini.di.uniroma1.it/}{nauty}. See also the companion study \emph{Orders} on recognizing the property in regular graphs.
+
+\para{Candidate contributions to check.}
+The smallest order for an optimal-chain disagreement under the given matching conditions, the square law and exact two-query test, the first distinguishing moment with its exceptional field, and the module formula are the specific claims for comparison. The small-order minimality statement concerns the \emph{disagreement about a perfect order}. It does not concern the smallest co-Ising pair in general.
+
+\para{Reproducibility.}
+The evidence folder contains the input edge lists and characteristic polynomials in \sourcefile{witness.jsonl}. The three exact coefficient rows are in \sourcefile{moments.jsonl}. The 13-vertex survey used screening hashes, but the witnesses and minimality at 11 are independently checked without those hashes. The finite computations are executable certificates. Lean 4 checks the histogram and opposite order decisions for this pair in \sourcefile{proofs/DiamondResult.lean}. The census, spectral and query calculations use separate tests.
+\end{document}

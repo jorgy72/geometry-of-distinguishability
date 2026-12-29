@@ -1,0 +1,364 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Optimal success}{THE EXACT SCORE\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={The exact score of twenty questions},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\opt}{\mathsf V}
+\newcommand{\Zero}{\mathsf Z}
+\newcommand{\gate}{\mathsf N}
+\newcommand{\core}{\mathsf C}
+\newcommand{\wild}{\star}
+\newcommand{\EL}{\mathsf E}
+\begin{document}
+\dxtitle{A COMPUTER-ASSISTED PROOF}{How much can the next question buy?}{
+For the harder of two experiments with the same two Gram matrices, we determine the exact number of states a twenty-question strategy can identify. Delaying one address bit beats every strategy that reads the four tag bits first. We also determine the value of each extra question through complete identification. This paper uses the finite table in \emph{Twenty questions with identical pairwise geometry}.}
+
+\section{The score}
+Let $\opt(b)$ be the largest number of states on which a depth-$b$ binary decision tree guesses correctly in experiment $B$. The prior is uniform over $2^{20}$ states. An occupied leaf is worth exactly one correct guess. Randomization cannot improve on the optimal fraction $\opt(b)/2^{20}$, by conditioning on the random seed.
+
+\begin{theorem}\label{th:score}
+For the specified table,
+\[
+\opt(b)=
+\begin{cases}
+87{,}732+1{,}922(b-20) &20\le b\le518,\\
+1{,}046{,}778 &b=519,\\
+1{,}048{,}576 &b\ge520.
+\end{cases}
+\]
+At twenty questions the best strategy that reads all four tag bits first scores $87{,}670$.
+\end{theorem}
+
+\displaybox{\key{At equal budget.} Experiment $A$ succeeds with certainty after twenty questions. The best possible success probability for $B$ is exactly $21{,}933/262{,}144$, about $8.3668\%$. This closes the earlier analytic interval of 348 states.}
+
+\noindent We give both a counting certificate against arbitrary strategies and a tree attaining it. The counting argument is a relaxation. Its sharpness follows from equality with an actual tree in the original experiment.
+
+\newpage
+\section{A compact description of the table}
+Write a state as $(i,t,x,z)$ with $6,4,9,1$ bits respectively. An address is the pair $(i,t)$. A label $x<511$ is principal. Label 511 is a marker. Tests include every address bit and the pad $z$. There are 63 channels indexed by $1\le j\le63$. For vectors in six bits write $\beta(i,j)$ for the parity of the dot product of $i$ with $j$ after interchanging the three adjacent pairs of coordinates of $j$.
+
+Every additional test is in a channel and has a support on the principal labels. Its raw answer is XORed with $z$. On principal states the following rules describe every test in $B$.
+\begin{itemize}
+\item A negative gate is active if $i=0$ or $i=j$. Its support is a singleton, its complement, or the whole principal label set.
+\item A positive gate is active if $t=0$ and $\beta(i,j)=1$. Its support can be a nonconstant affine function, the whole set or one of the sparse supports from the preceding case.
+\item Inactive gates give raw zero. An active gate returns membership in its support.
+\end{itemize}
+On markers the raw answer is given by the two-bank code of the companion paper. We use unmarked gates, with raw answer one on every marker, except for one family of positive co-singletons. The code for that family is detailed in Section~\ref{sec:two}. All marker states are counted in full for the main upper bound.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Class & Addresses & States\\\midrule
+Markers, both pads & 1,024 & 2,048\\
+Easy principals, $i\ne0,\ t=0$ & 63 & 64,386\\
+Regular hard principals, $i\ne0,\ t\ne0$ & 945 & 965,790\\
+Special hard principals, $i=0$ & 16 & 16,352\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent A hard state never activates a positive gate. In the rest of the upper bound a group means one value of $i$. The special group $i=0$ activates all negative gates.
+
+\newpage
+\section{Charging indistinguishable twins}
+Call a hard principal leaf \emph{certified} if it can name a special principal correctly, or can name a regular hard principal correctly and the path includes at least one of the following events.
+\begin{enumerate}
+\item A tag bit returns one.
+\item The pad or a positive gate is queried.
+\end{enumerate}
+On hard principals the second event observes $z$. We call it a pad observation. A negative gate may happen to return $z$, which by itself does not meet this condition.
+
+\begin{lemma}\label{lem:twin}
+If $C$ is the number of certified leaves of any tree, its score is at most $66{,}434+C$.
+\end{lemma}
+\begin{proof}
+Consider a correct guess of an uncertified regular hard state $(i,t,x,z)$. The easy twin $(i,0,x,z)$ has identical answers throughout the path. This is because every tag query has returned zero and every other test on the path is independent of $t$ on principal labels. The easy twin must be missed. Distinct such correct guesses charge distinct misses, since a fixed easy state reaches only one leaf. Add all easy principals and markers. A leaf counted as certified may be credited even if its actual guess chose another state, which can only increase the bound.
+\end{proof}
+
+\para{Why the charge matters.}
+A bound that hands the player knowledge of the easy class allows a shortcut. With the zero tag excluded, one can sometimes determine a nonzero four-bit tag in just three questions. The fourth answer would be one by elimination. In the actual table the all-zero twin might be present. A path making that inference has to pay for the confusion somewhere.
+
+\para{Simplification on hard states.}
+Suppose a negative gate in channel $j$ selects group $i$ when $i\in\{0,j\}$. On the hard principals its answer has the form
+\[
+ z\oplus [i\in\{0,j\}]\big(c\oplus [x=e]\big),
+\]
+where the exception $e$ can be absent. All other tests read the address or observe the pad. This is the entire test model needed for the upper count.
+
+\newpage
+\section{When it is safe to move a tag bit first}
+After a prefix, let $\ell$ be the number of free tag bits. If a one has appeared, each remaining base state $(i,x,z)$ has the full $\ell$-bit cube of possible tags. Otherwise a regular group has the cube missing zero, and the special group has the full cube. This product description holds after arbitrary restrictions by tests independent of $t$.
+
+\begin{lemma}\label{lem:tag}
+For a full independent tag with no certification requirement, one may read its bits first. For the mixed full and punctured cubes, if $\ell\ge2$ and either certification has already been met or all remaining regular states have the same pad, a maximizing tree for certified leaves can start with any specified free tag bit.
+\end{lemma}
+\begin{proof}
+Induct on the positive budget. With one question, a free bit splits both types of cube. Both children can score if there is a special group or certification is already met. Otherwise only the child giving one can score, but a non-tag question can score at most one too. In this case only a pad observation can certify, and its answer is constant on the regular states. Empty restrictions are trivial.
+
+With more than one query, a tag root can be renamed by symmetry. If a non-tag query is first, each nonempty child inherits the hypotheses with the same number of free tag bits. A pad observation clears the obligation. By induction both children may ask the specified bit next. Exchange the first two queries. Along every resulting path the same two answers and the same certification status reach the next subtree. If a child is empty it can ask anything. The proof for a full cube works down to $\ell=1$.
+\end{proof}
+
+\displaybox{\key{A tempting false extension.} With two free bits, two regular states of opposite pads each carrying all three nonzero tags, one question left and certification pending, asking the pad scores two. A tag bit scores only one. Our recurrence considers every next move in this case.}
+
+\noindent In particular the upper calculation does not assume that asking all four tag bits first is optimal. The strict gap in Theorem~\ref{th:score} rules that out.
+
+\newpage
+\section{Counting after the first padded question}
+Once each group has a fixed pad, encode the group list by $S=(a,b,w)$. There are $a$ regular groups of pad zero, $b$ of pad one, and $w$ is the pad of the special group or $\bot$ if absent. A group may contain any subset of labels. Missing labels or empty groups may be restored for upper bounds. All restrictions are uniform over the allowed tags.
+
+Define a list $\mathcal D(S)$ of records $(L,R,e,f)$ as follows. A record splits the ordinary groups, so every group in $S$ belongs to exactly one of $L,R$ with its existing pad. The numbers $e,f$ are allowances for exceptional regular and special labels per allowed tag.
+\begin{itemize}
+\item Include every partition of the groups with $e=f=0$. This relaxes the action of querying a group bit. Child order is immaterial.
+\item Choose at most one regular group, and always select the special group if present. For either $c\in\bits$, send group $i$ to the child given by its pad XOR $c$ if selected, or by its pad otherwise. Set $e=1$ if a regular group was selected, and $f=1$ if the special group is present. Otherwise set the corresponding number to zero.
+\end{itemize}
+The second rule deletes the potentially exceptional label in each selected group and gives every deleted state a correct guess for free. Each remaining label follows its ordinary response. This deletion argument bounds the number of correct guesses in \emph{any} tree even if its later questions distinguish the exceptions in a complicated way.
+
+\para{No tag left and no obligation.}
+For $d$ questions remaining let $F_d(S)$ be zero on an empty list and one at $d=0$ otherwise. For a nonempty list and $d>0$ take the maximum, capped at $2^d$, of
+\[
+ F_{d-1}(L)+F_{d-1}(R)+e+f,\qquad (L,R,e,f)\in\mathcal D(S).
+\]
+The pad test itself is a group partition. For a full independent tag write $L_{d,\ell}(S)$ for the bound $2^\ell F_{d-\ell}(S)$ when $d\ge\ell$, and $2^d$ when $d<\ell$ and $S$ is nonempty. It is zero on an empty list. This uses Lemma~\ref{lem:tag}.
+
+\newpage
+\section{The mixed-tag recurrence}
+Write $H_{d,\ell}(S,r)$ for the bound with the all-zero tag missing in each regular group. The flag $r=1$ means certification is pending for regular groups. The special group never needs it. Use the following base cases in order.
+\begin{itemize}
+\item If $\ell=0$ or there are no regular groups, return $L_{d,\ell}((0,0,w))$.
+\item If $d=0$, return one if a special group exists or $r=0$, and zero otherwise.
+\end{itemize}
+Write $S_z$ for the groups of pad $z$, keeping their original pads. The tag option is
+\[
+ T=H_{d-1,\ell-1}(S,r)+L_{d-1,\ell-1}(S).
+\]
+When $\ell\ge2$ and either $r=0$ or $\min(a,b)=0$, use $T$ by Lemma~\ref{lem:tag}. In all remaining cases take the maximum of $T$ and the following quantities, capped at $2^d$.
+\begin{align*}
+ &H_{d-1,\ell}(S_0,0)+H_{d-1,\ell}(S_1,0),\\
+ &H_{d-1,\ell}(L,r)+H_{d-1,\ell}(R,r)
+     +(2^\ell-1)e+2^\ell f,\quad (L,R,e,f)\in\mathcal D(S).
+\end{align*}
+The first line pays for a pad observation. The second includes every group bit and every negative gate, preserving the obligation. A previously queried constant bit can be skipped. With $\ell=1$, $r=0$ and no special group, the residual tag is known, so $F_d(S)$ also suffices.
+
+\para{Proof of the recurrence.}
+Apply induction on $d$ to the maximizing first question. Group partitions and pad observations leave the same cube type for every group. The zero child of a tag query has one fewer bit and the same obligation. Its one child has a full independent tag and no obligation. Deleting at most one label from the selected regular group costs at most $2^\ell-1$ states, and from the special group at most $2^\ell$. These are the two allowances in the second line. Removing those labels leaves the stated ordinary split.
+
+\newpage
+\section{Before the first padded question}
+Fix $s$ so the total initial budget is $s+6+4$. Whenever $k$ group bits and $\ell$ tag bits remain and no padded test has been asked, $d=s+k+\ell$ questions remain after omitting repetitions. The group bits describe a subcube of $g=2^k$ groups. Let $u=1$ if it contains the special group, zero otherwise.
+
+\para{First negative gate.}
+Choose $e\in\{0,1\}$ with $e\le g-u$ and allow the gate to select $e$ regular groups. For $c\in\bits$ put
+\[
+ S(e,c)=\big(g-u-ec,\ ec,\ c\ \text{if }u=1\ \text{else }\bot\big).
+\]
+Each branch leaves just one pad for each label. Normalize its answer to zero by complementing all pads in the branch if necessary. This only interchanges the two children of later padded questions. Delete the exceptional labels as before. Now the ordinary pads are precisely $S(e,c)$. At most one regular group has pad one. No later ordinary split changes a retained pad.
+
+\para{One allowed full tag.}
+Let $B_k(u)$ bound the score when the tag is resolved, no obligation is pending and $s+k$ questions remain. Maximize over
+\begin{align*}
+ &B_{k-1}(u)+B_{k-1}(0) &&(k>0),\\
+ &2\big(F_{s+k-1}(S(e,c))+e+u\big) &&(\text{all }e,c).
+\end{align*}
+This includes a pure pad query by taking $e=c=0$ with a possible harmless allowance. A full unconstrained residual tag gives $2^\ell B_k(u)$ by Lemma~\ref{lem:tag}.
+
+\para{Why $k$ suffices.}
+Before the first padded test, any unfixed group bit partitions a subcube into equal halves. When the special group is present just one child retains it. Every negative gate is permitted to touch any one regular group in our relaxation. No geometry of particular subcubes is needed.
+
+\newpage
+\section{The upper certificate}
+Let $U_{k,\ell}(u)$ count the hard, certified part before the first padded test when zero remains possible. For $\ell=0$ return $2(s+k+1)u$. Only the special group remains, and within each fixed pad each test can peel at most one label. For $g=u=1$ return $2^\ell B_0(1)$. Otherwise maximize over
+\begin{align*}
+ & U_{k,\ell-1}(u)+2^{\ell-1}B_k(u),\\
+ & U_{k-1,\ell}(u)+U_{k-1,\ell}(0) && (k>0),\\
+ & 2H_{d-1,\ell}(S(0,0),0),\\
+ & 2\big(H_{d-1,\ell}(S(e,c),1)+(2^\ell-1)e+2^\ell u\big)
+    &&(\text{all }e,c).
+\end{align*}
+The alternatives are respectively a tag bit, a group bit, a pad observation and a negative gate. Sections 5--7 justify all four. These recurrences form a finite upper certificate. For $s=10$ its last table is
+\begin{center}
+\small
+\begin{tabular}{crrrrr}
+\toprule
+$U_{k,\ell}(1)$ & $\ell=0$ &1&2&3&4\\\midrule
+0 &22&44&88&176&352\\
+1 &24&70&162&346&714\\
+2 &26&122&310&686&1,438\\
+3 &28&214&578&1,306&2,762\\
+4 &30&398&1,114&2,546&5,410\\
+5 &32&766&2,186&5,026&10,706\\
+6 &34&1,502&4,330&9,986&\textbf{21,298}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus Lemma~\ref{lem:twin} gives $2{,}048+64{,}386+21{,}298=87{,}732$. The file \sourcefile{code/certify.py} evaluates these recurrences by memoization. The separate \sourcefile{code/bounds.cpp} computes the table from depth zero up, deriving each gate split by assigning individual groups. Both use only integer arithmetic.
+
+\newpage
+\section{A matching strategy}
+Number bits from zero, least significant first. Ask tag bits 1 through 3 and group bits 2 through 5. Thirteen questions remain. If the three tag answers include a one, ask the last tag bit now. Otherwise delay it. This yields two routines.
+\begin{enumerate}
+\item On each of the 14 tags resolved early, when the four group bits are nonzero, ask the last two group bits and then ten alternating singleton and co-singleton tests of the known group. Score 24 per group. When the four group bits are zero run the four-group routine below. It scores 102. The score is $60\cdot24+102=1{,}542$ per early tag.
+\item On the two residual tags 0 and 1, when the high group bits are nonzero ask group bit 1. Run the two-group routine of Section~\ref{sec:two} on each possible pair. When the four group bits are zero run the last four-group routine. The two routines score $2{,}098$ per pair and $3{,}204$ on the four groups, respectively.
+\end{enumerate}
+The total is $14\cdot1{,}542+30\cdot2{,}098+3{,}204=87{,}732$.
+
+\para{Instructions used by the routines.}
+Write $N_j(x,c)$ for the ordinary negative gate in channel $j$, with exception $x$ and baseline $c$. Write $D(j)$ for the nine positive affine gates giving the nine label bits in channel $j$. These gates have marker value one before padding. A dense branch uses $D(j)$ and makes the unique guess for each of its transcripts.
+
+\para{Small branches.}
+When a test peels off an indicated small branch of $p$ states, spend up to $p-1$ further queries to identify them. If at least two candidates remain, choose the first test separating the first two in a fixed order. Existence follows from distinct rows. Each possible answer decreases the candidate count. In every use below $p-1$ fits the remaining budget. On a final large unresolved branch guess one representative.
+
+\newpage
+\section{Four groups on a known nonzero tag}
+Call the four groups $0,1,2,3$. Ask $N_1(0,1)$ with answer $a$, then $N_2(1,1)$. Let $b$ be its answer XOR $a$. Next ask $N_3(2,0)$ if $b=0$, or $N_2(2,0)$ otherwise. Let $c$ be this answer XOR $a$. Nine questions remain.
+
+\begin{center}
+\small
+\begin{tabular}{ccclrr}
+\toprule
+$b$&$c$& Main group & First peeling test & Small size & Score\\\midrule
+0&0&3&$N_3(3,1)$ &8&17\\
+0&1&0&$N_3(3,0)$ &2&11\\
+1&0&2&$N_2(0,0)$ &2&11\\
+1&1&1&$N_1(1,0)$ &3&12\\\bottomrule
+\end{tabular}
+\end{center}
+
+The main branch has the indicated group. Its pad is $a$ in groups 2 and 3 and $1-a$ in groups 0 and 1. In each row ask the first peeling test. The main response is the pad XOR the baseline. For the next eight steps on the main branch use the main channel, or channel 1 in group zero, with labels 4 through 11 and baseline the parity of the label. Each of these steps peels off one state.
+
+\para{One row by hand.}
+Take $a=b=c=0$. Before the fourth question the principal states include the ordinary group 3 with pad zero and label 2 removed. The three extra principals are group 0 at label 2 with pad one, group 1 at label 0 with pad zero, and group 2 at label 1 with pad zero. Four markers have pad one. The co-singleton with label 3 peels off these seven extra states and group 3 at label 3. The eight can be identified in seven of the eight remaining steps. The other branch earns nine guesses. This accounts for the first row's 17. Complementing the pad gives the same counts at $a=1$. The total over the eight branches is $2(17+11+11+12)=102$.
+
+\newpage
+\section{Two regular groups with the last tag unresolved}\label{sec:two}
+Let $A$ and $B=A+1$ be a pair with even $A\ge4$. We have twelve queries. Since $A,B$ are distinct nonzero vectors, there is a channel $j$ with $\beta(A,j)=\beta(B,j)=1$. In this channel ask a positive co-singleton excluding label zero. Let $p$ be its answer.
+
+\para{Where that gate comes from.}
+Each co-singleton has 128 original negative occurrences. Their nonzero words include all sixteen unit words in the stated catalogue. For any one of these, choosing both marker banks reverses the sign, so a positive copy exists. Pick a unit index avoiding the bank slots of the four possible addresses. At most four indices are forbidden. Thus the gate's raw marker value is one at all four addresses. On hard principal states the answer is $z$, and on easy principals it is $z\oplus[x\ne0]$.
+
+Next ask $N_A(1,1)$. If its answer differs from $p$, take $(J,K)=(A,B)$, otherwise take $(J,K)=(B,A)$. Ask $N_J(2,0)$. On answer $1-p$, read $D(j')$ with $\beta(K,j')=1$ and $\beta(J,j')=0$. On the other answer, nine queries remain. The main group is $J$ with pad $p$. Peel using the following list in channel $J$, taking the baseline XOR $p$ as the main response.
+\begin{center}
+\small
+\begin{tabular}{clrrr}
+\toprule
+$J$ & $(x,c)$ list & Dense & Small sizes & Total\\\midrule
+$A$ & $(0,0)$ then 4--11 with $c=0$ &512& $2,1^{\times8}$ &523\\
+$B$ & $(3,1),(0,0)$ then 4--10 with $c=0$ &510& $6,2,1^{\times7}$ &526\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the size-512 dense branch contains 510 easy principals in group $B$, whose labels exclude zero and the marker. Its other two states give the two constant nine-bit words. Every dense transcript is distinct. Including the final large branch in each row, the total over $p$ is $2(523+526)=2{,}098$.
+
+\newpage
+\section{Four groups with the last tag unresolved}
+Start as before with $N_1(0,1)$ giving $a$, then $N_2(1,1)$. There are two cases.
+
+\para{Different answers.}
+Use the positive whole support in a channel with $\beta(1,j)=\beta(2,j)=1$, obtaining $u$. No marker has reached this branch. Take $J=1$ if $a\ne u$ and $J=2$ otherwise. Let $K=3-J$. Ask $N_J(2,0)$. On response $1-u$ use $D(j')$ in a channel with $\beta(K,j')=1,\ \beta(J,j')=0$. This gives 511 correct guesses. On response $u$ peel with baseline zero in group $J$ using first label $[a\ne u]$ and then labels 3 through 10. The main answer is $u$. The small branches have sizes $3,1,\ldots,1$. With the final guess this gives 523 for each $u$ and each $a$.
+
+\para{Equal answers.}
+Ask the last tag bit $t$, then $N_3(2,1-t)$. Let $v$ be the answer XOR $a$. Nine questions remain.
+\begin{center}
+\small
+\begin{tabular}{ccclrr}
+\toprule
+$t$ & $v$ & Group & Action & First small & Score\\\midrule
+0&0&0 & Peel in channel 4 &8&17\\
+0&1&3 & Dense with $\beta(3,j)=1$ & --- &511\\
+1&0&3 & Peel in channel 3 &8&17\\
+1&1&0 & Peel in channel 4 &2&11\\\bottomrule
+\end{tabular}
+\end{center}
+For every peeling row use labels 3 through 11. The baseline is one for the first peel in group 3 and zero otherwise. The main response is the baseline XOR the main pad, which is $1-a$ for group 0 and $a$ for group 3. Each later peel gives a singleton. Adding the two cases gives $2(2\cdot523+17+511+17+11)=3{,}204$.
+
+\noindent The three routines are implemented directly in Python. The C++ checker independently constructs a decision tree with numbered catalogue tests. The last section describes that replay.
+
+\newpage
+\section{The price of reading every tag bit first}
+On any fixed nonzero tag, $B_6(1)=1{,}414$ upper-bounds principal successes at residual depth 16. There are 128 marker states. This matches the strategy scoring 1,542 above. For the zero tag we claim the optimum is $64{,}540$.
+
+\para{Attainment on tag zero.}
+Read the four high group bits. On the 60 non-corner groups, finish reading $i$, read $z$, and spend nine tests in a minus channel on label bits, earning $60\cdot1{,}024$. For the corner use $N_1(0,1)$, $N_2(1,1)$. For equal answers use the $t=0$ rows of the preceding table, skipping the tag query. For different answers, read bit 1 of $i$ and use $D(j)$ in a minus channel of group 1 or 2 as indicated. The two dense branch sizes are 512 and 510. This gives $2(17+511+512+510)=3{,}100$ in the corner.
+
+\para{Upper bound on tag zero.}
+We can take an optimal tree symmetric under pad reversal. Up to the first padded question the pad is free. Its two children correspond by this reversal, which swaps all later padded outcomes. Mirror an optimal continuation. If a path asks two negative gates within its first five questions, take the child with different responses to those gates. On it the easy principals must be in their two channels, and the first gate response fixes the pad per label. There are at most $2\cdot511$ such states. At most 64 markers reach it. For group zero at a fixed pad every test peels at most one label, so there are at most $2\cdot17$ principal guesses there in the whole tree. Hence this child attains at most 1,120 of at least 2,048 available leaves. Its disjoint mirror has the same deficit. The total would be at most $65{,}536-2\cdot928=63{,}680$.
+
+Thus every path has at most twelve negative gates. Group zero contributes at most $2\cdot13$ principal guesses. Add 64,386 easy principals and 128 markers. This proves the claim and the exact tag-first score $15\cdot1{,}542+64{,}540=87{,}670$.
+
+\newpage
+\section{The linear interval}
+We have an actual tree on all $2^{20}$ states. Its output leaves have the following occupancies.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+States at the leaf & 1 & 499 & 500 & 501\\
+Number of leaves & 85,810 &32&92&1,798\\\bottomrule
+\end{tabular}
+\end{center}
+Every nonsingleton leaf consists entirely of hard principal labels at a fixed address and pad. In a plus channel the negative singleton tests allow one extra correct state per question until the leaf is exhausted. The gain for $e$ extra questions on a leaf of size $h$ is $\min(e,h-1)$. Thus for $0\le e\le498$ the total gain is $1{,}922e$. At $e=499$ exactly 32 leaves have exhausted their labels one step earlier. Only the last 1,798 leaves are still ambiguous and each has two candidates left.
+
+\para{Upper bound through depth 518.}
+Use the same upper certificate, setting $s=b-10$ and leaving all table parameters unchanged. The C++ calculation checks every $20\le b\le518$ directly. The integer values are $U_{6,4}(1)=21{,}298+1{,}922(b-20)$, matching the extension. The unrefined bound continues on that line at depth 519. Section~\ref{sec:last} sharpens it.
+
+\para{A separate slope check.}
+The Python checker also verifies a finite induction. In $F$, $L$ and $H$, give each remaining group and possible tag weight one. Thus the weights are respectively
+\[
+ g',\qquad 2^\ell g',\qquad 2^\ell g'-a-b,\qquad
+ g'=a+b+[w\ne\bot].
+\]
+The increment from 13 to 14 questions is at most the corresponding weight in all 3,830 parameter combinations used for this check. These cover $g'\le64$, $b\le1$ in the group signature, $\ell\le4$ and either obligation. All depth-13 entries and the weights are strictly below $2^{13}$.
+
+\newpage
+\section{Why the slope check propagates}
+Each split partitions the weight among its two ordinary children. The exception allowance is constant in the budget. Therefore each candidate in the recursion increases by at most the parent weight once the same holds for the children. Taking maxima preserves that bound. For the full-cube function use $L_{d,\ell}=2L_{d-1,\ell-1}$ if $\ell>0$ and $L_{d,0}=F_d$. For $\ell=0$ or no regular groups in $H$, use the corresponding full-cube identity. The strict slack at depth 13 and the bound on the weights keep the binary cap inactive at all subsequent depths. This proves the simultaneous induction.
+
+For $s\ge14$ all fixed-pad calls in $B_k$ and $U_{k,\ell}$ have depth at least 13. Induct on $k+\ell$ to bound a one-step gain by twice the number of admissible group and tag pairs, the factor two counting pads. The first padded test has two branches, each with the full weight for one pad. The group and tag splits partition the weight. At the root it is $2(64\cdot16-63)=1{,}922$. The smaller initial budgets are checked directly. This proves the claimed upper slope independently of iterating to 518.
+
+\section{At 519 questions}\label{sec:last}
+Give free credit for all $16\cdot1{,}022$ principals in group zero. Apply the twin charge to the remaining regular groups as before. In the initial group cube remove the zero word. An unresolved subcube has $g=2^k-p$ regular groups, where $p=1$ if the omitted word is in this subcube. A group bit creates the two subproblems $(k-1,p)$ and $(k-1,0)$. If $g=0$, or $\ell=0$ with zero still possible, the regular contribution vanishes.
+
+When no tag is unresolved and its value is nonzero, the general hidden-pad lemma in the companion paper bounds regular successes by $2G(d,g)$, where
+\[
+ G(d,g)=1+\sum_{j=0}^{d-1}\min(g,2^j)
+\]
+for $g>0$, and $G(d,0)=0$. It applies since the special group has been removed.
+
+\newpage
+\section{Finite label supply}
+For the last budget use $s=509$ and the preceding changes, with the following refinements. On regular groups with the same fixed pad and no tag, use $R_d(g)$ for $F_d$. Set $R_d(0)=0$ and $R_0(g)=1$ for $g>0$. For $d,g>0$, put $V(g)=R_{d-1}(g)$ and maximize
+\[
+ \begin{split}
+  &V(x)+V(g-x)\quad (0\le x\le g),\\
+  &1+V(g),\qquad \min(511,1+V(1))+V(g-1),
+ \end{split}
+\]
+capping the result by both $2^d$ and $511g$. The second line covers a singleton and a co-singleton respectively. In the co-singleton case, the selected group can contribute at most 511 labels across both children in total.
+
+\para{The lone opposite pad.}
+If a first negative gate yields a regular group of normalized pad one, that group was selected. We charged one exceptional label per tag. The remaining group has at most 510 labels per tag. When the gate has no actual exception we may delete one label deliberately and charge it under the same allowance. Pads are never renormalized again. When this pad-one group is alone, cap its $F$ value at 510. For mixed pads continue to use the earlier maximum over splits. At $\ell=1$ with the obligation already discharged, $H$ reduces to $F$ since the one allowed tag is known.
+
+\para{The last unresolved tag bit before the first padded test.}
+With $\ell=1$ only the tag ending in one remains on the hard regular states. Every certified path must ask the last tag bit or observe the pad. The tag answer is constant here. Ask the pad first and simulate the original tree, skipping the first such event on each successful path. If no event occurs the path had no credit. This gives the bound $2R_{d-1}(g)$. With $\ell>1$ the original four alternatives apply, now using the punctured group split, $2G$ for the resolved tag and no special group. The mixed-tag exchange rule is unchanged.
+
+\newpage
+\section{Final count and independent checks}
+At $s=509$ write $k$ for the number of free group bits. The following table gives the losses from full credit among the regular hard principals, for a subcube containing the omitted zero group.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $R_{509+k}(2^k-1)$ & $\ell=1$ & 2 & 3 & 4\\\midrule
+1 &511&0&0&0&0\\
+2 &1,532&2&10&26&58\\
+3 &3,574&6&30&78&174\\
+4 &7,658&14&70&182&406\\
+5 &15,826&30&150&390&870\\
+6 &32,162&62&310&806&1,798\\\bottomrule
+\end{tabular}
+\end{center}
+For example the last full credit is $63\cdot15\cdot1{,}022=965{,}790$. The upper bound for certified regular successes is 963,992. The lost 1,798 guesses remain lost when credit for the other classes is restored, by Lemma~\ref{lem:twin}. This proves the matching bound at depth 519. The guaranteed 520-question strategy of the companion paper completes the proof.\hfill$\square$
+
+\para{Reproduction.}
+\sourcefile{code/certify.py}, \sourcefile{code/slope.py} and \sourcefile{code/last.py} carry out the upper computations. The independent \sourcefile{code/bounds.cpp} uses explicit lists of groups and a bottom-up loop. The lower construction is in \sourcefile{code/corner.py}, \sourcefile{code/pairlast.py} and \sourcefile{code/endgame.py}. The C++ program \sourcefile{code/replay.cpp} reads all 586,115 signed gate records from the companion experiment, builds a single tree, checks that every next question is fixed by prior answers, and replays all 1,048,576 states using the numbered tests. It uses 999 distinct tests.
+
+\para{Verification boundary.}
+The exact score uses a mathematical argument and finite code checks. The Lean result in \sourcefile{proofs/Million.lean} establishes both optimal identification depths, both panel minima, the pairwise equalities, simplicity, balance and the earlier score bounds. It does not certify the sharpened score calculation of this paper. A disagreement with either recurrence or replay counts would warrant rechecking this result.
+\reviewline
+\end{document}

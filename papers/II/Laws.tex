@@ -1,0 +1,530 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Learning a population}{LAWS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={What all the answer histograms can hide},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\Gap}{\operatorname{gap}}
+\newcommand{\dg}{\mathcal D}
+\newcommand{\neS}{\mathcal N}
+\newcommand{\bi}{\mathcal B}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\cl}{\mathcal G}
+\newcommand{\bad}{\mathcal I}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\dxtitle{INVERSE PROBLEMS ON FINITE GRAPH LAWS}{What all the answer histograms can hide}{
+Suppose every possible question about a system has been asked so often that its answer distribution is known exactly. Does this tell us how often the system admits a single optimal order for every budget?}
+
+\displaybox{\key{An example with seven labels.}
+Two boxes each contain six tickets. A ticket specifies a graph. Draw a ticket and shuffle the vertex names. Pick any two subsets of labels. Count the edges from the first subset into the second, counting an edge in their intersection twice.
+
+\smallskip
+Every such count has exactly the same distribution from either box. In the first box, two tickets have no order whose every prefix induces the maximum possible number of edges. In the second box, every ticket has such an order. The gap of a third is sharp at this size for populations with a common fixed edge count.}
+
+There is a twist. At this size all 1,044 graph types have \emph{different} collections of histograms. Perfect identification under the assumption of a single type can coexist with substantial uncertainty about a population.
+
+We give first failure sizes, minimum ticket counts at those sizes, sharp probability gaps and a small design that recovers the population using pairs of questions on a common draw. The larger examples in \emph{NineTen} hide the full gap of one. \emph{Dimension} treats the growth of observable rank.
+\reviewline
+
+\newpage
+\section{The experiment}
+Write $\cl_n$ for simple undirected graphs on $n$ vertices up to isomorphism. Draw $G$ from a probability vector on $\cl_n$ and give it a uniform random labeling by $[n]$. This covers every permutation-invariant distribution on labeled graphs. Put
+\[
+ e_G(P)=|E(G[P])|,\qquad
+ B_G(P,Q)=\ind_P^{\mathsf T} A_G\ind_Q .
+\]
+There are three question families.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Family&Choices&Answer\\\midrule
+$\dg$ induced& any $P$& $e_G(P)$\\
+$\neS$ nested& $P\subseteq Q$& $B_G(P,Q)$\\
+$\bi$ unrestricted& any $P,Q$& $B_G(P,Q)$\\\bottomrule
+\end{tabular}
+\end{center}
+Since $B_G(P,P)=2e_G(P)$, these are increasing in strength. The observations are the separate exact answer distributions for all allowed questions. A fresh graph and labeling at each trial suffice to estimate them. Asking two questions on one draw gives a different observation. We study that experiment in Sections~\ref{pair}--\ref{design}.
+
+\para{Two uses of size.}
+Throughout, the number of vertices $n$ is known. In a fixed-edge experiment every graph has the same known $m$ edges. In the unrestricted population $m$ can vary. The distribution of $m$ itself is always observed by taking all vertices. There is no free observation of $(m,B_G(P,Q))$ on the same draw. If all such pairs were given, the problem would split into separate fixed-edge problems.
+
+\para{Order quality.}
+Let $h_G(j)=\max_{|P|=j}e_G(P)$. An order is \emph{perfect} if the first $j$ vertices induce $h_G(j)$ edges for every $j$. Write $\ord(G)$ for the number of perfect vertex permutations and $\bad(G)=\ind\{\ord(G)=0\}$. This is the nested edge-isoperimetric question in the induced-edges convention. We always count vertex orders before identifying automorphisms.
+
+\newpage
+\section{The exact observation matrix}
+A question up to relabeling and exchange of its sets has shape
+\[
+ (a,b,c)=(|P\setminus Q|,|Q\setminus P|,|P\cap Q|),\quad
+ 0\le a\le b,\quad a+b+c\le n .
+\]
+For $\neS$ require $a=0$ and for $\dg$ also $b=0$. Use doubled answers in the last family. Let $M_{(a,b,c,z),G}$ be the number of ordered pairs of sets with these sizes and $B_G(P,Q)=z$ on one representative. For any fixed labeled question the probability of that answer is the corresponding entry divided by
+\[
+ N_{abc}=\binom nc\binom{n-c}a\binom{n-c-a}b .
+\]
+This follows from transitivity. Ties $a=b$ still use ordered pairs. Keeping the counts instead of probabilities does not change equalities or ranks.
+
+\begin{lemma}
+Two populations $\mu,\nu$ give the same observations precisely when $M(\mu-\nu)=0$. Full column rank is equivalent to recovery of every population.
+\end{lemma}
+\begin{proof}
+Linearity and the formula for the denominators give the first assertion. The sum of the rows in any block is a positive constant vector. Any nonzero null vector therefore has zero sum. Its positive and negative parts have the same positive mass, so normalizing them gives distinct populations with identical observations. Gaussian elimination over $\mathbb Q$ allows rational populations here.
+\end{proof}
+
+\para{Two calculations of the rows.}
+One implementation counts both directions of each edge. Another uses
+\[
+ B_G(P,Q)=e_G(P\cup Q)+e_G(P\cap Q)
+              -e_G(P\setminus Q)-e_G(Q\setminus P),
+\]
+which follows by considering the locations of an edge's two ends. The independent counts agree through seven vertices. For certificates we sort shapes lexicographically, then sort scores increasingly, skipping rows identically zero on $\cl_n$.
+
+\newpage
+\section{The first failures of identification}
+\begin{theorem}\label{threshold}
+The first $n$ admitting two distinct populations with identical one-question laws is $4,5,6$ for $\dg,\neS,\bi$, respectively. Requiring a common fixed $m$, and permitting any choice of that $m$, shifts each threshold up by one. All failures persist at larger $n$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$|\cl_n|$&$\mathrm{rank}\,\dg$&$\mathrm{rank}\,\neS$&$\mathrm{rank}\,\bi$\\\midrule
+1&1&1&1&1\\
+2&2&2&2&2\\
+3&4&4&4&4\\
+4&11&9&11&11\\
+5&34&17&33&34\\
+6&156&30&92&129\\
+7&1,044&48&197&336\\\bottomrule
+\end{tabular}
+\figcap{Ranks over the rationals, with the common normalization included. Full rank means population recovery. Distinct columns alone mean identification only for a single graph type.}
+\end{center}
+\begin{proof}
+The table is an exact finite calculation. The algorithm and its independent checks are given in Section~\ref{checks}. For each family, restricting the columns to any fixed $m$ gives full rank through its first unrestricted failure size. Explicit null vectors at the next size are on the following page.
+
+To extend a failure, adjoin the same number of isolated vertices to every graph and relabel uniformly. Conditional on which positions the original vertices occupy, any question restricts to one permitted question of the original family. Thus equality holds after averaging. Adding fixed isolates is injective on types, by removing that many isolates. The edge count is unchanged.
+\end{proof}
+The statement concerns a probability law, with no restriction to a parametric model or to laws extendible to infinitely many vertices.
+
+\newpage
+\section{Smallest ticket examples}
+Represent the edge $ij$ with $0\le i<j<n$ by bit $\binom j2+i$ of a nonnegative integer, low bit first. Each entry in either column below is a ticket labeled by such an integer. Repeated integers mean repeated tickets.
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+$n$&Family&Box one&Box two\\\midrule
+4&$\dg$&3, 13&11, 12\\
+5&$\neS$&94, 94, 116, 237&86, 117, 117, 222\\
+6&$\bi$&79, 1110, 1118,&87, 1101, 1182,\\
+&&1187, 1198&1195, 1196\\\midrule
+5&$\dg$, $m=5$&94, 117&87, 236\\
+6&$\neS$, $m=7$&1465, 1465, 3308,&1459, 1459, 3441,\\
+&&3308, 3448, 3875&3441, 3441, 3441\\
+7&$\bi$, $m=7$&34028, 35043, 35180&33966, 35052, 35177\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}
+At the first failure sizes of Theorem~\ref{threshold}, the smallest equal ticket counts per box are $(2,4,5)$ in varying-edge populations and $(2,6,3)$ at a common fixed edge count.
+\end{theorem}
+For the four-vertex example one can check this by counting triples. Graphs 3 and 13 have respectively two adjacent edges and a path of three edges. The other side has a three-edge star and a matching. On either side, pooling the four triples on each ticket, the counts with $0,1,2,3$ induced edges are $1,4,3,0$. Both give one ticket with two edges and one with three. Other set sizes follow at once.
+
+The minimum is a statement about \emph{equal numbers of equiprobable tickets}, repetitions allowed. The number of different graph types needed with general real weights is a different optimization problem.
+
+\newpage
+\begin{proof}[Proof of the minimum ticket counts]
+For upper bounds, add the integer columns for the listed tickets on each side. The sums agree exactly in the specified family.
+
+For the lower bounds let $t$ be a proposed minimum. Enumerate all multisets of $t-1$ columns with repetitions, restricting to each fixed-edge block when appropriate. We test injectivity of their sums after applying a single additive map
+\[
+   v\longmapsto\sum_j b_jv_j\pmod {2^{64}} .
+\]
+All $b_j$ are fixed deterministic unsigned integers given in \texttt{law\_ranks.cpp}. Equal sums would give equal images, so distinct images are a rigorous certificate. No probabilistic assumption about collisions is needed. A collision in the image would require investigation on the original columns.
+
+The recursion appends a column index at least the preceding index, hence visits each multiset exactly once. Check the number of images against $\binom{N+t-2}{t-1}$ for a block of $N$ columns. Sort and test that no two consecutive images agree. In the largest case, $N=156$ and $t-1=4$, all 25,637,001 images are different.
+
+Smaller equalities could be padded to $t-1$ by adding the same tickets to both sides. This cannot merge distinct multisets. For fixed $m$ it suffices to test $2m\le\binom n2$, since complementation takes score $z$ to
+\[
+     (a+c)(b+c)-c-z
+\]
+and induces a bijection of graph types. Thus the test excludes every smaller ticket count.
+\end{proof}
+
+\para{Why the minimization matters.}
+An earlier search found fixed-edge examples of sizes 3, 9 and 5. Trying to certify those numbers exposed smaller relations. A basis of a nullspace can give a witness without giving the shortest one, even if each basis vector is reduced to relatively prime integers.
+
+\newpage
+\section{Sharp uncertainty for a target quantity}
+For any vector $f$ on the allowed types, define
+\[
+ \Gap(M,f)=\max_{M\mu=M\nu} f^{\mathsf T}(\mu-\nu)
+\]
+over probability vectors. The maximum exists by compactness. Exchanging the populations makes this also the largest absolute discrepancy. Write $\operatorname{osc}(v)=\max_i v_i-\min_i v_i$.
+
+\begin{lemma}\label{dual}
+For any vector $t$ of row coefficients,
+\[
+ \Gap(M,f)\le \operatorname{osc}(f+M^{\mathsf T}t).
+\]
+In fact the minimum of this bound is the gap.
+\end{lemma}
+\begin{proof}
+Subtract expectations of the displayed vector. The added term cancels and both expectations lie between its smallest and largest entries. For equality, maximize the definition subject to nonnegativity, the two mass-one constraints and $M\mu-M\nu=0$. With unrestricted multipliers for these equalities the dual minimizes $A+B$ subject to
+\[
+ A\ind\ge f+M^{\mathsf T}t,\qquad B\ind\ge-f-M^{\mathsf T}t .
+\]
+Eliminate $A,B$ and apply finite-dimensional linear programming duality. Both sides are feasible and the primal is bounded.
+\end{proof}
+
+\para{What is needed to verify a number.}
+The checks use only the inequality and witnesses. A signed integer vector $w$ gives the lower bound $f^{\mathsf T}w/D$ if $Mw=0$ and each sign has total absolute mass $D>0$. For an upper bound, store integers $W>0$ and $u$. Compute the minimum and maximum of
+\[
+                   Wf+M^{\mathsf T}u
+\]
+on the allowed columns. Divide their difference by $W$. Equality of the two rational bounds certifies optimality. At gap zero the empty witness suffices. The solver used to propose the coefficients is absent from the final check.
+
+\newpage
+\section{What seven vertices can hide}
+\begin{theorem}\label{sev}
+Every type through six vertices has a perfect order. Seven vertices admit exactly seven types with none. For this size, with $f=\bad$, the sharp gaps are those below.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Edges&Types failing&$\dg$&$\neS$&$\bi$\\\midrule
+7&2&$2/3$&$4/21$&0\\
+9&2&1&$425/1413$&$1/5$\\
+11&2&$6/7$&$10/23$&$1/3$\\
+15&1&$7/10$&$2/15$&$1/8$\\
+Other fixed&0&0&0&0\\\midrule
+May vary&7&1&$0.60430545\ldots$&$0.39831042\ldots$\\\bottomrule
+\end{tabular}
+\figcap{The probability of having a perfect order has the same gap, by swapping the two populations. The decimal entries are displayed truncations of exact fractions in \texttt{gaps.json}.}
+\end{center}
+\begin{proof}
+Compute all induced counts and their maxima by size. On subsets set $L(\varnothing)=1$ and
+\[
+ L(S)=\ind\{ e_G(S)=h_G(|S|)\}\sum_{v\in S}L(S\setminus\{v\})
+       \quad (S\ne\varnothing).
+\]
+Partitioning orders by their last vertex shows $L([n])=\ord(G)$. Applying this to the exhaustive representative list gives as failures
+\[
+ 36641,\ 101610,\ 102176,\ 102182,\ 106353,\ 112469,\ 257911.
+\]
+For each entry of the table, restrict the columns as specified and apply the two checks after Lemma~\ref{dual}. The certificate key is \texttt{7}, then the family index $0,1,2$, then \texttt{e7}, \texttt{e9}, \texttt{e11}, \texttt{e15} or \texttt{all}, joined by underscores. Section~\ref{checks} gives the independent replay.
+\end{proof}
+
+\newpage
+\section{Opening the two boxes}\label{openboxes}
+The six-ticket example has $n=7$, $m=11$. Repetition of the same mask joins two identical tickets.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Box one&Box two\\\midrule
+104373&104380\\
+\textcolor{rust}{106353}&106285\\
+\textcolor{rust}{106353}&106345\\
+111566&112462\\
+112461&112470\\
+112492&112525\\\bottomrule
+\end{tabular}
+\end{center}
+The colored mask has edges
+\[
+ 01,\ 13,\ 23,\ 04,\ 24,\ 34,\ 05,\ 15,\ 25,\ 06,\ 16 .
+\]
+Its unique best four-set is $0156$ with five edges. Its unique best six-set is $012345$ with nine. The four-set contains vertex 6 and the six-set omits it. This is a short obstruction to any perfect order. All other tickets pass the recursion.
+
+To check indistinguishability from this page alone, use the following finite test. It aggregates over labeled subsets on the original masks. There is no need to construct permutations of a graph.
+\begin{quote}\small
+Start an empty integer table. For every ticket use sign $+1$ for the first box and $-1$ for the second. For each of the $4^7$ assignments of vertices to neither, first only, second only or both, form $P,Q$. Compute $B$ by adding $\ind_{i\in P}\ind_{j\in Q}+\ind_{j\in P}\ind_{i\in Q}$ for each edge. Add the sign at index
+$(|P\setminus Q|,|Q\setminus P|,|P\cap Q|,B)$. Check that every final entry is zero.
+\end{quote}
+The table has a common normalization for each shape. Its vanishing proves equality for all fixed labeled questions. In this particular example even the separate distribution of sorted vertex degrees agrees.
+
+\newpage
+\section{An ambiguity already present for single graphs}
+The induced question alone gives 20 coincident pairs of columns at $n=7$. Only one pair crosses the perfect-order boundary. It is particularly easy to inspect. The edges in the two masks are
+\begin{center}
+\begin{tabular}{rl}
+102182&$02,\ 12,\ 23,\ 24,\ 34,\ 05,\ 15,\ 06,\ 16$\\
+104101&$01,\ 12,\ 23,\ 14,\ 34,\ 05,\ 25,\ 06,\ 16$ .
+\end{tabular}
+\end{center}
+Each graph has a unique best three-set and a unique best five-set.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Mask&Three-set&Five-set&Perfect orders\\\midrule
+102182&234&01256&0\\
+104101&016&01256&24\\\bottomrule
+\end{tabular}
+\end{center}
+The first triangle and the first five-set cannot be nested. In the second graph the order $0,1,6,2,5,3,4$ works. The counts can be checked by the subset recursion. For both masks,
+\begin{align*}
+ (h_G(j))_{j=0}^7&=(0,0,1,3,4,6,7,9),\\
+ (t_G(j))_{j=0}^7&=(1,7,9,1,5,1,4,1).
+\end{align*}
+Here $t_G(j)$ is the number of sets attaining $h_G(j)$. Even identifying all ties by \emph{number} at each size cannot tell whether the best sets lie on a common chain.
+
+\para{Moving up one family.}
+The nested columns at order seven are all distinct, hence so are the unrestricted columns. We compared the full integer rows, in a common order, for each pair of columns. This test rules out the single-type explanation for the ambiguity in the six-ticket boxes. The ambiguity survives averaging over types.
+
+\newpage
+\section{Supplying information about the optimum}
+Suppose in addition to all the one-question laws of $\bi$ we receive the distribution of a further statistic. Define vectors
+\[
+ H=(h_G(j))_{j=0}^7,\qquad
+ D=\text{sorted degree list},\qquad
+ T=(t_G(j))_{j=0}^7 .
+\]
+Specifying $(H,D)$ means the full joint distribution of these two vectors. No linkage is supplied to an individual question response. Each such experiment appends rows $\ind\{\text{statistic}=v\}$ to the matrix, one for each possible value $v$.
+
+\begin{proposition}
+At seven vertices, the largest hidden probability gaps at each fixed $m$ are as follows. Other fixed $m$ have no failures.
+\end{proposition}
+\begin{center}
+\begin{tabular}{rccccc}
+\toprule
+$m$&Only $\bi$&With $H$&With $D$&With $(H,D)$&With $T$\\\midrule
+7&0&0&0&0&0\\
+9&$1/5$&$1/6$&$1/5$&$1/6$&0\\
+11&$1/3$&0&$1/3$&0&0\\
+15&$1/8$&0&$1/8$&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Append the rows as above to the restricted matrix. The certificates in \texttt{supp\_gaps.json} use flags $1,2,4$ for $H,D,T$ and their sums for joint distributions. They certify these entries by Lemma~\ref{dual} for every nonempty combination of the three statistics.
+\end{proof}
+
+In particular $T$ alone cannot determine the answer, even in conjunction with $H,D$ and the induced laws, as the preceding single-graph pair shows. The zeroes in the last column use \emph{both} the unrestricted laws and the extra distribution. They concern one target probability. Recovering the entire population is a stronger demand.
+
+\newpage
+\section{How many orders work?}
+Even when every graph has a perfect order, the number of such orders can remain unknown. The expectation of the fraction of good random orderings is $\Ex[\ord(G)]/n!$. The next table uses the \emph{count}, so divide by $n!$ to obtain gaps for that probability.
+\begin{center}
+\begin{tabular}{rlr}
+\toprule
+$n$ & Question family&Sharp gap in $\Ex[\ord]$\\\midrule
+4&Induced&4\\
+5&Nested&5\\
+6&Unrestricted&$66252/3307$\\\midrule
+7&Induced&$223214616/341165$\\
+7&Nested&$268.197511\ldots$\\
+7&Unrestricted&$148.038615\ldots$\\\bottomrule
+\end{tabular}
+\figcap{Edge counts may vary. The first three rows occur exactly at the first population failures of their respective families.}
+\end{center}
+\begin{proof}[Verification]
+Use the target $L([n])$ from the recursion in Theorem~\ref{sev}, with the \texttt{counts} entries in \texttt{gaps.json}. All decimal displays truncate rational values. As before the proof is the pair of exact lower and upper certificates.
+\end{proof}
+
+\para{A difference between the two targets.}
+At six vertices all 156 types have at least one good ordering. There is zero uncertainty in the probability of existence, even for an observer who makes no measurements. Yet all one-question laws of the strongest family can miss more than 20 perfect orders in expectation out of $6!=720$ choices. This is an example of why the target functional needs to be stated before asking how informative an experiment is.
+
+\newpage
+\section{Two induced questions on the same draw}\label{pair}
+Give the observer the joint answer distribution of $(e_G(P),e_G(Q))$ for every $P,Q$. This allows the second question to depend on the first answer. Indeed the probability of a particular path is read from the joint law of its two specified questions. The argument conditions on any internal randomness. No access to a third response is implicit.
+
+\begin{theorem}
+For seven vertices with common fixed $m$, the sharp gap for $\bad$ under this observation is $1/5$ maximized over $m$. It remains $1/5$ if one also supplies every one-question law of $\bi$ separately. More precisely, the nontrivial strata give
+\begin{center}
+\begin{tabular}{rrrc}
+\toprule
+$m$&Types&One $\bi$&Two induced, with or without $\bi$\\\midrule
+7&65&0&0\\
+9&131&$1/5$&$1/5$\\
+11&148&$1/3$&$6/31$\\
+15&41&$1/8$&0\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+For each $x\le y$ and feasible $c$, tabulate pairs with $|P|=x, |Q|=y, |P\cap Q|=c$ according to the two induced counts, keeping the same labeling throughout. Restrict to the allowed types and drop all-zero rows. At 15 edges the resulting matrix has full column rank modulo 65521. At the other edge counts the certificates in \texttt{two\_small.json} apply to this matrix. For each positive gap the witness also annihilates the full one-question matrix, as verified in \texttt{two\_small.py}. Adding data cannot increase the gap.
+\end{proof}
+
+\newpage
+\para{The five-ticket example.}
+With $m=9$, draw uniformly from one column below. The same example attains the bound both before and after adding the one-question laws.
+\begin{center}
+\begin{tabular}{rr}\toprule
+Box one&Box two\\\midrule
+\textcolor{rust}{102182}&102188\\
+104099&104101\\
+104108&104101\\
+104168&106208\\
+106280&106274\\\bottomrule
+\end{tabular}
+\end{center}
+To check all paired observations, use the box test of Section~\ref{openboxes} with its last index changed to the ordered pair $(e_G(P),e_G(Q))$. To check the unrestricted marginals use the original index. In both cases every entry cancels. The single bad ticket occurs in the first box.
+
+\para{A varying edge count.}
+Without the fixed $m$ assumption, observing all paired induced laws alone leaves at seven vertices the sharp gap
+\[
+ 0.2928724114126968\ldots
+\]
+for $\bad$ (decimal rounded). The supplied extremal witness has different one-question unrestricted histograms. This leaves a separate optimization problem for the combined data.
+
+At six vertices the sharp paired induced gap in $\Ex[\ord]$ is exactly 20. At that size the extremal witness also fails to annihilate the unrestricted one-question observations. Thus one should not infer that all the observation models are ordered by inclusion from the values of a few gaps. The file \texttt{two\_small.json} contains integer certificates for both of these calculations.
+\newpage
+\section{A single event resolves the last ambiguity}
+We can give an exact answer to the combined experiment even when the edge count varies. Start with all paired induced laws. Then add all the separate laws of one additional family. This gives the vertical concatenation of the matrices. No new joint law between rows in these two blocks is supplied.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Further data&$n=6$, gap for $\ord$&$n=7$, gap for $\bad$\\\midrule
+None&20&$0.2928724114$\\
+Nested singles&$136/25$&$0.2670811073$\\
+Unrestricted singles&$7/13$&$0.2470080414$\\\bottomrule
+\end{tabular}
+\figcap{The right column is rounded to ten decimal places. Exact rational bounds and witnesses are in \texttt{two\_small.json} and \texttt{mixed\_two.json}.}
+\end{center}
+The last two rows follow by Lemma~\ref{dual}, applied to the concatenation. For the six-vertex case there is a stronger structural result. Call the set $P\cup Q$ the support of a question $B(P,Q)$. Its cost is the support size. An induced count costs the size of its set.
+
+\begin{theorem}\label{onebit}
+At six vertices the joint induced laws and the unrestricted single laws have combined rank 155 on the 156 graph types. Even adding every pair of unrestricted questions of total cost at most six does not improve the rank. It becomes 156 on adding just the probability of
+\[
+ \boxed{e_G(0123)=3\quad\text{and}\quad B_G(045,4)=1}
+\]
+on a common draw. The cost of the two questions in this event is seven.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Let $w$ be the primitive signed ticket vector at \texttt{mixF6\_2} in \texttt{mixed\_two.json}. Its support has size 46. Each sign has mass 26. At least one entry is 1. The combined matrix kills $w$ exactly, and Gaussian elimination modulo 65521 gives rank at least 155. This proves the rank and shows that $w$ spans the nullspace. In particular the smallest equal ticket count for a collision in this experiment is 26, since any integer null vector is an integer multiple of $w$.
+
+The six-vertex induced distribution on every set of at most five labels agrees between the two populations. Indeed, on such a panel the full one-question laws agree by restriction. At most five vertices give full column rank by Theorem~\ref{threshold}. Exchangeability supplies uniform labeling of the panel itself. Hence any experiment confined to five labels annihilates $w$.
+
+Two questions of total cost at most six whose union has size six must have disjoint supports. A question on one vertex or none is constant. For nonconstant questions, up to swapping the questions the support sizes are $2+4$ or $3+3$. Within each support a vertex has three possible nonempty roles. Count weak compositions of the sizes into three parts. There are just
+\[
+      \binom42\binom62+\binom52^2=190
+\]
+patterns to test, allowing repetitions by symmetry. For each pattern sum the signed joint answer histogram over the $6!$ label permutations and the 46 types. Every such histogram is zero.
+
+For the event in the theorem, the same sum of signed indicators is $-240$, giving probability difference $-240/(26\cdot720)=-1/78$. The first count asks for three edges on four labels. The second asks that vertex 4 be adjacent to exactly one of 0 and 5. The shared vertex 0 allows a new dependence to be seen. The new row is nonzero on the unique missing direction, proving full recovery. The integer calculation is \texttt{six\_exact.py}.
+\end{proof}
+The datum is the probability of a binary event. A single noisy draw of the bit does not determine a probability law.
+
+\newpage
+\section{Exactly four joint distributions suffice}\label{design}
+A \emph{design} is a list of fixed pairs of questions. We know the joint distribution within each pair. There is no information about dependence between two different pairs. We do not give the individual laws of questions outside the design.
+
+\begin{theorem}\label{four}
+For general populations on seven vertices, the minimum number of fixed pairs of unrestricted questions that recovers the entire law is four. Seven of the eight questions in an optimal design can be nested. If all eight must be nested, our bounds on the minimum number of pairs are four and five.
+\end{theorem}
+\para{Decoding the design.}
+Give each vertex one hexadecimal digit. Its four membership bits, least significant first, record the sets of question one and then those of question two. Thus $\texttt{3}$ means in both sets of the first question and neither of the second. The digit $\texttt{b}$ means in both sets of the first and only the second set of the second. Each question is symmetric in its own sets.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Pair&Allocations&Nonzero rows&Cumulative rank at least\\\midrule
+\texttt{337dfff}&420&423&381\\
+\texttt{37bcdff}&2,520&404&671\\
+\texttt{377cdff}&1,260&410&883\\
+\texttt{37dddff}&420&414&1,044\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Proof of sufficiency]
+For each word distribute its digits over the seven vertices in every distinct way. For each graph type histogram the ordered pair of answers. Uniform random labeling makes every allocation equally likely. Stack the four count matrices. Gaussian elimination modulo 65521 yields the cumulative lower bounds in the table. An independent count using the edge weights directly gives full rank modulo 1000003. The corresponding nonzero minors over prime fields imply full rank over the rationals.
+\end{proof}
+
+\newpage
+\para{Why three can never suffice.}
+It will be enough to study a subpopulation in which the edge count can range from 7 to 14 inclusive. There are 882 such types. Consider any fixed pair of questions.
+
+For each potential edge $e$ let $v_e=(v_{e1},v_{e2})$ be its pair of contributions, each coordinate in $\{0,1,2\}$. Start with $S=\{(0,0,0)\}$ and pass through the 21 potential edges, replacing
+\[
+    S\longleftarrow S\cup\big(S+(1,v_{e1},v_{e2})\big).
+\]
+The first coordinate counts edges. Keep triples in the specified edge range and project onto the last two coordinates. The number of distinct pairs is an upper bound on the number of independent rows. If interchanging the two questions just permutes the seven digits among themselves, the rows for $(x,y)$ and $(y,x)$ are identical, and we count them once. This optional saving need only be applied when a direct block swap has this symmetry.
+
+\begin{proof}[Proof of necessity]
+Sort each possible seven-digit word. Also allow interchanging the two sets in either question and interchanging the questions. These eight actions preserve rank. Keep just the least sorted word under the actions. The procedure visits 23,730 representatives. Of these, only eight give an upper bound greater than 290. They are listed on the next page.
+
+For those eight, compute actual ranks on the 882 columns by rational elimination. Just one exceeds 290, with rank 298. Repeating a shape gives no new rows up to permutation. Any union of three distinct blocks thus has rank at most
+\[
+                   298+290+290=878<882 .
+\]
+The missing directions have total mass zero as before. This proves impossibility of recovery on the subpopulation, hence on the whole population.
+\end{proof}
+
+\newpage
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Shape&Support bound&Exact rank on 882 types\\\midrule
+\texttt{377cdff}&314&290\\
+\texttt{337cdff}&312&298\\
+\texttt{37bcdff}&310&286\\
+\texttt{37ddfff}&304&286\\
+\texttt{17cffff}&300&249\\
+\texttt{357cfff}&296&276\\
+\texttt{17cefff}&296&258\\
+\texttt{37dffff}&294&271\\\bottomrule
+\end{tabular}
+\figcap{All exceptional words in the three-pair exclusion. The threshold 290 is chosen to make a short upper-bound calculation. We do not assert that a rank of 878 is attainable.}
+\end{center}
+\para{Nested version.}
+With nested questions, orient each so that its larger set comes first. Each two-bit code can then be $0,1,3$. Using only such digits in each block gives another successful design.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Word&Allocations&Cumulative rank at least\\\midrule
+\texttt{37dddff}&420&374\\
+\texttt{337ddff}&630&651\\
+\texttt{337cdff}&1,260&867\\
+\texttt{357cfff}&840&1,034\\
+\texttt{347cdff}&2,520&1,044\\\bottomrule
+\end{tabular}
+\end{center}
+Again the full rank is verified by two counts and two primes. An unsuccessful search among four nested pairs does not raise the lower bound above four.
+
+\para{Interpretation.}
+Four \emph{joint distributions} are needed for the unrestricted design. Four draws would not estimate these distributions. The theorem is about exact population information, not sample complexity. Nor does the lower bound cover branching designs whose second question changes with the first answer.
+
+\newpage
+\section{How to check the finite statements}\label{checks}
+The calculations are finite proofs conditional on the correctness of the listed algorithms and executions. They have not been formalized in a proof assistant. No external graph atlas and no numerical optimizer are needed for replay.
+
+\para{Graph enumeration.}
+For $n\le7$ the largest space has $2^{21}$ labeled graphs. The first implementation, \texttt{panel\_laws.cpp}, visits graph masks, marking the orbit of each new mask by generating permutations. The replay \texttt{law\_check.py} also checks each stored representative against all permutations. It verifies minimum masks, distinctness and
+\[
+             \sum_G\frac{n!}{|\operatorname{Aut}(G)|}
+                       =2^{\binom n2}.
+\]
+These checks prove completeness of the list. Comparing independent scores, computing $L$, evaluating the witnesses and evaluating the contrasts use this list.
+
+\para{Exact ranks.}
+The program \texttt{law\_ranks.cpp} performs elimination on integer matrices with arbitrary-precision entries. At each step it eliminates a column by scaling rows by the two pivot factors after division by their greatest common divisor. It removes common factors from a resulting row when advantageous. All operations preserve row span over $\mathbb Q$. For the base tables it agrees with the modular lower bounds. In fixed-edge strata used only for full-rank tests, a full-rank modular calculation suffices.
+
+\para{Checkpoints in the archive.}
+\begin{itemize}
+\item The full replay prints the base ranks, certificate checks and minimum ticket tests.
+\item \texttt{two\_small.py} rebuilds the joint induced matrices. The columns arrive in increasing mask order. Shape order is $(|P|,|Q|,|P\cap Q|)$ with the smaller size first. Within a shape, compare answers lexicographically.
+\end{itemize}
+
+\newpage
+\para{Replay of the design theorem.}
+\begin{enumerate}
+\item In \texttt{three\_full.py}, run the support recursion over the words modulo symmetry. The two answers are packed in base 64, since no answer can exceed 42. No carries are possible. For each surviving word the program passes the matrix to the rational rank routine. The full replay prints the eight exceptional words and their ranks.
+\item \texttt{two\_rank.cpp} takes the representative list and the selected words. It computes both scores by the induced-count identity, and does modular elimination.
+\item \texttt{four\_pairs.py} and \texttt{five\_pairs.py} build the two designs independently and use direct edge contributions. Transcripts for both calculations can be regenerated with \texttt{checks/replay.py --full}. The numerical search that proposed the successful words is immaterial to sufficiency.
+\end{enumerate}
+In this design calculation ranks over small fields are used only for lower bounds. A rank deficiency at one prime could be an artifact of the prime and is never used to exclude a design.
+
+\section{Relation to earlier work}
+\para{Observation model.}
+Rashtchian, Woodruff and Zhu (\arx{2006.14015}) study vector--matrix--vector queries. Lauritzen, Rinaldo and Sadeghi (\arx{1709.03885}) treat exchangeability for finite networks. The population viewpoint is related to population recovery, for example Wigderson and Yehudayoff, \emph{Population Recovery and Partial Identification}. Here the unknown law lives on graph isomorphism classes, and our exact data are the distributions of specified counts under relabeling.
+
+\para{Graph reconstructions.}
+Graph polynomials and subgraph decks offer stronger or different observations. See Markstr\"om (\arx{1401.6335}) and the random-subgraph reconstruction literature, including \href{https://doi.org/10.4230/LIPIcs.ICALP.2022.96}{ICALP 2022, article 96}. Our lower and upper bounds always specify what remains linked across questions.
+
+\newpage
+\para{Extremal objectives.}
+The nested optimization problem is classical. See the work on edge-isoperimetric orders in \arx{2307.05332}. The counting objective and the probability of admitting such an order are separate linear functionals of the population. Linear separation and equal-sum certificates have close precedents in threshold logic and trading transforms, for instance \arx{1603.00329}. The proof by a contrast and two matching populations is an application of ordinary linear programming duality.
+
+\para{Priority.}
+Candidates for a targeted literature check are the exact first failures under each of the six specifications, the sharp fixed-edge uncertainty for seven vertices, and the four-pair minimum under free relabeling. The framework and the underlying optimization techniques have significant precedents. These specific finite conclusions are reported for scrutiny without a priority claim.
+
+\displaybox{\key{A useful challenge.} Find four \emph{nested} pairs recovering every seven-vertex population, or prove five necessary. Any proposed four words can be tested directly by the same modular calculation. A negative answer needs a uniform rank upper bound.}
+\para{Further questions.}
+How many independent observations are gained by linking a third question? Which designs are well conditioned under sampling noise? How much of a perfect-order probability is identified when no vertex count bound is available? The companion papers address the rate of growth of rank and the first cases of total ambiguity. They leave stability of inversion under finite sampling largely open.
+\reviewline
+\end{document}

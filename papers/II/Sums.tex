@@ -1,0 +1,389 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Recovering a label from a sum}{SUMS\enspace / \enspace EXACT CAPACITY}
+\hypersetup{pdftitle={How much can a sum force about its summands?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\For}{\mathrm{For}}
+\newcommand{\Cal}{\mathcal C}
+\begin{document}
+\dxtitle{A FINITE INVERSE PROBLEM}{How much can a sum force about its summands?}{
+Mark each position on an integer dial with one label or leave it blank. When two positions add to seven, can we force one of them to be blue? Can three force green at the same time, and one force red? How many positions do we need?}
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=.66cm]
+\foreach \i/\c/\l in {0/cool/--,1/rust/R,2/sea/G,3/sea/G,4/blue/B,5/blue/B,6/blue/B,7/blue/B}{
+  \fill[\c,rounded corners=3pt] (\i-.41,-.43) rectangle (\i+.41,.48);
+  \node[text=white,font=\sffamily\bfseries] at (\i,0){\l};
+  \node at (\i,-.93){\i};}
+\foreach \i in {0,1,2,3}{
+  \pgfmathsetmacro{\z}{3.2-.65*\i}
+  \draw[blue,thick] (\i,.58) .. controls (\i,\z) and (7-\i,\z) .. (7-\i,.58);}
+\end{tikzpicture}
+\figcap{All four ways to make seven use a blue position. Every way to make three uses green. Every way to make one uses red. Zero is blank. Repeating a position is allowed.}
+\end{center}
+With $k\ge2$ summands, targets between $1$ and $M$, and zero blank, the exact dial limit for $n$ distinct labels is
+\[
+             \boxed{M_{\min}=1+k+\dots+k^{n-1}.}
+\]
+At equality both the targets and every color are forced up to naming. Changing an early target has an exact cost in extra dial positions. Allowing all sums through $kM$ changes the answer. We give the two-sided formula as well.
+
+\displaybox{\key{Why this matters.} Several different edits can produce the same total effect. We ask when that total guarantees that at least one individual edit carries the right label. This is the arithmetic obstruction behind the additive networks in \emph{Networks}.}
+\reviewline
+\newpage
+\section{The model}
+Let $k\ge2$, $M\ge1$ and let $\cc$ be a coloring of $\{0,\ldots,M\}$ by positive integer labels and the blank symbol 0. Zero on the dial is always blank. Say a total $s$ \emph{forces} $i$ if
+\[
+          x_1+\dots+x_k=s\quad\Longrightarrow\quad
+          i\in\{\cc(x_1),\ldots,\cc(x_k)\}.
+\]
+All summands are dial positions and may repeat. The target label $i$ is nonblank. Write $E_i=\cc^{-1}(i)$. Equivalently $s$ is missing from the $k$-fold sumset of the complement of $E_i$ in the dial. The disjointness of the $E_i$ couples the different missing sums.
+
+\para{One-sided totals.}
+Initially $1\le s\le M$. Using zeros, a target also forces its label in every representation by at most $k$ summands. In particular $\cc(s)=i$. Distinct labels therefore have disjoint targets. We order $n$ target intervals $[a_i,b_i]$ by position, starting at $i=1$, and prescribe their positive integer lengths $r_i=b_i-a_i+1$. Every integer in the interval must force $i$. A label can also be forced at additional totals.
+
+\para{Version with different arities.}
+For this one-sided question we may allow each label its own number $k_i\ge2$ of summands. Define
+\[
+              U_0=0,\qquad U_i=k_i U_{i-1}+r_i .
+\]
+The constant-arity notation is $k_i=k$. For a single target at each stage we write $Q_i=1+k+\dots+k^{i-1}$ and $Q_0=0$. These are size requirements in an extremal problem. The question of recognition given a particular partial coloring is different.
+
+\newpage
+\section{Capacity, rigidity and stability}
+\begin{theorem}\label{main}
+For ordered positive lengths and arities as above, a coloring with those windows exists exactly when $M\ge U_n$. At $M=U_n$ the unique answer with these label names is
+\[
+   a_i=k_iU_{i-1}+1,\qquad b_i=U_i,\qquad
+   \cc(x)=i\ \ \text{for }U_{i-1}<x\le U_i .
+\]
+More generally the first $i$ windows and colors through $U_i$ are forced whenever
+\[
+                     M-U_n<\prod_{j=i+1}^n k_j .
+\]
+The cutoff is exact for each $i$.
+\end{theorem}
+
+\para{Construction.}
+Use the displayed windows and colors. A sum in the $i$th window cannot have a summand above $U_i$. If all its summands were at most $U_{i-1}$ their total would be too small. Therefore at least one has color $i$. Extra positions beyond $U_n$ can be blank.
+
+\para{Sharpness of the stability cutoff.}
+In this construction increase just $r_i$ by one and recompute all later endpoints. For label $i$ retain only the last $r_i$ targets of the enlarged interval. The first target of that label moves by one and the total increase of the dial limit is exactly the product above.
+
+\para{Example.}
+With two summands and five single targets the minimum is $31$. The first two targets must still be $1$ and $3$ up through a dial limit of $38$. At $39$ one may instead use $1,4,9,19,39$. The extra position in the second color propagates to every later endpoint.
+
+\newpage
+\section{Why successive totals must separate}
+\begin{lemma}\label{gap}
+Suppose $0<s<t\le M$ force different labels. At $s$ we require at least the two-summand condition. At $t$ we require the $k$-summand condition. Then
+\[
+                              t>(k-1)s .
+\]
+\end{lemma}
+\begin{proof}
+Call the two colors red and blue, respectively. In particular $s$ is red. Suppose $t\le(k-1)s$. An exact multiple of $s$ is impossible by repetition. Thus $t=ms+d$ with $1\le m\le k-2$ and $0<d<s$. Zeros will pad every tuple below.
+
+Using $m$ copies of $s$ shows $d$ is blue. If $x\in[d,s]$ is red, $s+d-x$ must be blue by using $m-1$ copies of $s$ and $x$. Its complement in $s$ shows that $x-d$ is red. Subtract $d$ repeatedly from $s$. Either this already contradicts the blank at 0 or we obtain a red position strictly below $d$.
+
+Take red positions $x<d<y\le s$. The number $z=s+d-x-y$ belongs to $[0,s]$. Since $(m-1)s+x+y+z=t$ and $m+2\le k$, it must be blue. Hence $s-z=x+y-d$ is red. It lies strictly between $x$ and $y$. If it is $d$ we are done. Otherwise replace the endpoint on its side of $d$ by this position, shortening the integer interval. Descent is impossible.
+\end{proof}
+
+\displaybox{\key{The useful detail.} The larger target pays for the repetitions. The earlier target only provides a reflection using two summands. This is why the arity may change from one window to the next.}
+
+\newpage
+\section{The count that propagates}
+Let $A_i$ be the union of $E_j\cap[1,b_j]$ over $j\le i$. Here and below a dial interval denotes integer positions. Set $N_i=|A_i|$ and $N_0=b_0=0$. These are positions of earlier colors counted only up to their respective last targets. They need not fill the prefix yet.
+
+Put $u=b_{i-1}$, $a=a_i$ and $k=k_i$. By Lemma~\ref{gap}, $a>(k-1)u$, also true initially. Form the set
+\[
+ D_i=\{0\}\ \cup\
+       \{x+ju: x\in A_{i-1},\quad 0\le j\le k-2\}.
+\]
+The translates are disjoint because $1\le x\le u$. Each total $v\in D_i$ uses at most $k-1$ summands of colors different from $i$, since $u$ itself has the preceding color when $i>1$. The residual $a-v$ is positive and must carry $i$. This forces $1+(k-1)N_{i-1}$ positions, all at most $a$. Add the other $r_i-1$ targets, which are themselves colored $i$. Consequently
+\[
+       N_i\ \ge\ N_{i-1}+1+(k_i-1)N_{i-1}+r_i-1
+                    = k_i N_{i-1}+r_i.
+\]
+In particular $M\ge N_n\ge U_n$. More precisely,
+\[
+            N_n-U_n\ \ge\ (N_i-U_i)\prod_{j>i}k_j.
+\]
+If the slack of the dial is below this product, integrality forces $N_i=U_i$, and the same holds at all earlier stages. It remains to recover positions from equality of counts.
+
+\newpage
+\section{A tight prefix has no holes}
+Suppose $N_i=U_i$ and inductively that the preceding positions are exactly $1,\dots,u$ with $u=U_{i-1}=b_{i-1}$. This includes the initial case $u=0$. For the current step write $k=k_i$, $a=a_i$.
+
+Every sum up to $ku$ can be made with $k$ positions in $[0,u]$, so $a\ge ku+1$. Now $D_i=[0,(k-1)u]$. The reflected positions and remaining targets force the entire interval
+\[
+                       [a-(k-1)u,\ b_i]
+\]
+in the new color. Equality leaves no further position of that color at or below $b_i$.
+
+If $a\ge ku+2$, let $w=a-(k-1)u-1$. Then $w\ge u+1$ and
+\[
+                 kw-a=(k-1)(w-u)-1\ \ge\ 0 .
+\]
+Thus $a$ could be made with $k$ positions at most $w$, all below the forced interval. This is impossible. Hence $a=ku+1$, and $b_i=ku+r_i=U_i$. This fills the next block and completes Theorem~\ref{main}.
+
+\para{Why a mere size bound would be insufficient.}
+The argument used equality of the counts inside the final dial, without assuming that $b_i$ had already reached its smallest possible value. This is the point needed for a prefix in a longer solution. It also permits two independent counts from opposite ends of the same dial.
+
+\newpage
+\section{What if a label asks for scattered totals?}
+Return to a fixed arity $k\ge2$ and the one-sided range $[1,M]$. A label may now ask for an arbitrary nonempty set of totals, with no interval condition. Order the labels by their last requested total $b_i$. Let $T_i$ be their demand sets, $r_i=|T_i|$, and again use $U_i=kU_{i-1}+r_i$.
+
+\begin{theorem}[Interleaving penalty]\label{events}
+Let $e_i$ count requested totals of labels $j>i$ strictly below $b_i$. Then
+\[
+       M\ge U_n+(k-1)\sum_{i=1}^{n-1}k^{n-1-i}e_i.
+\]
+Consequently for prescribed cardinalities in last-occurrence order the exact minimum remains $U_n$. If the order is free, the smallest cardinalities come first.
+\end{theorem}
+\begin{proof}
+Read the requested totals in increasing order. For each color maintain $p_j$, the number of positions of that color through its most recent requested total, initially zero. At an event of color $i$, its new count increases by at least one. Also
+\[
+                        p_i^{\rm new}\ge1+(k-1)\sum_{j\ne i}p_j.
+\]
+Indeed choose $u$ as the latest target of any other color. Use the reflection argument with the union of the other counted points, all at most $u$, and Lemma~\ref{gap}. If no other color has yet appeared the inequality just asks for the current point.
+
+In particular the largest count increases by at least one at every event, and the current color attains it. This holds even if a color reappears after a long absence.
+
+\newpage
+\para{Finishing the proof of Theorem~\ref{events}.}
+Write $l_i$ for the number of events in $(b_{i-1},b_i]$. Let $O_i$ be the sum of the final counts of the first $i$ colors and put $O_0=0$. Just before the first of these $l_i$ events, the first $i-1$ labels have finished. The first new maximum is at least $1+(k-1)O_{i-1}$. The next $l_i-1$ events raise it by at least one each, and the final maximum is the count of label $i$. Thus
+\[
+    O_i\ge kO_{i-1}+l_i,\qquad
+    \sum_{j\le i}(l_j-r_j)=e_i.
+\]
+Now $M\ge O_n$ by disjointness. Iteration and summation by parts, using $e_n=0$, prove the formula. The construction of Theorem~\ref{main} achieves $U_n$ with $e_i=0$. Minimizing $\sum_i k^{n-i}r_i$ puts the smallest widths first by pairwise exchange.
+\end{proof}
+
+\para{Meaning of the penalty.}
+An early request of a later color is expensive because it contributes to a count that will be multiplied again. The displayed penalty is a lower bound for a specified order of all individual events. Some such orders have extra obstructions.
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.8cm]
+\foreach \z/\l in {1/Grouped,0/Interleaved}
+  \node[anchor=east,font=\sffamily\small] at (-.6,\z){\l};
+\foreach \i/\c in {0/rust,1/rust,2/sea,3/sea,4/blue,5/blue}{
+ \fill[\c] (\i,1) circle (.13);}
+\foreach \i/\c in {0/rust,1/blue,2/rust,3/sea,4/sea,5/blue}{
+ \fill[\c] (\i,0) circle (.13);}
+\draw[thin,cool,dashed] (2.5,-.29)--(2.5,.29) (4.5,-.29)--(4.5,.29);
+\node[anchor=west,font=\small] at (5.5,1){$e_1=e_2=0$};
+\node[anchor=west,font=\small] at (5.5,0){$e_1=e_2=1$};
+\end{tikzpicture}
+\figcap{With two summands, two requests of each of three colors cost at least $14$ positions in the first order and $17$ in the second. The dots represent requests in order, with gaps on the dial suppressed.}
+\end{center}
+
+\newpage
+\section{Classification at equality}
+A numerical semigroup is a subset of the nonnegative integers containing zero, closed under addition, and omitting only finitely many positive integers. For a proper numerical semigroup its largest omission is its Frobenius number $F$. It is \emph{symmetric} if exactly one of $x,F-x$ belongs to it for every $0\le x\le F$. These are classical definitions.
+
+\begin{theorem}\label{semigroup}
+At the one-sided minimum $M=U_n$ in Theorem~\ref{events}, the intervals and coloring of Theorem~\ref{main} are forced with just the following qualification. If
+\[
+       k=2,\quad n\ge2,\quad r_1=r\ge2,\quad r_2=1,
+\]
+the first two colors may instead be given by any symmetric numerical semigroup with $F=2r+1$.
+\end{theorem}
+\noindent Color its gaps below $F$ with 1 and request those same totals. Color all remaining positions in $[1,F]$ with 2 and request $F$. Later colors follow the original rule. When the order is free and the cardinalities have been optimized, the exception cannot occur.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.7cm]
+\foreach \i in {1,...,5} \node at (\i,.9) {\i};
+\foreach \j/\l in {0/Intervals,-1/Scattered} \node[anchor=east,font=\sffamily\small] at (.28,\j){\l};
+\foreach \i/\c in {1/rust,2/rust,3/sea,4/sea,5/sea} \fill[\c] (\i,0) circle(.17);
+\foreach \i/\c in {1/rust,2/sea,3/rust,4/sea,5/sea} \fill[\c] (\i,-1) circle(.17);
+\end{tikzpicture}
+\figcap{For $r=2$ both colorings use the prescribed $2+1$ targets. The first demands are $\{1,2\}$ or $\{1,3\}$, with the second demand at $5$. In the lower example the semigroup is $\{0,2,4,6,7,\ldots\}$.}
+\end{center}
+
+\newpage
+\begin{proof}
+Equality first requires that the demands of each color form a block in the order of requests, by Theorem~\ref{events}. They need not yet be consecutive integers. Write $a_i=\min T_i$, $B_i=E_i\cap[1,b_i]$ and $A_i=\bigcup_{j\le i}B_j$. The count at the first request and the remaining $r_i-1$ requests is tight at every step. Therefore
+\[
+        B_i=(a_i-D_i)\ \dot\cup\ (T_i\setminus\{a_i\}),
+\]
+using the same translates $D_i$ as in Section 4. In particular $B_1=T_1$. The first request is 1, since any larger first request could be made by two smaller positions. Hence $\cc(1)=1$.
+
+For $i\ge2$ and $t\in T_i$ above $a_i$, the representation $1+(t-1)$ forces $t-1\in B_i$. Thus $t-1$ is also requested and $T_i$ consists of consecutive integers.
+
+\para{When is the first block full?}
+If $n=1$ or $r_1=1$ it is immediate. If $r_2\ge2$, use the second request $a_2+1$. For every positive $v\in D_2$ we must have $a_2+1-v\in B_2$. Since this is at most $a_2$, tightness gives $v-1\in D_2$. So $D_2$ fills its prefix, as does $B_1$, since $D_2\cap[1,b_1]=B_1$.
+
+If $k\ge3$, let $y<b_1$ belong to $B_1$. The sum $y+1$ uses two positions of color 1 and is at most $b_1$. Reflecting in $a_2$ forces $y+1\in D_2$, thus $y+1\in B_1$. This also fills the prefix. Whenever $B_1$ is full, the preceding rigidity argument applies to every block.
+
+\newpage
+\para{The remaining binary case.}
+We have $|B_1|=r$, $|B_2|=r+1$. Color 2 must meet every orbit of $x\mapsto b_2-x$ on $[0,b_2]$. Consequently $b_2+1\le 2(r+1)$. Since $A_2$ has $2r+1$ positive positions we have equality, $b_2=F=2r+1$, and this whole prefix is filled. All later blocks must be the canonical ones by the tight-prefix calculation.
+
+Each pair $x,F-x$ for $1\le x\le r$ contains precisely one member of $B_1$. Define
+\[
+        S=\{0\}\cup (B_2\setminus\{F\})\cup
+                 \{F+1,F+2,\ldots\}.
+\]
+For a sum below $F$, closure of $S$ follows because any violation would make a requested total of color 1 with no summand of that color. No two positive members of $S$ add to $F$, by the pair property. Closure above $F$ is automatic. This gives a symmetric numerical semigroup with Frobenius number $F$.
+
+Conversely, take any such semigroup. Symmetry gives precisely $r$ gaps below $F$. Closure proves every such gap forces color 1. Symmetry forces color 2 at $F$, including for the pair $0,F$. Later intervals remain valid by the earlier construction. The two procedures are inverse.
+\end{proof}
+
+\para{A necessary qualification.}
+The classification concerns equality in the basic bound $M=U_n$. It does not classify equality at a larger limit when interleaving is required. The integer interval theorem and the arbitrary-set theorem have different equality cases.
+
+\newpage
+\section{Allowing the whole range of totals}
+Now each of $k\ge2$ summands is in $[0,M]$ and any total in $[0,kM]$ can be requested. Both dial endpoints are blank. Return to one contiguous window per color, with the given lengths in any order.
+
+\begin{theorem}[Two ends]\label{two}
+Order the positive lengths as $r_1^*\ge\cdots\ge r_n^*$. The least dial limit is
+\[
+        \boxed{1+\sum_{i=1}^n k^{\lfloor(i-1)/2\rfloor}\,r_i^*.}
+\]
+For one target per label this is $1+Q_{\lfloor n/2\rfloor}+Q_{\lceil n/2\rceil}$.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Number of labels &1&2&3&4&5&6&7&8\\\midrule
+One side, two summands&1&3&7&15&31&63&127&255\\
+Both ends, two summands&2&3&5&7&11&15&23&31\\
+One side, three summands&1&4&13&40&121&364&1093&3280\\
+Both ends, three summands&2&3&6&9&18&27&54&81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\para{Construction.}
+Build two one-sided colorings with the total number of labels split as evenly as possible. Their innermost blocks, next to each other, receive the largest two lengths. Moving outwards, give the next two largest lengths to the next blocks, and so on. Equivalently the lengths in each construction are increasing as one moves from its blank endpoint inwards. Reflect the right dial positions $x\mapsto M-x$ and its targets $s\mapsto kM-s$. The two sets of positions are disjoint when $M$ is one plus the sum of the one-sided limits. Every sufficiently low total uses only positions on the left and the analogous fact holds on the right.
+
+\newpage
+\section{Why the middle cannot do better}
+\para{Residues.}
+No multiple of $M$ forces a nonblank color. Thus each window has the form $qM+[a,b]$ with $0<a\le b<M$ and $0\le q\le k-1$. Each residue $s\in[a,b]$ itself carries that label, by using $q$ copies of $M$, the term $s$, and zeros. All residue intervals are therefore disjoint.
+
+If $q=0$ call the window low. If $q=k-1$ call it high. Otherwise call it central. A central request $qM+s$ forces its color in \emph{every} pair with sum $s$ modulo $M$. Indeed the sum of the pair is $s$ or $M+s$. Complete to the desired sum by using $q$ or $q-1$ copies of $M$ and padding with zeros. This is possible since $1\le q\le k-2$. The color must meet each orbit of the involution $x\mapsto s-x$ on $\mathbb Z/M\mathbb Z$, hence uses at least $M/2$ positions. As zero is blank, two distinct central colors are impossible.
+
+\para{Without a central window.}
+Apply the left-hand count to the low windows and the reflected right-hand count to the high windows. The colors are disjoint. The total size of these two counted sets is at most $M-1$. Their combined cost uses coefficients
+\[
+                  1,k,\ldots,k^{l-1}\quad\text{and}\quad
+                  1,k,\ldots,k^{h-1}
+\]
+where $l,h$ count the low and high windows. At most two of each power occur. Every sorted coefficient is at least the corresponding entry of $1,1,k,k,\ldots$. Pairwise exchange puts the largest lengths on the smallest powers. This proves the claimed lower bound in this case.
+
+\newpage
+\para{One central window.}
+Let it be $qM+[a,b]$ of length $r$. On the left take just the lows and this central window in increasing order of residue. For the central window use arity $k-q$, by padding with $q$ copies of $M$. On the right take just the highs and the reflected central window in increasing order of reflected residue. Its arity is $q+1$ and its residues are $[M-b,M-a]$. Both arities are at least two.
+
+Apply the one-sided recurrence to each list to get $L(q)$ and $H(q)$. The counted sets have exactly $r$ common positions. Indeed, the central color is counted through $b$ from the left and back to $a$ from the right. Every point in that overlap has the central color. Thus
+\[
+                   M-1\ \ge\ L(q)+H(q)-r.
+\]
+This expression is affine in $q$, since the central window occurs only once in each recurrence. Evaluate the expression algebraically at $q=0$. Then the central window has ordinary arity on the left. In the right recurrence its formal multiplier is one, so removing its term simply subtracts $k^t r$ where $t$ windows follow it in that list. Since only $r$ was subtracted, the result is at least the cost of assigning it solely to the left. The endpoint $q=k-1$ gives the reflected conclusion. Both bound the expression below by the same minimum already proved. Interpolation proves Theorem~\ref{two}.
+\hfill$\square$
+
+\displaybox{\key{A detail about arity one.} The spacing lemma needs at least two summands at the earlier request. No counting lemma was applied with arity one. The two endpoint evaluations above are algebraic evaluations of an affine function.}
+
+\newpage
+\section{What happens at the two-ended optimum?}
+All sorted coefficient inequalities are tight because lengths are positive. Thus the two counts of labels differ by at most one when there is no central window, and the exchange rule for lengths is necessary up to ties. Both one-sided counts must be tight. Their rigidity proofs give the canonical blocks on both ends.
+
+With an actual central window, equality in the affine interpolation forces both endpoint evaluations to be tight. The window must be last in both counting lists. Otherwise one endpoint calculation contributes a strictly positive surplus $(k^t-1)r$. Both allocations must be balanced. Therefore $n$ is odd and the two sides, apart from the central window, have equally many labels. Let their one-sided limits be $L,R$. The two endpoint costs including the central window are $kL+R+r$ and $L+kR+r$, so $L=R$.
+
+Tightness on both arms forces their canonical blocks. The central color fills the gap between them. Its first requested total must be
+\[
+                     qM + (k-q)L+1
+\]
+by the left-hand recurrence. Conversely any such internal placement, when the two endpoint allocations are optimal, works. If the central color is avoided, all terms are at most $L$ or at least $M-R$. Using at most $q$ of the high terms gives a total no larger than $qM+(k-q)L$. Using at least $q+1$ gives a total at least $(q+1)(M-R)$, just above the last target by equality of the counts.
+
+\para{One target per label.}
+With $2l+1$ labels, the two outer arms each reach $Q_l$. The middle block admits exactly $k$ target choices indexed by $0\le q\le k-1$, including the two one-sided placements. Thus the placement can vary even when the color blocks are fixed.
+
+\newpage
+\section{A measurement with finite resolution}
+Replace integer positions by $[0,M]\subset\RR$ with $M>0$. Request a closed interval of sums of positive real length $w_i$ for each label. All real summands in the dial are allowed. No measurability assumption is required of the coloring. Use the same blank-endpoint conventions as before.
+
+\begin{theorem}\label{real}
+For low totals only, in prescribed order, the necessary and sufficient condition is
+\[
+                         M>\sum_{i=1}^n k^{n-i}w_i .
+\]
+For arbitrary totals in $[0,kM]$ and free order with both endpoints blank it is
+\[
+                       M>\sum_{i=1}^n k^{\lfloor(i-1)/2\rfloor} w_i^*
+\]
+where the lengths are in decreasing order.
+\end{theorem}
+\begin{proof}
+For sufficiency use the same blocks, starting with endpoint 0. The next target window begins at $k$ times the preceding block endpoint plus a common positive gap $\epsilon$, and has the prescribed length. End the new color block at its last target and begin it just after the preceding block. Take $\epsilon$ small enough to fit. Use the two reflected lists in the second case.
+
+For necessity restrict to the lattice with step $h=M/N$ for positive integers $N$ tending to infinity. All windows are nonempty on sufficiently fine lattices and their lattice cardinalities multiplied by $h$ tend to their lengths. Every lattice representation is a real representation. The finite counts therefore apply. This yields the weak inequalities.
+
+\newpage
+\para{Why the inequalities are strict.}
+In the first window of any nonempty one-sided count, write $c$ for the first requested lattice index, in local coordinates. Its limiting position $hc$ is the first endpoint of the corresponding real interval, strictly positive because the local origin is blank. All pairs $x,c-x$ with $1\le x<c$ force that color, by padding with zeros. At least $(c-1)/2$ positions below the window are therefore counted in addition to its own lattice points. This positive surplus propagates in the recurrence. At least one such list is nonempty. In the two-ended count a central window, if present, still contributes exactly its lattice length to the overlap. Thus some strictly positive surplus survives on taking limits.
+\end{proof}
+
+\para{Example.}
+With $k=2$, three labels and error radius $\delta$ in total, each target needs length $2\delta$. On $[0,1]$ low totals require $14\delta<1$, whereas using both ends gives $8\delta<1$. These are worst-case guarantees over every decomposition of the measured total.
+
+\para{Scope.}
+On the integer dial with isolated targets, freeing both endpoints allows two additional labels. Drop any labels found at the endpoints and turn their positions blank for an upper bound. Conversely, give the endpoints their own colors and request $0,kM$. These isolated totals have only constant representations. This argument does not supply positive-width endpoint windows. Also, the two-ended formula is for \emph{one contiguous window per label}. For instance with $M=k=2$ and just the interior position colored, both 1 and 3 force it. Counting those as one window of length two would give a false lower bound.
+
+\newpage
+\section{Which claims have computer checks?}
+\para{Formal part.}
+The Lean development uses nonnegative integer colors, blank 0, rank order $1,\dots,n$, and a function on the naturals. Only its restriction to the dial matters because every term of a list of naturals is at most its sum. A request quantifies over \emph{all} lists of length at most $k$. In the model this is equivalent to exact length $k$ by zero padding. The theorem statements use the same $k$ at every stage.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Module & Key declaration in \sourcefile{SumDial}\\\midrule
+\sourcefile{SumGap} & \sourcefile{Forces.spacing}\\
+\sourcefile{SumCount} & \sourcefile{Scheme.step}, \sourcefile{Scheme.bound}\\
+\sourcefile{SumShell} & \sourcefile{capacity}, \sourcefile{geometric}\\
+\sourcefile{SumUnique} & \sourcefile{Scheme.rigidCount}\\
+\sourcefile{SumStability} & \sourcefile{Scheme.rigidity}, \sourcefile{Scheme.stable}, \sourcefile{canChange}\\\bottomrule
+\end{tabular}
+\end{center}
+The formal count uses all points through $b_i$ bearing one of the first $i$ colors. This may count more than the $A_i$ of the proof. The same translations apply to this enlarged set since every one of its positions is at most $b_i$. The code proves the capacity equivalence, uniqueness and sharp prefix stability of Theorem~\ref{main} at constant arity. The varying arities, arbitrary target sets, numerical semigroup correspondence, two-ended results and passage to real positions are paper arguments.
+
+\para{Recheck.}
+The formal sources are in \sourcefile{proofs}. Run the project proof checker with the indicated Lean and Mathlib versions. This establishes the formal statements, subject to the listed axioms. Interpreting them as a model of an experiment is a separate step.
+
+\newpage
+\para{Independent finite search.}
+The program \sourcefile{code/sums.js} generates partitions of dial positions into nonempty unlabeled color classes, allowing blank interiors. For each possible color block $E$ it forms the $k$-fold sumset of the complement by repeated Boolean shifts. A block with no forced total can be omitted. This keeps every coloring with active labels and leaves other positions blank. The enumeration uses these sumsets directly, without using the lower bounds to prune search.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+$2\le k\le8$, $1\le M\le14$ & Low totals & Both ends\\\midrule
+Active colorings &788,244&3,947,272\\
+At minimum for free order &216&1,179\\
+At minimum for last-target order &269&\\
+Noncanonical at that minimum &21&\\
+Optimal window choices checked &&1,737\\\bottomrule
+\end{tabular}
+\end{center}
+For low totals use the whole set of forced sums per color. Any smaller request list with the same colors cannot raise the free-order minimum. For both ends the checker uses the longest contiguous run per color, trying all tied longest runs at equality. The two-sided result never used a sum across separated runs. An early exploratory check counted all such sums and immediately failed, as the example on the preceding page explains.
+
+The one-sided program checks the interleaving inequality on the full demand sets. The classification at each ordered optimum matched, including all 21 noncanonical colorings. The tables count colorings repeated at different arities as separate instances. These checks are deliberately finite and share the statements of the bounds with the proof.
+
+\newpage
+\section{Context and limits}
+The elementary translation into a missing sum of a complement places the question in additive combinatorics. Here the coupled requirement is that each newly designated missing sum must be caused by deleting a \emph{different, disjoint} color class. The growth proof works with explicit disjoint translates. In the scattered binary case the classical semigroup correspondence enters only after the counts are tight.
+
+\para{Sources for the terminology.}
+\begin{itemize}
+\item M.\ B.\ Branco, I.\ Ojeda and J.\ C.\ Rosales, \emph{The set of numerical semigroups of a given multiplicity and Frobenius number}, \arx{1904.05551}. See the characterization of symmetric semigroups by complementing gaps about an odd Frobenius number.
+\item The \href{https://gap-packages.github.io/numericalsgps/doc/chap1_mj.html}{GAP NumericalSgps manual, Chapter 1}, for standard definitions including symmetric and irreducible numerical semigroups.
+\end{itemize}
+
+\para{Research status.}
+The project literature record includes searches on restricted sumsets, additive bases, forbidden sums, color constraints and numerical semigroups. This is a problem for priority checking. We do not infer novelty from the absence of an exact match in a keyword search. The semigroup characterization itself is standard. The proposed contribution is the route from the color constraint to the sharp budget, its stability and its equality cases.
+
+\para{Back to networks.}
+The obstruction uses a single decoder assigning one label to each value, valid simultaneously for every decomposition. It does not constrain arbitrary decoders of a whole tuple. In a recurrent network whose final response depends jointly on several overwritten coordinates, a change in the architecture can also change the obstruction. See the separate network studies for the hypotheses needed there.
+\reviewline
+\end{document}

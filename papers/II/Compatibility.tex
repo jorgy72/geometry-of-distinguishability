@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Families of budgets}{COMPATIBILITY\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Programming the compatibility of optimal cardinalities},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\CP}{\#\mathbin{\cdot}\mathrm{NP}}
+\begin{document}
+\dxtitle{ONE CHANGE IN A REGULAR GRAPH}{Programming the compatibility\\of optimal cardinalities}{
+A laboratory asks for the best set of two instruments, then the best set of three. Can the first choice be kept? Ask the same question about any collection of budgets. What patterns of yes and no answers can occur?}
+
+\displaybox{\key{Any pattern closed under dropping requests} can occur on a designated set of sizes, provided every singleton is allowed. Even a simple regular graph suffices, with the number of induced edges as the score. The graph and its complement can both have diameter two.}
+
+We give an exact description of the other sizes as well. Multiple patterns can be realized with identical optimum curves. One degree-preserving switch can change a graph with a perfect ordering into one for which the shortest conflicting list has size proportional to the number of vertices.
+
+There is a computational consequence. Checking that every sufficiently short list works is complete for the second universal level of the polynomial hierarchy. Counting the compatible lists captures counting distinct inputs that admit at least one witness. The reductions can supply the correct optimum profile and a neighboring graph with a known perfect order.
+
+\reviewline
+\sidenote{Read \emph{Linear} for the colored graph and the reduction of unary bonuses. This paper uses its constants and proves the changes needed here. \emph{Blind} treats a separate variant for matching statistical observations.}
+
+\newpage
+\section{Realizing an arbitrary family}
+For a graph $G$ of order $n$, let $g_k$ be the largest number of edges induced by any $k$ vertices. A set $D\subseteq\{0,\ldots,n\}$ of sizes is \emph{compatible} if some permutation of the vertices has $g_k$ edges in each of its first $k$ vertices for $k\in D$. All requests concern the same permutation. It is \emph{perfect} if it achieves all $g_k$. The compatible sets form a simplicial complex, a family closed under taking subsets. It contains every singleton.
+
+Let $\KK$ be such a family on $[q]=\{1,\ldots,q\}$, $q\ge2$. A Boolean verifier may specify it by
+\begin{equation}\label{definition}
+          I\in\KK\quad\Longleftrightarrow\quad
+ \exists\, x,w:\quad V(x,w)=1,\quad I\subseteq\{j:x_j=1\}.
+\end{equation}
+For an explicit family one may choose among its maximal faces. Write $C=2001$, $p=2C-1$ and $\UU=2^{[q]}$.
+
+\begin{theorem}\label{family}
+Given such a verifier, one can construct in polynomial time a simple regular graph, both diameters two, together with its true curve. It has $q$ disjoint bands $L_j$ of $p$ consecutive integer sizes below $n/2$, and their reflections $L'_j=n-L_j$ above. Put
+\[
+             X(D)=\{j:D\cap L_j\ne\varnothing\},\quad
+             Y(D)=\{j:D\cap L'_j\ne\varnothing\}.
+\]
+Then $D$ is compatible exactly when $X(D),Y(D)\in\KK$. Sizes outside those bands can be added or omitted freely. The order of the graph is linear in the circuit description length including inputs, with an absolute constant.
+\end{theorem}
+
+In particular any choice of one size from each lower band gives $\KK$ as an induced subcomplex. A minimal conflicting set on those sizes is simply a minimal nonface of $\KK$. There is no bound on the complexity of the family beyond downward closure and the singleton condition when the designated set is allowed to grow.
+
+\newpage
+\begin{proof}
+In \emph{Linear} use the free-input branch and keep the marker bits $x$ as circuit inputs, enforcing $V(x,w)=1$ directly in place of the final disjunction with escapes. Use no reports. The same occurrence splitting and pinned triples give $O(|V|+q)$ variable and local groups. Here $|V|$ denotes circuit description length. Let $H$ be the total number of variable and local groups, $a$ the number of anchors in a half and $N=n/2$. The bands are
+\[
+   L_j=a+\left(\big(C(H+2j-2),C(H+2j)\big)\cap\mathbb Z\right).
+\]
+
+All individual optimum formulas in \emph{Linear} still apply. Before and after the markers any hard assignment works with the prescribed ordering. At an interior marker size one needs $x_j=1$ for its own band, which is possible because $\{j\}\in\KK$. At the separating endpoints no marker bit is required. Thus no step in computing the optimum curve needs a witness.
+
+For any requested lower-band size the set must lie in a single half, include the anchors and have a coherent hard assignment, by Lemma~5 and the half construction in \emph{Linear}. A larger set in the same range containing it has the same half and the same variable rows. A chain through the requested sizes therefore gives one witness to \eqref{definition} for $X(D)$. The reversed suffixes give the analogous witness for $Y(D)$, using regularity. If a side has no requests the corresponding label set is empty.
+
+Conversely, for each side use any witnessing hard assignment and the row-by-row order. The loss is confined to the bands of zero bits. These are all unrequested on that side. Take anchors first and use the two halves independently, reversing the order for the second. This also meets every request outside the bands.
+\end{proof}
+
+\para{Scope of universality.}
+We specify the family on a designated set of cardinalities. The full family has the extra structure above. For example size zero and full size can always be added without affecting compatibility in any graph.
+
+\newpage
+\subsection{Counting all compatible lists by length}
+Let $F_{\KK}(z)=\sum_{I\in\KK}z^{|I|}$. In the graph of Theorem~\ref{family} the polynomial counting compatible lists by their size is exactly
+\begin{equation}\label{enumerate}
+   (1+z)^{n+1-2pq}\left[F_{\KK}\big((1+z)^p-1\big)\right]^2.
+\end{equation}
+A hit band contributes any nonempty subset. Each other budget is either in a band forced empty by the choice of face, or in the free region. The square uses the independent choice of the two faces. This counts lists, with no multiplicity for the number of permutations that work.
+
+\para{Example.}
+Let the four maximal faces be the triples on four labels. Every list hitting at most three of the four lower bands and at most three of the upper bands works. Its size can greatly exceed three. A smallest failure consists of four requests in four different bands on just one side. There are $2p^4$ such failures. For a different example, forbid only $\{1,2\}$ and $\{2,3,4\}$ and their supersets. A request involving all of labels $1,3,4$ is harmless on a given side, while just $1,2$ fails there.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,5}{
+ \foreach \x/\y/\i in {0/0/1,2.75/0/2,2.75/2/3,0/2/4}{\coordinate (v\s-\i) at (\s+\x,\y);}
+}
+\fill[pale] (0,0) rectangle (2.75,2);
+\foreach \i/\j in {1/2,2/3,3/4,4/1,1/3,2/4}{\draw[cool] (v0-\i)--(v0-\j);}
+\fill[pale] (5,0)--(7.75,2)--(5,2)--cycle;
+\foreach \i/\j in {2/3,3/4,4/1,1/3,2/4}{\draw[cool] (v5-\i)--(v5-\j);}
+\draw[rust,dashed,thick] (5,0)--(7.75,0);
+\foreach \s in {0,5}{\foreach \i in {1,2,3,4}{\node[draw=sea,circle,fill=white,inner sep=3pt] at (v\s-\i) {$\i$};}}
+\node[below,align=center,font=\small] at (1.375,-.36){All triples work};
+\node[below,align=center,font=\small] at (6.375,-.36){Only $134$ works as a triple};
+\end{tikzpicture}
+\figcap{Solid segments are allowed pairs. The left drawing is the edge graph of a tetrahedron with all four triangular faces. The right one has a single filled triangle, and an unfilled cycle on $234$.}
+\end{center}
+
+\newpage
+\section{A selectable family}
+Let a verifier take one further input $s$ to select either of two families $\KK_0,\KK_1$, both as in \eqref{definition}. We shall set this bit by a one-unit unary penalty in the object graph. In particular a rejecting choice of program may have all the same optimum values.
+
+\subsection{The one-unit pin}
+Arrange at least three occurrences of $s$ by adding tautologies $\operatorname{NAE}(s,R,\neg R)$ with fresh pinned zeros as needed. Use an interior copy of its equality chain. It has exactly four occurrences and is neither pinned nor a marker port. On the \emph{wrong} row for the required program decrease the bonus of one object, its last color, by one. Think of the two corresponding objects on the zero and one rows as $u_0,u_1$. Each program charges exactly one of them.
+
+\begin{lemma}\label{weak}
+For either program, the optimum curve is the unmodified object curve through the penultimate second-variable slot, then one less everywhere. Every optimizing set in a marker band encodes the required program. The single-half list criterion holds with that program's family.
+\end{lemma}
+\begin{proof}
+Before second values any intended optimum can be chosen with the correct program and hence no additional cost. At a marker size this uses the singleton promise separately for each program. Since all corrections are penalties, an optimum there must be an old optimum and avoid the new charge. Complete rows then fix the program.
+
+The cost $c_i=2\,\mathrm{occ}_i+2\ind\{i\text{ pinned}\}+\ind\{i\text{ a port}\}$ of the distinguished variable is eight. This is maximal. Pinned and port variables have their own designated copy, used at most twice in the equality to the first occurrence. Other variables have at most four occurrences. Thus the last variable row to be doubled may be the distinguished one, with its charged color last.
+
+\newpage
+At completion of the second variables and beyond, all priority sets contain the charged vertex. Any wrong-priority set loses at least $400-336=64$ from the estimate (2) in \emph{Linear}, before the extra charge. Hence the optimum decreases by exactly one. A correctly programmed assignment provides its row order meeting all requests outside the unrequested zero-bit bands, as before.
+\end{proof}
+
+\subsection{Changing the program by a graph switch}
+A \emph{switch} deletes two disjoint edges and adds the other matching of a four-cycle when both new edges were absent. It preserves every degree. We need the anchors and the cross edges to be fixed except on such a switch.
+
+First give each half its base anchors, then one more anchor $h$ whose owner is the charged vertex $u_i$. Thus the unary reduction is exact, with the same anchor total $a$ in both programs. The bounds $C\le t_i\le2C$ still hold. The new anchor also raises by one the object's cross demand, since its internal nondegree is one larger.
+
+For the object-to-opposite-anchor allocation start by assigning the base demands cyclically into the entire opposite anchor list. Denote the resulting neighborhoods by $S_i$. Choose a fixed opposite anchor $h'$ outside $S_{u_0}\cup S_{u_1}$ and different from its own side's extra anchor. This is possible since $a\ge Cm$ and the excluded union has size at most $8m+1$. Give the one extra cross link to the current owner, so it goes to $h'$. Make such choices independently for both directions. All anchor loads are now independent of the program.
+
+When filling the remaining cross demands, forbid a left anchor from linking to the union of the possible cross neighborhoods of its possible owners. The bounds for the cut proof in \emph{Linear} continue to hold. There are at most $8m$ forbidden right partners per left anchor. A right anchor is in the possible neighborhoods of at most $\ceil{4m/C}+2$ left objects, hence is forbidden to at most
+\[
+                     2C\big(\ceil{4m/C}+2\big)\le9m
+\]
+left anchors since $m\ge8C$. Remaining demands are in $[m,3m]$. Thus a single integral completion works for all program pairs.
+
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,5}{
+\node[draw=sea,fill=pale,rounded corners=3pt,minimum width=11mm] (a\u) at (\u,1.9) {$u_0$};
+\node[draw=sea,fill=pale,rounded corners=3pt,minimum width=11mm] (b\u) at (\u,0) {$u_1$};
+\node[draw=rust,fill=sand,circle] (c\u) at (\u+2.45,1.9) {$h$};
+\node[draw=rust,fill=sand,circle] (d\u) at (\u+2.45,0) {$h'$};}
+\draw[thick,sea] (a0)--(c0) (b0)--(d0);
+\draw[thick,sea] (a5)--(d5) (b5)--(c5);
+\draw[-{Latex},cool,thick] (3.06,.95)--(4.15,.95);
+\node[below,cool] at (1.2,-.4) {$s=0$};
+\node[below,cool] at (6.2,-.4) {$s=1$};
+\end{tikzpicture}
+\figcap{Only the displayed cross-pairs of objects and anchors change. The missing edge to $h$ implements a charge. The edge to $h'$ restores the degree of that same object.}
+\end{center}
+
+The diameter argument uses the actual owner of each anchor, whose neighborhood is among those forbidden. The half concentration, anchor replacement and complementary size arguments are unchanged. In particular the curve is the same for any pair of programs. The count of vertices stays linear.
+
+\begin{theorem}\label{switch}
+Choose families $\KK,\mathcal L$ on the two halves using the same selector circuit. A list $D$ works exactly when
+\[
+  \big(X(D)\in\KK,\ Y(D)\in\mathcal L\big)
+       \quad\text{or}\quad
+  \big(X(D)\in\mathcal L,\ Y(D)\in\KK\big).
+\]
+Either program bit can change independently by a single switch.
+\end{theorem}
+\begin{proof}
+With a request in a band, the associated optimum prefix, or the suffix at the reflected size, contains all the anchors of one side. If both sets of requests are nonempty these two sides must be different. The relevant prefix and suffix have sizes strictly below $N$ and are disjoint. Within a side the same hard choices persist. Empty requests permit either unused side. Conversely take the two witnessing orders in the indicated order of halves, and reverse the second one.
+\end{proof}
+
+\newpage
+\para{Two useful choices of the other half.}
+With the family of all sets of size at most one on the other half, the induced family on one chosen size per lower band is exactly the selected $\KK$, since $\KK$ contains that smallest family. Two arbitrary prescribed rules on those lower bands can therefore be one switch apart. The following two-bit implementation fixes the other half to the smallest family.
+
+Use two selector bits in a single verifier, coding the two prescribed families and the smallest family. Give each its own weak pin with the two charged objects in distinct colors, and use the last two slots of the final variable cost class for them. In a balanced order the last two charged colors must be different. To see attainment, the last two variable rows can be interleaved. Before the last $C$ slots, use one object of each color from these two rows, avoiding both charges. Use the other object of each color in the final $C$ slots, ending with the two charges. The correction is at least the number of charges minus the number of remaining slots, truncated at zero. Both charged vertices are unavoidable after doubling, and the priority loss exceeds two. Use distinct extra anchors and distinct opposite targets, each outside its two base neighborhoods. The right forbidden bound can use $\ceil{4m/C}+2$ again, since the targets are distinct. This proves the two-bit assertion. No multiplicity formula is needed for these weak pins.
+
+With $\UU$ on the other side, failure requires both $X(D)$ and $Y(D)$ to be nonfaces. If $r$ is the smallest nonface size of $\KK$, the smallest failure has size $2r$. One switch can take the first side from $\UU$ to $\KK$ while the second stays universal. The starting graph has a perfect order. Taking $\KK$ to consist of all proper subsets of $[q]$, a linear-size disjunction, gives $r=q$ while the number of vertices is $O(q)$. This proves the linear one-switch separation.
+
+\displaybox{For graphs of the same degree at each named vertex, a nonempty change involves at least two removed and two added edges. A single switch is therefore the smallest possible change measured by the number of edges replaced.}
+
+\newpage
+\section{Universal tests on short lists}
+The following statements use explicit graphs. Input thresholds may be arbitrary in the upper bounds. The reductions always give the true curve, so that the two interpretations, meeting thresholds and achieving optima, agree on all produced inputs.
+
+\begin{theorem}\label{pi}
+Testing whether every list of at most $d'$ sizes works is $\Pi_2^{\mathrm P}$-complete. This holds both with given thresholds and with actual maxima computed implicitly. Hardness holds for regular graphs of both diameters two with the true curve supplied, a second graph just one switch away with the same profile, and an explicit perfect order on that second graph. The shortest incompatible list in the hard inputs has length either $d'$ or $d'+2$, with $d'$ linear in the order of the graph.
+\end{theorem}
+
+For membership with thresholds, universally choose a list and existentially give a permutation. For actual optima, universally choose both a list and one competing set of the indicated cardinality for each request. Ask for a permutation whose prefix scores are at least the scores of all these competitors. If this holds, choose simultaneous actual maximizers as the competitors to obtain an optimal permutation for that list. The converse is immediate. All choices have polynomial-length encodings.
+
+\begin{proof}[Hardness]
+Use an input $\forall u\in\bits^d\,\exists z:\ F(u,z)=1$. Pad with unused universal bits until $d\ge2$ and $d$ is at least the original description length. Call $u$ good if it has a witness $z$. Use $q=2d$ labels, in pairs $i0,i1$. Define $\KK$ to contain
+\begin{itemize}
+\item every subset missing both members of at least one pair, and
+\item a set of exactly one member from each pair when its encoded string $u$ is good.
+\end{itemize}
+This is downward closed and contains all singletons. The verifier can use the membership flags themselves and test the stated alternatives with $O(d)$ gates plus $F$. In the first alternative a double selection at another pair is allowed. Omitting such sets would create unintended small obstructions.
+
+\newpage
+If some $u$ fails, the first nonface size is $d$. If all succeed, the first nonface size is $d+1$, achieved by any full assignment with one extra mate. Use the second half $\UU$ and $d'=2d$. Theorem~\ref{switch} gives precisely the two asserted lengths. In the neighboring graph use the universal branch on both halves, with all markers one and arbitrary unused witness bits. That branch can be programmed as a disjunction with a selector, so the witness and a perfect ordering are explicitly available. The switch and the common profile are computable by the construction. Padding gives $n=O(d)$ and $n\ge d$.
+\end{proof}
+
+\subsection{Counting lists rather than permutations}
+Write $\CP$ for functions counting distinct polynomial-length strings satisfying an NP predicate, irrespective of their number of witnesses. With the true profile as supplied thresholds, counting compatible lists of exactly $d'$ sizes is complete for this class under metric reductions. The same holds for lists of at most $d'$ sizes.
+
+To see membership, count increasing lists having some witnessing permutation. For hardness start with the projected circuit count $A$ of good $u$ in the preceding proof. This is a defining complete problem by expressing the predicate with a circuit on a string and its witness. If padding was used the count is multiplied by the known factor $2^{\#\mathrm{padding}}$.
+
+Any failure of length $2d$ must hit $d$ bands on each side, once each. Each side selects a bad assignment and one size in each of its $d$ bands. Thus the number of compatible lists is precisely
+\[
+                  Z=\binom{n+1}{2d}-(2^d-A)^2p^{2d}.
+\]
+There are no shorter failures. For the version allowing shorter lists simply replace the binomial by the corresponding sum. Subtraction, division by $p^{2d}$ and an integer square root recover $2^d-A$. This is exact even when $A=2^d$. The procedures use polynomial-bit integers. For an arbitrary graph without supplied thresholds this argument does not establish the same counting upper bound.
+
+\newpage
+\section{Checks and limitations}
+The executable \sourcefile{code/families.py} tests separate parts of the argument, with results in \sourcefile{evidence/families.jsonl}.
+
+\begin{itemize}
+\item For two to four labels, 125 downward families with the required singletons were generated recursively. All 34,304 small lists in the chosen band tests agreed with the hitting rule and its generating polynomial. The widths were reduced to make complete enumeration possible.
+\item All truth tables through three universal bits and 52 tables on four bits give 324 instances and 29,952 flag sets. The first failure length and projected counting identity were checked using coefficient convolution.
+\item Six pairs of explicit regular graphs from 204 to 406 vertices check the wrapper on small object graphs and small anchor multiplicities. Exactly the four predicted vertices changed neighbors, two edges changed to two other edges, all degrees agreed, and both diameters were checked over 562,438 vertex pairs.
+\item At the full color count, five prescribed object orders with a one-bit program gave 2,741,375 prefix scores. The rule forbids requesting both labels in one program and permits all requests in the other. This test uses 548,274 objects before the anchors. It evaluates paths and the cost of the late charge, without enumerating all competing subsets.
+\end{itemize}
+
+These finite tests support a paper proof. They do not build the enormous full graph of the last verifier. The earlier \emph{Linear} tests check independent concentration inequalities, balance, marker ties and a selection of actual permutations. Neither program is a formal verification of the general reduction.
+
+\para{Where a hidden hypothesis would matter.}
+The active marker sizes lie strictly inside their bands. At an endpoint both neighboring zero flags may be allowed. The upper half refers to a suffix by regularity. Both facts are needed for the compatibility formula. The size of a minimum conflict counts the number of requested cardinalities and allows a different ordering for every list. It does not bound the cost of measuring a black box.
+
+\para{Status.}
+The edge-isoperimetric optimization setting and parallel-query membership are classical in style. The proposed results here are the programming of full families, the reduction to a single switch and the associated decision and counting claims. \emph{Sources} discusses the literature search. Priority remains open.
+\end{document}

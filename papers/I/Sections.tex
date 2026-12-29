@@ -1,0 +1,345 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Prime powers and random bits}{INTEGER SECTIONS}
+\hypersetup{pdftitle={Prime powers and the cost of a universal integer reconstruction},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\norm}[1]{\left\|#1\right\|_1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\dxtitle{INTEGER REPRESENTATIONS \enspace / \enspace SECOND PAPER}{Prime powers and the cost of a universal integer reconstruction}{A data table records joint counts on up to $r$ binary variables at a time. We want a linear formula that rebuilds the counts exactly, using signed integer copies of words with at most $r$ exceptions to a constant. How large must its output be compared with the best such representation?}
+
+\displaybox{For fixed $r\ge2$ and $n$ variables, a single formula has optimal worst-case overhead of order $n^d$, where $d$ is the largest prime power at most $r$. A random choice of formula can reduce the expected overhead on \emph{each} input to a constant. The sharp budget is $d\log_2 n+O_r(1)$ fair bits. Every formula in the construction is exact.}
+
+\begin{center}
+\begin{tabular}{c@{\quad}*{10}{c}}
+\toprule
+$r$&2&3&4&5&6&7&8&9&10&11\\
+$d$&2&3&4&5&\textcolor{rust}{5}&7&8&9&\textcolor{rust}{9}&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower bound uses a sample of $2d-1$ positions and a modular majority identity. For the converse we construct an integer-valued polynomial on two short intervals, then reuse the same $d$ random residues in global and local expansions. The construction also gives a sharp tradeoff for every prescribed countable seed distribution.
+
+The problem comes from distinguishing experiments with the same local statistics. This paper can be read independently of \emph{Tensor}, which estimates the optimal cost for each individual input.
+\reviewline
+
+\newpage
+\section{Definitions and theorem}
+Index $n$ coordinates by $[n]$. For a one set $S\subseteq[n]$ let $X_i=\ind_{i\in S}$ and
+\[
+ v(S)_J=X_J=\prod_{i\in J}X_i,\quad |J|\le r .
+\]
+The empty product records total mass. All pattern counts of order at most $r$ follow by inclusion--exclusion. Let
+\[
+ \D=\{S:\min(|S|,n-|S|)\le r\},\qquad Vz=\sum_{S\in\D}z_Sv(S).
+\]
+The columns with $|S|\le r$ form a unitriangular basis, so $V$ maps onto the integer moment lattice. Write $\tau(m)=\min_{Vz=m}\norm{z}$ using integral weights. In particular $\tau(v(S))=1$ for $S\in\D$.
+
+A \emph{section} is a fixed integer matrix $R$ with $VR=I$. Give each outcome $\omega$ of a countable random seed a section $R_\omega$. Its law is fixed before seeing the input. Define
+\[
+ K=\sup_{m\ne0}\frac{\Ex_\omega\norm{R_\omega m}}{\tau(m)}
+   =\max_{S\in\D}\Ex_\omega\norm{R_\omega v(S)} .
+\]
+For the equality, use a minimum representation of $m$, linearity and the triangle inequality, then test the individual columns.
+
+\begin{theorem}\label{th:main}
+For fixed $r\ge2$, let $d=\max\{p^e\le r:p\ \text{prime},\,e\ge1\}$. If the largest seed probability is $\lambda$, then
+\[
+ \inf_{(R_\omega)}K\asymp_r 1+\lambda n^d .
+\]
+The same order holds for $\inf\max_{S\in\D}\Ex_\omega|\supp R_\omega v(S)|$. Constants are independent of the seed law and $n$.
+\end{theorem}
+
+The support statement concerns atom inputs. For the full norm statement the input may be any signed integral moment vector. The upper estimate is constructive. The constants may be large.
+
+\newpage
+\section{Every fixed section has a large column}
+Assume $n\ge r+2d-1$ and $n>2r$. Write $d=p^e$. Call a word in $\D$ high if it is mostly ones and low otherwise. Let $b(S)$ be its majority bit. For a fixed section $R$, the sum $f(S)$ of the output coefficients on the high words is a multilinear polynomial of degree at most $r$ in $X$, with integer coefficients.
+
+There is some $S\in\D$ for which $f(S)\not\equiv b(S)\pmod p$. Indeed, vanishing modulo $p$ on all sets of size at most $r$ forces all coefficients to vanish by subset inversion. The value at the full set would then be wrong.
+
+Pick any $2d-1$ coordinates $U$ on which this $S$ takes its majority value. For every word $T$,
+\[
+ \sum_{\substack{J\subseteq U\\ |J|=d}}v(T)_J
+  =\binom{|U\cap T|}{d}
+  \equiv \ind_{|U\cap T|\ge d}\pmod p .
+\]
+For $0\le t<d$, $(1+x)^{d+t}\equiv(1+x^d)(1+x)^t$. This proves the congruence. Applying it to $VRv(S)=v(S)$ shows that some supported output word must have at least $d$ minority entries in $U$. Otherwise the left side for the output gives $f(S)$ modulo $p$.
+
+For a uniform sample $U$ on the majority coordinates of $S$, each individual output word has probability at most
+\[
+ \binom rd \binom{2d-1}{d}\Big/\binom{n-r}{d}
+\]
+of having this property, by a union bound on its minority $d$-sets. Therefore
+\begin{equation}\label{eq:lower}
+ \norm{Rv(S)}\ge|\supp Rv(S)|\ge
+ \frac{\binom{n-r}d}{\binom rd\binom{2d-1}d}.
+\end{equation}
+This uses integrality of the output. Apply it to an outcome of mass $\lambda$. All other outcomes cost at least one. Bounded $n$ are absorbed into the constants. This proves both lower bounds.
+
+\newpage
+\section{What the upper bound needs}
+We will exhibit $n^d$ equally weighted choices, allowing repetitions, with
+\begin{equation}\label{eq:target}
+ \frac{1}{n^d}\sum_\omega\norm{R_\omega v(S)}\le C_r
+ \quad\text{for every } S\in\D.
+\end{equation}
+The idea is to let a few selected coordinates of the input serve as a guess about the rest. If most bits are zero, many terms vanish when the selected bits are zero. If most bits are one, the same formula still works. Each extra free output index will be charged to a rare selection of a minority bit.
+
+\para{Incidences.}
+Two lists $f_T,g_T$ for $|T|\le r$ suffice. The first records the mass of low-side words containing $T$. The second records the mass of high-side words whose \emph{zero set} contains $T$. Here low and high sides mean at most $r$ ones or zeros respectively. In case of overlap we keep both lists and add coincident outputs. The required identity is
+\begin{equation}\label{eq:raw}
+ X_J=f_J+\sum_{T\subseteq J}(-1)^{|T|}g_T .
+\end{equation}
+For example the low-side weights are
+\[
+ z_I=\sum_{\substack{T\supseteq I\\ |T|\le r}}(-1)^{|T|-|I|}f_T .
+\]
+The high-side weights follow by the same inversion on $g$ and complementation of the supports. The cost is at most $2^r(\norm f+\norm g)$.
+
+\para{Linearity.}
+We write the construction on one word $X$. Each output will be an integer polynomial in its bits of degree at most $r$. Replacing $X_i^k$ by $X_i$ for $k\ge1$ shows it is a linear form on $v(S)$. Thus one fixed matrix acts on all moment vectors. Identity \eqref{eq:raw} on word inputs proves the section identity, by the unitriangular basis.
+
+\newpage
+\section{An integral rule for sampling}
+For order $s\ge1$ allow $2s-1$ slots holding labels. Labels can repeat. Let $H_b$ count the one bits in the first $b$ slots. For $s\le b\le 2s-1$ and $0\le j\le s$, set
+\[
+ L_b(u^j)=\binom{H_b}j\Big/\binom bj
+\]
+and extend linearly in the indeterminate $u$, leaving coefficients in $X$ alone. This is an average over distinct slot positions. In a product of at most $s$ affine factors in $u$, assign uniformly random distinct slots to the factors and substitute their bits separately. The average is exactly $L_b$ of the product, by expanding in monomials.
+
+\begin{lemma}\label{lem:int}
+An integer linear combination $\Ac_s=\sum_b w_b L_b$ fixes $1$ and takes $u^j$ to an integer polynomial in $X$ of degree at most $j$.
+\end{lemma}
+\begin{proof}
+Put $d_b=\operatorname{lcm}_{0\le j\le s}\binom bj$. For each prime $p\le s$ take $a$ the largest power of $p$ at most $s$ and $b=(\floor{s/a}+1)a-1$. Then $s\le b\le2s-1$. All base-$p$ digits below the leading position of $b$ are $p-1$. Every $j\le s$ has its digits bounded by those of $b$. In the expansion of $(1+x)^b$ modulo $p$ as a product of powers of $1+x^{p^i}$, this gives a nonzero coefficient at $x^j$. Hence $p\nmid d_b$. As all prime divisors of $d_s$ are at most $s$, $\gcd_b d_b=1$.
+
+Choose integers $w_b$ divisible by their respective $d_b$ with sum one. Each $\binom{H_b}j$ is a sum of products of $j$ slot bits. Clearing denominators gives the result.
+\end{proof}
+
+\para{Example.}
+For $s=2$ take $w_2=-2,w_3=3$. If the three slot bits are $P,Q,R$, then $\Ac_2(1)=1$, $\Ac_2(u)=R$ and $\Ac_2(u^2)=PR+QR-PQ$. Thus even if the first power selects a single bit, the second power can take value $-1$. This linear rule need not be a probability measure on $u$.
+
+For $s=0$ use the identity on constants. Throughout the paper coefficients depending only on $r$ are bounded independently of $n$.
+
+\newpage
+\section{The basic expansion on a block}
+Take order $s\le r$ on any subset of the coordinates. Put $\Delta_L(u)=\prod_{i\in L}(X_i-u)$ and expand for $|J|\le s$,
+\[
+ X_J=\sum_{L\subseteq J}\Delta_L(u)\,u^{|J|-|L|}.
+\]
+For $l=|L|$, take $M=s-l$ artificial Bernoulli bits of parameter $u$. Define $Z_k$ to be the probability the first $k$ are one and the majority is zero, and $Y_k$ the probability the first $k$ are zero and the majority is one. Break ties toward zero. These are integer polynomials of degree at most $M$. They vanish for $k>M/2$. For $v\le M$, splitting the event of $v$ ones and applying inclusion--exclusion gives
+\[
+ u^v=Z_v+\sum_{k=0}^v(-1)^k\binom vk Y_k .
+\]
+This includes $M=0$, with $Z_0=1$ and $Y_0=0$.
+
+For all disjoint $L,K$ in the block with $k=|K|\le(s-l)/2$, add to $f_{L\cup K}$ and $g_{L\cup K}$ respectively
+\begin{equation}\label{eq:lists}
+ \Ac_s(\Delta_L Z_k),\qquad (-1)^l\Ac_s(\Delta_L Y_k).
+\end{equation}
+Summing on $K\subseteq J\setminus L$ gives the preceding identity and hence \eqref{eq:raw} after evaluation by $\Ac_s$. The degree in $X$ is at most $s$. All slots may point even outside the block. The probability language constructs polynomials and requires no additional seed.
+
+\para{A useful variation.}
+Multiplying both contributions in \eqref{eq:lists} by any fixed integer $b_l$ multiplies each term $\Delta_L(u)u^{|J|-|L|}$ by $b_l$ before evaluation. This lets us separate small from large sets $L$.
+
+\para{Example.}
+For $M=2$, the polynomials are $Z_0=1-u^2$, $Y_0=u^2$, $Z_1=u(1-u)$, $Y_1=0$. At $v=1$ the low list gives $u(1-u)$ and the high list gives $u^2$. At $v=2$ only the high contribution remains.
+
+\newpage
+\section{When the basic expansion is cheap}
+Suppose the original input has at most $r$ minority coordinates. Refer all minority and majority counts to that one input, even on subblocks. If $n\le2r$ choose any majority in a tie. Let $m$ be the number of slots whose bit is in the minority.
+
+\begin{lemma}\label{lem:hit}
+If $g$ entries of $L$ are majority coordinates, a nonzero term of \eqref{eq:lists} requires $m\ge g+k$. Thus the two lists together have total absolute weight $O_r(n^{\min(m,s)})$.
+\end{lemma}
+\begin{proof}
+In each summand for $Z_k$ and $Y_k$ there are at least $k$ factors of $u$ and $k$ factors of $1-u$, since the specified first bits are on the losing side or the zero side wins a tie. With the distinct-slot interpretation of $L_b$, at least $k$ minority hits are needed for these factors. Each majority coordinate in $L$ requires another minority hit to make $X_i-u$ nonzero. A nonzero average or linear combination requires a nonzero summand.
+
+At a fixed $g,k,l$ there are $O_r(n^{g+k})$ choices of $L,K$, since all minority positions of $L$ come from at most $r$ labels. Each coefficient is bounded in terms of $r$, and $g+k\le l+k\le s$. Summation proves the lemma.
+\end{proof}
+
+If the probability of $j$ specified minority hits is $O_r(n^{-j})$ for all $j\le s$, this already gives constant expected cost. With $s=r$ it proves the right order for prime-power $r$. When $d<r$ the challenge is to reuse fewer residues to control the terms where $g+k>d$.
+
+\para{What must stay fixed.}
+The label assignments for every block will depend only on the seed and the block's index set. In particular no majority bit of the input is supplied to the reconstruction.
+
+\para{Why the exponent can drop.}
+At $r=6$, a term with $l=6,k=0$ would require control of six simultaneous hits. But if $l\le4$ then $l+k\le5$. This leaves only $l=5,6$ to handle separately. The next step redistributes the long terms to lists that use fewer slots at a time.
+
+\newpage
+\section{Localizing the long terms}
+Set $c=r-d$. For $c>0$ we use the following arithmetic fact, proved in Sections 10--12.
+\begin{lemma}\label{lem:step}
+There are integers $w_a$ with
+\[
+ W(x)=\sum_{a=c}^d w_a\binom xa,\qquad
+ W(x)=1\quad (r-2c<x\le r,\ x\in\ZZ).
+\]
+\end{lemma}
+For $c=0$ use $W=0$ and omit the first sum below. At $r=6$, one choice is $W(x)=\binom x2-\binom x3+\binom x5$. For $j=|J|$ we have
+\begin{align}
+ X_J={}&\sum_{\substack{A\subseteq J\\ c\le |A|\le d}}
+ w_{|A|}\Delta_A(u)X_{J\setminus A}\notag\\
+ &+\sum_{\substack{L\subseteq J\\ |L|\le r-2c}}
+ (1-W(|L|))\Delta_L(u)u^{j-|L|} .\label{eq:split}
+\end{align}
+Expanding $X_{J\setminus A}$ around $u$ gives coefficient $W(|L|)$ at each $\Delta_L u^{j-|L|}$ in the first sum, proving the identity.
+
+Use the order-$r$ rule $\Ac_r$ with \emph{global} slots on the right. For the second sum use the modified lists of Section 5. Here $l+k\le(r+l)/2\le d$. For the first sum, fix $A$ of size $a$ and use the basic expansion with order $s=r-a\le d$ on $[n]\setminus A$ and its own \emph{local} slots. This reproduces $X_{J\setminus A}$ exactly.
+
+Append $A$ to each local index and multiply both lists by $w_a\Ac_r(\Delta_A)$. Give the high list the extra sign $(-1)^a$ to offset the sign in \eqref{eq:raw}. A term contributes only for $A\subseteq J$, exactly as required. The product degree is at most $a+(r-a)=r$.
+
+At $r=6$ the nonzero $w_a$ occur at $a=2,3,5$. The local problems therefore have orders $4,3,1$ respectively. The same five residues will generate every local assignment, also for the many different choices of $A$.
+
+\newpage
+\section{One explicit seed}
+Identify the labels with $0,\ldots,n-1$ and take $U_0,\ldots,U_{d-1}$ independent uniform residues modulo $n$. For $A$ with labels $x_1<\dots<x_a$, use the slots
+\begin{align*}
+ G_i&=\sum_{t=0}^{d-1} i^t U_t &&(1\le i\le 2r-1),\\
+ B_i(A)&=\sum_{t=0}^{d-1}(-i)^t U_t+\sum_{\ell=1}^a i^{d+\ell-1}x_\ell
+ &&(1\le i\le2(r-a)-1)
+\end{align*}
+modulo $n$, for global and local slots respectively.
+
+\begin{lemma}\label{lem:mix}
+Fix $g$ distinct global slots and $j$ distinct local slots, $g\le a$, $g,j\le d$. Let any $g$ of the $x_\ell$ vary freely, the rest held fixed. For prescribed values of all selected slots there are $O_r(n^{d-j})$ solutions in the $d+g$ variables. For $g\le d$ global slots alone, there are $O_r(n^{d-g})$ seed solutions.
+\end{lemma}
+\begin{proof}
+Order each family of rows by increasing slot number. Use the first $\max(g,j)$ seed columns and any $\min(g,j)$ free label columns. Expand this square determinant along the global rows. Each nonzero term uses only seed columns in the global rows. A seed exponent $t$ contributes a Laplace column sign $(-1)^t$ up to a fixed overall sign if used there, and a local sign $(-1)^t$ otherwise. Thus all terms have the same sign after taking positive generalized Vandermonde minors. At least one such term exists. The global-only case uses ordinary Vandermonde.
+
+For completeness, a minor $(u_i^{e_k})$ with strictly increasing positive $u_i$ and strictly increasing nonnegative integral $e_k$ is nonsingular. A sum of $m$ nonzero monomials has at most $m-1$ distinct positive roots, by dividing out the smallest power, differentiating and using Rolle's theorem. The sign is constant and positive, as seen by taking $u_i=2^{i-1}$.
+
+All determinants just used are nonzero integers bounded in terms of $r$. Fix the variables outside the selected columns. Multiplication by the adjugate leaves at most $\gcd(n,|\det|)\le|\det|$ choices per remaining variable. This proves the claimed counts over composite moduli too.
+\end{proof}
+
+\newpage
+\section{Counting minority hits}
+Each residue marking a minority bit can take at most $r$ values, independently of $n$. The following two bounds concern the same input and the same seed.
+
+\para{The second sum of \eqref{eq:split}.}
+A contribution with $g$ majority entries in $L$ requires $g+k\le d$ global minority hits. Their probability is $O_r(n^{-g-k})$ by Lemma~\ref{lem:mix} and a union bound over slots and minority values. This pays for the $O_r(n^{g+k})$ choices in Lemma~\ref{lem:hit}.
+
+\para{The first sum.}
+Fix $a$ and the positions and values of the $a-g$ minority labels in sorted $A$. These data have $O_r(1)$ possibilities. A nonzero $\Ac_r(\Delta_A)$ requires at least $g$ global hits, by the same distinct-slot argument. Suppose $j$ is the number of local hits capped at $r-a$. The local lists then cost $O_r(n^j)$. For chosen $g$ global and $j$ local hit positions, sum over the remaining $g$ labels of $A$ and the seed. Dropping order, distinctness and all other restrictions can only increase this count. Lemma~\ref{lem:mix} gives at most $O_r(n^{d-j})$ choices, including the bounded number of minority values at the slots.
+
+Divide by $n^d$, then multiply by $O_r(n^j)$. The contribution is $O_r(1)$. Sum over all choices of $a,g,j$, positions and fixed minority labels, then apply incidence inversion. This proves \eqref{eq:target} assuming Lemma~\ref{lem:step}.
+
+\para{Arbitrary probabilities.}
+Place the atoms consecutively in $[0,1)$, and assign each to the one of $n^d$ equal bins containing its left endpoint. Each bin receives at most $n^{-d}+\lambda$. Use its corresponding section. Equation \eqref{eq:target} proves both upper bounds of Theorem~\ref{th:main}.
+
+\newpage
+\section{The arithmetic behind the step}
+We prove Lemma~\ref{lem:step} for $c>0$. The following convenient inequalities leave room for interpolation,
+\begin{equation}\label{eq:gaps}
+ d\ge5c,\qquad d\ge8c-4\ \text{unless }(r,d)=(22,19).
+\end{equation}
+For $r<32$ the pairs with $c>0$ are
+\[
+\begin{gathered}
+ (6,5),(10,9),(12,11),(14,13),(15,13),(18,17),\\
+ (20,19),(21,19),(22,19),(24,23),(26,25),(28,27),(30,29).
+\end{gathered}
+\]
+For $32\le r<599$ use this chain of prime powers, with $8(b-1)\le9a$ at each successive $a,b$,
+\[
+\begin{gathered}
+32,37,41,47,53,59,67,73,83,89,101,113,128,139,\\
+157,173,193,211,233,263,293,317,353,397,443,499,557,625.
+\end{gathered}
+\]
+For $r\ge599$, put $L=\log r\ge6$ with natural logs. Dusart \cite[Thm.~6.9, (6.5)]{Du} bounds $\pi(r)$ below by $(r/L)(1+1/L)$ and $\pi(x)$ above by $(x/\log x)(1+1.2762/\log x)$ for $x>1$. Since $\log(9/8)<1/8$,
+\[
+ \frac{\pi(8r/9)}{\pi(r)}
+ \le\frac89\left(\frac{48}{47}\right)^2\frac{7.2762}{7}<1 .
+\]
+This proves $d\ge8c$ for all $r\ge32$.
+
+\para{Local to integral.}
+Use columns $\binom xt$, $0\le t\le d$. Prescribe zero at $0,\ldots,c-1$ and one at $d-c+1,\ldots,r$. The zeros force the first $c$ coefficients to vanish. It suffices to solve over rationals with denominator prime to $p$ for each prime $p$. Clearing denominators gives integer multiples of the target with gcd one. A finite B\'ezout combination gives the intended integral solution. Full row rank modulo $p$ suffices by solving on a nonsingular minor.
+
+\newpage
+\section{Interpolation except near a large power}
+For $p>r$ the first $3c$ columns have full rank modulo $p$ by Vandermonde. For $p\le r$ let $a$ be its largest power at most $r$, so $a\le d$ and $r<pa$.
+
+\para{Case 1. $a\le d/2$.}
+A dependence of the rows over $\mathbb F_p$ would yield a nonzero polynomial $F(z)=\sum_x\alpha_x z^x$ on the prescribed nodes divisible by $(z-1)^{d+1}$, by expansion at one. Hence $F$ is divisible by $(z^a-1)^w$ for $w=\floor{(d+1)/a}$. Write $F=\sum_{v<a} z^v F_v(z^a)$. Each $F_v$ is divisible by $(z-1)^w$ in its own variable, by decomposing the quotient into residues in the same way.
+
+Each $F_v$ has degree $<p$ and at most
+\[
+ \ceil{c/a}+\ceil{2c/a}\le w
+\]
+terms. For $a\ge2c$ this follows from $w\ge2$. For $c\le a<2c$ use $3a\le6c-3\le d+1$ by \eqref{eq:gaps} and the exceptional pair. For $a<c$ use $3c/a+2\le5c/a$. A polynomial with $b$ terms of distinct exponents below $p$ cannot vanish to order $b$ at one. The first $b$ binomial coefficient columns are nonsingular on those exponents by Vandermonde. This proves full rank.
+
+\para{Case 2. $d/2<a\le d-2c+1$.}
+The columns $0,\ldots,c-1$ are unitriangular on the low nodes. The $2c$ columns $a,\ldots,a+2c-1$ vanish there. On the consecutive high nodes, $a\le x<pa$, we have
+\[
+ \binom{x}{a+j}\equiv\floor{x/a}\binom{x}j\pmod p,\qquad 0\le j<2c<a,
+\]
+by $(1+u)^a\equiv1+u^a$. The row factors are nonzero and the consecutive binomial evaluation determinant is one by Pascal differences. This gives full rank again.
+
+\newpage
+\section{Interpolation near a large power}
+\para{Case 3. $a\ge d-2c+2$.}
+Shift to $y=x+\delta$, where $\delta=\max(0,a-(d-c+1))$. Prescribe zero on $0,\ldots,H-1$ and one on $a,\ldots,a+C-1$, where
+\[
+ H=c+\delta\le2c-1,\qquad C=r+\delta-a+1\le3c-1 .
+\]
+These cover the required shifted nodes, with $H<C$. Translation back preserves integral binomial combinations by Vandermonde's convolution. We have $a\ge\max(3H,2C)$ by \eqref{eq:gaps}. For $r=22$ use $a\ge16$ since $15$ is not a prime power.
+
+Start with $\binom ya$. This is exact on the low nodes and correct modulo $p$ on the high nodes. On $y=a+z$ write the high residual in the basis $\binom zi$, $0\le i<C$. Its coefficients are divisible by $p$ by unitriangularity. Divide the residual and the following correction columns by $p$ on that interval,
+\[
+ p\binom yt\quad(H\le t<C),\qquad
+ \binom yt\quad(C\le t<a).
+\]
+All columns vanish on the low interval. The first group after division yields unit vectors at $i=t$ modulo $p$. The second group has coefficients $\binom{a}{t-i}/p$, which are integers. For $h=a/p$ and $0<u<a$, use $\binom au=(a/u)\binom{a-1}{u-1}$ to see that modulo $p$,
+\[
+ \binom au/p\equiv
+ \begin{cases}(-1)^{u-1}/k & u=kh,\\0&h\nmid u.\end{cases}
+\]
+Here $\binom{a-1}j\equiv(-1)^j$. Group the remaining rows $i<H$ and second columns by residues modulo $h$. Writing $i=v+hI$, $t=v+hT$, each block has entries $1/(T-I)$ up to row and column signs. It has at most $\ceil{H/h}\le\floor{p/2}$ rows and at least $p-\ceil{C/h}\ge\floor{p/2}$ columns. Any square full-row minor is a nonsingular Cauchy matrix, since the indices are disjoint and distinct modulo $p$. Thus the divided residual can be solved exactly with denominators prime to $p$. Undo division and translation. This proves Lemma~\ref{lem:step} and finishes the theorem.\hfill$\square$
+
+\newpage
+\section{Consequences and boundaries}
+\para{Fair bits.}
+For a budget of $b$ independent fair bits, including $b=0$, the optimum is of order
+\[
+ 1+2^{-b}n^d .
+\]
+Thus $d\log_2 n+O_r(1)$ bits are necessary and sufficient for bounded expected overhead, rounding to an integer. More generally a bounded-overhead family of laws needs maximum atom $O_r(n^{-d})$ and hence support $\Omega_r(n^d)$. Uniform residues attain the support order.
+
+\para{Order of quantifiers.}
+For every individual section some input costs $\Omega_r(n^d)$ times its optimum. In particular taking expectation \emph{after} maximizing over inputs still costs that much. Yet the same distribution gives constant expected overhead on every input chosen in advance. Every one of the $n^d$ sections in \eqref{eq:target} also has worst cost $O_r(n^d)$, since the sum over all sections is bounded on each dictionary word.
+
+\para{Relaxing a requirement.}
+Averaging the matrices themselves gives a rational linear section with bounded overhead, by convexity. Its overhead against the best \emph{real} signed representation is also bounded, by the same column argument as in Section 1. Alternatively choose a minimum-cost output among the $n^d$ integral answers after seeing the input. This is a deterministic, generally nonlinear, integral procedure within a constant factor even of the real optimum. For fixed $r$ all these procedures use polynomially many arithmetic operations in $n$. No assertion is made about small constants or practical efficiency.
+
+\para{An application to cancellation.}
+In a signed difference of two data tables, any replacement that preserves all these moments preserves every local pattern count through order $r$. Moving negative coefficients to the other side then yields nonnegative counts. The theorem controls the absolute size of the corrections. Additional requirements such as distinct tests or equal statistics in the transposed tables need separate constructions, given in \emph{Price}.
+
+\newpage
+\section{Checks and related problems}
+\para{Computations.}
+Run \sourcefile{python3 code/seeded.py --wide} from the archive root. It evaluates the displayed section, checks raw incidences independently and constructs the integer step through order 240. For $r=6$ it verifies 40,056 mixed determinant cases, including the possible free label positions under a fixed column choice. It also checks 79,592 incidences at the composite modulus $n=15$. For $r=2,n=6$ all 36 seeds on all 44 dictionary words give peak cost 69 and worst mean $175/9$. These are costs of this explicit construction. There is no numerical optimality claim.
+
+A separate deterministic construction in \sourcefile{code/sections.py} uses a different polynomial. Its first version imposed the step on the wrong binomial transform. Direct checks at $r=6$ rejected it. The repaired construction and the failed witness choice are recorded in note 35. Neither is used in this proof. The present proof is mathematical and has not been formalized in full.
+
+\para{Nearby questions.}
+Inclusion matrices \cite{In} describe the underlying linear algebra. Modular vanishing on symmetric layers \cite{SV} and degree bounds for symmetric Boolean functions \cite{SW} are particularly close to the arithmetic step. Our polynomial can take arbitrary integer values on the unconstrained middle layers. Local correction \cite{LC} seeks resilient evaluation from probes of a function. Projection constants \cite{Pr} concern real spaces of functions, typically on the full cube. Here integrality, the two restricted ends of the cube and the order of expectation and supremum all matter.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Du} P. Dusart. Estimates of some functions over primes without R.H. \arx{1002.0442}.
+\bibitem{In} E. Ghorbani et al. Inclusion matrices and chains. \arx{0709.3144}.
+\bibitem{SV} S. Srinivasan and S. Venkitesh. On vanishing properties of polynomials on symmetric sets of the Boolean cube, in positive characteristic. \arx{2111.05445}.
+\bibitem{SW} X. Sun and C. Wang. Degree lower bounds for symmetric Boolean functions. \arx{2611.26446}.
+\bibitem{LC} P. Amireddy et al. Low degree local correction over the Boolean cube. \arx{2411.07374}.
+\bibitem{Pr} A. Defant et al. Asymptotic insights for projection, Gordon--Lewis and Sidon constants in Boolean cube function spaces. \arx{2302.00233}.
+\end{thebibliography}
+\endgroup
+\end{document}

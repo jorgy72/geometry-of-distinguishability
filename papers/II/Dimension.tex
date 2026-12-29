@@ -1,0 +1,416 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Rank at fixed query depth}{DIMENSION\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={How many independent probabilities can a graph experiment measure?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\arc}{\mathcal A}
+\newcommand{\col}{\mathcal C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\prof}{\boldsymbol m}
+\newcommand{\score}{\boldsymbol z}
+\newcommand{\wt}{\boldsymbol w}
+\newcommand{\V}{\boldsymbol x}
+\newcommand{\xx}{\boldsymbol h}
+\begin{document}
+\dxtitle{RANK OF THE OBSERVATION MAP}{How many independent probabilities can a graph experiment measure?}{
+Draw a simple graph on $n$ labels from an arbitrary permutation-invariant law. Ask $r$ questions on that draw. Suppose we know the exact distribution of the $r$ answers for every permitted list of questions. As $n$ grows, how many independent quantities have we learned about the law?}
+
+\displaybox{\key{A proposed rank formula.} Fix $r\ge1$. Allow either $b=2$ roles per question for an induced edge count, $b=3$ for a nested pair of sets, or $b=4$ for an unrestricted pair. The rank is
+\[
+ \big(C_{b,r}+O_{b,r}((\log n/n)^{1/3})\big)\,
+      n^{b^r-1+2r}.
+\]
+We give a finite expression for the leading constant. For a single question the ranks are asymptotic to $n^3/6$, $n^4/8$ and $n^5/48$, respectively.}
+
+A single normalization is included in each rank. Subtract one for the affine dimension of the observable probability vectors. There are no accuracy or sample-size guarantees implicit in the dimension.
+
+\para{Proof idea.}
+First separate vertices incident with edges from isolates by inclusion--exclusion. For each assignment of role counts the available scores occupy a sum of line segments. To obtain a lower bound, we ensure that one desired assignment is determined up to symmetry whenever a competing assignment has no more allowed pairs. This makes nearly all the lattice-point count available for independent columns.
+
+\reviewline
+
+\newpage
+\section{What we measure}
+Let $G$ be a simple undirected graph on $[n]$, with adjacency matrix $A$. Write
+\[
+ e_G(P)=|E(G[P])|,\qquad B_G(P,Q)=\ind_P^{\mathsf T}A\ind_Q .
+\]
+The latter counts edges in the overlap twice. In a nested question $P\subseteq Q$. The labels have roles absent, in $Q$ alone or in both sets. In an unrestricted question they have four possible roles. An induced question simply reports $e_G(P)$, with two roles. It is equivalent to observing $B_G(P,P)$.
+
+\para{The matrix.}
+There is one column for each isomorphism type of simple graph on $n$ vertices. Given the type, label a representative uniformly. For each list of $r$ questions and every answer vector, make the corresponding probability a row. Write $R_{b,r}(n)$ for the rank over $\mathbb Q$, equivalently over $\RR$. Every permutation-invariant law is a mixture of these columns. The matrix includes a constant row, for instance by asking only empty questions. Its rank measures the number of independent linear functionals of the mixing weights determined by the observations.
+
+\para{The same draw matters.}
+All $r$ answers are taken on one labeling. Exact joint distributions for nonadaptive lists also determine all distributions of transcripts of adaptive strategies using at most $r$ queries. A proposed transcript fixes the queries on that path, so its probability is one entry for a fixed list. Pad shorter lists with empty questions. Randomization is handled by conditioning. Conversely fixed lists are allowed strategies.
+
+Repetitions on independent draws alone would give products of the one-question probabilities. Such repetitions convey no additional information once those probabilities are known exactly. This is one motivation for distinguishing the parameters $b$ and $r$.
+
+\newpage
+\section{The theorem in the three experiments}
+\begin{theorem}\label{main}
+For fixed $r\ge1$ and $b\in\{2,3,4\}$ the displayed asymptotic on the first page holds, with the positive constant in \eqref{constant}. For a single induced question we also have the exact formula
+\[
+ R_{2,1}(n)=1+\sum_{v=2}^n\left(\binom v2-\ceil{v/2}+1\right).
+\]
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Questions on one draw & Active roles & Power of $n$ & $C_{b,r}$\\\midrule
+One induced & 1&3& $1/6$\\
+One nested &2&4&$1/8$\\
+One unrestricted &3&5&$1/48$\\
+Two induced &3&7&$13/10080$\\
+Two nested &8&12&$179/319334400$\\
+Two unrestricted &15&19&$157/32438693442355200$\\
+Three induced &7&13&$53/1067489280$\\\bottomrule
+\end{tabular}
+\figcap{Each constant is a rational calculation with integer determinants. A role here describes one vertex across the entire list. The role absent from all questions is omitted.}
+\end{center}
+\para{Consequences.}
+The difference in exponents is an asymptotic comparison of ranks. It does not order all individual experiments by usefulness. For example, on seven labels five specific pairs of nested tests suffice to identify the mixing law, as shown in \emph{Laws}. In the limit for fixed $r$, full recovery is impossible. Already there are at least $2^{\binom n2}/n!$ columns.
+
+The implicit constants depend strongly on $r$. The proof does not substitute a growing value of $r$ into an estimate uniform in $r$. We give elementary bounds on the growing-depth problem separately.
+
+\newpage
+\section{A weighted template}
+It is useful to handle more general questions. Let $\col$ consist of $q\ge1$ active colors and add a color $0$. Give each unordered pair, including a repeated color, a symmetric weight $\wt_{ab}\in\ZZ_{\ge0}^r$. Any pair involving $0$ has weight zero. An assignment $\phi$ of colors to the vertices reports the vector
+\[
+                  \sum_{ij\in E(G)}\wt_{\phi(i)\phi(j)} .
+\]
+All assignments are allowed. The three experiments just group all $r$ roles of each vertex into one color.
+
+The \emph{support} is the symmetric zero-one matrix $A_*$ on the active colors with entry one when $\wt_{ab}\ne0$. Loops in this template are allowed. They concern two distinct graph vertices with the same color. Denote its allowed unordered pairs by $\arc$ and the group of permutations preserving $A_*$ by $\Gamma$.
+
+\para{Hypotheses.}
+\begin{enumerate}
+\item The rows of $A_*$ are nonzero and pairwise distinct.
+\item The weights generate $\ZZ^r$ as an additive group.
+\item Every permutation in $\Gamma$ takes weights into weights by a common permutation of their $r$ coordinates.
+\end{enumerate}
+For example, permuting the questions is harmless since the entire joint law is recorded. The third hypothesis concerns \emph{all} symmetries of the support. An unrecorded symmetry of that matrix could obstruct the leading-block argument below.
+
+\begin{theorem}\label{general}
+Under these hypotheses the rank of the observation matrix is
+\[
+       C n^{q+2r}+O\!\left(n^{q+2r}(\log n/n)^{1/3}\right)
+\]
+for a constant $C$ given in \eqref{constant}. The error can depend on the entire fixed template.
+\end{theorem}
+
+\newpage
+\section{Replace edge factors by differences}
+Give vertices commuting color variables $h_0,h_1,\ldots,h_q$. Write $\score^{\boldsymbol d}=\prod_j z_j^{d_j}$. Form the polynomial
+\[
+ F_G=\sum_{\phi}\prod_i h_{\phi(i)}
+                  \prod_{ij\in E(G)}\score^{\wt_{\phi(i)\phi(j)}} .
+\]
+For fixed color counts the coefficient of a score is the number of assignments with that score. Dividing by the multinomial count gives exactly the probability for any specified assignment of these colors under a uniform relabeling. Thus the dimension of the span of the $F_G$ is the desired rank.
+
+Replace each edge factor by $\score^{\wt_{\phi(i)\phi(j)}}-1$. Write $D_G$ for the result. Expanding products gives
+\[
+ D_G=\sum_{H\subseteq G}(-1)^{|E(G)|-|E(H)|}F_H ,
+\]
+over all spanning edge subgraphs. On isomorphism types the transformation is triangular with ones on the diagonal when sorted by edge count. Thus it preserves the span.
+
+\para{Separation by support size.}
+Change variables from $h_0$ to $u=\sum_{a=0}^q h_a$, keeping the active variables. Each isolate gives a factor $u$. Every vertex incident to an edge must have an active color in any nonzero summand. Consequently $D_G$ is $u^{n-v}$ times a homogeneous polynomial of active color degree $v$, where $v$ is the number of nonisolated vertices. The contributions for distinct $v$ form a direct sum.
+
+For an induced edge count there is just one active variable. At fixed $v>0$ all nonzero possibilities are
+\[
+                     u^{n-v} h_1^v(z-1)^m ,
+       \qquad \ceil{v/2}\le m\le\binom v2 .
+\]
+For $v\ge2$ start with a perfect matching for even $v$, or one three-vertex path and a matching otherwise. Add edges as desired. Distinct powers are independent. Including the empty graph gives the exact part of Theorem~\ref{main}.
+\newpage
+\section{The upper bound by color counts}
+For a vector $\prof=(m_1,\ldots,m_q)$ of nonnegative active counts summing to $v\le n$, define
+\[
+ N_{ab}=m_a m_b\quad(a<b),\qquad N_{aa}=\binom{m_a}{2}.
+\]
+Let
+\[
+ Z(\prof)=\sum_{ab\in\arc}[0,N_{ab}]\wt_{ab}
+\]
+denote the set of all sums with a real coefficient in the indicated interval on each generator. This is a zonotope. The coefficient of $u^{n-v}\xx^{\prof}$ in $D_G$ can involve only score monomials with exponent in $Z(\prof)\cap\ZZ^r$. Indeed, each term of the product picks some active edges to supply their score and takes a constant from each other edge.
+
+Counts in a common orbit of $\Gamma$ give the same information after permuting score coordinates. This follows by composing each coloring with the permutation of the colors. Selecting one count vector per orbit therefore gives the upper bound
+\begin{equation}\label{up}
+ R(n)\le
+    \sum_{\prof\ {\rm up\ to}\ \Gamma}|Z(\prof)\cap\ZZ^r|.
+\end{equation}
+The sum includes the vector of zeros.
+
+\para{Which part is difficult?}
+Many formal score monomials can occur in different columns mixed together. Even proving that each score is individually attainable would leave an independence problem. We address it by ordering count vectors so that chosen columns cannot contribute to earlier blocks of rows. Within one count vector a second ordering by total score suffices.
+
+For a count vector write its \emph{capacity} as
+\[
+          H(\prof)=\sum_{a,b}m_a m_b(A_*)_{ab}.
+\]
+This counts ordered pairs of vertices allowed by their colors, including self-pairs in a looped color. It depends only on the proposed coloring. It can count more ordered pairs than the graph uses.
+
+\newpage
+\section{Forcing the intended colors}
+Work at sufficiently large $n$, with $q$ fixed. Write
+\[
+ h=\ceil{n^{1/3}(\log n)^{2/3}},\qquad
+ B=\ceil{100 q^3\sqrt{nh}},\qquad
+ D=2q^2h+4q^3hn/B .
+\]
+Here $\log$ is natural. Temporarily fix a partition of $v$ vertices into prescribed classes $V_a$ of sizes $m_a\ge B$, with $v\le n$. Edges between two vertices will be allowed exactly when their prescribed colors are adjacent in $A_*$.
+
+\begin{lemma}\label{pins}
+There exists a simple graph $J$ of $O_q(nB)$ allowed edges with the following two properties.
+\begin{enumerate}
+\item Any two disjoint sets of $h$ vertices each, lying in compatible prescribed classes, have at least one edge between them. They may lie in the same class if that color has a loop.
+\item Each vertex has more than $D$ neighbors in every prescribed class compatible with its own.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Include each allowed edge independently with probability $4\log n/h$. For large $n$ this is below one. The chance that the first condition fails is at most
+\[
+                n^{2h}\exp(-4h\log n)=n^{-2h}.
+\]
+With probability at least $1/2$ the number of edges is at most twice its expectation, hence at most $4n^2\log n/h=O_q(nB)$. Choose an outcome with both properties of this random step.
+
+Add edges to enforce the degree condition. Since $D+2<B$ for large $n$, this is possible even in a looped class, excluding the vertex itself. Adding at most $nq(\lfloor D\rfloor+1)$ edges suffices, and $D=O_q(B)$. No previous condition is lost.
+\end{proof}
+Every vertex now has positive degree since there is no zero row in the template. We may add any other allowed edges to $J$.
+
+\newpage
+\section{A recoloring lemma}
+\begin{lemma}\label{recolor}
+Let $J\subseteq G$ and let $G$ use only allowed edges. Suppose a second assignment of active colors respects every edge of $G$ and has capacity no greater than the prescribed one. It agrees with the prescribed assignment up to one permutation in $\Gamma$.
+\end{lemma}
+\begin{proof}
+Partition the vertices into at most $q^2$ cells by the ordered pair of old and new colors. Call a cell large if it has at least $2h$ vertices. A loss is an ordered pair of vertices allowed before and forbidden after. A gain is the reverse. Write their counts as $L$ and $K$. The capacity assumption gives $K\le L$.
+
+No loss can occur between two large cells. Otherwise the first property in Lemma~\ref{pins} gives an edge forbidden by the new assignment. If both cells are identical use two disjoint subsets within that cell. Every loss therefore touches the union of the small cells, giving
+\[
+                    K\le L\le4q^2hn.
+\]
+For each old color $a$, choose one of its largest cells and denote its new color by $\pi(a)$. Each chosen cell has size at least $B/q\ge2h$. Among these cells there can be no gains either. A gain of one pair would force at least $(B/q)^2>4q^2hn$ gains. This count includes self-pairs.
+
+Thus $(A_*)_{ab}=(A_*)_{\pi(a)\pi(b)}$ for all $a,b$. If two colors had the same image, their rows would be equal. The rows are distinct, so $\pi$ is a permutation and belongs to $\Gamma$. Relabel the new colors by its inverse. Each chosen cell now retains its prescribed color.
+
+\para{A necessary further step.}
+The argument so far controls the largest cells. It does not yet exclude a few vertices moving to other colors. In particular the template may have a color whose neighbors contain those of another one.
+\newpage
+Consider a large cell of vertices moved from $a$ to $b\ne a$. Comparing to each chosen cell gives
+\[
+               (A_*)_{ac}\le (A_*)_{bc}\qquad(c=1,\ldots,q),
+\]
+because losses between large cells are impossible. Some inequality is strict since rows are distinct. Each moved vertex in this cell is the first entry of at least $B/q$ gains with the chosen cell of a strict coordinate. Counting only these ordered pairs prevents double counting. Thus there are at most $4q^3hn/B$ moved vertices in large cells and at most $2q^2h$ in small ones.
+
+There are at most $D$ moved vertices in total. By the degree condition each vertex still has an unmoved neighbor in every prescribed class to which it could connect. Consequently for \emph{every} vertex, including those in small cells, the row of its new color contains the row of its old color.
+
+There can now be no loss at all. To see this for a pair, apply containment first to one endpoint and then to the other, using symmetry of the template. The argument includes self-pairs. So there are no gains. A moved vertex would make a gain against an unmoved member of a class at which its new row strictly contains its old one. This is impossible.
+\end{proof}
+
+\para{Scope of the lemma.}
+A different coloring that increases capacity is entirely possible. Such a coloring causes no problem in a triangular argument. Equality of the unweighted support matrix controls the leading color counts. For the upper bound by orbits we additionally used the action on the weights.
+
+\para{Small test of the logic.}
+In a nested question a vertex in the smaller set has strictly more compatible roles than a vertex in the larger set alone. One cannot infer equality of colors merely from the absence of losses. Counting gains as well is essential here.
+\newpage
+\section{From lattice points to graph columns}
+Fix one profile per $\Gamma$-orbit with all entries distinct and at least $B$. Use Lemma~\ref{pins} and let $j_{ab}$ be the number of edges it prescribed for pair $ab$. Any graph extending $J$ within the allowed blocks has a nonzero contribution to the prescribed profile in the transformed polynomial.
+
+Use the number of nonisolates to group the rows. Within a group, order the retained profiles by increasing capacity, breaking ties arbitrarily. Lemma~\ref{recolor} says such a column vanishes at all earlier retained profiles, including ties with other orbits. At its own profile there is just one contributing coloring. Indeed a permutation preserving all the distinct class sizes fixes every color. Thus if $k_{ab}$ edges are used in each block, the polynomial in the leading profile is exactly
+\[
+                   \prod_{ab\in\arc}
+                   \big(\score^{\wt_{ab}}-1\big)^{k_{ab}} .
+\]
+Its unique term of largest total degree has coefficient one and exponent $\sum k_{ab}\wt_{ab}$, since every allowed weight is nonnegative and nonzero. Taking one graph per distinct such exponent gives linearly independent rows of coefficients within the block, or equivalently independent polynomial columns. To check this, take a nontrivial linear combination, restrict to its first contributing block, and look at the largest total degree there.
+
+\para{Available counts.}
+The integers $k_{ab}$ vary freely in $[j_{ab},N_{ab}]$. Different blocks use disjoint pairs of vertices as potential edges. In particular these choices require no multigraphs. We now compare the number of distinct exponents they yield to the volume used in the upper bound.
+
+The following estimate also handles a block whose required edges fill nearly all of it. All constants in this part can depend on the finite weight list.
+
+\newpage
+\section{A quantitative rounding bound}
+Use ordinary volume for the lattice $\ZZ^r$. Write $Z_0=Z(\prof)$ and $N_i,j_i$ for the lengths and lower constraints indexed by $i\in\arc$. The number of attainable exponents is at least
+\begin{equation}\label{lower}
+                   \Vol Z_0-O(Bn^{2r-1}) .
+\end{equation}
+
+\begin{proof}
+All integer points of the bounded set $\sum_i[0,1]\wt_i$ have representations as integer combinations of the weights, since these generate $\ZZ^r$. Fix such representations once and choose an integer $L$ larger than every absolute coefficient.
+
+Consider first the case $N_i\ge j_i+2L$ for all $i$. In
+\[
+                     Z_1=\sum_i[j_i+L,N_i-L]\wt_i
+\]
+every lattice point has the required integer representation. Take real parameters representing it and round each down. The residual is integral and in the bounded set just used. Adding back its fixed representation keeps every parameter between $j_i$ and $N_i$.
+
+For a zonotope generated by a fixed list of vectors with lengths $\lambda_i\ge0$, the volume is
+\[
+       \sum_{I\subseteq\arc,\ |I|=r}
+              |\det(\wt_i:i\in I)|\prod_{i\in I}\lambda_i .
+\]
+One proof adds segments successively. A segment adds its length times the volume of the orthogonal projection of the previous sum perpendicular to it, by slicing parallel to the segment. Induction identifies the resulting projected determinants with the determinants containing the new vector. Translations do not affect the volume.
+
+Here the generator lengths are at most $n^2$, and their combined reduction is $O(nB)$. The determinant formula bounds the volume loss by $O(Bn^{2r-1})$. If one of the intervals is empty, treating a negative length as zero by itself need not make the volume zero. We address that case next.
+
+\newpage
+\para{Ensuring room in every block.}
+In Lemma~\ref{pins} we can in fact insist on $j_i\le N_i-2L$ for every $i$. In the random step, Markov's inequality and a union bound over the fixed list allow the additional requirement of at most $N_i/4$ edges per block. The failure probability is at most $4|\arc|\,4\log n/h=o(1)$. In the degree step, add edges separately for each compatible class and only until each vertex's quota is reached. For a cross block at most $(m_a+m_b)(\lfloor D\rfloor+1)$ additions are needed. For a loop block it is at most $m_a(\lfloor D\rfloor+1)$. Since $D/B<1/16$ for sufficiently large $n$ and $m_a,m_b\ge B$, either number is at most $N_i/4$ for large $n$. This leaves at least $N_i/2\to\infty$ spare pairs. We use this choice of $J$ throughout.
+
+\para{Comparing lattice count to volume.}
+Uniformly for all zonotopes here the discrepancy between lattice count and volume is $O((1+n^2)^{r-1})$. Indeed tile space by unit cubes centered at integer points. Only cubes intersecting the boundary matter. Each facet lies in a hyperplane and a box of side $O(1+n^2)$. Choose the coordinate with largest absolute normal component. Over any fixed unit box in the other coordinates the hyperplane meets only $O_r(1)$ possible cubes in that coordinate. The number of facets is bounded in terms of the fixed generator list, as the maximizing face in any direction is determined by the signs of its inner products with the generators. A lower-dimensional zonotope lies in one hyperplane and satisfies the same estimate.
+
+Combining these estimates gives \eqref{lower}. For the upper bound \eqref{up} the same cube argument applies without any size conditions on the profile.
+\end{proof}
+
+\newpage
+\section{The leading coefficient}
+For $\V$ in the simplex $\Delta=\{\V\ge0\,:\,\sum_a x_a\le1\}$ put
+\[
+ y_{ab}(\V)=
+ \begin{cases}
+ x_a x_b & a\ne b,\\
+ x_a^2/2 & a=b ,
+ \end{cases}
+ \qquad
+ Z_{\V}=\sum_{ab\in\arc}[0,y_{ab}(\V)]\wt_{ab}.
+\]
+At $\V=\prof/n$ the error in approximating each $N_{ab}$ by $n^2y_{ab}$ is $O(n)$. The determinant formula again gives
+\[
+                 \Vol Z(\prof)=n^{2r}\Vol Z_{\V}+O(n^{2r-1}).
+\]
+There are $O_q((1+B)n^{q-1})$ excluded profiles with a small entry or a repeated entry. Each contributes at most $O(n^{2r})$. All retained orbits have $|\Gamma|$ elements with equal volume. Summing the upper and lower bounds and using ordinary Riemann sums for the polynomial $\Vol Z_{\V}$ gives
+\[
+ R(n)=\frac{n^{q+2r}}{|\Gamma|}\int_\Delta\Vol Z_{\V}\,d\V
+                    +O(Bn^{q+2r-1}).
+\]
+The mesh error after division by $n^{q+2r}$ is $O(1/n)$ by bounded first derivatives and the same boundary estimate on the simplex.
+
+Let $d_a(I)$ be the number of incidences of $a$ with the pairs in $I$, counting loops twice, and let $\ell(I)$ count loops. Integrating monomials by repeated one-variable integration gives
+\begin{equation}\label{constant}
+ C=\frac{1}{|\Gamma|(q+2r)!}
+ \sum_{\substack{I\subseteq\arc\\|I|=r}}
+   |\det(\wt_i:i\in I)|\,
+       2^{-\ell(I)}\prod_{a=1}^q d_a(I)! .
+\end{equation}
+Some determinant is nonzero by the lattice hypothesis. Since $B/n=O_q((\log n/n)^{1/3})$, this proves Theorem~\ref{general}.
+
+\newpage
+\section{Checking the templates}
+\para{Induced counts.}
+An active color is a nonempty subset of $[r]$. Two colors are compatible if they intersect, and their weight is the indicator vector of their intersection. Neighborhood inclusion is exactly subset inclusion, as can be tested on singleton colors. It follows that the rows are nonzero and distinct. Every support symmetry permutes the singleton colors, then acts on all other colors by the same coordinate permutation. Each standard basis weight is present as a singleton loop. Thus $q=2^r-1$ and $|\Gamma|=r!$.
+
+\para{Nested counts.}
+Write a role in each coordinate as $0$ for absent, $1$ for membership in the larger set alone and $2$ for membership in both. Drop the all-zero color. The weight of an edge in a coordinate is zero if the sum of its roles is below three, one if it is three, and two if it is four. The support neighborhood order is precisely the coordinatewise order. The reverse implication follows by testing on colors supported in a single coordinate, first with role one and then with role two. In particular all rows are distinct and nonzero.
+
+A symmetry permutes the minimal colors with exactly one role one. For each such minimal color the role-two version is the only strictly larger element with the same set of minimal colors below it. All other colors are determined by which of these two types lie below them. Thus $q=3^r-1$, $|\Gamma|=r!$, and symmetries permute score coordinates. The pair of single-coordinate roles one and two realizes a unit weight.
+
+\para{Unrestricted counts.}
+A color is a nonempty subset of $2r$ named positions, one left and one right per question. Let $\iota$ exchange left and right in every question. Two colors $S,T$ are compatible exactly when $S\cap\iota(T)\ne\varnothing$. The weight in a coordinate counts its positions in this intersection.
+
+\newpage
+Neighborhood inclusion again recovers the full subset order by testing on singleton colors. Every support symmetry permutes the singletons. Their adjacency is a perfect matching, so the permutations are precisely arbitrary permutations of questions followed by independent left-right interchanges. These preserve the weights up to permuting coordinates. A matched pair yields a unit weight. Thus $q=4^r-1$ and $|\Gamma|=2^r r!$. This proves Theorem~\ref{main}.
+
+\para{Two examples of the constant.}
+For one unrestricted question let $x,y,z$ record the two exclusive roles and the shared role. The interval length to integrate is
+\[
+                      xy+xz+yz+z^2 .
+\]
+The four integrals have respective numerators $1,1,1,2$ over $5!$. Dividing by two for role exchange gives $1/48$.
+
+For two induced questions the three colors are the two exclusive roles and the overlap. The generators are horizontal, vertical and diagonal with combined lengths
+\[
+               A=x^2/2+xz,\quad B=y^2/2+yz,\quad D=z^2/2 .
+\]
+The area is $AB+D(A+B)$. The three terms integrate to $5/7!$, $4/7!$ and $4/7!$. After division by two this is $13/10080$. The code \sourcefile{code/rank\_constant.py} also evaluates the larger constants in the table.
+
+\para{A useful check.}
+When $r=1$ and $b=2$, a graph with $v$ nonisolates has at least $\ceil{v/2}$ edges. This exact loss from the naive volume bound is consistent with the lower-order term. The argument above does not establish a universal second coefficient.
+\newpage
+\section{If each answer is just one bit}
+Suppose we record only the parity of each count. In the induced case use the parity of $e(P)$. Halving the even score $B(P,P)$ before taking parity is essential. Write $R^\circ_{b,r}(n)$ for the new rank. There is a surprisingly direct comparison with integer answers.
+
+\begin{theorem}\label{bit}
+Let $\mathcal T$ be the template on \emph{all} $s=b^r$ role vectors, including the all-absent vector. Its symmetric zero-one entries are the sum of all $r$ coordinate weights modulo two. Take automorphisms preserving these entries including the diagonal. Then
+\[
+  R^\circ_{b,r}(n)
+   = \frac{n^{s-1}}{(s-1)!\,|\Aut(\mathcal T)|}
+       +O_{b,r}(n^{s-2}).
+\]
+In particular the ratio $R_{b,r}(n)/R^\circ_{b,r}(n)$ has order $n^{2r}$. This is a ratio of dimensions, with no assumed prior on graphs beyond exchangeability.
+\end{theorem}
+
+\para{Characters of the edge cube.}
+For a graph $H$ on the same labels put $\chi_H(G)=(-1)^{|E(H)\cap E(G)|}$. These functions form the usual orthogonal basis of the binary edge cube. For a fixed question list, the functions of its parity answers are spanned by products of their signs. One sees this by expanding each bit indicator $(1\pm(-1)^a)/2$. Each such product is $\chi_H$ where two distinct vertices of $H$ are adjacent when their roles give a one in $\mathcal T$. A product over a shorter list sets all omitted coordinates to the absent role everywhere.
+
+Thus $H$ ranges over the graphs obtained by assigning a template role to each vertex and reading the template off the diagonal of the \emph{vertex} matrix. Distinct vertices assigned the same role use its loop entry.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{bit}]
+Averaging a character over vertex permutations gives an orbit sum, up to a positive factor. Distinct isomorphism types give independent sums since their supports in the character basis are disjoint. Conversely every assignment is available and hence every such sum occurs. So the rank equals the number of isomorphism types generated by $\mathcal T$ at order $n$.
+
+All $s$ template rows are distinct. For induced counts a singleton role tests one coordinate. For a nested count the two nonzero roles in a single coordinate distinguish all three possibilities there, because the two-by-two block on active roles is
+\[
+                       \begin{pmatrix}0&1\\1&0\end{pmatrix}
+                          \quad\text{modulo two}.
+\]
+For unrestricted counts singleton roles test the opposite position. These tests distinguish the entire role vector.
+
+Consider assignments using every role at least three times. Two vertices assigned the same role have identical neighbors outside that pair. Two assigned different roles differ on some third vertex, because a witness role can always be represented outside the pair. The equal-role classes are therefore determined by the graph. Edges within a class recover each loop and edges across classes give all other template entries. Two such assignments give isomorphic graphs exactly when their multiplicities are related by a template automorphism.
+
+There are $\binom{n+s-1}{s-1}$ multiplicity vectors before quotienting. The number with a coordinate less than three or with a repeated entry is $O_s(n^{s-2})$, by fixing that coordinate or a pair of equal coordinates. For all other vectors the orbits have full size. These vectors give the lower bound even if some exceptional representation is also possible. The exceptional ones add at most their own count to the upper bound. Expanding the binomial proves the formula.
+\end{proof}
+
+\para{One-bit examples.}
+For $r=1$ the templates have automorphism counts $1,2,6$ respectively. The last is a triangle together with an isolated vertex. The three ranks have leading terms $n$, $n^2/4$ and $n^3/36$.
+
+\newpage
+\section{When can all graph laws be recovered?}
+The character argument also gives exact results for some growing-depth questions. These conclusions are independent of the asymptotic estimate of Theorem~\ref{main}.
+
+\begin{proposition}
+The least depth at which the unrestricted \emph{parity} laws determine every vertex-exchangeable graph law is $\floor{n/2}$. For induced parity the least depth is $n-1$ for $n\ge1$.
+\end{proposition}
+\begin{proof}
+Over $\mathbb F_2$ one unrestricted sign contributes the alternating matrix $xy^{\mathsf T}+yx^{\mathsf T}$ for two Boolean vectors $x,y$. Rank is at most two. Conversely every alternating matrix of rank $2d$ is a sum of $d$ such matrices. For a nonzero alternating form choose two vectors pairing to one, split off their nondegenerate plane and take its orthogonal complement. Repeat until only the radical remains, then change back to the original basis. A matching of $\floor{n/2}$ edges attains the largest possible rank.
+
+For induced parity one sign gives a clique on a subset. Any graph is a sum modulo two of at most $n-1$ cliques. Take a vertex with its current neighbors, toggle that clique, and delete the now isolated vertex. Conversely a sum of $d$ clique adjacency matrices has a completion on the diagonal of rank at most $d$, since the full outer products have rank at most one. For the path $P_n$ every diagonal completion has rank at least $n-1$. In a null vector the first coordinate determines all the others by successive rows of the tridiagonal system. This includes the trivial bound at $n=1$.
+
+An absent isomorphism class of characters prevents recovery even on exchangeable probability measures. To see this explicitly, tilt the uniform graph law by $1\pm \overline\chi_H$, where the bar averages a missing nonempty character over vertex permutations. These are distinct nonnegative densities of mean one. Orthogonality makes the observed laws equal. Conversely availability of all orbit sums gives recovery by the preceding proof.
+\end{proof}
+
+\newpage
+\para{The nested parity case.}
+At one nested question only the edges between $P$ and $Q\setminus P$ contribute to parity. Thus the threshold is exactly the largest, over graphs of order $n$, of the minimum number of complete bipartite graphs whose edge sets sum modulo two to the graph. This is the classical odd-cover parameter. The elementary matching lower bound and the star upper bound place it between $\floor{n/2}$ and $n-1$. We use this equivalence, without proposing a solution to the general odd-cover problem.
+
+\para{Integer answers.}
+The parity upper bounds apply to integer laws. For a lower bound valid at growing $r$ there are at most $b^{rn}$ lists and at most $(1+n^2)^r$ outputs per list. Thus recovery requires
+\[
+       r\ge
+       \frac{\binom n2-\log_2(n!)}
+       {n\log_2 b+\log_2(1+n^2)} .
+\]
+Indeed the number of columns is at least $2^{\binom n2}/n!$, and the constant function is measured. Failure of full rank supplies a nonzero signed relation of total mass zero, hence two different probability laws. For unrestricted integer queries this gives $n/4-O(\log n)$ as a lower bound and $\floor{n/2}$ as an upper bound. The sharp integer threshold is open in this analysis.
+
+\para{A model boundary.}
+A statistician who is given all joint laws has access to a linear map of the population distribution. Learning a fixed labeled graph by a single decision tree is a different goal. In particular, a depth upper bound here does not say that one actually drawn graph can be recovered from a transcript of that length. No performance claim for a finite, noisy data set follows automatically from rank.
+
+\newpage
+\section{Which claims merit a priority check?}
+\para{Polynomials and colors.}
+The vertex and edge weighting polynomial is a specialization of the graph homomorphism polynomial, as in Markstr\"om, \arx{1401.6335}. The inclusion--exclusion change on edge sets and orbit averaging are elementary. Yue Wang's \href{https://zenodo.org/records/23235575}{\emph{Strict State Hierarchies for Graph Homomorphism Polynomials}} constructs graphs agreeing at one state count and separated by the next. That is a direct precedent for changing the observation alphabet. Our question asks for a linear dimension on arbitrary mixtures of all $n$-vertex types.
+
+\para{Span and volume.}
+Linear relations among coefficients and dimensions of spans have a substantial literature for other graph polynomials. See Gordon, \arx{1405.3735}, and Goodall, Jouve and Sereni, \href{https://ajc.maths.uq.edu.au/download/96/ajc_v96_p191-265.pdf}{\emph{Vector spaces spanned by Tutte polynomials}}. For the use of zonotopes to count graphical quantities see Stanley, \href{https://math.mit.edu/~rstan/pubs/pubfiles/83.pdf}{\emph{A zonotope associated with graphical degree sequences}}. The point requiring closest scrutiny is the asymptotically matching lower bound for the joint score laws, particularly Lemma~\ref{recolor}. The determinant expression by itself uses standard volume computations.
+
+\para{Parity.}
+For subgraph complementation see \arx{2101.06180}. For the related problem of odd covers see \arx{2202.09822} and \arx{2408.08598}. The path and alternating-matrix arguments serve as reductions to familiar facts. The comparison between the integer and parity dimensions uses the common probability-law model.
+
+\para{Scope of verification.}
+The arguments in this paper are on paper. Exact constants and finite ranks in the companion calculations provide checks, not a formal proof of the asymptotic. The estimates count linear information. Conditioning, measurement error and experimental costs require separate treatment.
+\reviewline
+\end{document}

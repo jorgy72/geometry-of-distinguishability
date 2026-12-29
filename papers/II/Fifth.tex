@@ -1,0 +1,246 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Five-row projections}{FIFTH\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Five-row differences invisible to triples in a two-interval experiment},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cube}{\{0,1\}^5}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pp}{\pi}
+\newcommand{\V}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\dxtitle{ORDERED EXPERIMENTS\enspace / \enspace LOCAL CLASSIFICATION}{Five-row differences invisible to triples in a two-interval experiment}{
+Read five binary signals along a line. Each turns on at most twice. Another recording has the same answer counts for every triple of signals. Which discrepancies in the full five-bit histogram are possible?}
+
+\begin{center}
+\begin{tikzpicture}[x=.44cm,y=.54cm]
+\foreach \pair/\y in {4/0,5/1,23/2,27/3,26/4,8/5,16/6,28/7,29/8,15/9,3/10,2/11}{
+ \foreach \i in {0,...,4}{
+ \pgfmathtruncatemacro{\on}{int(mod(floor(\pair/pow(2,\i)),2))}
+ \ifnum\on=1\filldraw[fill=sea,draw=white] (\y,-\i) rectangle ++(1,-1);
+ \else\filldraw[fill=pale,draw=white] (\y,-\i) rectangle ++(1,-1);\fi
+ }}
+\begin{scope}[xshift=6.2cm]
+\foreach \pair/\y in {0/0,10/1,11/2,7/3,19/4,18/5,20/6,21/7,31/8,13/9,12/10,24/11}{
+ \foreach \i in {0,...,4}{
+ \pgfmathtruncatemacro{\on}{int(mod(floor(\pair/pow(2,\i)),2))}
+ \ifnum\on=1\filldraw[fill=rust,draw=white] (\y,-\i) rectangle ++(1,-1);
+ \else\filldraw[fill=sand,draw=white] (\y,-\i) rectangle ++(1,-1);\fi
+ }}
+\end{scope}
+\foreach \i in {2,5,6,9}\node at (\i+.5,.4){\scriptsize$\times 2$};
+\begin{scope}[xshift=6.2cm]
+\foreach \i in {0,3,8,11}\node at (\i+.5,.4){\scriptsize$\times 2$};
+\end{scope}
+\end{tikzpicture}
+\figcap{A pair attaining the two-term case. Repeat each marked column once next to itself. Each table then has sixteen positions, of which twelve are distinct. The two color scales indicate separate tables.}
+\end{center}
+
+\displaybox{The difference is parity times either one signed sum of two literals or two such sums sharing a common literal. The coefficients are positive integers. We give the extra conditions imposed by the two ends of a line and realize every allowed form.}
+The result classifies signed differences. Arbitrary identical columns added back to both sides could spoil an order. For a larger experiment this gives a restriction on every five-row projection, with no assumption on the rank of the change.
+\reviewline
+\newpage
+\section{The statement}
+Write $E,H$ for five-row Boolean matrices with the same number of columns. Columns can be repeated. Let $f(x)$ be the multiplicity of $x\in\cube$ in $E$ minus its multiplicity in $H$. A side is \emph{ordered} if some ordering of its columns gives at most two runs of ones in each row. These orders need not be specified. The question concerns histograms, so if both sides are ordered they can be arranged independently.
+
+Assume $f\ne0$ and all its projections on at most three rows vanish, i.e.\ all such pattern counts agree. Write $y_i=2x_i-1$ for $1\le i\le5$, $y_0=1$, and $\pp(x)=(-1)^{\sum x_i}$. The index 0 thus denotes a constant. A signed literal is $y_i$ or $-y_i$.
+
+\begin{theorem}\label{class}
+If at least one side is ordered, $f=\pp L$. Up to an overall sign and permutations of the five variables, $L$ has one of the forms
+\begin{align}
+ L&=a(y_1+u y_j)/2, \label{single}\\
+ L&=a(y_1+u y_j)/2+b(y_1+v y_k)/2,\label{double}
+\end{align}
+where $a,b$ are positive integers, $j,k$ are distinct indices in $\{0,2,3,4,5\}$ when both are used and $u,v\in\{-1,1\}$. For a given $f$ the following rules are exact for existence of ordered representatives.
+\begin{enumerate}
+\item Form \eqref{single} is always realizable on both sides, as is \eqref{double} when $L(0)\ne0$.
+\item If \eqref{double} has $L(0)=0$ and a constant leaf, neither side can be ordered.
+\item If \eqref{double} has $L(0)=0$ and both leaves are variables, exactly one side can be ordered. With the displayed positive sign at $y_1$ it is $E$.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\section{Implications}
+\para{How big is the difference?}
+In \eqref{single} the positive and negative supports have eight points each, each with multiplicity $a$. In \eqref{double} they have twelve points each with total multiplicity $8(a+b)$ per side. Indeed each term is a signed parity pattern on sixteen points, eight per sign, and the two terms never have opposite nonzero signs at the same word. Their positive supports overlap on four points, likewise their negative supports. Thus at fewer than sixteen columns there is only one term.
+
+\para{A local test for larger tables.}
+Each nonzero four-row discrepancy in a five-row selection comes from a variable coefficient of $L$. There are at most three. With three nonzero discrepancies the largest absolute coefficient is the sum of the two smaller ones. One sees this directly by summing $f$ over the two choices of the omitted bit. This constraint is on the full signed count, including its size.
+
+\begin{proposition}\label{fivecover}
+Assume both sides are ordered, column weights have the same histogram and there are exactly five rows. If $f$ is nonzero, it has one term with two opposite variable signs. In this case both sides admit two-column covers and have the same cover cost.
+\end{proposition}
+\begin{proof}
+Matching weights gives $f(0)=f(\mathbf 1)=0$. The first condition excludes \eqref{double}. A single term vanishing at both points is a multiple of $y_i-y_j$. Then $f(x)=f(\mathbf 1-x)$ because the two signs both reverse. Either side contains a complementary pair. The presence of an all-one column is decided by the weight histogram.
+\end{proof}
+In particular named column totals already suffice as an extra measurement in this five-row setting. For the cover conclusion alone there is a shorter argument. The fifth-order Walsh coefficient vanishes because it depends only on column weights. Then $f$ has only even degree four and is invariant under complement, with no ordering needed. The classification adds the precise form and handles projections where weights are unknown.
+
+
+\newpage
+\section{Why there are so few forms}
+In the Walsh basis on five bits the hypothesis kills all coefficients of degrees zero through three. This follows by summing the signed frequencies against products of the chosen signs. Multiplication by $\pp$ exchanges each subset of coordinates with its complement, up to one overall sign. Consequently
+\[
+                         L(x)=\pp(x) f(x)
+\]
+is affine in the bits. Conversely every such affine form gives a signed function vanishing on triple projections.
+
+\para{A necessary geometric test.}
+In an ordered side, prepend and append the zero word. Summing transitions in the five rows costs at most twenty. Hence the distinct words that are compulsory on that side must admit a closed tour of Hamming length at most twenty. Deleting other words and repeated visits never increases that length. We can even drop the requirement to visit zero for this necessary test. Every positive word of $f$ is compulsory on $E$ and every negative one on $H$.
+
+\para{Splitting without cancellation.}
+Consider the cone of affine forms $M$ whose value at each cube vertex has the weak sign of $L$, with zero required wherever $L$ vanishes. This is a pointed polyhedral cone, because a form vanishing on all vertices is zero. Its slice by
+\[
+                 \sum_{x\in\cube}\operatorname{sgn}(L(x)) M(x)=1
+\]
+is a compact polytope. Indeed the sum equals the sum of absolute values. Thus $L$ is a positive combination of finitely many extreme rays. Each ray has a zero set spanning an affine hyperplane. Otherwise fewer than five independent evaluation constraints are active on a nonzero ray in this six-dimensional coefficient space. A small variation in both directions preserving the zero set disproves extremality. Conversely five independent zeros specify a ray up to sign. Each summand and every subcollection inherits the necessary tour test, since no cancellation is possible.
+
+\newpage
+\section{A small integer certificate}\label{normals}
+For the moment allow complementing individual bits. This preserves Hamming distance and may exchange signs of $\pp$. We test both signs. Up to this symmetry and coordinate permutations, write a primitive ray as
+\[
+          M(x)=\sum_i c_i x_i-t,\qquad
+          c_1\ge\cdots\ge c_5\ge0,\quad 0\le2t\le\textstyle\sum c_i.
+\]
+To get nonnegative coefficients complement the negative directions. If necessary complement all bits and negate the whole form. A zero exists, so the constant $t$ is in the asserted range after these steps.
+
+Translate a zero vertex to the origin by bit flips. A normal is given by signed $4\times4$ minors of the four remaining independent zero vertices. Each minor has absolute value at most three. Indeed a $0,1$ matrix $A$ of size four gives a sign matrix of size five with first row and column all ones and bottom-right block $\mathbf 1-2A$. Its determinant has absolute value $16|\det A|$, at most $5^{5/2}$ by Hadamard. Dividing out the common divisor and undoing flips preserves this bound on magnitudes.
+
+\para{Short enumeration.}
+Loop over the $229$ nonconstant primitive possibilities in that range. Keep exactly those for which the rows $(x,1)$ at the zeros span dimension five. For each sign take the points on which the product of the sign, $\pp$ and $M$ is positive. The next table is a certificate of all surviving normals and their tour tests. Rank can be taken modulo 101. Every minor needed has size at most five and absolute value at most $5^{5/2}<101$ by the row norm bound for binary matrices. No nonzero form has rank six on its zeros.
+
+\newpage
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$c$&$t$&$n_+$&$n_-$&$D_+$&$D_-$\\\midrule
+10000&0&8&8&16&16\\
+11000&1&8&8&18&18\\\midrule
+11100&1&10&10&22&22\\
+11110&1&12&12&26&26\\
+11110&2&10&10&22&22\\
+11111&1&15&12&30&26\\
+11111&2&10&12&22&26\\
+21110&2&12&12&22&22\\
+21111&2&13&12&22&26\\
+21111&3&10&14&22&22\\
+22111&2&15&12&24&26\\
+22111&3&11&14&22&24\\
+31111&3&13&14&22&22\\
+32111&3&13&14&22&24\\
+32211&4&12&15&22&22\\
+\bottomrule
+\end{tabular}
+\figcap{Five concatenated digits give the normal. $n$ counts required distinct points and $D$ is the shortest closed tour without compulsory padding. The last thirteen fail on either side.}
+\end{center}
+The lengths use a small integer recurrence. For a fixed first point $p$ let $D(x,A)$ be the least cost of visiting $A$ from $x$ and returning to $p$. With Hamming distance $\rho$,
+\[
+ D(x,\varnothing)=\rho(x,p),\quad
+ D(x,A)=\min_{y\in A}(\rho(x,y)+D(y,A\setminus\{y\})).
+\]
+Start with the required set minus $p$. The table leaves only signed multiples of $y_i\pm y_j$ with two different indices in $\{0,\ldots,5\}$, permitting the constant. The table is a finite part of the proof. Section~\ref{verify} describes independent verification.
+
+\newpage
+\section{How many rays can occur?}
+Draw a distinct edge for each ray between its two literal indices, recording the sign of each term at its end. Merge identical rays. No two edges can be disjoint. One could choose variables making their values strictly opposite, violating the sign condition. This also works with a constant on one edge. If two edges share just one vertex, their signs at that vertex must agree by the same test. When the other endpoint of one is constant, choose the shared sign to let that first edge be nonzero.
+
+Two edges with the same endpoints and opposite signs at one end have disjoint nonzero supports. Adding equal multiples keeps the union of their signed supports and produces a single literal or constant. The associated shortest tours have lengths 24 or 32. Such a pair is excluded. Opposite rays already violate compatibility.
+
+Thus we have a simple family of pairwise meeting edges. Each end carries one sign throughout. If two edges meet at the constant, their equal sum is equivalent to $2+y_1+y_2$, which also fails. Three edges must form a triangle or a star. Signs can be normalized by flipping variables and, if needed, negating the sum. We can replace the positive coefficients on these edges by equal ones for the support test, again because there is no cancellation.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Representative sum & $D_+$&$D_-$\\\midrule
+$2y_1$ or $2$ &24 or 32&24 or 32\\
+$2+y_1+y_2$ &24&24\\
+$2y_1+y_2+1$, $2y_1+y_2+y_3$ &20&20\\
+$3y_1+y_2+y_3+1$, $3y_1+y_2+y_3+y_4$ &22&22\\
+$2(y_1+y_2+1)$ &24&24\\
+$2(y_1+y_2+y_3)$ &22&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+This leaves \eqref{single} and \eqref{double}. Each ray has words where just that ray is nonzero, so with the normalization used in the theorem the coefficients are integers.
+
+
+\newpage
+\section{Putting back the ends of the line}
+The previous tests applied to cycles. We now impose a visit to zero and the four-transition budget for each individual bit. Return to the actual coordinates, undoing any bit flips. Only permutations and an overall sign are used to name the cases that follow.
+
+In \eqref{double} call bit 1 the central bit and the other four the outer bits. For fixed outer bits the nonzero sign of $L$ equals $y_1$. The positive side projects to every odd word on the outer bits, the negative side to every even word. Over each of these eight words just one central value is compulsory when the two leaves $u y_j,v y_k$ agree. Both central values are compulsory when they differ. The latter happens on exactly four words of each parity. There is always a spare variable among the outer bits to balance parity.
+
+The closed walk of the outer bits has length at most sixteen. Every two different required outer words cost at least two, so all eight must occur in one cyclic order, with repetitions of the same required word grouped and paths of length exactly two between neighboring distinct words. This follows by shortcutting to one occurrence of each and observing equality in every shortcut. One cannot leave a required word, visit a second one and then revisit the first with a third still to reach. Nor can one leave and return to the same word between consecutive copies of it. Equivalently, the cyclic list restricted to the required parity, after collapsing consecutive identical words, has exactly eight members.
+
+On each of the four doubled words a change of the central bit is compulsory. It follows that all four changes are used there. Between different outer words the central bit cannot change.
+
+\para{If $L(0)=0$.}
+At the all-zero outer word the two leaves agree and force central bit one. The even side cannot accommodate the initial and terminal zero. This would require additional central movement at a word where none is available. For the odd side to pass through zero, the two adjacent required outer words must be different singletons, and each must allow central bit zero.
+
+\newpage
+If a leaf is constant, only the singleton on the variable leaf allows that central value. Thus both sides fail. When both leaves are variables, the two corresponding singletons are available. The next table proves attainability on the odd side in this last case.
+
+\section{Orders giving every remaining possibility}
+Encode a word by $\sum_{i=1}^5 2^{i-1}x_i$. For the two-edge case take equal coefficients one to name the support. The left column gives this $L$ in ordinary bits with $p=x_1,q=x_2,r=x_3$. Each pair of lines lists the positive support followed by the negative support. For other positive integers $a,b$ repeat each word consecutively $|L(x)|$ times using the actual coefficients. Signs and supports are unchanged.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$L$ & & Ordered words\\\midrule
+$2p-q-1$&$+$&4 5 17 16 26 8 9 29 28 22 14 2\\
+&$-$&0 1 13 12 30 10 18 24 25 21 20 6\\[3pt]
+$2p-q$&$\pm$&impossible on both sides\\[3pt]
+$2p+q-2$&$+$&2 3 27 26 8 14 15 23 22 16 28 4\\
+&$-$&0 6 7 11 10 24 12 20 30 31 19 18\\[3pt]
+$2p+q-1$&$+$&8 9 27 15 23 29 28 16 17 3 5 4\\
+&$-$&0 12 13 31 11 19 25 24 20 21 7 1\\[3pt]
+$2p-q-r$&$+$&4 5 17 27 26 14 22 28 29 9 3 2\\
+&$-$&impossible\\[3pt]
+$2p+q-r-1$&$+$&4 16 17 23 22 28 14 15 27 3 9 8\\
+&$-$&0 6 7 19 25 24 12 20 30 31 11 1\\[3pt]
+$2p+q+r-2$&$+$&4 5 23 27 26 8 16 28 29 15 3 2\\
+&$-$&0 10 11 7 19 18 20 21 31 13 12 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+A direct read of each printed list, padded with zeros, gives four changes per bit. For the row marked impossible on the negative side, use any order of those negative words when only the positive side is required to be ordered.
+
+\newpage
+\para{Single edge.}
+If the other index is a constant, the support fixes bit 1. If the other index is a variable, bit 1 copies or complements that other bit on the support. Use three unrestricted bits in the order $0,1,2,6,3,5,7,4$ (binary, low bit first). Let the fourth free bit be their parity on one side and its complement on the other. When there is a copied or complemented coordinate, use this fourth free bit for it. To see the sign rule, in the single-edge support $L$ is a multiple of $y_1$. Thus $\pp L$ has sign determined by the parity of the four free bits. The parity row is \texttt{01100011} and its complement is \texttt{10011100}. All rows use at most two runs. The fixed zero row, if present, can be given a common isolated hit at the beginning in both tables with all other bits zero there.
+
+This finishes the existence claims. They concern the difference $f$. For a prescribed larger number of columns add common zero columns. No simplicity requirement is assumed. The mandated words of either sign remain a necessary subset for every realization, including those with common words of other kinds.
+
+\section{Two ways to audit the finite part}\label{verify}
+\para{Spanning hyperplanes.}
+\sourcefile{code/fifth\_independent.cpp} uses the $229$ bounded normals, elimination modulo 101 and a bottom-up tour recurrence. The separate Python check in \sourcefile{code/fifth.py} takes all $\binom{31}{4}$ choices of four nonzero points along with the origin. Of these, 27,990 have full rank. It computes the normal by cofactors, divides by the gcd and identifies the same fifteen symmetry types. If some coefficients are negative, replacing the associated bit by its complement moves their absolute sum to the right side of the equation. The smaller of the positive and negative sums gives $t$.
+
+\newpage
+\para{Length exclusions without computing a shortest tour.}
+For either sign on a given form, let $n$ be the number of points and put an edge wherever two differ by one bit. A tour through just these points has at most
+\[
+                \left\lfloor\frac12\sum_v\min(2,\deg v)\right\rfloor
+\]
+unit steps. All remaining steps have length at least two. Round the resulting lower bound on total length up to an even number. For the entries still at twenty with $n>8$ the unit graph has maximum degree two. Equality would force every unit edge and only distance-two edges in addition. Delete all distance-two edges meeting a point already saturated by two unit edges. If the remaining graph is disconnected, the length exceeds twenty. This simple test suffices for all needed exclusions. The Python code checks it and can also run an independent top-down shortest-tour calculation.
+
+\para{Unions and actual words.}
+The same program checks every compatible pair and triple from the sixty signed rays. The smaller test in \sourcefile{code/star\_tours.py} reads all eleven printed witnesses and checks changes, support and the signed triple conditions. It tests positive multiplicities through five. The algebra applies for all positive integers.
+
+{\small\begin{verbatim}
+python3 code/fifth.py --tsp
+python3 code/star_tours.py
+g++ -O3 -std=c++20 code/fifth_independent.cpp -o check5
+./check5
+\end{verbatim}}
+The reference outputs are in \sourcefile{evidence}. Compare the sorted lists of normals and distances. The two generators use a different ordering of the offsets. No assumption about metric geometry or computational precision is needed in this enumeration.
+
+\newpage
+\section{Precedents and remaining question}
+A signed array vanishing under all projections through size three is a Boolean trade. Low-weight trades, affine types and parity constructions have an extensive literature. For example, see E.\ Ghorbani, S.\ Kamali, G.\ B.\ Khosrovshahi and D.\ S.\ Krotov, \href{https://arxiv.org/abs/1810.02296}{\emph{On the volumes and affine types of trades}}. We make no claim that the single-edge forms are new as trades.
+
+The hyperplanes in Section~\ref{normals} are classical objects. See O.\ Aichholzer and F.\ Aurenhammer, \href{https://doi.org/10.1137/S089548019426348X}{\emph{Classifying Hyperplanes in Hypercubes}}, and M.-C.\ Brandenburg and C.\ Meroni, \href{https://arxiv.org/abs/2510.09265}{\emph{Combinatorics of slices of cubes}} for related threshold arrangements. The decomposition into rays in a common orthant is an instance of conformal decomposition. The shortest-tour recurrence is the standard Held--Karp dynamic program.
+
+\para{What merits review.}
+The candidate addition is the restriction imposed by a common small number of runs, including the distinction between cyclic support and the two ends of the line. The proof uses a finite calculation over normals, with two implementations. It has not been formalized in Lean. No exhaustive comparison with unpublished classifications is possible.
+
+\para{Why the five-row calculation does not solve the whole problem.}
+On a larger set of rows, two columns can be equal on five rows and differ elsewhere. Their contributions then cancel in the projection. Likewise matching all column weights need not give matching weights on a particular five-row subset. A reduction to these local forms would have to control those cancellations. In particular this draft does not deduce equality of cover numbers from row triples and column pairs on arbitrary two-interval experiments.
+\end{document}

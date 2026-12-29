@@ -1,0 +1,540 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Two ends of an order}{HORIZON\enspace / \enspace RESEARCH DRAFT}
+\hypersetup{pdftitle={The two ends of a perfect order. A sharp second-order cost at the rank threshold},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ls}{\log}
+\newcommand{\dd}{\Delta}
+\newcommand{\gain}{\mathcal G}
+\begin{document}
+\dxtitle{A SHARP SECOND-ORDER COST}{The two ends of\\a perfect order}{
+How many tests must a perfect order contain if small observations hide its existence? At the least possible number of unit cases, impose a tight limit on the rank of the change and allow just two extra tests. We obtain a candidate asymptotic formula for the additional number of tests.}
+
+\displaybox{Write $s$ for the number of named tests whose joint patterns are public, and $d=s+1$. At rank exactly $d$, the minimum length is
+\[
+          2^{s-2}+(2+o(1))\,\frac{\log d}{\log\log d}.
+\]
+The second term grows without bound. It is extremely small compared to the first.}
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.48cm]
+ \foreach \i/\h in {0/1,1/1.8,2/3.1,3/5,4/5,5/3.1,6/1.8,7/1}{
+ \filldraw[draw=white,fill=sea!23] (\i+.1,0) rectangle (\i+1,\h);}
+ \draw[ink,thin] (-.1,0)--(8.2,0);
+ \draw[-{Latex},thick,sea](.1,5.6)--(3.4,5.6);
+ \draw[-{Latex},thick,rust](8.1,5.6)--(4.8,5.6);
+ \node[font=\sffamily\small,color=sea] at (1.75,6.4) {Buy from the start};
+ \node[font=\sffamily\small,color=rust] at (6.45,6.4) {Undo from the end};
+\end{tikzpicture}
+\figcap{The bars illustrate groups of rounds. The proof limits growth from both ends. Using just one end loses a factor two in the offset.}
+\end{center}
+The lower bound uses a rigidity statement for the difference of the tables. The upper bound uses two copies of a sparse graph arranged in levels. We give the incidence rules, finite witnesses and a failed shortcut. This article develops the previously open problem in the project's checkpoint note 91.
+
+\reviewline
+\newpage
+\section{The experiment}
+A table has $N$ named unit cases and $P$ named tests. Every row is the nonempty set of tests that detect a case. Repetition of rows is allowed. For a menu $S$ the score $f(S)$ is the number of cases hit by at least one test in $S$. Write $g_k=\max_{|S|=k}f(S)$. A smallest cover has size $n$. A perfect order is an ordering of a smallest cover whose prefixes attain every $g_k$.
+
+Use two tables $E,H$ with the following conditions.
+\begin{enumerate}
+\item The tables have the same unique smallest cover $T$, $|T|=n$, the same maximum scores and $N=n^2$. The tests outside $T$ are called extras.
+\item Through $r$ named cases the counts of the bit patterns across tests agree. Through $s$ named tests the counts across cases agree. These are two separate restrictions. We assume $r,s\ge2$.
+\item $E$ has a perfect order. $H$ has none. At each $k=1,\ldots,n-1$ there is an ordering of $T$ in $H$ losing exactly one point at $k$ and zero at every other size. We call this a single-loss witness.
+\end{enumerate}
+We also ask the examples to have distinct columns, all maximizing menus through size $n$ contained in $T$, and identical distributions of scores for uniformly random menus of each size, stratified by the number of extras.
+
+\para{Why this loss requirement?}
+For a random order, minimize the largest expected loss over a stopping size chosen independently of the draw. With no perfect order, the sum of the expected losses is at least one. A uniform mixture of the witnesses attains $1/(n-1)$ while a fixed order cannot beat one. This is the greatest possible improvement factor at this horizon. The earlier \emph{Timing} and \emph{Square} papers study this protocol in detail. The proof here starts directly with the witnesses.
+
+\newpage
+\section{The rank threshold and the new term}
+Set
+\[
+           d=s+1,\qquad M=2^{d-3},\qquad D=2n-1,\qquad
+           \dd=D-2M.
+\]
+Rank always means the real rank of the difference of the two physical incidence matrices in their given row and column order.
+
+\begin{theorem}\label{main}
+In the regime $D<5M/2$ the rank is at least $d$. For $r=2$, $P=n+2$ and rank exactly $d$, the minimum possible horizon satisfies
+\[
+ n_{\min}(s)=M+(2+o(1))\frac{\log d}{\log\log d}
+                       \qquad (s\to\infty).
+\]
+This formula holds with or without the additional histogram, distinctness and maximizer requirements. For every fixed $r\ge2$ it holds also with $P=n+2(2^r-3)$.
+\end{theorem}
+
+The lower estimate holds at any bounded number of extras. The last assertion gives one feasible width at each fixed $r$. We make no assertion here that this width is smallest for $r>2$. The narrow regime includes the upper construction for sufficiently large $s$.
+
+\para{Why the square curve is forced.}
+In a single-loss order at $k$, exchange the tests at $k,k+1$. The new $k$-prefix also loses at least one since there is no perfect order. Submodularity of coverage on these two $k$-sets gives
+\[
+                  2g_k-g_{k-1}-g_{k+1}\ge2.
+\]
+The last increment is at least one by minimality of $n$. Summing backwards forces at least $n^2$ cases. At equality all these inequalities are equalities, giving
+\[
+               g_k=n^2-(n-k)^2,\qquad 0\le k\le n.
+\]
+In particular every test hits at most $D$ cases and every successive gain on a perfect order decreases by exactly two. The remainder of the lower proof only needs this curve and different perfection decisions.
+
+\newpage
+\section{Cancel the equal rows}
+Subtract the two multisets of physical supports and call the resulting integer function $\mu$. It is nonzero, since otherwise every menu would have the same score. All its marginals on at most $s$ tests vanish. Write $\vol \mu$ for the sum of its positive entries. The common rows after this multiset cancellation and the original row-to-row matching of $E,H$ are different objects. We will need both.
+
+\begin{lemma}[Small trades]\label{small}
+A nonzero signed integer array with vanishing marginals through $t$ binary coordinates has volume at least $2^t$. If its volume is strictly below $3\cdot2^{t-1}$, its support is a binary cube on $t+1$ independent positions with alternating unit signs. Other coordinates are constants, copies or complements of the independent positions.
+\end{lemma}
+\begin{proof}
+Take a shortest list of $k$ coordinates with nonzero projection. By zero sums on lines, the projection is a constant nonzero integer times parity, giving the minimum since $k\ge t+1$. In the stated small range $k=t+1$ and the amplitude is one. The excess volume $e$ is then less than $2^{k-2}$. Orient the projection to be parity.
+
+The projected signed count of ones of another coordinate, multiplied by parity, is an integer affine form. Indeed mixed second differences vanish by fixing the other $k-2$ positions and the extra bit. The case $k=1$ is immediate. An affine form failing to be Boolean does so on at least a quarter of the cube. With two nonzero slopes every parallel square in those two directions has at least three distinct values. The remaining cases are direct. Each failure would require a cancellation within its cell, so the form is Boolean. It is a constant or a literal.
+
+Subtract the indicated literal cube. A cell with no cancellation has become empty. In any other cell the positive part after subtraction costs at most its earlier canceling pairs plus one. Total positive mass is at most $2e<2^t$. The difference still vanishes on all required marginals, hence is zero.
+\end{proof}
+See Ghorbani et al., \arx{1810.02296}, for minimum trade volume and the broader small-volume theory.
+
+\newpage
+\section{The local cubes fit together}\label{local}
+In the narrow regime, restrict $\mu$ to the rows through any incident test. This gives a nonzero array vanishing through $s-1$ positions, of volume between $2M$ and $D<3M$. Lemma~\ref{small} makes this link a literal $s$-cube. Every nonzero coefficient of $\mu$ is therefore a unit, since all supports are nonempty.
+
+Identify tests having identical incidence on the residual supports, calling the resulting classes vertices. Keep only incident tests. Join vertices meeting in a residual support. Each vertex occurs in $2^s$ supports. Two neighbors meet in $2^{s-1}$ supports, since a constant one in a link must be the same vertex by equality of degrees. The coordinates of a link split into $s$ slots, one per independent bit, which can be read with either sign.
+
+\begin{lemma}\label{assembly}
+Every component is complete $d$-partite with each part of size one or two. Its supports choose one vertex of each two-element part and optionally each singleton. All these choices occur with alternating signs, except that the empty support is absent.
+\end{lemma}
+\begin{proof}
+Fix neighbors $i,j$. Their common face has a varying vertex $h$ since $s\ge2$. In the link of $h$ the patterns $11,10,01$ for $i,j$ all occur. To see $10$, use independence of $h,j$ in the link of $i$. For $01$ interchange $i,j$. Hence $i,j$ are independent in the link of $h$.
+
+A distinct vertex $u$ copying $j$ on the link of $i$ would already use its whole meeting quota with $j$ there. On the $h$-link it would be one on $11$ and zero on both $10,01$, impossible for a literal. A vertex opposite $j$ on the $i$-link cannot meet $j$ anywhere. Otherwise it meets $j$ on every $j$ entry avoiding $i$ by the same quota. It would have values $0,1,1$ on the three patterns in the $h$-link, again impossible. So each slot has one vertex or a disjoint pair.
+
+\newpage
+In the $i$-link the common neighbors of $i,j$ are exactly the vertices in slots other than that of $j$. The common face identifies their $s-1$ parts also in the $j$-link. In addition there can be opposites $j'$ of $j$ in the $i$-link and $i'$ of $i$ in the $j$-link.
+
+For a common neighbor $h$, its neighbors meeting $i$ are determined by the slots at $i$. A further neighbor can only be an opposite of $i$ in the $h$-link. It then meets $j$ there and so must be $i'$ if present. Conversely $i'$ meets $h$ in the $j$-link. Apply the same description to $i'$ as a common neighbor of $j,h$, or to $j'$ for $i,h$. This also shows that $i',j'$ meet when both exist and no edge escapes the displayed parts.
+
+Every nonempty allowed choice occurs by looking at the link of one of its selected vertices. Signs change on each flip that keeps one vertex occupied. Such flips connect all nonempty choices. If necessary, turn on another part before changing the only occupied one.
+\end{proof}
+
+\para{Terminology.}
+A component with a double part has a full cube. A component with only singletons has a punctured cube, omitting its empty word. Each vertex can still be an entire class of identical-on-the-residual physical tests. This is the source of the width qualification.
+
+\para{A punctured cube is necessary.}
+Suppose all components were full. Each would have a double part with both vertices represented in $T$, since otherwise it has a support missed by $T$. Find a prefix in a perfect $E$ order that loses in $H$ and a component contributing a discrepancy. In that component the signed array is a full $d$-cube, so at least $d$ tests of the component are used. Truncate just after the first two. The still-missed array there is nonzero by the later discrepancy. Fixing two tests leaves vanishing through $s-2$ positions, so at least $M$ positive rows remain. Replacing the two tests by the two from the double part gains these rows and loses at most $2\dd<M$ common hits. Padding if needed gives a contradiction to optimality.
+
+\newpage
+\section{Rigidity at rank equality}
+Let $W$ be the span of the row differences using the original matching. The all-ones vector is orthogonal to $W$ by the row law. For any $y\in W^\perp$, matched projections are identical, so
+\[
+                         \sum_S\mu(S)\exp\langle y,\ind_S\rangle=0 .
+\]
+For a punctured component take the $d$ disjoint class indicator vectors $v_i$ in the original physical coordinates. Projection of $W$ onto their span is surjective. Otherwise there is a nonzero $v$ in that span perpendicular to $W$. Set $y=\mathbf 1+tv$. Other components contribute constants. This one contributes, up to sign,
+\[
+                \prod_i(1-\exp(|v_i|_1+t\langle v,v_i\rangle))-1 .
+\]
+The product is nonzero at zero and vanishes at some finite $t$. Thus $\dim W\ge d$.
+
+Assume equality. Each of these projections is now an isomorphism on $W$. There are at least two punctured components, since each contributes signed mass $\pm1$ and a full one contributes zero. In each coset modulo $W$, residual signed mass is zero by original pairing. Two distinct residual supports in the same coset must therefore touch between them every punctured component. Otherwise their difference projects to zero on a punctured component. It follows that there are exactly two such components and no others.
+
+The same argument precludes two distinct same-component words in one coset. Pairing across the two components is unique and linear in the class coordinates, by the two isomorphic projections. This linear correspondence maps the set of nonzero binary words bijectively to itself. Its indecomposable words under addition are exactly the units, so it permutes those. Denote the corresponding classes by $A_i,B_i$. Their cardinalities agree by orthogonality to $\mathbf1$. We have shown
+\[
+               W=\operatorname{span}\{\ind_{A_i}-\ind_{B_i}:1\le i\le d\}.
+\]
+
+\newpage
+\para{An involution on physical row masks.}
+For each $i$ there is an actual matched transition between the full supports $A_i$ and $B_i$. Indeed the residual contains these two words with opposite signs. A binary change in $W$ from either word can only leave it alone or move it to the other. At least one such move is required. Taking the row intersection of this matched transition with every other matched row shows that the numbers of ones on $A_i$ and $B_i$ are interchanged across tables, by $r\ge2$.
+
+A nonzero change on this block therefore switches a full side to the other. An unchanged block meets both sides in equal numbers. Call this row transformation $\tau$. It is an involution, fixes all unpaired labels, maps one whole multiset to the other and exchanges the signed residual components. Thus it preserves the common multiset. Repeated copies can be indexed to implement it as a bijection on common rows. In general it need not be a permutation of columns on a split block.
+
+\para{How many split pairs?}
+Each of the $2d$ classes must be represented in $T$ by the singleton residuals. Let $p=P-n$. At most $p$ pairs have class size greater than one. If both such classes lie entirely in $T$, deleting one test retains every full-side hit and every hit on an unchanged block, contradicting minimality. We call a pair of singleton classes unsplit.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.9cm]
+\foreach \i in {1,...,5}{
+ \draw[color=linec,thick] (\i,.2)--(\i,.83);
+ \node[circle,draw=sea,fill=pale,inner sep=2.6pt] at (\i,1.04) {$A_{\i}$};
+ \node[circle,draw=rust,fill=sand,inner sep=2.6pt] at (\i,0) {$B_{\i}$};}
+\node[font=\sffamily\small,anchor=east] at (.45,1.04) {One cube};
+\node[font=\sffamily\small,anchor=east] at (.45,0) {Other};
+\end{tikzpicture}
+\figcap{An illustrative five-pair residual. In $E$ the nonempty odd subsets on one side and nonempty even subsets on the other occur. In $H$ the parities reverse. The common rows obey the involution but need not be residual rows.}
+\end{center}
+
+\newpage
+\section{The first end of an order}
+On a perfect $E$ order a chosen test has maximum marginal gain at the current prefix, since that next prefix is globally optimal. For a previously unrepresented class on one side with $j$ distinct classes already represented there, its residual gain is
+\[
+                     R_j=2M\,2^{-j} \qquad (j\le d-2).
+\]
+Indeed the new index is required and there is still at least one free parity bit. The common gain of any control, meaning any test in those classes, is at most $\dd$. This bound holds even before any purchases. A repeated class gains only common rows. Other tests can intervene without touching the residual.
+
+Consider the first
+\[
+                    t=d-3-\floor{\log_2(\dd+1)}
+\]
+rounds of new classes, assuming $t>0$. Each takes one from each side in either order, without repeats. For when the counts are $j,j+1$, the residual gap $R_j-R_{j+1}$ exceeds $\dd$, even in the final round by the definition of $t$. The next control must come from the less represented side. The full cover requires that such controls eventually appear.
+
+Let $C_i$ and $D_i$ be the common gains of the first and second controls in round $i$. Equal residual gains within that round and the square curve give $D_i\le C_i-2$. Also $C_i$ is nonincreasing. Any future first is a competitor with the same residual at the start of the current round, and its common gain can only decrease with later purchases.
+
+\para{Group the rounds into bands.}
+Use consecutive rounds with the same $\floor{C_i/2}$. Every first gain in a band exceeds every second gain there. All first choices in a band are on the same side. Otherwise a later first on the opposite side could replace the earlier second with a higher gain. We may suppose that $A$ is first in the band under discussion. There are at most $\floor{\dd/2}+1$ bands.
+
+\newpage
+\begin{lemma}[Two-sided bound]\label{bands}
+A band starting after $j$ rounds and ending at round $h$ has length $b$ bounded by
+\begin{align*}
+            b&\le 1+p+(2j+1)\dd,\\
+            b&\le 1+p+(d-h)+(2(d-h)+1)\dd .
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{From the start.} For each later first in this band on an unsplit pair, collect the common rows newly hit when it is bought. These collections are disjoint. Their images by $\tau$ hit the respective $B$ mates. Freeze the order just before the second control of the initial round of the band. Each mate was bought already or can gain at most that second common gain on common rows, since all unbought $B$ choices have equal residual value. In either case at least one image row is already hit. A noncontrol cannot explain this, since it is fixed by $\tau$ and the original row is still unhit. Charge one image row to the $2j+1$ controls already selected. These controls hit at most $(2j+1)\dd$ common rows in total. Exclude the initial first and at most $p$ split pairs.
+
+\emph{From the end.} Freeze the order immediately after the first $A$ of round $h$. For each earlier second $B_i$ in the band on an unsplit pair, take its mate $A_i$. Here subscripts on tests refer to pairs, independently of round numbers. If the mate is missing, charge to one of the $d-h$ unrepresented $A$ classes. Otherwise removing it has cost at least the gain of the last $A$ purchase, because the previous prefix was optimal. The residual part of the removal cost is identical for either $A$ by symmetry and absence of repeated classes. Thus there are at least $C_h$ common rows hit uniquely by $A_i$ at this frozen prefix.
+
+These collections for the different eligible $i$ are disjoint. Their images hit $B_i$. Fewer than $C_h$ were newly hit at its purchase by the strict band separation. Choose an image hit before $B_i$. The earlier hit cannot be a noncontrol or a block on which $\tau$ fixed the row. It would hit the original row in the frozen prefix, contradicting uniqueness, since it is not $A_i$.
+
+\newpage
+More explicitly, an earlier hit by $A_i$ itself is impossible because the image is hit on the full $B_i$ side alone in that pair. Therefore this chosen image has an earlier hit on a switched block from a different pair. The original row hits the full opposite class there. That entire class is unrepresented at the freeze, or $A_i$ would not be unique. Charge the original row to a designated test in that class. There are $2(d-h)+1$ unrepresented classes and each hits at most $\dd$ common rows. Together with the exceptional pairs and the final round this proves the second inequality.
+\end{proof}
+
+\para{Finishing the lower bound.}
+Let $b_0$ be the number of bands. Grow the first $\floor{b_0/2}$ from the left and the remainder from the right, allowing the initial distance $d-t$ on the right. The inequalities imply, for fixed $p$ and a constant $K_p$,
+\[
+ d\le 2(1+d-t)\big(K_p(\dd+1)\big)^{\dd/4+2}.
+\]
+Indeed a step multiplies one plus the current distance by at most $K_p(\dd+1)$ and each end takes at most $\dd/4+2$ steps. This also holds trivially if $t\le0$. Along any sequence with $\dd\le 5\log d/\log\log d$ take logarithms to obtain
+\[
+        \log d\le (\dd/4+2)(\log\log d+O_p(1))
+                           +O(\log\log d).
+\]
+Larger $\dd$ already suffices. Since $n-M=(\dd+1)/2$, this proves the desired direction. Outside the narrow range $n-M\ge M/4$ directly.
+
+\displaybox{\key{Two details affect the coefficient.} A band can contain two consecutive integer gain values. Counting each value individually loses a factor two. Using just the forward estimate loses another factor two.}
+
+
+\newpage
+\section{A sparse graph with a level property}\label{levelgraph}
+For the construction write $d=d_0+2J$, where $d_0=3$ or $4$ and $J$ is large. Choose
+\[
+ B=\floor{\log d/(\log\log d)^3}\ge64 .
+\]
+Arrange $J$ positions in levels. If $J\le B$ use one. Otherwise arrange $\ceil{J/B}$ recursively, then put all remaining positions in the new last level. Consecutive sizes grow by a factor between 16 and $2B$. Indeed the recursive prefix has size between $J/B$ and $2J/B$ and its final level is at least half its size. The number $t_0$ of levels is at most $1+\ceil{\log J/\log(B/2)}$. In particular
+\[
+ t_0\le(1+o(1))\frac{\log d}{\log\log d},\qquad
+ B\log B=o\left(\frac{\log d}{\log\log d}\right).
+\]
+
+\begin{lemma}\label{graph}
+There exists a simple graph of maximum degree $S=O(B\log B)$ on these positions with the following property. In any prefix through a level $j$, take disjoint vertex sets $U,V$. Let $H_0$ be the number of unused vertices in levels strictly before $j$, and $c$ the number of edges between $U,V$. Then
+\[
+                    \min(|U|,|V|)\le H_0+2c .
+\]
+\end{lemma}
+
+\para{Why this property?}
+Each level will have equal numbers of red and blue positions. In a partial menu red positions are worth slightly more. A selection containing too many reds on both sides must have either missed earlier positions or purchased overlapping tests. The exact coefficient of the holes allows the level values to be spaced by just two.
+
+\newpage
+\begin{proof}
+First specify four local requirements.
+\begin{enumerate}
+\item The first level is a clique. Each vertex before the last has sixteen children in the next level, all distinct across the parents in its level, joined to it by edges.
+\item In any level of size $m$, each set of size $a\le m/16$ has at least $8a$ neighbors outside itself in the same level.
+\item For a noninitial level with preceding size $L$, any two disjoint sets of size at least $L/16$ in the new level have an edge between them.
+\item Each set of $a\le L/16$ new vertices has at least $8a$ distinct neighbors in the preceding level. Each set of at least $L/16$ new vertices meets by an edge any set of at least $L/4$ preceding vertices.
+\end{enumerate}
+Suppose $c=0$. A first-level prefix is immediate. Otherwise the preceding level has size $L$. If $H_0\ge3L/5$, the earlier total occupancy is at most $16L/15-H_0$. Add the smaller contribution on the last level, less than $L/16$, to bound the smaller total by $H_0$.
+
+In the other case the preceding level has occupancy greater than $2L/5$. One set, say $U$, occupies more than $L/4$ of it. Indeed the smaller presence there is below $L/16$ by the third property applied one level earlier, or by the clique. Thus $8|V_{j-1}|\le H_0$ by the second property, writing $V_i$ for the slice on level $i$. All children of $V_i$ lie in $V_{i+1}$ or holes. For $T_0=\sum_{i<j}|V_i|$,
+\[
+          16(T_0-|V_{j-1}|)\le H_0+T_0,\qquad T_0\le H_0/5 .
+\]
+The last $V_j$ has size less than $L/16$ by the final requirement and so $8|V_j|\le H_0+|V_{j-1}|$. This proves the bound at zero crossings. For $c>0$ remove one endpoint per crossing. Each side loses at most $c$ and the earlier holes increase by at most $c$.
+
+\newpage
+We give details for existence. The first clique and child edges cost degree $O(B)$. On a level of size $m$, take the undirected edges from 100 random permutations. At size $a\le m/16$, $u=a/m$, failure of the second requirement is bounded by
+\[
+ \binom ma\binom m{9a}(9u)^{100a}
+                   \le [(e/u)^{10}(9u)^{100}]^a.
+\]
+A failing set has all its images in some $9a$ positions. The base is maximized at $u=1/16$ and is below $1/8$.
+
+For the third property add $R=\ceil{1024B\log(64B)}$ permutations. With $a=\ceil{L/16}$ the failure probability is at most
+\[
+                [(em/a)^2\exp(-Ra/m)]^a<1/8
+\]
+since $m/a\le32B$. It suffices to test sets of size exactly $a$ on each side.
+
+For the fourth property take $Q=\ceil{1024\log(64B)}$ independent uniform injections from the new vertices into $2BL$ slots, $2B$ per preceding vertex, joining each vertex to the owner of its slot. For $a\le L/16$, $u=a/L$, the failure probability for the small-set condition is at most
+\[
+       \binom ma\binom L{8a}(8u)^{Qa}
+               \le [2B(e/u)^9(8u)^Q]^a.
+\]
+Again the base is below $1/8$. For $a=\ceil{L/16}$ the no-edge event against a set of at least $L/4$ preceding vertices costs at most
+\[
+             (em/a)^a\,2^L(3/4)^{aQ}<1/8 .
+\]
+The estimates use sampling without replacement, for which inclusion in a fixed set of slots has probability at most its relative size to the number of draws. Summing geometric bounds gives a positive probability at each local choice. Choose the graphs separately, take the union, then discard repeated edges and loops. The degree bounds follow from the counts of permutations and slots.
+\end{proof}
+
+\newpage
+\section{Neutral rows for the new controls}\label{chargeSection}
+Make a red and a blue copy of the graph in Lemma~\ref{graph}. Each of the $2J$ positions now has a pair of controls $A_i,B_i$. Set
+\[
+ \lambda_j=4d_0+7+2(j-1),\qquad L_0=2\lambda_{t_0}+8+4S .
+\]
+For level $j$ put $U_i=L_0-\lambda_j$ on red and $U_i=L_0-\lambda_j-2$ on blue. Let $U_{\max},U_{\min}$ denote their extremes.
+
+Use the following multiset of rows on the $4J$ new controls alone.
+\begin{itemize}
+\item $L_0-U_i$ copies of each of the singletons $A_i,B_i$.
+\item $2U_i-L_0-4\deg(i)$ copies of the pair $A_i B_i$.
+\item For every graph edge $ij$ inside a color, four copies each of $A_i B_j$ and $B_i A_j$.
+\end{itemize}
+Each control has neutral degree $U_i$. The self-pair weight is at least $U_i-U_{\min}+2$, by $U_{\min}=L_0-\lambda_{t_0}-2$. On a subset $X$ of the new controls write $R(X)$ for these rows hit by $X$ and $W(X)$ for rows supported wholly in $X$, counting both with multiplicity. Then
+\[
+                 R(X)+W(X)=L_0|X|,\qquad
+                 W(\text{all})=2JL_0 .
+\]
+Indeed a singleton is counted twice when selected and a pair once per selected endpoint.
+
+\para{A nested sequence for omissions.}
+In increasing order of levels take red $A$, blue $B$ in alternation, once per position. Use the same indexing of the two color copies. After this halfway point, take the mates of the earlier controls in reverse order. Thus reversing and swapping sides gives the same sequence.
+
+\newpage
+Let $\psi(p)$ be the value of $W$ on the first $p$ controls of this sequence. Up to halfway its successive increments come in pairs
+\[
+                    \lambda_j,\quad\lambda_j+2 ,
+\]
+once per position in one color on level $j$. These selected controls have no pair rows between them. For the rest of the sequence use the complementary pairs $L_0-\lambda_j-2,L_0-\lambda_j$ in reverse level order. This follows also from
+\[
+            W(X)=L_0(|X|-2J)+W(X^c).
+\]
+The first entries of the pairs are odd and nondecreasing throughout. This uses the chosen value of $L_0$ at the middle.
+
+\begin{lemma}\label{charge}
+If $X$ has $a$ controls from side $A$ and $b$ from side $B$, with $p=a+b$, then
+\[
+ W(X)\ \ge\ \psi(p)-2\big(\max(a,b)-\ceil{p/2}\big).
+\]
+\end{lemma}
+\begin{proof}
+By complementation the excess on the right is unchanged, so it suffices to consider $0<p\le2J$. Equivalently upper-bound $R(X)$. Let $j$ be the last level used by the length $p$ prefix of the sequence. Give each selected control the blue value $U^0_i=L_0-\lambda_{\mathrm{level}(i)}-2$ as a base degree. Each red adds a premium of two.
+
+Temporarily drop one control at every doubly selected position, writing $Z$ for those positions. Among the retained selections, let $H_0$ count unrepresented positions before level $j$ and $F_0$ count represented positions later than $j$, over both colors. The original base sum exceeds the ideal prefix base sum by at most
+\[
+       -2(H_0+F_0)+\sum_{i\in Z}(U_i^0-U_j^*) ,
+               \qquad U_j^*=L_0-\lambda_j-2.
+\]
+To see this subtract $U_j^*$ from every selected entry of both length $p$ sums. Each missing earlier entry costs at least two, each later replacement loses at least two, and level $j$ has zero adjusted value.
+
+\newpage
+Use the graph lemma on retained reds through level $j$, split by their side. The number of original red selections is at most
+\[
+                 \max(a,b)+H_0+2c+F_0+|Z|.
+\]
+Here $c$ is the crossing count on these reds. In the hit count, each such crossing loses at least four from the degree sum. Each duplicate at $i$ loses at least $U^0_i-U_j^*+2$ by its self-pair. These losses are on different rows. Adding the premium and subtracting overlaps leaves at most the ideal base sum plus $2\max(a,b)$. The prefix attains its base sum plus $2\ceil{p/2}$, as required.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.66cm]
+ \foreach \x/\val in {0/0,1/2,2/2,3/4,4/2,5/4,6/4,7/6}{
+  \fill[sea!65] (\x,0) rectangle (\x+.75,1+.67*\val);
+  \node[font=\sffamily\small] at (\x+.375,1.42+.67*\val) {\ifnum\val=0 $u$\else $u{+}\val$\fi};}
+ \draw[thin,ink] (-.1,0)--(7.86,0);
+ \foreach \x in {0,2,4,6}{\draw[rust,thick](\x,-.3)--(\x+1.75,-.3);}
+\end{tikzpicture}
+\figcap{Illustration with levels of sizes one, two and one per color, showing the first half of the increments of $\psi$ relative to $u$. This small schematic illustrates paired increments, without imposing the asymptotic growth rule on the level sizes.}
+\end{center}
+
+\para{Why the colors matter.}
+Dropping all crossing edges fails even on a single level of two positions per color. Omit a red $A$ and a red $B$ from different positions. The cost in $W$ falls two below the balanced value with no imbalance allowance. In the physical construction with $d=7$ and this faulty graph a 17-test menu beats the proposed maximum by two. The reproducer retains this failed version.
+
+
+\newpage
+\section{The seven-test starting point}\label{base}
+Use $a,b,c,d',t,e,f$ as labels, writing $d$ for $d'$ in literal words below. The multiset of supports in $H$ is as follows. A terminal numeral indicates multiplicity.
+\begin{center}
+\begin{tabular}{l}
+\texttt{a2 b ab2 c3 ac bc abc d2 ad bd2 abd t2 at bt}\\
+\texttt{ct2 dt2 e9 ce de f2 af bf cf df cdf2 atf2 btf2 bcdef}
+\end{tabular}
+\end{center}
+Change one each of $a,c,bd'$ to $b,d',ac$ for $E$. These three changed rows will be called active. The others are neutral. Introduce two control pairs $(a,b),(c,d')$ with $a,c$ on side $A$.
+
+\para{A check requiring only 128 subsets.}
+Subtract $(7-|X|)^2$ from the number of words disjoint from $X$. In both tables the minimum is zero. For every subset with zero loss count the orders reaching it by summing counts of its immediate subsets, setting the empty count to one and the positive-loss counts to zero. The complete counts are 8 in $E$ and 0 in $H$. Here are explicit witnesses.
+\begin{center}\small
+\begin{tabular}{ccccccc}
+\toprule
+$E$ perfect& $H,1$ & $H,2$ & $H,3$ & $H,4$ & $H,5$ & $H,6$\\\midrule
+\texttt{becdtfa}&\texttt{teacdfb}&\texttt{caedtfb}&\texttt{fecdatb}&\texttt{feacdtb}&\texttt{featcdb}&\texttt{becadtf}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first $H$ witness the loss is one at $t$, zero at $te$. In the last, all four controls occur among the first five. These are the two features needed to insert longer blocks.
+
+The neutral multiset is invariant under exchanging $c,d'$. Under exchanging $a,b$ as well, the only asymmetric row is $bcdef$, already hit as soon as either $c$ or $d'$ is selected. Both assertions can be checked directly after removing the three active rows.
+
+\newpage
+\section{Helper tests and a slightly larger core}\label{core}
+For any new labels extend a table by a singleton on each new label and two copies of each pair involving a new label, counting each pair once. At any menu the missed count equals the new square target plus exactly the old loss on the old labels. This follows by expanding the square of the number of missing labels.
+
+On $a_0$ pairs of controls, the full active family in $H$ takes each nonempty subset of indices once, using its $A$ controls for odd size and $B$ controls for even size. Reverse the two parities in $E$. The three active rows of Section~\ref{base} are the case $a_0=2$.
+
+\para{A helper of demand $b$.}
+A new test connected to all $2a_0$ controls loses the two baseline pair copies with each control and gains $2(2a_0-b)$ singleton copies. When $k$ controls have been bought, the adjustment to missed count is
+\[
+                2(k-b)\ind\{\text{helper absent}\}.
+\]
+Thus the most favorable adjustment is $-2(b-k)_+$. Buying every helper upon reaching its demand, before taking the next control, realizes the best adjustment at every prefix, including the intermediate helper purchases.
+
+\para{Prepare $d_0$ pairs.}
+Put $l=d_0-2$. Add $l$ control pairs and $2^{l-1}$ helpers by this baseline method. Add the missing active rows to extend from two to $d_0$ pairs. Use only demands $2,4,\ldots,2l$, with $2^{l-j}$ helpers having demand at least $2j$, $1\le j\le l$. The magnitude of the most favorable total adjustment is
+\[
+  2\big(2^{(l-\floor{k/2})_+}+2^{(l-\ceil{k/2})_+}-2\big).
+\]
+Both sides vanish for $k\ge2l$ and have identical backwards differences.
+
+\newpage
+On one side with $i$ old and $u$ new controls missing, the number of additional active rows missed is at least
+\[
+        F_2(i+u),\qquad F_b(x)=(2^{x-1}-2^{b-1})_+ .
+\]
+In general when expanding from $b$ old pairs, use $F_b$ here. For $i\ge1$ the count is $2^{i-1}(2^u-1)$ by parity. For $i=0$ it is at least $2^{u-1}-1$ and nonnegative. This proves the bound and gives equality at $i=b$.
+
+The sum of the two $F_2$ bounds is minimized at balanced omitted counts, by convexity. The resulting value is precisely the helper magnitude above. The adjustment is therefore nonnegative. At the empty menu it vanishes, so the table has exactly the square number of rows. Take the new controls in alternation, installing helpers at their demands. Each prefix of this block gives zero adjustment. This remains true if the initial $t,e$ are inserted at any point, since neither is a control. Upon completion, the seven-test orders can continue.
+
+Write $n_0=7+2l+2^{l-1}$ for the size of the enlarged core. It still has no perfect order in $H$, since projecting such an order onto the original seven labels would give one there. Neutral symmetry under the new paired exchanges holds, as all pair-based corrections are invariant under them.
+
+\section{The large extension}\label{big}
+Now add the $4J$ new controls of the level graph, and a number of new helpers to be specified. Use the baseline extension to all new tests. Replace the singleton rows on the fresh controls and all baseline pairs between controls involving at least one fresh control by the neutral multiset from Section~\ref{chargeSection}. Keep baseline pairs with the noncontrol labels of the core. Extend the active family from $d_0$ to $d$ pairs. The new helpers are connected to all $2d$ controls.
+
+\newpage
+Suppose $i,j$ core controls and $a,b$ fresh controls are omitted by side. Set
+\[
+ c=i+j,\quad p=a+b,\quad x=i+a,\quad y=j+b,\quad q=x+y.
+\]
+With $X$ the set of omitted fresh controls, the adjustment before the new helper discounts is at least
+\begin{equation}\label{pre}
+              F_{d_0}(x)+F_{d_0}(y)+W(X)-q^2+c^2 .
+\end{equation}
+The negative correction removes the baseline singles and pairs just specified. For $q\le2d_0$, singleton weights alone give $W(X)\ge\lambda_1 p\ge q^2-c^2$.
+
+For larger $q$ define
+\[
+ A(q)= F_{d_0}(\ceil{q/2})+F_{d_0}(\floor{q/2})
+             +\psi(q-2d_0)-q^2+4d_0^2.
+\]
+Set $A(q)=0$ for $0\le q\le2d_0$. We claim \eqref{pre} is at least $A(q)$. For $q>2d_0$ write $v=2d_0-c$ and $z=\max(x,y)-\ceil{q/2}$. Rebalancing $x,y$ reduces the active bound by at least $2z$. Indeed each unit of excess costs at least $2^{d_0-1}$ by the successive differences of $F_{d_0}$. Also
+\[
+ \max(a,b)-\ceil{p/2}\le z+v,\qquad
+ \psi(p)\ge \psi(q-2d_0)+v\lambda_1.
+\]
+The first inequality follows since each of $i,j$ is at least $d_0-v$. Lemma~\ref{charge} now pays for the imbalance, as
+$4d_0^2-c^2\le4d_0 v$ and $\lambda_1\ge4d_0+2$.
+
+Equality holds throughout when all core controls are still omitted and $X$ is the prescribed prefix of the omission sequence. This includes the empty purchase. For $q\le2d_0$ equality of the adjustment holds whenever no fresh control remains omitted, since the additional active rows are then hit.
+
+\newpage
+\para{Convert the lower bound into demands.}
+The successive increments of $A$ at $2j-1,2j$ for $d_0<j\le d$ coincide and equal
+\[
+                    2^{j-2}-4j+3+\lambda ,
+\]
+where $\lambda$ is the first increment of the corresponding pair in $\psi$. They are positive, even and nondecreasing, since the first entries are odd and nondecreasing, $d_0\ge3$ and $\lambda_1=4d_0+7$. Write $\delta_i=A(i)-A(i-1)$. For $1\le i<2d$ use $(\delta_{i+1}-\delta_i)/2$ helpers at demand $2d-i$. Then
+\[
+                   2\sum_{\text{helpers }b}(b-k)_+=A(2d-k)
+\]
+by telescoping. Demands are positive and at most $4J$. The total number of helpers is
+\[
+          \frac{\delta_{2d}}2
+          =M-2d+\frac{U_{\max}+1}{2}.
+\]
+Indeed the last pair of increments of $\psi$ starts at $L_0-\lambda_1-2$.
+
+Buy the fresh controls in reverse omission order with the additional helpers installed at their demands. This is a block with zero adjustment at every prefix. Then take the earlier block from Section~\ref{core}. Arbitrary menus have nonnegative adjustment relative to their core projections, so a projected perfect order remains necessary. The empty menu gives the exact square row count. The combined block may be interrupted anywhere by $t,e$ of the first witness.
+
+\para{What actually supplies the small offset.}
+The $4J$ fresh controls contribute $2d-2d_0$ labels. The helper count subtracts $2d$ from its main term, leaving only $(U_{\max}+1)/2+O(1)$. The graph bound ensures
+\[
+             U_{\max}=4t_0+O(1+S)
+                \le(4+o(1))\frac{\log d}{\log\log d}.
+\]
+A linear degree cost in the number of positions would destroy this conclusion.
+
+
+\newpage
+\section{Full physical tables}\label{masks}
+So far we have worked with the primary tests. Add $r$ ordinary guard tests by the baseline rule. Replace the two copies of each pair of a guard with $a$ or $b$ by two copies of that singleton $a$ or $b$. This costs two in the loss per guard bought while its corresponding owner is missing. Append any desired ordinary fillers without this guard adjustment.
+
+A perfect $E$ order is the combined block, its seven-test perfect order, and these ordinary additions. In $H$ a loss anywhere in the combined block is obtained by inserting $t,e$ just where the loss is wanted, then taking the rest of the first witness after the block. For later positions use the corresponding seven-label witness. To move the last loss further, insert as many ordinary additions as desired after the fifth purchase of the last witness, then append the rest. Both owners have been bought at that point. No perfect $H$ order is possible by projection.
+
+\para{Split just the first pair.}
+Replace each of $a,b$ by masks labeled by $r$ bits $u$ whose first $r-1$ bits are not all one. All-zero masks are the primaries. Thus
+\[
+                         P=n+2(2^r-3).
+\]
+In the active family read the mask's owner on even parity, the opposite owner on odd parity. Of the $2r$ new singleton rows per owner assign two per bit for the first $r-1$ bits, requiring that owner's mask to have that bit zero. Use the two leftover rows per owner for two additional complementary active pairs, with the same parity rule as the first index and with both sides represented in each table. These rows swap across tables.
+
+On the two neutral rows supported exactly on $a,b$ read the last bit zero on either mask block. On any other neutral incidence with the first pair, require the first bit zero of the corresponding mask. All other labels keep their primary incidences. Match neutral rows across tables by swapping the names of all \emph{other} control pairs. This preserves the neutral multiset, including the $c,d'$ symmetry and all paired graph terms. For active rows use the original subset numbering and reverse sides.
+
+\newpage
+\para{Named cases.}
+On the uninflated control pairs the full columns are exchanged. For the first pair, first imagine the entire two mask cubes before the deletions. If a list of at most $r$ cases includes a first-pair active reading, it uses at most $r-1$ neutral bit positions there. Flipping a free bit matches the patterns across tables. Without such a reading equality is immediate. Among deleted masks with equal last bit the two owners agree on every neutral row, and active responses exchange. Hence the removed contributions also agree.
+
+\para{Named tests.}
+The physical neutral multisets are identical, as are the extra complementary active pairs as multisets. Any $s=d-1$ tests leave at least one index of the active family untouched. Toggle that index on the subsets defining the active rows, thereby reversing side parity and matching the readings. The singleton of the unused index reads all zeros on the chosen controls and can be paired directly across the two tables. This handles the omitted empty word.
+
+\para{Rank and distinctness.}
+Each paired index defines two disjoint physical sides by the active readings, including the mask parity rule at the first pair. All row changes are linear combinations of differences of their indicators. The singleton active rows show these $d$ disjoint directions, giving rank exactly $d$. Noncontrols have positive private rows. Distinct control indices and opposite active sides differ on singleton active rows. Masks of the same owner agree on active membership only at the same parity, and distinct such masks differ in the first $r-1$ bits. The guard readings distinguish them. Different owners have separate guard readings as well.
+
+\para{Full histograms.}
+If an index is untouched in a menu, the score is unchanged. Otherwise exchange all control pairs in the chosen menu, carrying the same mask name to the opposite owner. Active hits transfer. All neutral hits transfer in number because $c$ or $d'$ is selected, so the only asymmetric neutral support in the core is already hit. Guard contributions are symmetric. The resulting involution preserves menu size and the number of extras.
+
+\newpage
+\para{A single nonprimary mask.}
+Suppose just one mask of the first pair is present and it is wrong. Compare to the primary of its owner. A change in the first $r-1$ bits loses at least two guard rows. Changing only the last bit loses both special neutral $ab$ rows. Other neutral hits can only be lost, and the additional complementary pairs give the same total for either read side. At most one of the original three active hits can be gained by changing sides.
+
+In the extensions beyond those three, apply the omitted-count estimates using the effective side of the chosen mask. The number of omitted controls and the number missing from the core do not change. The fresh subset $X$ is unchanged. The proof of nonnegative extension loss allowed either side balance, so these estimates remain valid. Hence the physical score is strictly below the ceiling at its size.
+
+\para{Two or more masks in the first pair.}
+Replace them all by the two primaries. This dominates every hit. For two masks from the same owner the other guard readings are lost. For one from each owner any changed preliminary bit loses a guard. With just the last bit changed on one mask both masks read the same active side and miss a complementary singleton. If both last bits change, both neutral $ab$ rows are lost. Thus a wrong two-mask choice loses strictly. For more than two masks, strict increase of the ceiling through size $n$ gives the result.
+
+This proves that all maximizing menus through $n$ contain primaries only and that $T$ is the unique smallest cover. With no optional fillers,
+\[
+       n=n_0+4J+M-2d+(U_{\max}+1)/2+r.
+\]
+For fixed $r$ the claimed upper bound follows. Together with the two-ended estimate this completes the proof of Theorem~\ref{main}.
+
+\displaybox{\key{Uniformity.} The construction still works if $r$ grows, with exactly the displayed $r$ guard cost. The matching asymptotic lower argument in this paper fixes the number of extras.}
+
+\newpage
+\section{How to challenge the argument}
+\para{Checks against actual tables.}
+The file \sourcefile{code/levels.py} implements both expansions and the physical masks. The separate \sourcefile{code/check\_levels.py} builds literal bit sets of cases for scores and verifies that the disjoint rank directions span every change. The physical tests used cliques on small levels with the required graph inequality independently checked. Small test partitions need not satisfy the large-ratio growth rule used in the existence argument.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrl}
+\toprule
+$d$&$r$&$n$&$P$&$N$&menu tests& named intersections\\\midrule
+5&2&24&26&576&3,288&both families\\
+6&2&31&33&961&3,372&both families\\
+7&2&40&42&1,600&3,480&both families\\
+7&3&39&49&1,521&5,340&omitted\\
+8&4&61&87&3,721&12,516&omitted\\
+9&2&90&92&8,100&4,080&omitted\\
+10&2&157&159&24,649&4,884&omitted\\\bottomrule
+\end{tabular}
+\end{center}
+All 442 prescribed full paths passed. The menu checks include specified boundary cases and seeded samples. The layer tests enumerate 379,168 control correction cases and 271,648 neutral subsets counting repeated parameters. The tiny core and the edgeless failure are separate. See \sourcefile{evidence/levels.jsonl}. The programs do not certify the universal growth or asymptotic estimates.
+
+\para{Refutation points.}
+A challenge to the lower bound could exhibit a split block evading reverse charging or a linked component outside Lemma~\ref{assembly}. A challenge to the upper bound could attack Lemma~\ref{charge} at a duplicate purchase, the use of both parity families with an odd mask, or the even second differences needed for integer helper counts. Replacing $t$ by one more round in the lower bound is unsafe. For example, the purported last halving gap could then be four with $\dd=5$.
+
+\para{Status.}
+The support minimum and cube method belong to the trade literature. The proposed contributions are the equality structure in this protocol, the two-sided charge and the matching second-order construction. The proof is on paper and requires independent mathematical review.
+\end{document}

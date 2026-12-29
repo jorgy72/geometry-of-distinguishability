@@ -1,0 +1,443 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.115}
+\dxmark{Optimal catalogue size}{IDENTIFICATION}
+\newcommand{\E}{A}
+\newcommand{\B}{B}
+\newcommand{\Lg}{\log_2}
+\newcommand{\sub}{\subseteq}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\field}{\mathbb F}
+\hypersetup{pdftitle={The price of hiding a linear identification gap},pdfauthor={Michael Jorgensen research project}}
+\begin{document}
+\dxtitle{BINARY EXPERIMENTS \enspace / \enspace EXTREMAL THEORY}{The price of hiding a linear identification gap}{How many available yes-or-no tests are needed to conceal the difference between binary search and a nearly exhaustive search? We answer this when two experiments agree on all low-order joint distributions along both axes.}
+\noindent A state is an unknown row of a known binary table. One query reads one entry of that row. Let $D$ be the minimum worst-case number of queries for exact identification, allowing each next query to depend on past answers. Write $F$ for the least number sufficient when all queries are chosen in advance.
+
+\displaybox{For $N$ states, suppose $B$ needs at least $\alpha N$ queries. If $A$ needs at most $\Lg N+u$ adaptive queries and their row laws agree through order $r$, the common number $P$ of available tests satisfies
+\[
+ P\ \gtrsim_{\alpha,r}\ \frac{N^p}{(1+u)^{p-1}},\qquad
+ p=2\floor{r/2}.
+\]
+This order is attainable. If $A$ has an identifying fixed panel of $O(\log N)$ tests, the sharp order becomes $N^p$.}
+For each fixed $r,s\ge2$ our examples also match the test laws through order $s$. Every test splits the full population in half. There are no repeated states or equivalent tests, even after exchanging a test's two answers.
+
+The hard side can have arbitrarily poor average success on uniform states even with a small positive fraction of $N$ queries. The easy side can attain the counting bound. In particular, the effect can survive both randomization and uniform averaging.
+\reviewline
+
+\newpage
+\section{The observations and the task}
+Let $A,B\in\bits^{N\times P}$ have distinct rows within each table. The tests and the states have names, fixed across the comparison. A row law of order $r$ is the collection of counts
+\[
+ \#\{c:(A_{i_1c},\ldots,A_{i_jc})=a\},
+ \quad j\le r,\quad a\in\bits^j ,
+\]
+for each specified list of states. A test law of order $s$ uses the transpose. Thus one compares vertical samples and horizontal samples separately. Reporting the response at each named state--test pair would already give the whole table.
+
+\para{Equivalent form.}
+The all-ones counts determine all patterns by inclusion--exclusion. Repetitions of a state add no information. Order two on the two axes amounts to equality of both Gram matrices $AA^\top=BB^\top$ and $A^\top A=B^\top B$. This includes every labeled Hamming distance within each axis. We use the full pattern formulation at higher orders.
+
+\para{Identification.}
+The algorithm knows which table applies. A deterministic strategy of depth $b$ is a binary tree of height at most $b$ with a test at each internal node and a state guess at each leaf. Correct identification requires one distinct leaf per state. Thus
+\[
+ \ceil{\Lg N}\le D\le F\le N-1 .
+\]
+For the last inequality, add a test splitting some current cell of equal transcripts until all cells are singletons. A \emph{fixed panel} means one set of columns chosen before any answers. For uniform success within a given depth, a best deterministic tree suffices. A randomized strategy is an average over fixed seeds.
+
+\para{Notation.}
+Constants implicit in bounds can depend on the two fixed orders. Lower bounds with a linear hard depth depend also on $\alpha>0$. All constructions are sequences of finite examples. A sharp order does not specify an optimal constant or a construction for every integer $N$.
+
+\newpage
+\section{Precise statements}
+\begin{theorem}\label{th:price}
+Let $r\ge2$, $p=2q$ with $q=\floor{r/2}$. For equal row laws through $r$ and $D(B)\ge\alpha N$, as $N$ grows,
+\[
+ P\ \gtrsim_{\alpha,r}\ N^p/(1+D(A)-\Lg N)^{p-1}.
+\]
+If $F(A)\le C\Lg N$ then $P\gtrsim_{\alpha,r,C} N^p$.
+\end{theorem}
+\begin{theorem}\label{th:construct}
+Fix $r,s\ge2$. For arbitrarily large sizes there are pairs with both prescribed laws, balanced tests distinct up to complementation and $D(B)=\Omega(N)$, as follows.
+\begin{enumerate}[label=(\roman*)]
+\item For an integer $1\le L\le n$, with $n\to\infty$ a label count and $N\asymp_s n$, one can have
+\[
+ 1+D(A)-\Lg N=O_s(L),\qquad P=O_{r,s}(N^p/L^{p-1}).
+\]
+For $L=1$ one can attain $D(A)=\ceil{\Lg N}$.
+\item One can simultaneously have $D(A)=\ceil{\Lg N}$, $F(A)=O_s(\log N)$ and $P=O_{r,s}(N^p)$.
+\item In (ii), allowing constants to depend also on $0<\epsilon<1$, one can require that every strategy on $B$ using at most $cN$ tests has success at most $\epsilon$ on a uniform state, for some $c=c(r,s,\epsilon)>0$.
+\end{enumerate}
+\end{theorem}
+The lower bound forces $1+D(A)-\Lg N=\Omega(L)$ in (i). When $L$ is of order $\log N$ the first example still has logarithmic adaptive depth, yet it saves a factor $(\log N)^{p-1}$ in catalogue size relative to (ii). The companion paper \emph{Fixed panels} treats non-logarithmic fixed query budgets. The paper \emph{Slack} studies fixed panels extremely close to the counting bound.
+
+\displaybox{At row orders $2,3$ the fixed logarithmic case costs order $N^2$. At orders $4,5$ it costs order $N^4$. At orders $6,7$ it costs order $N^6$. The test order can be any fixed $s\ge2$.}
+
+\newpage
+\section{A difficult set and a moment identity}
+\begin{lemma}\label{lem:core}
+If $D(B)\ge\alpha N$, for large $N$ there is a set $W$ of $w\ge\alpha N/3$ states on which every test in $B$ is constant except at most $b=\ceil{3/\alpha}$ times.
+\end{lemma}
+\begin{proof}
+Otherwise, whenever at least $\alpha N/3$ states remain, choose a test whose smaller child has size greater than $b$. This shrinks the candidate set by more than $b$ on either answer. There are at most $N/b$ such steps. The rest can be identified in fewer than $\alpha N/3$ steps, contradicting the hypothesis.
+\end{proof}
+For a vector $v$ on these states write $v\cdot A_c$ for its inner product with test $c$ restricted to $W$. Since $p\le r$ is even, expanding the power and matching the all-ones counts gives
+\begin{equation}\label{eq:moment}
+ \sum_{c=1}^P|v\cdot A_c|^p=\sum_{c=1}^P|v\cdot B_c|^p.
+\end{equation}
+For a collection of zero-sum vectors $v_j$ with $\sum_j|v_j(i)|\le2$ at every $i$, each $B_c$ contributes at most $(2b)^p$ after summing over $j$. Indeed its constant part vanishes, so
+\[
+ \sum_j |v_j\cdot B_c|\le \sum_{i\text{ exceptional}}\sum_j|v_j(i)|\le2b .
+\]
+The $p$th power of this sum dominates the sum of the powers. Hence
+\begin{equation}\label{eq:budget}
+ \sum_{j,c}|v_j\cdot A_c|^p\ \le\ (2b)^p P.
+\end{equation}
+The useful feature is that the right-hand side is independent of the number of vectors. We next choose them from a single path in an optimal tree. The vectors are allowed to depend on both tables.
+
+\newpage
+\section{Peeling along the larger child}
+Run an optimal strategy for $A$ restricted to $W$. At each question descend to a larger remaining child. Record the other child $S_j$, the test $c_j$ and the size $k_j$ of $S_j$. Stop once at most $w/2$ remain. Empty pieces are harmless. The number of steps is at most
+\[
+ h=D(A)-\floor{\Lg(w/2)}.
+\]
+Indeed the remaining tree after $h$ steps has at most $2^{D(A)-h}\le w/2$ leaves. The pieces are disjoint with $\sum k_j\ge w/2$. Choose
+\[
+ v_j=\ind_{S_j}-(k_j/w)\ind_W .
+\]
+These vectors satisfy the conditions of \eqref{eq:budget}. On $W$ the test $c_j$ has at least $w/4$ answers opposite the one on $S_j$, because the retained child was at least that large. Thus $|v_j\cdot A_{c_j}|\ge k_j/4$. Convexity gives
+\[
+ (2b)^p P\ \ge\ \sum_j (k_j/4)^p\ \ge\ (w/8)^p/h^{p-1}.
+\]
+With $w\asymp_\alpha N$ this proves the adaptive part of Theorem~\ref{th:price}.
+
+\para{A fixed panel.}
+For a uniform random member of $W$, the joint entropy in bits of any identifying panel is $\Lg w$. The sum of its individual answer entropies is at least as large. With $C\Lg N$ tests one answer has entropy bounded away from zero, so its minority on $W$ has size $\Omega_C(w)$. Using its centered indicator alone in \eqref{eq:budget} proves the second part.\hfill$\square$
+
+\para{Why the exponent is even.}
+Complementing every binary answer negates its centered value. Odd moments need not give a positive sum of powers. The constructions below can add one odd order at bounded cost. Requiring a designated all-zero reference can change that conclusion.
+
+\newpage
+\section{Signed supports into genuine tables}
+We describe the conversion once. On labels $[n]$ let $\mu$ be a signed integer family of supports $S\sub[n]$ with
+\begin{equation}\label{eq:trade}
+ \sum_{S\supseteq I}\mu(S)=0 \qquad(1\le |I|\le r).
+\end{equation}
+An occurrence has sign $\sigma\in\{+,-\}$. Discard empty supports. Assume that each support with $\min(|S|,n-|S|)>b_0$ occurs at most once, positively, for fixed $b_0$. The required positive occurrences distinguish all labels. The negative ones then distinguish all labels too, since \eqref{eq:trade} for orders one and two matches all label distances.
+
+\para{State coordinates.}
+Take $n=3\cdot2^{m-2}$ for now. Principal rows are $(i,x)$, with $i=0,\dots,n-1$ and $x\in\bits^s$. A gate for $(S,\sigma)$ returns
+\[
+ \ind_{i\in S}\ind_{\sigma=(-1)^{\sum x_j}}\quad\text{in }A,\qquad
+ \ind_{i\in S}\ind_{\sigma=-(-1)^{\sum x_j}}\quad\text{in }B.
+\]
+Include the $s$ common tests $x_j$ and the $sm$ tests $x_j i_a$ where $i_a$ denotes bit $a$ of the $m$-bit address of $i$.
+
+\para{Both laws on principal rows.}
+In a product of gate responses at named states, mixed parities give zero on both sides. For one parity the difference of the sums over all gates is a signed incidence count \eqref{eq:trade} or its negative. In a list of at most $s$ named tests containing a gate, all common tests together inspect at most $s-1$ bits of $x$. Flipping one unseen bit bijects the principal rows and exchanges the responses on the list. Lists consisting only of common tests are unchanged.
+
+\para{What remains.}
+Repeated small supports can put many identical columns in this preliminary table. We also want global balance without spoiling the two laws. Both operations are explicit.
+
+\newpage
+\section{Removing repetitions and balancing}
+Use $r$ banks of $h$ marker rows and one sentinel, where $h=O(\log n)$ is sufficient to give distinct words $w\in\bits^h$ to repeated occurrences of each support. Give these rows $x=\mathbf1$ and distinct reserved addresses starting at $n$ for the common tests. Use the all-ones gate column on them as the default. In both tables the sentinel always keeps that value.
+
+\para{The marker rule.}
+Keep the occurrence with code zero unchanged. Replace any other occurrence by one for each nonempty $U\sub[r]$. Multiply its sign by $(-1)^{|U|+1}$, and on each marker bank in $U$ toggle the positions in $w$. The new marker responses are identical on the two sides.
+
+For a product touching a principal row there are at most $r-1$ observed marker banks. With the empty mask temporarily included, the alternating sum of the marker factors over masks is zero by toggling an unobserved bank. Removing the empty mask leaves exactly the old signed contribution. Marker-only products agree directly. The common test argument for the other law fixes all marker rows.
+
+If a needed small support has zero coefficient, add an opposite-sign pair with code zero. If it has a single negative occurrence and we need a positive, use a nonzero code instead, providing both signs since $r\ge2$. All such adjustments stay within the $b_0$ restriction. Choose $h\ge1$ and distinct codes within each expansion. The gate restrictions to principal rows specify support and sign, and the markers distinguish the other copies.
+
+\para{Balance.}
+Duplicate every row with a bit $z$, include $z$ as a new test and XOR $z$ into every old answer. The two laws persist by conditioning on the pad in a column sample and by flipping the specified bits in a row sample. Every column now has weight $N/2$. Before padding, the sentinel precludes complementary gates. A common test takes both values on principal rows of each parity since $s\ge2$. Thus it and its complement differ from every gate. Common tests are distinct, with a common zero. No old column is constant. Restricting to $z=0$ now proves simplicity up to reversal, including the new column.
+
+\newpage
+\section{Adaptive construction at every scale}
+On the slice $x=0,z=0$ in $B$, every test has at most $b_0$ exceptions from a constant. Following those constants leaves at least $n-b_0d$ labels after $d$ queries. All states are identifiable on both sides. Indeed read $z,x$, decode any active common address when $x\ne0$ (including reserved markers), and use the separating gates otherwise. Thus $D(B)\ge(n-1)/b_0$ and
+\[
+ N=2(2^s n+rh+1),\qquad \ceil{\Lg N}=1+s+m
+\]
+for large $m$. Gate count is at most a constant times the total number of occurrences, including any small added pairs.
+
+\para{One large test.}
+For $|S|=k>p$ take $+1$ on $S$ and for every $T\sub S$, $j=|T|\le p$, put the correction
+\[
+ (-1)^{p-j+1}\binom{k-j-1}{p-j}
+ =-\sum_{\substack{T\sub J\sub S\\|J|\le p}}(-1)^{|J|-j}
+\]
+on $T$. This cancels all incidences through $p$, including the empty count, by summing first over $T$ between a prescribed $I$ and $J$. The cost in absolute mass is $O_p(k^p)$. For odd $r$ also add the complements with the same signs. Expanding $\prod_{i\in I}(1-u_i)$ shows that the degree-$r$ term cancels against the original and all lower terms vanish. Now drop the empty support. This is why the construction only pays the last even power.
+
+\para{Plan.}
+Split the $n$ labels into $L$ buckets with sizes differing by at most one. Ask membership in all except the last until the correct bucket is determined. Inside that bucket use a binary tree halving as evenly as possible, asking membership of the smaller child. Collect these tests over the entire tree. Use the preceding correction separately for each large support and supply the needed small positive supports by the marker rule.
+
+\newpage
+\section{Price of this plan}
+The bucket supports and the child supports are distinct. No two are complements. Indeed the whole family is nested or disjoint, and we ask just one side at any two-way root partition. With $L\ge3$, any two supports from different buckets have a nonempty third bucket outside. Thus even after the optional odd-order extension, every support large on both sides has coefficient $+1$ if present. In case a support is within $p$ of the whole set, treat it under the small-support rule. Here $b_0=p$.
+
+In a bucket of size $a$ each level of a balanced tree has at most $2^\ell$ nodes of size at most $\ceil{a/2^\ell}$. Summing the $p$th powers down to depth $\ceil{\Lg a}$ gives $O_p(a^p)$ for $p\ge2$. Summing over buckets, adding the memberships and common columns, gives
+\[
+ P=O_{r,s}\big(L(n/L)^p+\log n\big)
+  = O_{r,s}(N^p/L^{p-1}).
+\]
+The address decoder with $x\ne0$ costs $m$ queries after $z,x$. With $x=0$ the proposed tree costs at most
+\[
+ L-1+\ceil{\Lg\ceil{n/L}}
+\]
+additional queries. This proves Theorem~\ref{th:construct}(i), including exact counting depth at $L=1$.
+
+\para{A useful extreme.}
+For $L=n$ the estimate $P=O(N)$ comes directly from singleton tests. At the other extreme a nearly perfect tree can require a quadratic or higher-power menu to have a linearly hard mate. Counting the tests \emph{asked} and counting all tests \emph{available} lead to quite different extremal problems.
+
+\para{Why fixed panels need a different idea.}
+Applying a separate correction to each of $m$ dense address bits costs $O(m n^p)$. The next construction removes that factor $m$ by sharing the correction across an entire family of binary words.
+
+\newpage
+\section{A simultaneous signed correction}
+Let $n$ be as before or $2^m$. Index $n$ labels by their $m$-bit representations in $\field_{2^m}$. Write the field coordinates of
+\[
+ v(i)=(1,i,i^3,\ldots,i^{2q-1})
+\]
+as $1+qm$ binary entries, with one initial bit. Take the different words $i\mapsto u\cdot v(i)$ over the two-element field for all $u$. They include the $m$ address bits and are closed under complementation.
+
+Any $p$ or fewer of the $v(i)$ are linearly independent. A relation on $d$ distinct labels would have $d$ even by the first coordinate. Their power sums of every odd degree through $d-1$ would vanish. Squaring gives every positive even degree through $d-1$ too, and the degree-zero sum vanishes. The Vandermonde matrix on those $d$ field elements is nonsingular, a contradiction. Thus a uniform word has fair independent entries on each such list. This classical binary orthogonal array construction gives $R_0\le2(2^m)^q$ distinct words.
+
+\para{Boolean characters.}
+For a subset $J$ of $j$ labels write
+\[
+ \chi_J(S)=(-1)^{|J\cap S|},\qquad
+ K_d(j)=\sum_{|S|=d}\chi_J(S)=[z^d](1-z)^j(1+z)^{n-j}.
+\]
+If we use a union of disjoint cosets of the word space, including the original, these character sums over the $R$ chosen words are $R$ at $j=0$ and zero for $1\le j\le p$. All odd orders vanish by complementation. On all $d$-sets and their complements together the sum is $(1+(-1)^j)K_d(j)$.
+
+For $0\le d\le q$ subtract coefficient $a_d$ on each $d$-set and on its complement. It will suffice to solve the polynomial identity
+\begin{equation}\label{eq:K}
+ \sum_{d=0}^q a_d K_d(j)=\frac R2\prod_{l=1}^q(1-j/(2l)).
+\end{equation}
+
+\newpage
+\section{Integrality and efficiency}
+The Krawtchouk polynomials have triangular expansion
+\[
+ K_d(j)=\sum_{a=0}^d(-2)^a\binom ja\binom{n-a}{d-a}.
+\]
+In the binomial basis the diagonal is $(-2)^d$. The right side of \eqref{eq:K} has coefficients rational multiples of $R$ with denominators bounded in terms of $q$ only. Back substitution gives
+\[
+ a_q=\frac{R}{2\cdot4^q},\qquad
+ |a_d|\le C_q R n^{q-d}.
+\]
+The denominators of $a_d/R$ divide a fixed positive integer depending only on $q$. Choose this many cosets if necessary, enough being available since $2^n/R_0$ grows. Thus all corrections are integral, with total mass bounded by
+\[
+ R+2\sum_{d=0}^q|a_d|\binom nd=O_q(R n^q)=O_q(n^{2q}).
+\]
+There is no requirement of nonnegative correction coefficients. All resulting \emph{negative} supports are small on at least one side.
+
+Every character sum through $r$, including $j=0$, now vanishes by \eqref{eq:K} and complementation. Products of indicators on at most $r$ labels are linear combinations of these characters. Dropping the empty support therefore gives \eqref{eq:trade}.
+
+\para{Reading the bits.}
+For $n=3\cdot 2^{m-2}$, each address bit takes both values on at least $2^{m-2}$ labels. For large $m$ no correction can affect these required positive gates. The marker construction applies with $b_0=q$. The easy decoder reads $z,x$ and $m$ address bits, reaching $\ceil{\Lg N}$. Including all common tests and the $m$ positive address gates in a fixed panel gives $F(A)\le1+s+(s+1)m$. This proves Theorem~\ref{th:construct}(ii).
+
+\para{Next.}
+The all-zero steering word occurs on only a $2^{-s}$ fraction of principal rows. To derive the uniform success claim we change how the same signed family is used.
+
+\newpage
+\section{Steering many rows into the hard slice}
+A route is a word of length $h$ in $+, -,0$. We require a finite uniform list of routes, allowing repetitions, with three properties.
+\begin{enumerate}[label=(\alph*)]
+\item Every route has a plus, and each singleton plus occurs.
+\item Reversing all signs preserves the joint law on any $s$ positions.
+\item A proportion at least $1-\delta$ has no minus.
+\end{enumerate}
+To construct the list let $T(k,l)$ denote the uniform distribution on words having $k$ pluses and $l$ minuses. Choose a large integer $L$ and $h=sL+1$. The probability of a specified pattern on $j\le s$ slots having $a$ pluses and $b$ minuses is
+\[
+ f(k,l)=\frac{(k)_a(l)_b(h-k-l)_{j-a-b}}{(h)_j},
+\]
+where $(v)_d$ is a falling factorial. Then $g(t)=f(1,t)-f(t,1)$ is a polynomial of degree at most $s$ and $g(1)=0$. Interpolation at $1,L,2L,\ldots,sL$ yields
+\[
+ g(0)=\sum_{j=1}^s\lambda_j g(jL),\qquad
+ \lambda_j=\frac{(-1)^j}{jL-1}\binom sj.
+\]
+Indeed the factor from node $1$ at zero is $-1/(jL-1)$ and the remaining product is $(-1)^{j-1}\binom sj$.
+
+Put mass one on $T(1,0)$. For each $j$ add mass $|\lambda_j|$ on $T(1,jL)$ if $\lambda_j<0$, and $T(jL,1)$ otherwise. The difference from the sign-reversed probability is zero for every specified pattern. After normalization all but at most $(2^s-1)/(L-1)$ of the mass has no minus. Choose $L$ accordingly. All probabilities are rational, so clearing denominators yields the desired finite list.
+
+\newpage
+\section{A hidden address for the route}
+Let $Q$ be the length of the list. If needed repeat the whole list three times so $2^{c-1}<Q<2^c$ for some integer $c$. Give its indices $y$ distinct $c$-bit strings. For each $y$ take all choices of $s-1$ share words $u_a\in\bits^c$ and record the concatenation
+\[
+ u_1,\ldots,u_{s-1},\quad y\oplus u_1\oplus\cdots\oplus u_{s-1}.
+\]
+There are $M=Q2^{(s-1)c}$ addresses of length $d=sc$, occupying more than half and less than all of the cube. Any $s-1$ individual bits are independent of $y$, because even any $s-1$ whole shares have this property.
+
+Use $n=2^m$ labels, one principal state per label and address. In each route position put a copy of the signed family from \eqref{eq:K}, using common marker banks and a sentinel. On a principal state, the gate $(j,S,\sigma)$ of position $j$ returns
+\[
+ \ind_{i\in S}\ind_{\rm route(y)_j=\sigma}\quad\text{in }A,
+ \qquad \ind_{i\in S}\ind_{\rm route(y)_j=-\sigma}\quad\text{in }B.
+\]
+Zero positions activate neither sign. Use the $d$ address bits as common tests. Give markers one unused address and $\ceil{\Lg a}$ index tests for the $a=O_{r,s,\delta}(m)$ markers including the sentinel, zero on principals. Finally use the pad $z$ as before.
+
+\para{Matching.}
+For row products, work separately at each position. Mixed or inactive signs force zero for principal factors. Equal active signs use \eqref{eq:trade} with the same marker cancellation. On any list of $s$ tests involving a gate there are at most $s-1$ common address bits. Conditional on any principal label, their law is independent of $y$. The sign-reversal property at the requested positions gives equality, and markers agree directly.
+
+\para{A small share example.}
+For $s=2$ and a two-bit index $y=10$, the four possible address strings in this scheme are $0010$, $0111$, $1000$ and $1101$. Each single bit is fair. Reading the full address reveals the index by taking the XOR of the two halves. The purpose of the extra bits is to let a decoder use the index while keeping short tests of the distribution uninformative about it.
+
+\newpage
+\section{Uniform success can tend to zero}
+The active sets of addresses identify the position and sign of every gate. The plus sets contain their own singleton plus routes, the minus sets contain none, and every pair of minus sets differs by sign reversal of the corresponding two-slot law. The supports then follow on principal rows, and the markers distinguish the copies. The sentinel rules out complementary gates. Every address bit is fair conditionally on the label and route, so differs from every gate and its complement. Address bits differ up to reversal since more than half the codewords occur. Marker-only bits distinguish themselves by varying on markers, and the pad preserves simplicity.
+
+The easy side reads $z$, the $d$ address bits and $m$ positive address gates in any plus position, or the marker index if appropriate. For large $m$ this takes exactly $\ceil{\Lg N}=1+d+m$, where $N=2(M n+a)$. Include all the named options for a fixed panel of size $O_{r,s,\delta}(\log N)$. The other table separates all states by the matching distances. The price remains $O_{r,s,\delta}(N^p)$.
+
+\para{Even with free information.}
+Give $B$ the pad and address of the state. On an address with no minus, every test has a majority bit with at most $q$ exceptional labels. Following those majority bits in a depth-$b$ tree leaves at most $bq$ labels off the path and at most one correct guess on the path. This applies at every random seed. Giving full credit on markers and on all other addresses gives
+\[
+ \Pr(\text{correct})\le
+ 1-\frac{(1-\delta)Mn}{Mn+a}
+ \left(1-\min\{1,(bq+1)/n\}\right).
+\]
+Choose $\delta<\epsilon/3$, then a sufficiently small constant $c_0>0$ for $b=\floor{c_0N}$, then large $n$. This proves Theorem~\ref{th:construct}(iii).\hfill$\square$
+
+The constant $c_0$ can be very small. Taking a diagonal sequence with $\epsilon\downarrow0$ and $n$ sufficiently large at each stage gives success tending to zero at $N^{1-o(1)}$ queries with $P=N^{p+o(1)}$. This lets the constants change with the stage.
+
+\newpage
+\section{An explicit pairwise scale}
+For $r=s=2$ there is a shorter route list. Use the nonzero vectors of $\field_2^{2a}$ as $h=4^a-1$ positions for $a\ge2$, with $w=(h+1)/4$ and a nondegenerate alternating form $B_0$. For each position $i$ make the following entries, leaving other positions zero.
+\begin{center}\small
+\begin{tabular}{rll}\toprule
+Copies & Plus positions & Minus positions\\\midrule
+$(h-2)(w-1)$ & $i$ & none\\
+$h-2$ & $i$ & all $j$ with $B_0(i,j)=1$\\
+$w$ & all except $i$ & $i$\\\bottomrule
+\end{tabular}
+\end{center}
+Each nonzero linear functional is one on $2w$ positions. Two distinct ones are simultaneously one on $w$. Thus the $++$ and $--$ counts at any two distinct positions are both $(h-2)w$. Mixed signs balance by symmetry. Single counts agree since
+\[
+ (h-2)(w-1)+(h-2)+w(h-1)=2w(h-2)+w .
+\]
+These counts determine all other pairs. The list length is $Q=hw(h-1)$ with hard fraction $(h-2)(w-1)/(w(h-1))$. For $s=2$ use just a fair bit $t$ and $y\oplus(t,\ldots,t)$ as address. Each bit is fair given $y$.
+
+\para{Scale check.}
+Set $a=4,m=13$, use all $2^m$ labels and all affine binary words in the $q=1$ construction. The list has $4{,}145{,}280$ rows, the hard fraction is $15939/16256$ and $M=2Q$. With $49$ markers including the sentinel, this gives
+\[
+ N=135{,}832{,}535{,}138,\quad P=38{,}493{,}265{,}695 .
+\]
+The easy depth is $37$. At depth $128$ the hard success probability is at most $2373027499/67916267569<3.495\%$. The exact arithmetic in \sourcefile{majority.py} checks these parameters and bounds. It does not materialize this table. For an exact success optimum on a smaller instance see the separate \emph{Twenty} and \emph{Score} papers.
+
+\newpage
+\section{Two finite pairs with all four costs exact}
+Set $m\ge7$, $n=5\cdot2^{m-3}$, and $r,s\in\{2,3\}$. Use the binary steering construction on labels $0,\dots,n-1$. Take every nonconstant affine binary function on the $m$-bit addresses once, positively. Give the whole set coefficient $1+2^m(n/4-1)$ and each singleton and its complement coefficient $-2^{m-2}$.
+\begin{proposition}\label{th:finite}
+Use the marker rule with $h=2m-2$ and all single-bit codes first after zero. For these tables,
+\[
+\begin{array}{ll}
+ D(A)=m+s+1,& F(A)=(s+1)m+s-1,\\
+ D(B)=n+s-2,& F(B)=n+m+s-2 .
+\end{array}
+\]
+\end{proposition}
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$(r,s)$ & $N$ & $P$ & $D(A)$ & $D(B)$ & $F(A)$ & $F(B)$\\
+\midrule
+$(2,2)$ &690&22,608&10&80&22&87\\
+$(3,3)$ &1,354&52,184&11&81&30&88\\\bottomrule
+\end{tabular}
+\end{center}
+\figcap{The two $m=7$ cases. All four upper strategies were checked on every state, along with both full Gram comparisons. The triple laws use representative counts and the symmetry proof.}
+
+\para{Construction check.}
+On $k=1,2,3$ distinct labels the full affine family has $2^{m+1-k}$ all-ones outputs since any three distinct binary points are affinely independent. The numbers of singleton or co-singleton supports covering such a list are respectively $n,n-2,n-3$. Substitution gives \eqref{eq:trade}. Nonconstant affine words have at least $n-2^{m-1}$ of each bit, so no dense support coincides with a correction. The coefficient sizes fit in $h$ bits and each small support has enough occurrences for all $h$ unit codes. The $rh+1$ marker addresses fit strictly below the all-ones address, since $n+rh+1<2^m$. The previous decoder and counting give $D(A)$.
+
+\newpage
+\section{The exact adaptive depth on the hard side}
+\para{Lower bound.}
+Work along $z=0,x=0$. Only negative singleton and co-singleton gates can split the $n$ labels there. Follow their majority answers until one label $i$ remains. At least $n-1$ such splits are necessary. On \emph{that same path} every gate would agree for the same $i$ and any even word $x$. If fewer than $s-1$ further tests involving $x$ were asked, two steering coordinates would be unseen. Turning on both preserves every answer. This proves $D(B)\ge n+s-2$, including any steering queries interspersed with the splits.
+
+\para{Upper bound.}
+Ask the negative singleton for label $0$ and the negative co-singleton for label $1$, each with the default all-ones marker signature. If the two answers differ the state is principal, $x$ is even, $i\ge2$ and the first answer is $z$. Scan negative singleton or co-singleton tests for $2,\ldots,n-2$, stopping when the label is found. If all miss, use $n-1$. Read the first $s-1$ steering bits. The parity determines the last one. This costs at most
+\[
+ 2+(n-3)+(s-1)=n+s-2 .
+\]
+If the two answers agree, read $z,x$. When $x\ne0$ one active common address resolves the label or marker. If $x=0$, only labels $0,1$ are possible, and knowing $z$ separates them using the first answers. This branch costs at most $m+s+3$, less than the asserted maximum.
+
+\para{A distinction about lower bounds.}
+A counting argument on the even words alone would guarantee some long path somewhere in the tree. To add its cost to the singleton search one must force that cost on the path that consumed the singleton queries. The two-unseen-bits argument does this directly. A fixed panel makes the accounting different because it must also resolve all the odd words with the same chosen columns.
+
+\newpage
+\section{Exact fixed panels}
+\para{Table $A$, necessity.}
+At $x=z=0$ at least $m$ positive gates are necessary. At $i=z=0$ the even words require at least $s-1$ steering tests $x_j$. Suppose $k$ negative gates are present. For each unit word $x=e_j$ at $z=0$, at least $n-k$ labels follow the majority answers on those gates. Only the $j$th common address group can split those labels. Thus we need at least
+\[
+ k+s\ceil{\Lg\max(1,n-k)}\ \ge\ sm
+\]
+tests beyond the positive gates and the steering tests. This is immediate if $k\ge sm$. For $k<s$, $n-k>2^{m-1}$. For $s\le k<sm$, $n-k>2^{m-2}$ by the parameter bounds. This proves the inequality.
+
+\para{Table $A$, sufficiency.}
+Take $s-1$ steering bits, all common address groups and the $m$ positive gates for the complements of the label bits, with default marker values. Before padding, the latter give a nonzero word on every even principal state and zero on every odd one. They therefore supply the missing parity information on principals, and give the address if $x=0$. Markers have reserved common addresses. No two unpadded signatures are complements. Complementary $x_1$ would force the first common address group to be all zero on one side and all ones on the other, a forbidden address. Hence padding preserves injectivity even without explicitly reading $z$.
+
+\para{Table $B$, necessity.}
+At least $n-1$ negative gates varying at $x=z=0$ are required. These are silent on all odd $x$ at $z=0$, so the $n2^{s-1}$ states there require at least $m+s-1$ further tests. This yields $F(B)\ge n+m+s-2$.
+
+The next panel avoids spending a query on the pad and still recovers it. Its deliberate alternation of singleton and co-singleton supports keeps the two padded versions of a principal signature far apart.
+
+\newpage
+\section{The alternating block}
+For $B$, take the first $s-1$ steering bits and the same $m$ positive address gates as before. Add $n-1$ negative gates, indexed by $i=0,\ldots,n-2$. For even $i$ take the singleton at $i$, for odd $i$ its complement. On the first $rh$ of these gates, toggle a single distinct marker entry in order, using a unit code and a single bank. This preserves the negative sign. Take all other markers at their default.
+
+\begin{center}
+\begin{tikzpicture}[x=.277cm,y=.64cm]
+ \foreach \k in {0,...,14}{
+   \foreach \v in {0,1,2,3}{
+    \pgfmathtruncatemacro{\hit}{(\v==3) ? (1-(\k==4)) : ((\v==2) ? 0 : ((\v==1) ? (1-mod(\k+(\k==7),2)) : mod(\k+(\k==7),2)))}
+    \ifnum\hit=1 \fill[sea] (\k,\v) rectangle ++(.86,.52);
+    \else\fill[pale,draw=linec] (\k,\v) rectangle ++(.86,.52);\fi
+   }}
+ \foreach \v/\t in {3/Marker,2/Odd principal,1/Even with pad,0/Even principal}
+ \node[anchor=east,font=\small\sffamily] at (-.6,\v+.26){\t};
+\end{tikzpicture}
+\end{center}
+\figcap{Illustrative excerpts. Each nonfinal marker has one deviation from a constant across the full block. An even principal row has at most one deviation from an alternating word.}
+
+On even principal $x$ the block is the alternating string, or its complement for $z=1$, with a single bit toggled for the label, except that the last label makes no toggle. The two radius-one balls are disjoint and separated from strings within one of a constant. We learn the label and $z$.
+
+On odd $x$ the block is constant $z$. A nonsentinel marker gives the constant $1-z$ with one unique deviation, specifying both marker and pad. The sentinel gives $1-z$ throughout. To distinguish the two constant cases, the odd row has at least one positive address bit differing from the observed constant, whereas the sentinel agrees throughout. Thus one recovers the pad in either case, and the positive address gates resolve the odd label. The first $s-1$ steering bits complete $x$ as needed. This finishes Proposition~\ref{th:finite}.\hfill$\square$
+
+\newpage
+\section{What has been checked}
+\para{A formal lower bound.}
+In \sourcefile{proofs/Trees.lean}, \sourcefile{Prices.tree\_price} proves a finite parameter version of the adaptive converse. For positive even $p$ assume the row law at $p$, separation on $B$, and integers with $D(A)\le e+h+1$, $D(B)>t+k$, $N\le k+tb$ and $2^{e+1}\le k+1$. The conclusion is
+\[
+ (h+1)\left(\frac{k+1}{8(h+1)}\right)^p\le P(2b)^p .
+\]
+For instance choose $k,t$ of order $\alpha N/3$, $b=\ceil{4/\alpha}$, and $e$ maximal. This gives the first asymptotic claim directly.
+
+\para{A formal infinite family.}
+A variant with its own proof in \sourcefile{proofs/Main.lean} is called \sourcefile{Simple.simple\_family}. It uses $n=2^{m+2}$, $m\ge5$, and $n$ marker rows before padding. With $s\ge2$, it proves both laws through $(3,s)$, simplicity, balance, separation, exact $D(A)=s+m+4$, a fixed panel, and $D(B)\ge n-1$. The cardinality lemma \sourcefile{Simple.counts} gives $N=2(2^s+1)n$, $P=O_s(n^2)$ and panel length $s+2+2(s+1)(m+2)$. The marker detector here differs from the reserved-address implementation above. This is a sharp-order special case of Theorem~\ref{th:construct}(ii).
+
+\para{Numerical checks.}
+The separate generators \sourcefile{trades.py} and \sourcefile{reproduce.py} agree in the $n=80$ examples. The C++ check \sourcefile{gram.cpp} enumerates the full two upper triangles in each example. The Python checks \sourcefile{laws.py} and \sourcefile{exact.py} cover the structural law and strategy claims. The logarithmic-panel construction for arbitrary $r$, the interpolation for routes, and the exact finite cost proofs here include arguments on paper. The Lean files only certify the stated portions. The provided proof driver builds the modules with warnings treated as errors and checks the exported theorem inventory. Details of the external replays and the earlier checker disagreement appear in the accompanying audit. These verifications all concern the same formal statements. An independent reading is needed to judge whether the statements model the intended questions.
+
+\newpage
+\linespread{1.005}\selectfont
+\section{Relation to established problems}
+The search task is noiseless identification by membership queries. Geometric conditions supporting particular algorithms for generalized binary search have an extensive history, including Nowak \cite{N}. Fixed exact panels are Test Cover \cite{C}. At order two our equality conditions are the \emph{Gram mate} equations studied by Kim and Kirkland \cite{KK}. Matching both is stronger than matching only row distances.
+
+Signed sets with equal small incidences are trades \cite{G}. We use standard ingredients from the theory of orthogonal arrays \cite{OA,HS}, finite fields, Boolean characters and polynomial interpolation. In particular the Vandermonde argument is the familiar binary BCH construction. The extremal question here concerns the \emph{number of tests needed} under simultaneous distributional constraints and two different costs of querying a known table. The lower bounds charge the full catalogue through a large restricted state set. The upper bounds couple signed families with a second, hidden steering variable.
+
+\para{Questions left open.}
+Can one obtain the best constants even at order two? What is the complete transition for intermediate fixed panels of order greater than three? How stable are the price bounds under approximate equality on every list? The size of the exceptional set and the number of columns both matter in the latter question.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{C} R. Crowston et al. Parameterizations of Test Cover with bounded test sizes. \arx{1209.6528}.
+\bibitem{G} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov. On the volumes and affine types of trades. \arx{1810.02296}.
+\bibitem{HS} N. Harvey and A. Sahami. Explicit orthogonal arrays and universal hashing with arbitrary parameters. \arx{2405.08787}.
+\bibitem{KK} S. Kim and S. Kirkland. Gram mates, sign changes in singular values, and isomorphism. \arx{2304.07868}.
+\bibitem{N} R. Nowak. The geometry of generalized binary search. \arx{0910.4397}.
+\bibitem{OA} A. S. Hedayat, N. J. A. Sloane and J. Stufken. \href{https://neilsloane.com/doc/OA.html}{Orthogonal arrays. Theory and applications}. Springer, 1999.
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

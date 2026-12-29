@@ -1,0 +1,338 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Editing in pairs}{NETWORKS\enspace / \enspace INTERACTIONS}
+\hypersetup{pdftitle={Editing in pairs and in groups},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\at}{\operatorname{atanh}}
+\newcommand{\tg}{\mathcal T}
+\begin{document}
+\dxtitle{CONTROL OF A RECURRENT NETWORK}{Editing in pairs\\and in groups}{
+The experiment asks two copies of one network to separate two cues after the same series of edits. The edits can cooperate. We give a construction in which the network compares the values they supply. This lets a single dial encode a family of sets while keeping the precision cost optimal.}
+\displaybox{\key{Main result.} Fix the number $k$ of paid edits and a bound $d$ on the number of runs in each row of a table. For $n$ dial labels, a fixed rational tanh network realizes the whole class with threshold tolerance $c_{d,k}/n$, $\log_2 n+O_{d,k}(1)$ fractional bits and histories of length $O_{d,k}(\log(n+1))$. All three orders are sharp.}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Rows with at most $d$ runs & Width used & Necessary\\\midrule
+$k=1$ & $\max(d,2)$ & $\max(d,2)$\\
+$k=2$ & $2d+3$ & $\max(d,3)$\\
+$k\ge3$ & $d+k-1$ & $\max(d,k+1)$\\\bottomrule
+\end{tabular}
+\figcap{Here $d\ge2$. For $d=1$ use $d=2$. Part II reaches width three at $d=k=2$ with one fixed real multiplier.}
+\end{center}
+The width bounds leave some cases open. The sharp result on width alone, without the precision requirement, is in \emph{Networks}. This paper uses its quantitative lemma on controlling a ring.
+\reviewline
+
+\newpage
+\section{The rules and the sharp orders}
+A row $R\subseteq[n]$ is a union of at most $d$ intervals of consecutive integers. Include empty rows. Two copies start at zero. Apply $(c,1,0,0)$ with $c=+1,-1$ respectively, a common row-specific history of letters $(0,0,u,u)$ with $u=\pm1$, at most $k$ writes to distinct hidden coordinates and one challenge $(0,0,y,-y)$ with $y=\pm1$. Each write sets the same coordinate in both copies to the same value in $[-1,1]$. Different writes can use different values. Look at the scalar linear readout with bias after the challenge. The two outputs must be on opposite sides of a symmetric threshold, both with magnitude at least the threshold. Correct choice requires the positive copy to give sign $y$. We can append a constant tag $+1$.
+
+The network, including recurrent and output weights, is fixed. For every $n$, choose representatives $x_j$ and a single decoder on $[-1,1]$ for the entire table. At every threshold in $[\tau-\delta,\tau+\delta]$, $\tau=1/10$, require
+\begin{enumerate}
+\item for each $j\in R$, a successful correct action with all writes equal to $x_j$,
+\item for every detection, even allowing either orientation, exactly $k$ writes and at least one written value decoding into $R$.
+\end{enumerate}
+A finite menu can therefore be decoded value by value. It serves no more rows than its labels. Representatives give the reverse simulation. The argument holds simultaneously for every prefix, so that the order of opening settings can be studied on the finite table.
+
+\para{Lower bounds.}
+For the $n$ singleton rows, $x_j$ must decode to $j$. They require at least $n$ settings and $n$ different histories. A length bound of $m$ offers at most $2^{m+1}-1$ possible words of length at most $m$. Moreover the intervals of radius $\delta/L$ about the representatives, restricted to the dial, must have disjoint interiors. Here $L>0$ bounds the change in either readout per unit change of all the written values together. Use the successful uniform action at the high threshold and the decoder at the low threshold. Thus $\delta=O(1/n)$. The width lower bound is proved in \emph{Networks}.
+
+\newpage
+\section{Part I. A row encoded by \texorpdfstring{$d$}{d} signals}
+Fix $d\ge2$. Write $f=\tanh$, $b(x)=f(hx)$ and
+\[
+ h=1+\frac1{100d},\quad J=\ceil{100\sqrt d},\quad
+ D=\frac1{10^{14}J},\quad a=\frac{100}J,\quad \lambda=D/100 .
+\]
+Use the signal coordinates of \emph{Networks}, with indices modulo $d$. At each step with input $(c,v,u_1,u_2)$ update all coordinates simultaneously by
+\[
+ A'_i=f\left(hA_{i-1}+\frac{17}J c+
+                \frac{\ind_{i=0}}{10^5J}\frac{u_1+u_2}{2}\right).
+\]
+At the challenge, $\sum_i A'_i$ is the sum of $b$ on the edited and surviving entries. Without edits write the pairs of contributions as $(P_i,-Q_i)$.
+
+\para{Input lemma from the companion paper.}
+There is a rational $G$ with $.17<\sqrt d\,G<.175$ such that all $2d$ contributions $P_i,Q_i$ can independently approach any targets in $[G-D,G+D]$ to error $\epsilon$ by a history of length $O_d(1+\log(1/\epsilon))$. From the cue on, up to the edits, all $A_i$ have the cue sign and
+\[
+                .16/\sqrt d<|A_i|<.184/\sqrt d .
+\]
+These estimates follow from the normalized basin $[.95,1.05]$ and the fixed point bounds in that paper. Require at least one history step, as provided by its construction.
+
+\para{Normalization.}
+Put $B=(d-1)G$. Use the choice output $(\tau/B)F$ with
+\[
+             F=\tfrac12+\sum_i A'_i+\text{correction}.
+\]
+The required magnitude of $F$ will be $B+z$ with $|z|\le\eta/8$. Both networks ignore the sign of the challenge. Correct choice is available by choosing its sign.
+
+\newpage
+\section{Two ways to compare the writes}
+Form
+\[
+ S=a\Big(\sum A_i+.55/h\Big),\qquad
+ H(S,L)=\tfrac12\{ f(S+L)+f(S-L)\}.
+\]
+In an update $S,L$ are evaluated on the incoming state, hence on the overwritten state for the challenge.
+
+\para{Two writes.}
+Make an identical copy $C$ of the entire $d$-ring with the same drive. The unedited states satisfy $C=A$ exactly, by induction. Three additional coordinates are updated to $f(S+L),f(S-L),f(S)$. They do not feed back into the update. Use
+\[
+ L=\frac{\sum_i(A_i-C_i)}{100d},\qquad
+ \text{correction}=\lambda\{H(S,L)-f(S)\}.
+\]
+Writing the same value to $A_i,C_i$ gives $L=0$ in both copies. An edit to a sensor has no effect because it is replaced at the challenge.
+
+\para{Three or more writes.}
+Here $m=k-1\ge2$. Use just the signal ring and $m$ additional hidden coordinates. Put
+\[
+\begin{split}
+ L&=\frac1{100}\left(Z_1-\frac1{m-1}\sum_{j=2}^m Z_j\right),\\
+ Z'_1&=f(S+L),\qquad Z'_j=f(-S+L)\quad(2\le j\le m),\\
+ \text{correction}&=\lambda(Z'_1-Z'_2)/2=\lambda H(S,L).
+\end{split}
+\]
+Writing any one value across all $Z$ gives $L=0$. The last $m-1$ coordinates contribute individually to the next update, even though only one appears directly in the readout.
+
+In either case $|L|\le .02$. Every coefficient is rational, including the normalization. We call the score with $L=0$ the reference score. Put $\alpha=0$ for two writes and $\alpha=\lambda$ for three or more. The reference correction is $\alpha f(S)$.
+
+\newpage
+\section{Prescription of the boundary scores}
+Let $M=d$ for two writes and $M=m$ otherwise. Use
+\[
+ \Delta=\frac{\lambda}{10^{14}M^2},\qquad
+ \eta=\frac{\Delta}{32n},\qquad v_j=8j\eta,
+\]
+\[
+ Y(x)=-\tfrac12-b(x),\qquad X(v)=b^{-1}(-\tfrac12-v).
+\]
+Set $x_j$ close enough to $X(v_j)$ that $|Y(x_j)-v_j|<\eta/4$. Rounding gives dyadics of $\log_2 n+O_{d,k}(1)$ fractional bits.
+
+Write $R$ as a union of $d$ slots $(l_i,r_i]$ on the integers with $0\le l_i\le r_i\le n$. Set
+\[
+             t_i=(8r_i+1)\eta,\qquad s_i=(8l_i+7)\eta .
+\]
+With one signal edit on $i$ at value $X(v)$, the two \emph{signed} reference scores are
+\[
+\begin{split}
+ U_i(v)&=\sum_{j\ne i}P_j-v+\alpha f(S_i^+(P,v)),\\
+ V_i(v)&=\sum_{j\ne i}Q_j+v-\alpha f(S_i^-(Q,v)),\\
+ S_i^\pm(W,v)&=a\left(.55/h+X(v)\pm\sum_{j\ne i} b^{-1}(W_j)\right).
+\end{split}
+\]
+We prescribe $U_i(t_i)=B$ and $V_i(s_i)=B$. This fixes independent target vectors $P,Q$ before any approximation by a history. The calibration permits different endpoints for each slot.
+
+\para{Monotonicity.}
+On $|v|<.001$, $|X'(v)|<2$. Thus $U_i$ decreases and $V_i$ increases with slopes in magnitude between $.99$ and $1.01$, even after perturbing the incoming signal states. Keeping the small nonlinear term in the boundary equations matters. Its coefficient is fixed and the tolerance tends to zero.
+
+\newpage
+\section{Existence, signs and uniform bounds}
+Let $E$ be the $d\times d$ matrix with zeros on the diagonal and ones elsewhere. For any vector $r$,
+\[
+ (E^{-1}r)_i=\frac{\sum_j r_j}{d-1}-r_i,\quad
+ \|E^{-1}r\|_\infty\le2\|r\|_\infty,\quad
+ \left|\sum_i (E^{-1}r)_i\right|\le2\|r\|_\infty .
+\]
+To solve for $P-G\mathbf{1}$ apply this inverse to $r_i=t_i-\alpha f(S_i^+(P,t_i))$. For $Q-G\mathbf{1}$ use $-s_i+\alpha f(S_i^-(Q,s_i))$. In each case $\|r\|_\infty\le2\lambda$. This maps the target box inside itself. Its Lipschitz constant is at most $4\lambda ad<1/2$, since $|(b^{-1})'|<2$ there. The contraction theorem supplies the required solution.
+
+Realize both vectors to accuracy $\eta/(100d)$. Boundary scores move by less than $\eta/32$. Each realized contribution differs from $G$ by at most $5\lambda$, and the sum for either cue differs from $dG$ by at most $5\lambda$ as well. This last bound, uniform in $d$, avoids adding the errors of $d$ targets independently.
+
+\para{Any success has exactly one signal edit.}
+All possible corrections have magnitude $\le2\lambda$. Unedited signal positions contribute in increasing cue order and overwritten ones contribute equally. A reverse gap of $2(B-\eta/8)$ is impossible. With no signal edit the negative-copy score is at least $1/2-dG-7\lambda>-B+\eta/8$. With $j\ge2$ signal edits the half-gap is at most
+\[
+         dG+7\lambda-j(G-5\lambda)<B-\eta/8 .
+\]
+This includes the case where auxiliary coordinates differ between the two copies. With one signal edit, success then forces $|Y(x)|\le13\lambda$ by the two signed inequalities. In particular $x<-.5$ and $|x+.55/h|<.003$.
+
+\newpage
+\section{The penalty for missing a coordinate}
+With one such edit, the $d-1$ survivors imply
+\[
+       .07< |S| <.26,\qquad \operatorname{sign}(S)=c.
+\]
+Indeed $a(d-1)/\sqrt d\ge(100/101)(1-1/d)$ and $a\le1/\sqrt d$. The addition law gives
+\[
+ H(S,L)=f(S)\frac{1-f(L)^2}{1-f(S)^2 f(L)^2}.
+\]
+For each copy its signed score is therefore reduced from its reference value by at least $.02\lambda L^2$. Use $|f(S)|>.069$, $1-f(S)^2>.9$ and $|f(L)|\ge .99|L|$.
+
+\para{Two writes.}
+If the duplication ring is unedited, $|L|=|x-A_i^{\rm nat}|/(100d)>.003/d$ even in the negative copy. This forces a strict loss in both scores.
+
+\para{At least three writes.}
+Before the edits, every transition after the cue has $|S|<.58$ and $S^+-S^->.31$, where superscripts index copies. This follows directly from the basin bounds, using $a\le1/\sqrt d$. Since both $|L|\le.02$, the preactivations for $Z_1$ differ positively by more than $.27$, and those for each other $Z_j$ differ negatively by more than $.27$ in absolute value. They lie in $[-.60,.60]$. The mean value theorem gives
+\[
+ Z_1^+-Z_1^->.04,\qquad Z_j^+-Z_j^-<-.04\quad(j\ge2)
+\]
+just before editing. Each edit zeros its own difference. If any $Z_j$ is left natural, after editing $L^+-L^->.0004/(m-1)$. Hence one copy has $|L|>.0002/(m-1)$.
+
+In both cases at least one score then loses more than $10^3\Delta$. The loss depends on the missed position even if all the values used on other positions are chosen adversarially.
+
+\newpage
+\section{Decoding the signal edit}
+For a successful action on signal $i$, both reference scores must reach $B-\eta/8$. The boundary accuracy and monotonicity imply
+\[
+              s_i-\eta/4<v=Y(x)<t_i+\eta/4 .
+\]
+In particular $|v|<\Delta$. Both reference scores are then within $3\Delta$ of $B$. This excludes the loss in the previous section. A successful action must have spent one write on the signal and all the remaining writes on the required auxiliary positions. In the duplicate construction any second position in $C$ is allowed by this necessary condition.
+
+The displayed inequalities put $v$ between $(8l_i+6)\eta$ and $(8r_i+2)\eta$. No empty slot admits a hit. Decoding to a nearest $v_j$ names a member of the slot, even for unequal writes and even if the position of the signal edit is unknown to the decoder. Decode every menu value this way.
+
+Conversely, for $l_i<j\le r_i$, writing $x_j$ on the signal and its duplicate or on the signal and all $m$ auxiliaries gives $L=0$. Both boundary distances exceed $3\eta/4$. The derivative bounds and target accuracy give both desired signed scores even at $B+\eta/8$. This proves the main result with $\delta=\tau\eta/(8B)$ for $k\ge2$. For one write use the ring directly with no correction.
+
+\begin{corollary}
+For rows with at most two intervals, $k\ge3$, width $k+1$ simultaneously attains the least possible width and the sharp orders for tolerance, written precision and history length. This includes all graphs, with a label for each vertex and a row for each edge.
+\end{corollary}
+
+\para{Why the distinction from addition matters.}
+If a detector sees only a sum of settings, a mixed tuple can realize the same sum in many ways. The additive converse in \emph{Networks} exploits those coincidences. Here the extra coordinates compare inputs before the final sum. Equal writes are sufficient. They are never assumed in proving soundness.
+
+\newpage
+\section{Part II. Can two edits fit in three units?}
+For the whole class of two-interval rows we can meet all three precision orders in three units, using one real output factor. The proof uses a different pair-control estimate. Its key feature is an exact description of the interval tested by one surviving coordinate.
+\begin{theorem}\label{three}
+At two edits, width three realizes every row of at most two runs with tolerance of order $1/n$, $\log_2 n+O(1)$ fractional bits and $O(\log(n+1))$ history length. One fixed output factor is the computable real $1/(10\tanh(.24542627))$. All other weights are rational. For the smaller class of rows of cardinality at most two, an entirely fixed rational network of the same width attains tolerance of order $1/n^2$ with $O(\log(n+1))$ bits and steps.
+\end{theorem}
+\para{Significance of the normalization.}
+One could equivalently change the fixed nominal threshold. We keep $\tau=.1$ as in the other experiments. A factor rounded separately for each table size to $O(\log(n+1))$ bits suffices in the first construction. This by itself does not prove the same guarantee for a single rational approximation at all $n$.
+
+\para{The update.}
+In Part II let $h=51/50$, $b(x)=f(hx)$ and $T=.24542627$. With $\sigma=1$ put
+\[
+\begin{split}
+ A'&=f\big(h(B_0-Z)+c/4+.001(u_1+u_2)/2+T(u_1-u_2)/2\big),\\
+ B'_0&=f\big(h(A-Z)+\sigma c/4-T(u_1-u_2)/2\big),\\
+ Z'&=f\big(T(u_1-u_2)/2\big).
+\end{split}
+\]
+Use $B_0$ for the second state to avoid confusion with the threshold of Part I. All three start at zero. $Z$ stays zero until the intervention. Set $g=f(T)$ and use output $(\tau/g)(B'_0-A'+Z')$. The rational variant changes some signs and weights later.
+
+\newpage
+\section{A finite control certificate}
+At an even history length, the natural states $A,B_0$ can reach independent pairs $p,-q$, with the following range on the two \emph{contributions} $b(p),-b(q)$ of each pair given by
+\[
+ |(b(p)-b(q))/2|\le.0005,\qquad
+ .240614\le (b(p)+b(q))/2\le.240615 .
+\]
+Reaching means approximation within any error $\epsilon>0$, using $O(1+\log(1/\epsilon))$ common letters. With $\sigma=-1$ the second pair has its copies interchanged.
+
+\para{Two parity classes.}
+For $I=[.22,.26]$ write
+\[
+ \phi_s(x)=f(h f(hx)+.001s),\quad s=\pm1.
+\]
+The even and odd subsequences of $A$ follow these two-step branches. In reflected magnitudes the paired map is $(p,q)\mapsto(\phi_s(p),\phi_{-s}(q))$. For the odd subsequence use the fictitious initial value with magnitude $1/(4h)$. At an even terminal time, $B_0$ is $b$ of the preceding odd value. The two lists of signs interleave freely. The opposite phase just exchanges the copies for one list.
+
+Both branches and the undriven map $b$ preserve $I$. Each branch has derivative below $.95$ there. Only the two-step branch and the undriven step need preserve $I$. The driven half-step in isolation need not do so.
+
+\para{Inverse covering.}
+In coordinates $\mu=(p-q)/2$, $r=(p+q)/2$, take the box
+\[
+              |\mu|\le .0012,\qquad .240609\le r\le .240619 .
+\]
+A finite set of inverse words returns every point of the box to its interior. The inverse on one step with letter $s$ undoes the driven half by $(\at x-.001s)/h$, with opposite sign on the second coordinate, then undoes an undriven half by $\at x/h$. The table on the next page supplies the tiling.
+
+\newpage
+\section{Ten tiles checked with integers}
+For $\mu\ge0$, index its boundaries in units of $75\cdot10^{-6}$ and the $r$ boundaries in steps of $2\cdot10^{-6}$ above $.240609$. Use closed tiles. For negative $\mu$, exchange coordinates and reverse signs. Read the latest sign first.
+\begin{center}
+\small
+\begin{tabular}{cccrrr}
+\toprule
+$\mu$ & $r$ & Undo & Sides & Bottom & Top\\\midrule
+0--3&0--1&\texttt{+++---}&270684&700&24\\
+3--5&0--1&\texttt{--+-+++}&781188&228&1072\\
+5--6&0--1&\texttt{--++}&208028&71&5990\\
+6--7&0--1&\texttt{--++}&104874&743&5272\\
+7--9&0--1&\texttt{--++-++}&455632&504&683\\
+0--9&1--5&\texttt{+}&169603&335&46\\
+9--12&0--1&\texttt{--+++}&457590&1664&596\\
+12--14&0--1&\texttt{++++---}&201871&519&878\\
+14--16&0--1&\texttt{-+-++}&217459&425&3464\\
+9--16&1--5&\texttt{+}&902840&550&48\\\bottomrule
+\end{tabular}
+\figcap{Lower bounds on clearances in units of $10^{-9}$. The check is in \sourcefile{code/paired.py}.}
+\end{center}
+For completeness, enclose inverse half-step centers by truncating the positive $\at$ series after degree 15. The tail for $x\in I$ is below $.26^{17}/(1-.26^2)$. With floor rounding at $10^{-12}$ use $201\cdot10^{-12}$ for propagated center and radius rounding. The first derivative of $\at(x)/h$ is below $1.055$ and its second derivative is below $.6$ on $I$. At a box with center $p,q$ and radii $u,v$ in $\mu,r$, the diagonal derivatives are bounded by $1.055$ and off-diagonal ones by $.3(|p-q|+2u+2v)$. Propagate radii by this matrix with upward allowance. All intermediate enclosures remain in $I$ for both scalars.
+
+Undoing $b$ once and twice on the desired contribution rectangle gives strict inclusion in the initial box, with least clearances $4315$ and $3583$ in the same units. Cut the successive inverse words after any $m$ signs and use the prescribed initial values in forward order. Contraction gives error at most $.04(.95)^m$ on either lane. This proves the control estimate.
+
+\newpage
+\section{The exact interval tested by a survivor}
+Work before the gain $\tau/g$. Suppose $A$ survives, with states $a^+>a^-$, while $B_0$ is replaced by $x$ and $Z$ has value $z$. The two scores are
+\[
+   F_\pm=f(h(a^\pm-z)-yT)-f(h(x-z)+yT)+yg .
+\]
+If $B_0$ survives instead, negate the scores and replace $y$ by $-y$ in this description. The order in either description is forced.
+
+\begin{lemma}
+At threshold $g=f(T)$, for either sign,
+\[
+ F_+\ge g,\quad F_-\le-g\quad\Longrightarrow\quad
+         a^-+T/h\le x+yT/h\le a^+-T/h .
+\]
+Every $x$ in this interval after translation succeeds with $z=x$.
+\end{lemma}
+\begin{proof}
+For $y=+1$ the first inequality compares two hyperbolic tangents directly, giving $x\le a^+-2T/h$. The second asks that two values of $f$ differ by at least $2g$. Their arguments must differ in order by at least $2T$, giving $x\ge a^-$. Indeed
+\[
+                f(u)-f(v)\le 2 f((u-v)/2),\qquad u\ge v ,
+\]
+since $f'$ is even and decreases away from zero. For $y=-1$ the first comparison now requires the $2g$ difference and the second compares arguments directly. Finally when $z=x$ the last two terms of the score cancel, and the remaining inequalities are exactly the displayed interval.
+\end{proof}
+
+\para{Room for error.}
+If the threshold drops to $g-\rho$, $0<\rho<10^{-5}$, the normalized interval can expand at each end by at most $40\rho$. For the direct comparison use $f'>.035$ on $[-2.29,2.29]$, containing all arguments. For the gap comparison use $2\at(g-\rho/2)\ge2T-2\rho$. At $z=x$ a distance $r$ inside both ends gives additional margin at least $.035r$ by the same derivative bound.
+
+\newpage
+\section{Putting two intervals on the dial}
+Take $s=10^{-8}/n$ and label positions $v_j=.0001+js$, including virtual positions at $0$ and $n+1$. For slot $(l,r]$ with $0\le l\le r\le n$, aim for the natural state pair
+\[
+              a^-=v_l+s/2-T/h,\qquad
+              a^+=v_r+s/2+T/h .
+\]
+Thus the ideal interval begins halfway after $l$ and ends halfway after $r$. For $l=r$ make the slot empty by increasing $a^-$ by $s/2$ and decreasing $a^+$ by $s/2$. Use independent slots in $A$ and $B_0$.
+
+\para{Reachability.}
+Put $\mu=(a^++a^-)/2$ and $U=h(a^+-a^-)/2$. The mean and half-gap of $f(w\pm U)$ are
+\[
+ C_U(w)=\frac{(1-g_1^2)f(w)}{1-g_1^2f(w)^2},\qquad
+ D_U(w)=g_1\frac{1-f(w)^2}{1-g_1^2f(w)^2},\quad g_1=f(U).
+\]
+Here $|\mu|<.00011$, $|U-T|<2\cdot10^{-8}$. Also $.24061449<g<.24061451$ by the exponential series at $2T$ through degree 12 with a geometric tail. At $w=h\mu$ the mean has magnitude below $.00012$ and the gap lies in the certified range. Reach both pairs to error $s/100$ in the incoming states, using the positive lower derivative bound on $b$.
+
+\para{Both writes are necessary.}
+Editing both signals erases the distinction. For neither edited, the half-gap is the difference of two positive half-gaps $D_U(w)$, with $|w|\le1.27$. Each realized gap lies between $.035$ and $g+10^{-7}$. The lower estimate follows by integrating $f'$ on $[w-U,w+U]$. Their difference in magnitude cannot succeed. With one survivor but $Z$ unedited, $|w|=|h\mu-yT|>.24$. Then $D_U(w)<g-.01$ by its formula. These strict estimates include the $s/100$ approximation errors and exclude every shorter action.
+
+\newpage
+\section{One decoder for both challenges}
+Allow the unscaled threshold to vary by $s/1000$. Taking account of the actual $a^+,a^-$ and the error bounds of the interval lemma, every detected signal value $x$ lies in a band in which
+\[
+        v_l+.45s\ \le\ x+yT/h\ \le\ v_r+.55s
+\]
+for its survivor's slot and effective sign $y$. Empty slots remain empty by their deliberate reversal. Decode to the nearest label among both translated copies $v_j\pm T/h$, ignoring which copy was used. Each band has spacing $s$ and the two bands are separated by more than $.47$. This reads a label of the row. The menu decoder need not know which setting was assigned to the signal.
+
+Conversely, for $l<j\le r$, take $x=z$ within $s/100$ of $v_j-T/h$. Use the original challenge $+1$ for an $A$ survivor and $-1$ for a $B_0$ survivor. This gives effective sign $+1$ in both descriptions, so the same representative serves either occurrence of a label. The interval test has slack at least $.48s$ at each end, giving more than $.01s$ in unscaled margin. Both actions have correct orientation. This proves the first assertion of Theorem~\ref{three}.
+
+\displaybox{\key{A useful exactness property.} For any fixed pair of incoming survivor states and either challenge at the nominal threshold, whenever a mixed edit $(x,z)$ succeeds, replacing it by $(x,x)$ also succeeds. This follows directly from the lemma. Thus one can project the entire two-dimensional set of hits onto a single axis without enlarging the set of usable signal levels.}
+
+\para{Which constants are fixed?}
+The nominal tolerance in the original output is $\tau s/(1000g)$. A further factor of two in this bound leaves ample room to approximate the multiplier $\tau/g$ by a rational number depending on $n$, since unscaled scores have magnitude at most three. The construction at a single real multiplier works without rounding it at any size.
+
+\newpage
+\section{A fixed rational three-unit variant}
+Set $\sigma=-1$, $T=0$, $g=.2406145$ and use output $(\tau/g)(A'+B'_0)$. The third coordinate is still available for an edit. For an occupied slot use $\mu_j=.0001+.0001j/n$ and target $\mu_j\pm U/h$, with $U=\at(g+\eta)$. For a blank take $\mu=.0001$, $U=\at(g-\eta)$. Set
+\[
+                       \eta=10^{-13}/n^2 .
+\]
+The second lane has the opposite order of its two copies. Use state errors $\le\eta/100$ and threshold changes $\le\eta/8$ before scaling. Both prescribed pairs remain in the guaranteed rectangle in the proper order. With no signal edit the half-gap is once more a difference of positive half-gaps, even if $Z$ was edited. Editing both signals again erases the distinction.
+
+With a single survivor, the absolute half-gap is $D_U(h(\mu-z))$ up to $.03\eta$. For $|w|\le1.27$, $g_1-D_U(w)\ge .055w^2$, since $|f(w)|\ge.6|w|$. Thus any success requires a filled slot and
+\[
+           |z-\mu|\le6\sqrt{\eta}/h < 2\cdot10^{-6}/n .
+\]
+This excludes zero and decodes the overwritten third position unambiguously by the closest $\mu_j$. At $x=z=\mu_j$ the overwritten signal's contribution is zero, and the surviving contribution is $\pm(g+\eta)$ in the order appropriate to the lane. Choose the challenge to match it. Round both writes together within $\eta/100$. This finishes Theorem~\ref{three}.
+
+\para{What was checked.}
+The control certificate in Part II reuses the mathematical ingredient from the first checkpoint's two-unit construction. Its elementary interval table was replayed independently here. The arguments in this manuscript are on paper. A subsequent Lean development checks a related dyadic construction, including the single-label two-role menus of \texttt{Coedit.realization}. Its specific histories, constants and hypotheses govern that formal result. The full statements of the two parts above are outside its scope.
+
+\para{A question left by the argument.}
+For two edits on arbitrary two-interval rows, can a fixed rational three-unit network meet the inverse-linear tolerance? Part I uses seven units when $d=2$. The fixed rational version of Part II narrows the row class and loses one power of $n$. The calculation pinpoints why a particular shortcut fails. Rounding a nonzero fixed gain with a fixed error is eventually incompatible with a shrinking tolerance unless one also recalibrates the construction.
+\end{document}

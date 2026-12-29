@@ -1,0 +1,425 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Changing the required label}{ALTERNATING\enspace / \enspace INVERSE SUMSETS}
+\hypersetup{pdftitle={Changing the required label in all representations of a sum},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\cl}{\mathsf c}
+\newcommand{\ph}{\varphi}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\CF}{\mathcal F}
+\begin{document}
+\dxtitle{AN EXTREMAL PROBLEM FOR SUMS OF TWO INTEGERS}{Changing the required label in all representations of a sum}{
+Color the positive integers. Leave zero blank. Some totals have the property that every pair making that total uses a particular color. How early can we select eight such totals, changing the required color each time?}
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Selection &1&2&3&4&5&6&7&8\\
+\midrule
+Earliest &1&3&7&13&23&39&65&\textbf{107}\\
+First delay at 3 &1&3&8&15&27&46&77&127\\
+First delay at 8 &1&3&7&13&23&39&65&\textbf{123}\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no way to finish from 108 through 122. These statements still hold if every selected total can ask for a different color from an unlimited supply, provided only that neighbors in the list ask for different colors.
+
+\displaybox{\key{Main results.} We give the first two possible finishes at every length, the exact cost of a first delay at any given stage, all continuations of an optimal list and all optimal finite colorings. There is a sharp gap of about $19.1\%$ in the asymptotic cost of departing from the optimum.}
+
+The construction uses the Fibonacci word. Its missing sums have an earlier description via Wythoff sequences. Our extremal question ranges over arbitrary colorings. The final sections give the comparison, verification scope and limits on claims of priority.
+\reviewline
+
+\newpage
+\section{A total may carry a certificate}
+A coloring is a map $f:\ZZ_{\ge0}\to\ZZ_{\ge0}$ with $f(0)=0$. Zero denotes a blank, also permitted at positive positions. A positive integer $t$ \emph{forces} a nonblank color $a$ if
+\[
+      u,v\ge0,\quad u+v=t\quad\Longrightarrow\quad
+      f(u)=a\ \text{or}\ f(v)=a.
+\]
+The variables are integers. Include equal pairs. The pair $(0,t)$ gives $f(t)=a$, so there is at most one such color. A finite dial through $M$ suffices for all questions at totals at most $M$.
+
+Choose $0<s_1<\dots<s_n$, each forcing a color $c_j$, with $c_j\ne c_{j+1}$. We need not select every forced total. A finish is the value $s_n$, even if more space is available.
+
+\begin{theorem}[First two finishes]\label{first}
+Write $F_0=0,F_1=1,F_{j+2}=F_{j+1}+F_j$. The smallest and second smallest possible finishes are respectively $U_n$ and $U_n+\delta_n$, where
+\[
+ U_n=2F_{n+2}-3,\qquad
+ \delta_n=\begin{cases}1&1\le n\le3,\\
+                         2F_{n-2}&n\ge4.
+             \end{cases}
+\]
+The optimum requires $s_i=U_i$ throughout. Two colors suffice for both finishes.
+\end{theorem}
+
+\begin{theorem}[Next totals]\label{next}
+After the prescribed list $U_1,\ldots,U_m$, the possible next totals over all compatible colorings are exactly
+\[
+    \{2U_m-U_j: 1\le j<m,\ j\equiv m\pmod 2\}
+            \ \cup\ \{2U_m+1,2U_m+2,\dots\}.
+\]
+One coloring supports every such choice individually.
+\end{theorem}
+
+\newpage
+\section{When does an early delay stop mattering?}
+\begin{theorem}[Cost of the first delay]\label{delay}
+Fix $1\le i\le n$. Require $s_j=U_j$ for $j<i$, and $s_i>U_i$. The minimum possible value of $s_n-U_n$ is
+\[
+ \boxed{
+ \begin{cases}
+  1 & i=n=1,\\
+  2F_n & i=1,\quad n\ge2,\\
+  \delta_i(F_{n-i+3}-1)&2\le i\le n.
+ \end{cases}}
+\]
+For each fixed $i\ge2$ a single infinite schedule realizes the minimum simultaneously at all its later stages.
+\end{theorem}
+
+\para{Example.}
+For a first delay at stage six the extra costs at stages six through ten are $6,12,24,42,72$. The optimal finish at ten is $285$. If the first five choices were optimal and the sixth was late, ten choices cost at least $357$.
+
+\para{Infinite schedules.}
+Let $\ph=(1+\sqrt5)/2$. If an infinite schedule differs anywhere from the optimum, then
+\[
+             \liminf_{n\to\infty}\frac{s_n}{U_n}
+                        \ge 1+\frac{1}{2\ph^2}.
+\]
+The first delay at stage three attains this limit. Indeed the limiting lower bounds for the excess ratio for $i=1,2,3$ are $\ph^{-2}$, $1/(2\ph)$, $1/(2\ph^2)$. For $i\ge4$ they are $F_{i-2}/\ph^{i-1}$. These last values are at least $\ph^{-3}$ by $F_j\ge\ph^{j-2}$ for $j\ge2$.
+
+\para{A finite version.}
+If the schedule has already deviated by stage $n-2$, then
+\[
+                         s_n\ge U_n+F_n-1.
+\]
+This is sharp for every $n\ge5$. We prove this uniform statement below. The asymptotic comparison uses the optimum at each stage. The successive ratios of a suboptimal list can still tend to $\ph$.
+
+\newpage
+\section{The local inequality}
+\begin{lemma}\label{local}
+For consecutive selected totals $x<y<z$,
+\[
+                         y\ge x+2,\qquad z\ge x+y+3.
+\]
+If $x$ is even the right sides increase by at least one. The two-point bound needs only $x,y$.
+\end{lemma}
+\begin{proof}
+Call the color forced at $y$ blue. Let $S$ be the positive nonblue positions up through $y$, including any positive blanks. Reflection in the total $y$ sends $S\cup\{0\}$ injectively into the blue positions there. Thus
+\[
+                         2|S|+1\le y.
+\]
+The $x+1$ positions from $0$ to $x$ are paired by $u\mapsto x-u$, with a possible fixed point. At least $\lceil(x+1)/2\rceil$ carry the color of $x$, hence lie in $S$. This proves the pair bound with its parity refinement.
+
+\para{Removing an overlap.}
+Suppose $d=z-y\le x$ and put $e=y-x$. On $\{0,\ldots,d+e-1\}$ rotate by $d$ modulo $d+e$. Every nonblue $u$ there reflects to blue $y-u$. For $u<e$ the partner of this blue point in $z$ is $u+d$, so that point has the color of $z$. For $u\ge e$ its partner in $x$ is $u-e$, which has the color of $x$. These are exactly the two branches of the rotation.
+
+Both outputs are nonblue and nonblank. The rotation would therefore inject the nonblue part of this finite interval, which includes $0$, into itself with $0$ removed. This is impossible. Hence $d>x$.
+
+\newpage
+\para{Counting on the two disjoint intervals.}
+The interval $[z-y,y]$, interpreted as empty if reversed, pairs under reflection in $z$. Its positions with the color of $z$ give a second contribution to $S$. We have
+\[
+ \left\lceil\frac{x+1}{2}\right\rceil+
+ \left\lceil\frac{2y-z+1}{2}\right\rceil
+       \le |S|\le \left\lfloor\frac{y-1}{2}\right\rfloor .
+\]
+The second term is a valid lower bound even when nonpositive. This gives $z\ge x+y+3$, with an extra unit if $x$ is even.
+\end{proof}
+
+\para{Propagation.}
+The optimum candidates satisfy
+\[
+ U_1=1,\qquad U_2=3,\qquad U_j=U_{j-1}+U_{j-2}+3.
+\]
+It follows that $s_j\ge U_j$. For the excesses $E_j=s_j-U_j$ we have $E_2\ge E_1$ and $E_j\ge E_{j-1}+E_{j-2}$ for $j\ge3$. In particular
+\[
+            E_{i+r}\ \ge\ F_{r+1} E_i .
+\]
+Thus reaching a minimum forces the entire preceding list of totals. A sum that gives a late stage an extra option may impose an additional cost further back. To quantify this we need a second operation.
+
+\begin{lemma}[Reflection]\label{reflect}
+If $p,q$ force color $a$ and $t>\max(p,q)$ forces another color, then $h=p+q-t$, when nonnegative, must force $a$. In particular $h=0$ is impossible.
+\end{lemma}
+\begin{proof}
+Two positions $u,v$ avoiding $a$ with $u+v=h$ would give two positions $p-u,q-v$ of color $a$ summing to $t$. Both positions are in range since $h<\min(p,q)$. We can take $p=q$.
+\end{proof}
+
+\newpage
+\section{The optimal word}
+Take two letters $A,B$, written $\overline{B},\overline{A}$ respectively when convenient. Put $d_j=A$ for odd $j$ and $B$ for even $j$. Write $D_j=d_j\overline{d_j}$ for the two-letter block starting with $d_j$. Define
+\[
+       P_1=\epsilon,\qquad P_2=AB,\qquad
+       P_{j+1}=P_jD_jD_{j-1}P_{j-1}\quad(j\ge2).
+\]
+Thus $P_3=ABBAAB$, and $|P_j|=U_j-1$. The words grow by prefixes. They obey the exchange identity
+\[
+    P_jD_jD_{j-1}P_{j-1}
+             = P_{j-1}D_{j-1}D_jP_j.
+\]
+For $j=2$ both sides equal $ABBAAB$. For the next step substitute the recursion for $P_{j+1}$ and cancel the common prefix $P_jD_jD_{j-1}$, using $D_{j+1}=D_{j-1}$. The remaining equality is the previous identity with its sides exchanged.
+
+Each $P_j$ equals its reversed complement. This is true in the first two cases. Each block $D_j$ equals its reversed complement and the exchange identity reverses the order of the four pieces in the recursion. The induction follows.
+
+\para{Reading the colors.}
+The words $P_jd_j$ are nested. At total $U_j$ the zero pair uses $d_j$. The two interior positions of every other pair have opposite colors by the reversed-complement property of $P_j$. Thus a single infinite word reaches all the minima.
+
+\para{Which word is this?}
+Let $\sigma(A)=AB$ and $\sigma(B)=A$. The Fibonacci word is the limit of the iterates on $A$. Replacing $A,B$ in this word by $AB,BA$ gives our word. To see this, undo that replacement in $P_j$, obtaining $C_j$. Then $\sigma^j(A)=C_jd_jd_{j+1}$, by the recursion and $\sigma^{j+1}(A)=\sigma^j(A)\sigma^{j-1}(A)$.
+
+\newpage
+\section{What an optimal prefix prohibits}
+\begin{lemma}\label{absent}
+If $U_1,\ldots,U_m$ is realized, these are all its forced totals up to $U_m$. Also $c_j=c_{j+2}$ whenever $j+3\le m$.
+\end{lemma}
+\begin{proof}
+There is no forced total strictly between 1 and 3, by the pair bound applied on one side or the other. Suppose a forced $t$ lies between $U_j$ and $U_{j+1}$, for $j\ge2$. If its color differs from $c_j$, apply the triple bound to $U_{j-1},U_j,t$. It gives $t\ge U_{j+1}$. Otherwise apply it to $U_{j-1},t,U_{j+1}$. This gives $t\le U_j$.
+
+For the statement about colors, use
+$2U_{j+2}-U_{j+3}=U_j$. Reflection of $U_{j+3}$ in the earlier total $U_{j+2}$ forces $c_{j+2}$ at $U_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{next}]
+For $z\le2U_m$, reflection forces $c_m$ at $h=2U_m-z$. The lemma shows $h=U_j$ for some $j<m$. If $m-j$ were odd, two-step repetitions would imply $c_j=c_{m-1}$, a contradiction.
+
+For sufficiency take the optimal word through $y=U_m$, then assign the opposite of $d_m$ to every later position. This covers all totals above $2y$. For $z=2y-U_j$ on the list, consider a pair $u+v=z$ with $u,v\le y$. The deficits $y-u,y-v$ sum to $U_j$, so at least one has color $d_j=d_m$. It is strictly between 0 and $y$. Its partner in $y$ has the opposite color by the reversed-complement property. This covers $z$. All pairs with a position above $y$ were already covered.
+\end{proof}
+
+\para{Example.}
+After $1,3,7,13,23,39$, the next total can be $78-13=65$, $78-3=75$, or anything above $78$.
+
+\newpage
+\section{A direct proof of the gap}
+We give two routes to the second finish. This one is the route in the formal verification. The finer delay theorem will keep track of additional forced totals.
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+The construction achieves $U_n$. Theorem~\ref{next} gives $U_n+\delta_n$ as the second finish after an optimal prefix of length $n-1$, for $n\ge2$. For $n=1$ use both positions of color $A$ to force two.
+
+It remains to exclude any intervening finish, even with earlier delays. The first three lengths are immediate. At length four a finish at 14 would have $7\le s_3\le8$, by the triple bound. If $s_3=7$ the equal pair forbids 14. If $s_3=8$ then $s_2=3$ and reflection forces the color of 8 at 2. This contradicts the pair bound at 2 and 3.
+
+For $n\ge5$ use induction and suppose $U_n<s_n<U_n+\delta_n$. Set $x=s_{n-2}$, $y=s_{n-1}$ and $z=s_n$. If $x>U_{n-2}$ then both $x,y$ are delayed, so their excesses contribute at least $\delta_{n-2}+\delta_{n-1}$ to the final excess. This suffices for $n\ge6$. At $n=5$ the only shortage could be $x=8,y=15,z=26$, excluded by the even-$x$ refinement. We can assume $x=U_{n-2}$.
+
+Write $a=U_{n-3}, b=U_{n-4}$. Then
+\[
+ x=a+b+3,\quad U_{n-1}=x+a+3,\quad
+ U_n=U_{n-1}+x+3,\quad\delta_n=b+3.
+\]
+By the triple bound $y<U_{n-1}+\delta_n$. Therefore
+\[
+        h=2y-z\le y-x-3 < a+\delta_n=x.
+\]
+Also $h>a-b-3\ge-1$. Hence reflection forces $c_{n-1}$ at a positive $h$.
+
+\newpage
+By Lemma~\ref{absent} applied up to $x$, we have $h\le a$. Thus $z\ge2y-a$. A delayed $y$ costs at least $2\delta_{n-1}\ge\delta_n$ at the finish. An undelayed $y$ returns us to Theorem~\ref{next}, which leaves no intervening finish.
+\end{proof}
+
+\section{How many optimal colorings are there?}
+The totals are unique. There can be many finite colorings. Here we count assignments on $[0,U_n]$, with $q\ge2$ labeled colors and optional blanks. The endpoints of the selected list fix its colors, so we count each assignment just once.
+
+\begin{theorem}\label{number}
+The counts at $n=1,2$ are $q$ and $q(q-1)$. For $n\ge3$ the answer is
+\[
+        q(q-1)\left[(q+1)^{(U_{n-2}+1)/2}+q-2\right].
+\]
+With no blanks at positive positions replace $q+1$ by $q$. Up to naming, the infinite optimal coloring is unique.
+\end{theorem}
+\begin{proof}
+The first two positions of the schedule fix colors $A,B$. Lemma~\ref{absent} gives alternation through stage $n-1$. For the last triple let $x=U_{n-2},y=U_{n-1},z=U_n$ and use $X,Y,Z$ for its three colors. Here $X\ne Y\ne Z$, allowing $X=Z$.
+
+In the proof of Lemma~\ref{local} the count is exact. The interval $[0,x]$ contributes $(x+1)/2$ positions of color $X$ and the interval $[x+3,y]$ contributes $(y-x-2)/2$ of color $Z$. These account for all positions other than $Y$ through $y$, apart from 0. Every pair making $y$ has exactly one $Y$. In particular $x+1,x+2$ are $Y$ and each pair making $x$ has exactly one $X$.
+
+\newpage
+\para{The fixed part of the coloring.}
+Up through $x$ only $X,Y$ occur. For each $j\le n-2$, applying the same tight count to the triple starting at $U_j$ gives exactly one occurrence of the required color in each pair making $U_j$. Thus through $x$ the word agrees with the optimal word.
+
+Here are details of the last inference. For each $j$ the letters at $1,\ldots,U_j-1$ must be opposite across the total $U_j$. The letter at $U_j$ is prescribed. Since $U_j\le 2U_{j-1}+1$, every new position before $U_j$ is paired to an old position. Induction starts at $U_1=1$. The reference word meets these conditions.
+
+On $[x+3,y]$ a position $v$ has color $Z$ precisely when $y-v$ has color $Y$, and otherwise has color $Y$. This determines the entire prefix through $y$. For $Z=X$ it is the reference prefix. For a fresh $Z$ it replaces exactly the $X$'s in the indicated interval by $Z$. Totals up to $x$ cannot be affected. The requirement at $y$ still holds and the pairs inside this interval making $z$ still have one $Z$.
+
+\para{The free part.}
+At each position $z-u>y$ the only outstanding test is the pair with $u\in[0,x+2]$. It fixes the new letter to $Z$ unless $f(u)=Z$, in which case it leaves that letter free. When $Z=X$ this happens $(x+1)/2$ times. A fresh $Z$ leaves no freedom. There is one choice of the first type and $q-2$ of the second. This proves the formula. In the infinite case every fixed position eventually lies within a fixed prefix of the first type. The one- and two-stage counts follow directly.
+\end{proof}
+
+\displaybox{\key{Check on the role of extra colors.} At $n=3$ the last label at 7 can be a third color. At $n=4$ the requirement at 13 forces the labels at 1 and 7 to agree. Dropping the last-stage freedom would give an incorrect count.}
+
+\newpage
+\section{Paying for a delay at a specified stage}
+We prove Theorem~\ref{delay}. An extra forced total of the same color can conceal the effect of a delay. We therefore keep track of the last forced total of each constant-color run.
+
+\para{First stage.}
+If $s_1\ge2$, then $s_2\ge5$ by the pair bound with parity. The triple gives $s_3\ge11$, using parity when $s_1=2$. The excesses thereafter are at least $2F_n$. The single-stage example is immediate. We give the longer construction below.
+
+\para{Reducing to exactly $n$ runs.}
+Take $i\ge2$. List all forced totals through $s_n$ and group equal successive colors, ignoring nonforced positions. There are at least $n$ runs. With more than $n$ we have $s_n\ge U_{n+1}$ and are done. Indeed
+\[
+       \delta_i(F_{n-i+3}-1)\le 2F_{n+1}=U_{n+1}-U_n.
+\]
+For $i=2,3$ this follows immediately. For $i\ge4$ use $F_p F_q\le F_{p+q-1}$ for positive indices, from Fibonacci addition.
+
+Let $r_j$ be the last forced total in run $j$. The selected list takes one member from each run. Therefore $r_j\ge s_j$ and $r_n=s_n$. The optimality through stage $i-1$ and Lemma~\ref{absent} imply
+\[
+        r_j=U_j\quad(j\le i-2),\qquad
+        r_{i-1}=U_{i-1}+d,\quad d\ge0 .
+\]
+The possible $d$ matters. For example, the fact that 1 is selected does not exclude an unselected 3 of that same color.
+
+\newpage
+\para{Local excesses of the run endpoints.}
+Adopt $r_0=U_0=-1$ throughout this proof. Write
+\[
+       D_j=r_j-r_{j-1}-r_{j-2}-3\quad(j\ge2).
+\]
+These numbers are nonnegative by Lemma~\ref{local}. Resolving the Fibonacci recurrence gives
+\[
+ r_n-U_n=F_{n-i+2}d+\sum_{j=i}^n F_{n-j+1}D_j.
+\]
+Since $\sum_{\ell=1}^m F_\ell=F_{m+2}-1$, it would suffice to have $D_j\ge\delta_i$ for every $j\ge i$. When a term is smaller we show how to pay for it and every remaining term using an earlier one.
+
+\subsection{The first term}
+Put $a=U_{i-1}$ and $q_0=2a-U_i$. We have $q_0=-1$ for $i=2,3$ and $q_0=U_{i-3}$ otherwise. Suppose $D_i<\delta_i$. Since
+$r_i=U_i+d+D_i$, applying Lemma~\ref{reflect} at the two points $a,r_{i-1}$ with the later point $r_i$ gives the potential forced total
+\[
+                 a+r_{i-1}-r_i=q_0-D_i
+\]
+of color $c_{i-1}$. If $i=2,3$, integrality already gives $D_i=0$.
+
+If $i\ge4$, this potential total exceeds $q_0-\delta_i$, which is $-1$ for $i=4,5$ and $U_{i-5}$ thereafter. It is nonnegative and cannot be zero. The only possibility is $q_0$ itself. Indeed the earlier list has no additional forced totals. When present, $U_{i-4}$ has color $c_{i-2}$ by Lemma~\ref{absent}, different from $c_{i-1}$. This proves $D_i=0$ in every case under consideration.
+
+\newpage
+Since $r_i\ge s_i>U_i$, we have $d>0$. Reflecting at $r_{i-1}$ twice now forces $q_0+d$ in color $c_{i-1}$. This is nonnegative. It must be at least $a$, since zero is impossible and the only possible forced total between $q_0$ and $a$ is $U_{i-2}$ of a different color. Consequently
+\[
+                    d\ge a-q_0\ge 2\delta_i.
+\]
+At $i=2,3$ the differences $a-q_0$ are 2 and 4 respectively. For $i\ge4$ use $a-q_0=2F_i$ and $F_i\ge2F_{i-2}$. The first term alone in the excess formula is now sufficient, since $2F_{n-i+2}\ge F_{n-i+3}$.
+
+\subsection{Any later shortage}
+Assume $D_i\ge\delta_i$ and take the first $j>i$ for which $D_j<\delta_i$, if there is one. Reflecting in the preceding endpoint gives
+\[
+ h=2r_{j-1}-r_j=r_{j-3}+D_{j-1}-D_j>r_{j-3}.
+\]
+This is nonnegative even at $j=3$. Hence $h$ forces the color of $r_{j-1}$. The run definition gives $h>r_{j-2}$, since any forced total in $(r_{j-3},r_{j-2}]$ has the color of $r_{j-2}$. For $j=3$ the same argument uses the first run and the impossibility of zero.
+
+Applying the triple bound to $r_{j-3},r_{j-2},h$, or just the pair bound at $j=3$, gives
+\[
+     D_{j-1}\ge r_{j-2}+3\ge U_{i-1}+3=2F_{i+1}\ge3\delta_i.
+\]
+This single term pays for $j-1,\ldots,n$. Indeed $3F_m\ge F_{m+2}-1$ with $m=n-j+2$. Every earlier term already has the required size. This completes the lower bound.
+
+\newpage
+\section{Attaining the delayed schedule}
+For $i\ge2$ take $s_j=U_j$ before $i$ and
+\[
+                  s_j=U_j+\delta_i(F_{j-i+3}-1)
+                         \qquad(j\ge i).
+\]
+Set $s_0=-1$. The local differences $s_j-s_{j-1}-s_{j-2}-3$ for $j\ge2$ are zero before $i$ and $\delta_i$ from $i$ onward. At a step from $x=s_{j-1}$ to $y=s_j$, the overlap $h=2x-y$ is therefore negative or an earlier target of the same parity of \emph{index} as $j-1$. More explicitly it is $s_{j-3}$ for $j\ge3$ away from the change, and at the change it is
+\[
+          -2\ (i=2,3),\qquad -1\ (i=4,5),\qquad
+              U_{i-5}\ (i\ge6).
+\]
+For an ordinary step from 1 to 3 it is $-1$.
+
+Alternate the two colors. After coloring positions through $x$, give $y$ the new color. For $x<u<y$ put
+\[
+ f(u)=
+ \begin{cases}
+     \overline{f(y-u)}&1\le y-u\le x,\\
+     c_j& y-u>x.
+ \end{cases}
+\]
+This handles any pair at $y$ using a position above $x$. For a pair entirely at or below $x$, the deficits of its positions from $x$ sum to $h$. Here $0<h\le s_{j-3}$, and at least one deficit has color $c_{j-1}$. That deficit $v$ is positive. The inequality $x\ge s_{j-2}+s_{j-3}+3$ ensures $x-v>s_{j-2}$. Thus the previous extension colored $x-v$ opposite $f(v)$, as required.
+
+\para{For $i=1$ and $n\ge2$} take $3,5,11,19,33,\dots$, with the first five positions $A,B,A,B,B$. At 11 there is no overlap. From stage four the overlap is $s_{j-3}$, so the same argument applies. This finishes Theorem~\ref{delay}.
+
+\newpage
+\section{A uniform cost for any earlier departure}
+For all $n\ge5$, a delay anywhere in the first $n-2$ selections costs at least $F_n-1$ at the finish. No knowledge of the location of that delay is required. A first delay at stage three realizes equality for all those $n$.
+
+\begin{proof}
+Fix the stage $i$ of the first departure. For $i=1,2$ the bound follows immediately from Theorem~\ref{delay}. For $i=3$ that formula is exactly $F_n-1$. Suppose $i\ge4$. Write $B_j$ for the optimal additional cost at each $j\ge i$ with this first departure. The two starting inequalities are
+\[
+ B_{i+2}=4\delta_i=8F_{i-2}\ge F_{i+2},
+ \qquad
+ B_{i+3}=7\delta_i=14F_{i-2}\ge F_{i+3}.
+\]
+They follow by expanding in $F_{i-1},F_{i-2}$ and using $F_{i-1}\le2F_{i-2}$. The recurrence $B_{j+2}=B_{j+1}+B_j+\delta_i$ proves the claim thereafter, with room to spare.
+\end{proof}
+
+\para{A finite distinction.}
+An eight-stage optimum finishes at 107. If we only know that some selection is delayed, it may finish as early as 123. If a delay is already present by stage six, the finish is at least $107+21-1=127$. If we also know that the first delay is at stage six, the exact minimum becomes $107+24=131$.
+
+\para{The interpretation for infinite lists.}
+An infinite schedule that ever departs eventually pays the uniform cost at every stage. Equality in the limiting bound is possible without requiring the first few totals all to be odd. The realizing schedule begins $1,3,8,15,27,46,77,127$. It has even totals, at which an equal pair is compulsory. Imposing a reversed-complement prefix at every stage would incorrectly exclude this example.
+
+\newpage
+\section{What was already known about the example?}
+Here $L=\{\lfloor k\ph\rfloor:k\ge1\}$ and $H=\{\lfloor k\ph^2\rfloor:k\ge1\}$ denote the lower and upper Wythoff sets, with $L_0,H_0$ adjoining zero. The two sets partition the positive integers. Indeed their counts through $m$ add to
+$\lfloor(m+1)/\ph\rfloor+\lfloor(m+1)/\ph^2\rfloor=m$, and successive differences equal one.
+
+The word with $A$ on $L$ and $B$ on $H$ is fixed by $A\mapsto AB$, $B\mapsto A$. The $k$th $B$ in the image is at position $\lfloor k\ph\rfloor+k=\lfloor k\ph^2\rfloor$. Thus our doubled word has $A$ on
+\[
+       R=(2L-1)\cup 2H,\qquad B\text{ on }S=(2H-1)\cup 2L,
+\]
+where $2L$ here means dilating every element by two. Use $+$ for sumsets.
+
+\para{Direct prior art.}
+Kawsumarng, Khemaratchatakumthorn, Noppakaew and Pongsriiam treated these Wythoff sumsets. Shallit gives the identities in \arx{2006.04177}, Theorems 3 and 5, citing their Theorems 3.1 and 3.5. With complements in $\ZZ_{\ge0}$,
+\[
+\begin{aligned}
+ (L_0+H)^c&=\{F_j-1:j\ge1,\ j\ \mathrm{odd}\},\\
+ (L+H_0)^c&=\{F_j-1:j\ge1,\ j\ \mathrm{even}\}.
+\end{aligned}
+\]
+An odd $2t-1$ belongs to $S_0+S_0$ precisely when $t\in L_0+H$, and to $R_0+R_0$ precisely when $t\in L+H_0$. So the positive odd totals forcing $A$ and $B$ are exactly the alternating $U_j$. For even totals the equal representation $m+m$ and the two mixed-parity sets give no further forced totals, as detailed next.
+
+\newpage
+\para{Checking even totals.}
+Every positive $m$ belongs to $L_0+L$, so $2m$ belongs to $S_0+S_0$. Also $L+L=\ZZ_{\ge0}\setminus\{0,1,3\}$. Hence $m+1\in L+L$ unless $m=2$, which gives $2m\in R_0+R_0$ by two odd positions. For $m=2$ instead use $2\in H$ and the zero partner. Thus the entire direct example, including its omissions, follows from the earlier sumset formulas.
+
+\para{A converse about the partition.}
+Let $P,Q$ be any partition of the positive integers into two nonempty sets. If $P+Q$ omits all the positive $F_j-1$, then the partition is $L,H$ up to exchange. For a short proof encode the partition as a word. Omission of $t$ is equivalent to the first $t-1$ letters forming a palindrome, since a pair of different letters across $t$ would put $t$ in $P+Q$.
+
+The lengths $F_j-2$ for $j\ge3$ start at $0,1,3,6,11,\ldots$. Given the first two letters, the palindrome of length 3 is forced. From length 3 on, the next length is at most twice the current one, so each new palindrome is uniquely determined by mirroring the part already known. Equal initial letters give a constant word. Different ones give the Fibonacci word or its exchange, by the known omissions. This converse is elementary, and we make no separate priority claim for it.
+
+\para{Where our problem differs.}
+A general forced color permits two copies of that color on a pair. It need not impose a palindrome or a reversed complement. The alphabet need not be binary. The optimization also concerns selected totals and lets the omitted totals between them vary freely. These features are why a result describing the Wythoff construction does not by itself give Theorems~\ref{first}--\ref{delay}.
+
+\newpage
+\section{Verification by two different routes}
+\para{Formal scope.}
+The proofs use nonnegative integers throughout. In Lean the stages are numbered starting at zero, so \sourcefile{turn i} is $U_{i+1}$. The relation \sourcefile{Forces 2} quantifies over lists of length at most two. For a positive target and a nonblank color this is exactly the pair condition by padding with zeros.
+\begin{itemize}
+\item \sourcefile{Changing.lean} proves the two-point and triple inequalities including the even-$x$ improvement. \sourcefile{Walk.lean} proves the Fibonacci bound and multiplicative propagation.
+\item \sourcefile{Alternating.lean} constructs the binary word and proves the exact smallest feasible size. \sourcefile{Reflections.lean} checks equal-center reflection and an intermediate exclusion.
+\item \sourcefile{Second.lean} proves the universal lower gap. \sourcefile{Next.lean} proves necessity in the next-total problem. \sourcefile{Extension.lean} supplies the converse. The main combined statements are \sourcefile{SumDial.spectrum} and \sourcefile{SumDial.firstTwo}.
+\end{itemize}
+The count of optimal colorings, limiting real ratio and literature comparison are paper arguments. The formal verification of the delay formula has its own set of modules, described on the next page.
+
+\para{Enumeration.}
+Run \sourcefile{node code/alternating.js}. The first pass reads all $1,048,576$ binary assignments through position 20, without positive blanks. It finds $5,937,162$ forced totals counted with repetition across assignments, and tests $351,076$ changing triples and $176,418$ eligible reflections.
+
+A second pass counts all assignments, including positive blanks, for $11,592$ requested color lists on the optimal totals. It uses two to four colors through seven stages and five colors through six stages. Exactly 624 lists are feasible. For three colors and seven stages the number of assignments over all these lists is $100,663,302$. The program independently constructs the doubled substitution through stage 25 at $392,833$.
+
+\newpage
+\section{Formal verification of the delay formula}
+The longer proof separates the choice of run endpoints from the recurrence. In zero-based notation, a delay at position $i+1$ after a minimal prefix through $i$ is a delay at stage $i+2$ in this paper.
+\begin{itemize}
+\item \sourcefile{Runs.lean} and \sourcefile{Insert.lean} close each selected run on the right. If some incompatible color intervenes, inserting an extra selection invokes the next length bound.
+\item \sourcefile{Rise.lean} and \sourcefile{Launch.lean} check the local excess calculation and the first step. The formal proof projects the mixed reflection onto the already checked continuation spectrum. Subtracting a rightward shift from the proposed continuation either gives the minimum or already pays the second-finish gap.
+\item \sourcefile{Accumulate.lean} propagates a lower bound using a two-position invariant. If a large local excess is followed by a smaller one, both cumulative excesses are ahead by enough to finance the remaining recurrence. This avoids a formal sum of weighted terms. The identity \sourcefile{priceFib} translates the recursion to the displayed Fibonacci formula.
+\item \sourcefile{Attach.lean} and \sourcefile{Stream.lean} extend a colored prefix, making any needed changes only beyond the penultimate target. Each fixed position eventually stops changing. This proves existence of a \emph{single} infinite coloring satisfying all finite conditions.
+\item \sourcefile{Schedule.lean} proves \sourcefile{delayThreshold} for every delay after the first stage and every later horizon. \sourcefile{FirstDelay.lean} proves \sourcefile{firstThreshold} and \sourcefile{singleCost}. \sourcefile{Early.lean} proves the sharp uniform finite bound via \sourcefile{Walk.early} and \sourcefile{sharpEarly}.
+\end{itemize}
+All these statements are in the \sourcefile{SumDial} namespace. Their precise hypotheses, including the possibility of blanks and nonbinary colors, can be read directly in the source files.
+
+\newpage
+\para{Continuation and delay checks.}
+The same program tries extensions of minimal prefixes through six stages. It considers all patterns of target colors up to renaming, identifies other colors with blank for feasibility, and uses disjunctive constraints on pairs. Separately it checks the delay formula by implication graphs for the binary problem for all 55 choices $1\le i\le n\le10$. This search uses the local pair and triple bounds with parity for pruning, so it is a check of the stronger formula conditional on those bounds. It does not search all possible extra colors in the delay problem. Direct pair checks on the constructed schedules cover $1,146,409$ unordered pairs across 20 choices of $i$ through stage 20. Evidence is stored in \sourcefile{evidence/alternating.jsonl}.
+
+\section{Sources and open checks}
+\begin{itemize}
+\item S. Kawsumarng et al., \href{https://doi.org/10.1007/s10998-020-00343-0}{Sumsets associated with Wythoff sequences and Fibonacci numbers}, \emph{Period. Math. Hungar.} 82 (2021), 98--113. Formula comparison via J. Shallit, \emph{Sumsets of Wythoff Sequences, Fibonacci Representation, and Beyond}, \arx{2006.04177}.
+\item S. Fischler, \emph{Palindromic Prefixes and Episturmian Words}, \arx{math/0501420}, especially the word of first letters and palindrome overlap construction. A. de Luca, \emph{Some extremal properties of the Fibonacci word}, \arx{1209.3927}, Theorem 4.4 on maximal palindromic prefix lengths at a fixed order in characteristic Sturmian words.
+\item A. Ashburn, \emph{Proofs of some OEIS conjectures on Wythoff sums, Fibonacci and Lucas words}, \arx{2610.04842}, studies counts of representations in fixed sequences. The \href{https://www.erdosproblems.com/866}{Erd\H{o}s 866} positive five-summand variant has a related triangle-free Fibonacci recurrence for a different containment problem.
+\end{itemize}
+A priority check should include extremal prefix problems, missing sums and color constraints on sum graphs. We would particularly welcome an earlier universal delay formula. A failure of any one inequality or a shorter feasible coloring would be decisive.
+\end{document}

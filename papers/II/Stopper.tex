@@ -1,0 +1,280 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{The value of randomizing}{STOPPER\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={The value of randomizing a test order},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\loss}{D}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\dxtitle{AN EXACT FINITE BOUND}{The value of randomizing\\a test order}{
+A lab needs $n$ tests to cover $N$ cases. Buying tests in some order is unavoidable. Its rival will compare the lab with the best set it could have bought at a single budget. The rival knows how the lab randomizes, but must choose that budget before seeing the draw. How much can randomization help?}
+
+\displaybox{\key{Proposed sharp answer.} Among experiments with no perfect order, the largest possible improvement factor is the smaller of $n-1$ and the number of positive integers $j$ satisfying
+\[
+                            j(j+1)\le N-n.
+\]
+It applies to every size of deterministic loss. At every feasible pair of sizes, an example with a one-case loss realizes the factor.}
+\begin{center}
+\begin{tikzpicture}[x=.15cm,y=.48cm]
+\foreach \v/\a/\b in {1/3/6,2/6/12,3/12/20,4/20/30,5/30/42,6/42/47}{
+  \fill[sea!12] (\a,0) rectangle (\b,\v);
+  \draw[very thick,sea] (\a,\v)--(\b,\v);
+  \fill[sea] (\a,\v) circle (2pt);
+  \draw[linec](\a,0)--(\a,\v);
+  \node[font=\scriptsize,below] at (\a,0) {\a};
+  \node[font=\small] at ({.5*(\a+\b)},{\v+.55}) {$\v$};}
+\draw[->,ink] (0,0)--(49,0);
+\node[font=\small,right] at (49,0) {$N-n$};
+\end{tikzpicture}
+\figcap{The first six steps, for $n\ge 7$. With 30 more cases than tests in a smallest cover, an unavoidable loss of ten cases still gives expected loss at least two. The maximum factor for exactly that ten-case loss might be smaller.}
+\end{center}
+A general minimax argument bounds the factor by the number of stopping opportunities. This paper replaces that count by a sharper one using the shape of an integer coverage curve. It extends the one-unit theorem in the earlier \emph{Timing} paper.
+\reviewline
+\newpage
+\section{The game}
+The $N$ cases are nonempty sets of test labels. A label detects the cases containing it, and equal sets can repeat. For a set $S$ of labels, let $f(S)$ count the cases it detects, and let $g_k$ be the largest possible score with $k$ labels. Set $n=\min\{k:g_k=N\}$.
+
+An order $\pi$ consists of $n$ distinct labels covering all cases. Let $S_i$ be its first $i$ labels. Define
+\[
+ D_i(\pi)=g_i-f(S_i),\qquad
+ d=\min_\pi\max_i D_i(\pi),\qquad
+ v=\min_\lambda\max_i\Ex_{\pi\sim\lambda}D_i(\pi)
+\]
+where $\lambda$ ranges over all distributions on orders. These quantities are measured in cases. We call $d/v$ the improvement when $d>0$.
+
+\begin{theorem}\label{sharp}
+Suppose $n\ge3$, $d>0$ and put $G=N-n$. Then $G\ge3$ and
+\[
+   \frac d v \le \min\{n-1,a\},\qquad
+   a=\max\{j\in\NN:j(j+1)\le G\}.
+\]
+For every $n\ge3$ and $G\ge3$, equality can hold.
+\end{theorem}
+
+\para{The easy bound.}
+Every order has total loss at least $d$ over budgets $1,\ldots,n-1$. Averaging gives $v\ge d/(n-1)$. To improve it, a first idea is to use a smaller set of budgets which catches a positive loss in every order. This was enough for the absolute bound $v\ge 1/a$ in \emph{Timing}. For general $d$ that argument loses a factor $d$.
+
+Our proof constructs two kinds of lists. On the first, some budget must have loss at least $d$. The list can be too long, in which case certain pairs on it impose additional losses. On the second, some budget must have loss at least $d-1$, and the list can be shorter. The only finite verification used by the proof is an enumeration of 76 sequences of small integer triples. No classification of coverage systems is needed.
+
+\newpage
+\section{Interpolation between purchases}
+Set $w_k=g_k-k$. The numbers $w_k$ are nondecreasing integers from zero to $G$, since an incomplete set can gain at least one case by adding a label. For a fixed order put $z_i=f(S_i)-i=w_i-D_i$. This sequence is also nondecreasing. Every member of a minimum cover has a case not covered by any other member.
+
+Suppose we freeze the sets purchased at endpoints $i<j$. Reorder just the labels between them by largest current gain among those labels. The gains are nonincreasing by diminishing returns. After subtracting one per step the gains are still nonincreasing integers. If
+\[
+               z_j-z_i=q(j-i)+r,\qquad 0\le r<j-i ,
+\]
+their sum in the first $u$ steps is at least $qu+\min(u,r)$. Indeed, below that partial sum the $u$th gain is at most $q$, hence the remaining gains cannot restore the total. This is the usual balanced integer interpolation.
+
+At each $k$ between the endpoints the lower guarantee for the new value of $z_k$ is therefore
+\[
+         \min\{z_i+(q+1)(k-i),\ z_j-q(j-k)\}.
+\]
+Each of these two lines, of integer slope $t=q+1$ or $q$, has intercept $\max(z_i-ti,z_j-tj)$.
+
+\begin{lemma}[A test for a failed bridge]\label{bridge}
+If this reordering incurs loss at least $d$ at some $k\in[i,j]$, there is an integer $t$ such that
+\[
+          w_k-tk\ \ge\ d+\max(z_i-ti,z_j-tj).
+\]
+When both endpoint losses are $<d$, the point lies strictly between them and $1\le t\le G$.
+\end{lemma}
+\begin{proof}
+Use the smaller line at $k$. For $t\le0$ monotonicity of $w$ makes the right endpoint already good enough. For $t>G$ use the left endpoint.
+\end{proof}
+
+\newpage
+\section{Choose a list from the optimum curve}
+Fix a tolerance $K\in\{0,1\}$ with $K<d$. At slope $t$ call a site $i$ eligible if
+\[
+                w_i-ti\ge\max_k(w_k-tk)-K.
+\]
+Scan $t=G,G-1,\ldots,1$. Ignore slopes at which either endpoint $0,n$ is eligible. At every other slope, if there is no last chosen site or it is no longer eligible, choose the \emph{rightmost} eligible site. Write $p_1,\dots,p_B$ for the sites and $t_1>\dots>t_B$ for the slopes at which they were chosen. Append endpoints $p_0=0$ and $p_{B+1}=n$ with slopes $G+1$ and $0$.
+
+\begin{lemma}\label{list}
+The eligible sets at the chosen slopes are disjoint and strictly ordered from left to right. Every order has loss at least $d-K$ on the chosen list.
+\end{lemma}
+\begin{proof}
+At a smaller integer slope every site $j<i$ has lost at least one unit relative to $i$. At the selection slope of $i$ it could lead $i$ by at most $K\le1$. Thus if $i$ later fails the eligibility test, every $j\le i$ fails it. This proves disjointness and ordering. The one-unit qualification matters here.
+
+On each interval $[p_i,p_{i+1}]$, for any integer slope $t$, at least one endpoint is within $K$ of the maximum on that interval. For $t\ge t_i$ compare from the left endpoint, as increasing the slope favors it on the interval. Similarly use the right endpoint for $t\le t_{i+1}$. For $t_{i+1}<t<t_i$ the scan retained $p_i$ or ignored the slope because a global endpoint served. Slopes admitting endpoint $0$ form an initial segment of the scan and those admitting $n$ form a final segment, so the endpoint in this last case is on the interval.
+
+If every chosen loss were $<d-K$, interpolating each interval would therefore never incur loss $d$, by Lemma~\ref{bridge}. That contradicts the definition of $d$.
+\end{proof}
+
+\newpage
+\section{Counting the sites}
+At each selected slope choose an \emph{exact} maximizer $x_j$. Use $x_0=0$. Write
+\[
+ \ell_j=x_j-x_{j-1},\quad H_j=w_{x_j}-w_{x_{j-1}},\quad
+ \delta_j=t_{j-1}-t_j \quad(j>1\text{ for }\delta_j).
+\]
+The strict order of the eligible sets implies $\ell_j\ge1$. Their disjointness and integrality give
+\begin{align}
+     H_j&\ge t_j\ell_j+K+1, \label{inc}\\
+     H_j&\le t_{j-1}\ell_j-K-1\qquad(j>1), \label{dec}\\
+     \delta_j\ell_j&\ge 2(K+1)\qquad(j>1). \label{product}
+\end{align}
+For the first inequality at $j=1$ use ineligibility of $0$. Always $\sum H_j\le G$.
+
+\subsection{The exact list}
+Take $K=0$ and choose $x_j=p_j$. Let $s$ be the number of indices $j>1$ with $\delta_j=1$. For $B\ge1$, compare the cost $\sum_j(1+t_j\ell_j)$ with the cost for all lengths one, last slope one and all drops two. This gives
+\begin{equation}\label{exact}
+ G\ge B(B+1)-s(B-1-s)
+       \ge (B-s/2)(B-s/2+1).
+\end{equation}
+Indeed reducing the $j$th drop from two to one can save $j-1$ on the unit lengths. But the extra length at $j$ costs at least $t_j\ge B-j+1$. The largest sum of the $s$ savings $2j-B-2$ is $s(B-1-s)$. Larger slopes or lengths only increase the cost. Expanding proves the second inequality.
+
+In particular $B\ge2$ requires $G\ge6$. If $G\le2$, $B$ cannot exceed one. In the single-site case \eqref{inc} forces $x_1=t_1=1$, $w_1=G=2$. A maximum singleton then extends to a perfect order. Add one test per remaining case, using exactly $n-1$ new tests by minimality, and the remaining retuned increments are one. A zero-site list is impossible when $d>0$.
+
+\newpage
+\section{Small losses and the role of incompatible pairs}
+If $a=1$, the preceding count and Lemma~\ref{list} at $K=0$ imply $v\ge d$. Suppose $a\ge2$. We first prove the theorem when $1\le d\le a-1$.
+
+\para{A drop by one forces a second obligation.}
+Each $j$ with $\delta_j=1$ gives a pair of budgets $p_{j-1},p_j$ such that no order is tight at both. Otherwise interpolate the order on that interval. Its excess increment over the interval is strictly between $t_j\ell_j$ and $(t_j+1)\ell_j$ by \eqref{inc}--\eqref{dec}. The first excess gain is therefore at least $t_j+1=t_{j-1}$. This contradicts the choice of $p_{j-1}$ as the rightmost maximizer of $w_k-t_{j-1}k$.
+
+These $s$ pairs are edges on a path, so we may take $\gamma\ge\ceil{s/2}$ disjoint pairs by alternating on each run. By \eqref{exact},
+\[
+                               B-\gamma\le a.
+\]
+Use each pair as one group. Each remaining site is a group by itself.
+
+\para{Probability accounting.}
+Suppose $v<d/a$ and draw from a distribution attaining $v$. Assign every draw to a chosen site with loss at least $d$, which exists by Lemma~\ref{list}. Each singleton group receives probability at most $v/d<1/a$. For a paired group receiving probability $p$, both losses together have expectation at least $1+(d-1)p$. Hence $2v\ge1+(d-1)p$.
+
+If $d=1$ any such pair contradicts $v<1/a$. For $d>1$,
+\[
+       p\le\frac{2v-1}{d-1}
+              < \frac{2d-a}{a(d-1)}\le\frac1a
+\]
+because $d\le a-1$. The total probability would be less than one. This proves the desired bound throughout the small-loss range.
+
+\newpage
+\section{Large losses use a shorter list}
+Now $d\ge a$ and first assume $a\ge5$. Use $K=1$. Equations \eqref{inc}--\eqref{product} give
+\[
+ G\ge 2B+\sum_j t_j\ell_j,\qquad \delta_j\ell_j\ge4\quad(j>1).
+\]
+To minimize this bound take $t_B=\ell_1=1$. Reduce every pair $(\delta_j,\ell_j)$ to one of $(4,1),(2,2),(1,4)$ by decreasing one or both entries. Place the greater drops first. Indeed, the term involving the relative order of two adjacent pairs is the earlier length times the later drop. The other terms are unchanged on exchange.
+
+Let $u-1,v_0,w$ be the three counts in that order, so $u+v_0+w=B$. Summing the resulting arithmetic sequences gives
+\begin{align*}
+G &\ge 2(u^2+v_0^2+w^2)+2uv_0+uw+2v_0w+u+2v_0+4w\\
+  &\ge (6B^2+12B-4)/5 .
+\end{align*}
+For the last step substitute $w=B-u-v_0$. The quadratic is positive definite in the two free variables and has its minimum at $u=2(B+1)/5,\ v_0=(B+1)/5$.
+
+For $B\ge5$ this exceeds $(B+1)(B+2)-1$, by $(B^2-3B-9)/5>0$. Since $G$ is integral this forces $a\ge B+1$. For $B<5$ the same conclusion follows from $a\ge5$. Hence
+\[
+                  v\ge\frac{d-1}{B}\ge\frac{d-1}{a-1}
+                         \ge \frac da .
+\]
+
+\displaybox{\key{Why losing a unit is useful.}
+For an exact list, adjacent slopes and their distances must have product at least two. Allowing one unit of error raises this to four. There are then few enough sites to recover the unit lost in the interpolation bound.}
+
+\newpage
+\section{The remaining three cases}\label{finite}
+Let $a=2,3,4$ and $d\ge a$. Return to the exact list with $x_i=p_i$. By \eqref{exact} and $s(B-1-s)\le(B-1)^2/4$ we have $B\le a+1$. Only $B=a+1$ needs checking. Set $G_*=(a+1)(a+2)-1$. We enumerate a superset of possible lists. Put $t_0=G_*+1$, $t_{B+1}=0$. For $1\le j\le B$ set
+\[
+ U_j=\max_{t_{j+1}<q<t_{j-1}}\min\{H_j-q\ell_j,\ q\ell_{j+1}-H_{j+1}\}.
+\]
+Maximize over integers. Omit the second term of the minimum for $j=B$. In the first term at $j=1$ use $x_0=w_0=0$ as usual.
+
+\begin{center}
+\begin{tabular}{c r r l}
+\toprule
+$a$ & $G_*$ & Lists & Componentwise upper bounds on $U_j$\\
+\midrule
+2 &11&1&$1,1,1$\\
+3 &19&8&$1,1,1,1$\\
+4 &29&67&$2,1,1,1,2$\\
+\bottomrule
+\end{tabular}
+\figcap{The bound $U_j\le a-1$ suffices. Entries in one row need not be attained together. The entire search is implemented in \sourcefile{code/stopper.py}.}
+\end{center}
+
+\para{Complete enumeration recipe.}
+Append triples $(t,\ell,H)$, starting with previous slope $G_*+1$ and remaining allowance $R=G_*$. With $m$ triples still to append, try
+\[
+   m\le t<t_{\rm prev},\qquad
+   1\le\ell\le (R-1)/t,\qquad
+   t\ell+1\le H\le\min(R,t_{\rm prev}\ell-1).
+\]
+Recurse with $t,R-H,m-1$. At $m=0$ record the list and compute the displayed maxima. These bounds follow from the positive descending slopes and \eqref{inc}--\eqref{dec}. At the first step the artificial upper bound on $H$ is automatic.
+
+\newpage
+\subsection{Why these maxima suffice}
+Every order has a chosen loss at least $d$. If two chosen sites have such a loss, the sum over the list is at least $2d$. Otherwise let $j$ be the only such site.
+
+Freeze all chosen prefixes except $j$ and interpolate between the retained ones. Every interval except the joined interval $[p_{j-1},p_{j+1}]$ now incurs loss below $d$. Failure somewhere on the joined interval is necessary. Lemma~\ref{bridge} gives a slope $q$ where an interior point beats both endpoints after their losses by at least $d$.
+
+It follows that $t_{j+1}<q<t_{j-1}$. Larger slopes favor the left endpoint on this interval, and smaller ones the right. A maximizer on this interval can be taken among its two endpoints and $p_j$, by the endpoint property on the two original intervals. Neither endpoint can serve, so $p_j$ is a maximizer. Therefore
+\begin{align*}
+     D_{p_{j-1}}+H_j-q\ell_j&\ge d,\\
+     D_{p_{j+1}}+q\ell_{j+1}-H_{j+1}&\ge d \quad (j<B).
+\end{align*}
+For $j=B$ just retain the first inequality.
+
+At least one additional site has loss $\ge d-U_j\ge d-a+1\ge d/a$, with free endpoints incapable of supplying a positive loss. Thus the sum on the $a+1$ sites is at least $d+d/a$, also when two large losses occur. Averaging proves $v\ge d/a$.
+
+\para{Status of the finite part.}
+The proof uses only the small enumeration on the preceding page. A separate check ran both list rules on 131,036 nondecreasing integral profiles $w$ with $w_0=0$ and $n+G$ from 4 to 17, taking $n\ge2$, $G\ge1$. These include profiles that cannot be coverage curves. The tests check the local slope property before making any assumptions about feasible orders. They are regression checks, independent of the 76-list argument.
+
+\newpage
+\section{Examples attaining the bound}\label{examples}
+Let $b=\min(n-1,a)$. For $b\ge2$ begin with $m=b+1$ tests, two of them distinguished. Give every test one singleton, the distinguished ones a second singleton each, and give each unordered pair two cases except the distinguished pair, which receives none. A set of $j$ tests hits
+\[
+               m^2-(m-j)^2-\ind\{\text{exactly one distinguished}\}.
+\]
+To see this, count the misses on $m-j$ omitted labels. If we kept the distinguished pair and removed the two additional singletons the miss count would be exactly $(m-j)^2$. The replacement adds one miss precisely when the distinguished tests split.
+
+Every single size can avoid the split. Every order encounters it. Putting the two special labels together permits just one lost case, at any of the $b$ intermediate sizes. Add $n-m$ labels, each with one new singleton. The first $b$ retuned gains all exceed one, so a path matching those budgets would have to stay in the first $m$ labels through size $b$, which is impossible. The same $b$ orders followed by the added labels work for the randomized strategy. The total case count is $n+b(b+1)$.
+
+For $b=1$, give three of the $n$ required labels two private cases each, the rest one each. Add a label detecting one case in each of the three pairs. An untouched private case forces each original label. The extra wins at size one by one unit. Ordering the three pairs first meets every later target. This costs $n+3$.
+
+Finally add cases hit by every label to reach $N$. At each positive size these add the same score to every competitor. Neither a positive stopping loss nor a minimum cover changes. This completes Theorem~\ref{sharp}.
+
+\sidenote{A separate exhaustive check of the examples tested 316,644 primary orders through $n=8$, comparing each prefix with optima over the full library. Both constructions in this section are inherited from \emph{Timing}.}
+
+\newpage
+\section{A wider tolerance}
+For the size question in \emph{Scales} we need a list for any integer $0\le K<d$. Make one change to the rule. Test the last site for eligibility with tolerance $K$ just as before, but at a new slope choose the rightmost \emph{exact} maximizer. The local endpoint property proved in Lemma~\ref{list} still holds. Every order must pay at least $d-K$ somewhere on this list.
+
+Now every new exact maximum lies to the right of the preceding selection, since it scores better at the smaller slope and the preceding site was an exact maximum. The new and old slopes need no disjointness assertion about their near maximizers. Their individual advantages over the other site are at least $K+1$ at the new slope and at least one at the old slope. Thus
+\[
+ H_j\ge t_j\ell_j+K+1,\qquad
+             \delta_j\ell_j\ge K+2\quad(j>1).
+\]
+
+\para{A failed extension.}
+The original disjointness argument at tolerance one does not automatically extend to two. Use the monotone sequence
+\[
+                         (0,6,7,7,7,7,18,18,18).
+\]
+With $K=2$ the first selected slope is three and its rightmost eligible site is two. At slope two, the latter site drops out while site one remains eligible at both slopes. This is a counterexample to that reasoning for monotone sequences. It is not asserted to be a coverage curve. The modified rule above gives the inequalities actually needed.
+
+\para{A query interpretation.}
+Suppose a yes experiment has a perfect order and every no experiment has deterministic loss at least $d$, with a common optimum curve and common smallest cover. The perfect prefix scores on this list certify yes. Otherwise interpolation on the no side would give an order with loss at most $K$. If the two distributions have identical joint answers to any $h-1$ named score queries, the list must have at least $h$ sites. This argument assumes a particular yes table of positive probability and only needs existence of a certificate.
+
+\newpage
+\section{Scope and reproducibility}
+\para{Interpolation assumptions.}
+The proof uses only that retuned scores increase by at least one up to completion, that fixed complete orders have positive integral gains, and that every segment can be reordered to have nonincreasing gains. The latter follows from submodularity. Arbitrary lists of losses need not satisfy these properties. If cases are given nonintegral weights, rescaling to the smallest unit can change the parameter $N$ substantially.
+
+\para{Two different questions.}
+Theorem~\ref{sharp} maximizes $d/v$ over all positive $d$ at fixed $n,N$. The companion \emph{Scales} fixes $d$ in advance and asks for the cost of attaining a prescribed improvement. The answer there is up to absolute factors and has a logarithmic dependence on the size of the loss and the length of the schedule. A direct repetition of the unit example can overpay by an unbounded factor.
+
+\para{Antecedents.}
+Mastin, Jaillet and Chin, \href{https://arxiv.org/abs/1401.7043}{\emph{Randomized Minmax Regret for Combinatorial Optimization}}, give a general bound in terms of the number of scenarios. See also the account of related incremental objectives in \emph{Sources}. The fixed-size one-unit argument, the general scenario bound and the constructions on page \pageref{examples} are background to the extension here. We have not established priority for the exact size refinement.
+
+\para{Replay.}
+From the release directory run
+\begin{center}
+\sourcefile{python3 code/stopper.py --profiles 17}
+\end{center}
+Compare with \sourcefile{evidence/stopper.jsonl}. Do not disable Python assertions. The functions \texttt{paths} and \texttt{path\_bound} are sufficient for the finite part of the proof. The regression code uses the original rule for $K=0,1$ and the modified rule for $K=2,3$.
+
+\displaybox{\key{What to challenge first.}
+Check that eligibility at a global endpoint was only used on an interval actually containing it. Verify the integer one in the drop-by-one argument, the counts in the table and the direction of both inequalities in Lemma~\ref{bridge}.}
+\end{document}

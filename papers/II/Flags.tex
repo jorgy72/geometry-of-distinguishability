@@ -1,0 +1,240 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Orders and observations}{FLAGS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={When every incomplete record agrees},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\good}{\mathcal G}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\dxtitle{THE GEOMETRY OF DISTINGUISHABILITY}{When every incomplete\\record agrees}{
+Buy a set of tests in a uniformly random order. Keep the coverage score after each purchase. How much of this record can be discarded if the goal is to tell whether a perfect shopping order exists?}
+
+\noindent We build two finite experiments with the same unique smallest complete menu of $n$ tests. Exactly one of the $n!$ orders works perfectly in the first experiment. No order does in the second.
+
+\displaybox{\key{Omit any one of the $n-1$ intermediate budgets.}
+The entire joint distribution of all remaining scores is identical. This holds for every choice of the omitted budget. Watching all budgets distinguishes the two laws by the smallest amount compatible with a difference in perfection.}
+
+The construction works for every $n\ge4$. It can preserve all response counts on any $n-2$ named tests and on any fixed number $r\ge2$ of named cases. Only a rank-one change is required. A second, larger construction matches incomplete records even when the random shopping list ranges over all physical tests, including extras.
+
+There is a positive result too. A single bit computed from the \emph{complete} record retains the full statistical difference. We calculate exactly what happens when any of the recorded decisions is noisy.
+
+\reviewline
+\sidenote{In the companion \emph{Parity} the observer may choose arbitrary named menus. Here the random order is hidden and only its scores are observed. The distinction matters even for four tests.}
+
+\newpage
+\section{Which observation?}
+A row is a nonempty subset of the $P$ test labels. It lists all tests that detect that case. There are $N$ labeled unit cases and rows may repeat. Define $f(S)$ to be the number of rows meeting $S$ and $g_k$ its maximum over all $k$-sets. The primary labels $T$ form the unique smallest set meeting every row, with $|T|=n$. Other labels are called extras.
+
+Choose a uniform permutation of $T$, without disclosing it. At budget $k$ the initial set is $S_k$. Write $D_k=g_k-f(S_k)$ and $Z_k=\ind\{D_k>0\}$. A perfect order has $Z_k=0$ for every $k$. Endpoints $0,n$ are deterministic. For $J\subseteq\{1,\ldots,n-1\}$, the \emph{flag law} records the joint distribution of the scores at $k\in J$. The initial sets are nested. Their names are not reported.
+
+\begin{theorem}\label{flags}
+For every $n\ge4$ and $r\ge2$ there are matrices $E,H$ on common row and test labels with the following properties.
+\begin{enumerate}
+\item Both have the same $T$ and $g$. Every optimum at $k\le n$ lies in $T$. Primary losses are zero or one.
+\item All bit-pattern counts on any $r$ or fewer named rows agree, and so do all bit-pattern counts on any $n-2$ or fewer named tests.
+\item The number of extras is two at $r=2$ and $2^r-1$ at $r\ge3$. The change has rank one. The number of cases is
+\[
+                     3\cdot 2^{n-1}-1+n(n-1)+rn .
+\]
+\item $E$ has exactly one perfect order, $H$ none. For every binary loss word $w$ of length $n-1$ the difference of its order counts is exactly $(-1)^{\sum_i w_i}$.
+\end{enumerate}
+\end{theorem}
+In particular an order in $H$ can lose just once at any designated budget. The proper flag laws match even for adaptive observation of up to $n-2$ scores. Each deterministic transcript specifies the ranks at which its answers must occur. Independent random choices can be conditioned upon.
+
+\newpage
+\section{What one more observation buys}
+The numerical bound is forced by the matching assumption. Consider any pair with common $g$, $p>0$ perfect primary orders on the first side and none on the second. Suppose all proper flag laws agree. Pass to the binary failure vector $Z$. Its difference array of order counts has zero sums along every coordinate line. Starting at the all-zero word, flipping one bit reverses the sign. Thus
+\[
+              \#_E(w)-\#_H(w)=p(-1)^{|w|},
+\]
+where $|w|$ counts ones. This conclusion does not require binary losses. A one-failure word occurs on the second side at least $p$ times.
+
+Consequently total variation distance of the full score laws is at least $p\,2^{n-2}/n!$. Here total variation is half the sum of the absolute differences in probabilities. Coarsening cannot increase it. Theorem~\ref{flags} gives equality with $p=1$. On this example the parity of the number of bad stages is a sufficient observation for the best equal-prior decision from \emph{one} record, since the sign of each likelihood difference depends only on it. This is a decision statement, not statistical sufficiency in the factorization sense.
+
+\para{Another route to the signal.}
+Writing $L=\sum Z_i$ gives exactly
+\[
+          \Ex_E[t^L]-\Ex_H[t^L]=\frac{p}{n!}(1-t)^{n-1}.
+\]
+So the first $n-2$ moments of the total number of failures agree, but the next one differs. At $t=-1$ the parity statistic retains the whole one-record advantage. Seeing an aggregate of every stage is different from querying individual stages.
+
+\para{Independent observation noise.}
+Pass $Z_i$ through independent channels $K_i$ with finite output alphabet. The difference of the resulting laws is
+\[
+ \frac p{n!}\bigotimes_{i=1}^{n-1}\big(K_i(0)-K_i(1)\big).
+\]
+The resulting distance is exactly $\frac{p2^{n-2}}{n!}\prod_i\TV(K_i(0),K_i(1))$. A random bit flip with probability $\eta$ contributes $|1-2\eta|$. A missing coordinate gives zero. This calculation assumes the channels act independently, conditional on the failure word.
+
+\newpage
+\section{The four-test example}
+Write $13$ for the set $\{1,3\}$. Mark as good the singleton $1$ and the pairs $13,24$ on both sides. At size three mark $123$ in $E$ and $124$ in $H$. No other intermediate set is good. The good sets are exactly the primary optima in our realization.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,good/.style={draw=sea,thick,fill=pale,rounded corners=4pt,minimum width=1.15cm,minimum height=.58cm}]
+\foreach \x/\L/\t in {0/E/123,6/H/124}{
+ \node[font=\bfseries\sffamily] at (\x,1.02) {$\L$};
+ \node[good] (a\L) at (\x-.85,0) {1};
+ \node[good] (b\L) at (\x-.85,-1) {13};
+ \node[good] (c\L) at (\x+.85,-1) {24};
+ \node[good] (d\L) at (\x,-2.10) {\t};
+ \draw[very thick,sea] (a\L)--(b\L);
+}
+\draw[very thick,sea] (bE)--(dE);
+\draw[very thick,sea] (cH)--(dH);
+\node[text=sea,font=\small\sffamily\bfseries] at (0,-2.9) {One route through};
+\node[text=rust,font=\small\sffamily\bfseries] at (6,-2.9) {No route through};
+\end{tikzpicture}
+\end{center}
+\figcap{Only good sets are drawn. A segment means inclusion at adjacent ranks. In both diagrams there is also one inclusion from the first to the last rank.}
+
+\begin{center}
+\begin{tabular}{rrrr|rrrr}
+\toprule
+Word& $E$ &$H$&Difference &Word&$E$&$H$&Difference\\\midrule
+000&1&0&$+1$&001&1&2&$-1$\\
+100&1&2&$-1$&101&5&4&$+1$\\
+010&1&2&$-1$&011&3&2&$+1$\\
+110&3&2&$+1$&111&9&10&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Each column of counts sums to 24 when its two halves are combined. Delete any position and each difference cancels with its bit-flipped partner. With all three positions observed the distance is $4/24=1/6$. Thus even the best one-record test with equal prior probabilities succeeds only $7/12$ of the time. The perfect order in $E$ is $1,3,2,4$.
+
+\newpage
+\section{Growing a Boolean lattice coloring}
+First forget coverage. On $n$ labels color each proper nonempty subset good or bad. Use loss zero or one accordingly. A facet is a set missing just one label. Our two colorings agree everywhere below the facets. There is exactly one good facet on each side, missing $y$ in $E$ and $x$ in $H$, where $x\ne y$.
+
+Start with three labels $1,2,3$. Mark only $1,13$ in $E$ and $1,23$ in $H$. Set $y=2,x=1$ and designate $z=3$. Use the following operation.
+\begin{enumerate}
+\item Add a twin $t$ of $z$, with $z\notin\{x,y\}$.
+\item On proper subsets of the facet missing $t$, use the old $E$. On proper subsets of the facet missing $z$, use the old $H$, identifying $t$ with $z$. These prescriptions agree where both apply, since the old facet missing $z$ was bad on both sides.
+\item On sets containing both twins, mark a set good only if deleting $t$ gives a set good on \emph{both} old sides. This leaves every facet containing both twins bad. Use the same rule for both new colorings.
+\item Mark just the facet missing $t$ in the new $E$ and just the facet missing $z$ in the new $H$. Update $(y,x,z)$ to $(t,z,y)$.
+\end{enumerate}
+The empty and full sets have no intermediate mark.
+
+\begin{lemma}\label{parity}
+The signed loss-word counts are exactly $(-1)^{|w|}$, and the perfect counts are one and zero.
+\end{lemma}
+\begin{proof}
+For three labels inspect the six orders. At the next size group orders by their final purchase. All groups except those ending in $t,z$ cancel from the signed difference. Ending in $t$ appends loss zero in the first game and one in the second to the old first-game histories. Ending in $z$ does the reverse with the old second-game histories. Thus appending zero preserves the signed difference and appending one negates it. Perfect orders can only end in the respective good facet, so their counts are preserved separately.
+\end{proof}
+
+\newpage
+\section{Paying for the coloring with unit cases}
+For an omitted set $V$ let $G_E(V)$ be one if its complement is marked good in $E$, zero otherwise, with the same convention for $H$. Each is zero at $\varnothing$ and the full set. Define the signed transform
+\[
+ e(B)=\sum_{V\subseteq B}(-1)^{|V|+1}G_E(V)
+\]
+and $h(B)$ similarly. Since the functions differ only at the two singleton omissions,
+\[
+                  u(B)=e(B)-\ind\{y\in B\}=h(B)-\ind\{x\in B\}.
+\]
+We need the uniform bound $-1\le e,h\le2$. The following small table provides a proof. With $a,b,c$ the membership flags of $y,x,z$ in $B$, the allowed integer intervals for $u(B)$ are
+\[
+\begin{array}{c|cc}
+ (a,b)&c=0&c=1\\\hline
+ 00&[-1,0]&[-1,1]\\
+ 01&[-1,0]&[-1,0]\\
+ 10&\{0\}&\{-1\}\\
+ 11&[-1,1]&[-2,0].
+\end{array}
+\]
+At size three direct substitution gives $u=-ac$. To check induction, write a new set as $B$ avoiding both twins, with either or both of $z,t$ optionally added. Keep $a,b$ for the old $y,x$ flags. The new triple of flags is $(\ind_t,\ind_z,a)$. Direct summation gives
+\[
+\begin{array}{c|c}
+(\ind_t,\ind_z)&u_{\rm new}\\\hline
+00 & u(B)\\
+01 & -b\\
+10 & -a\\
+11 & -u(B\cup\{z\})-a-b.
+\end{array}
+\]
+Indeed with neither twin omitted the common coloring contributes $u(B)$. The single-twin sums subtract $h(B)$ or $e(B)$ once the new good facet is removed. The joint term adds $e(B)-e(B\cup\{z\})$. These four transitions preserve the displayed intervals. Adding back the appropriate endpoint indicator gives the desired bounds.
+
+
+\newpage
+\subsection{Inverting the transform}
+Write $w_j=1+(j\bmod 2)+r\ind\{j=1\}+2\ind\{j=2\}$ for $j\ge1$, and $B(q)=\sum_{j=1}^q w_j\binom qj$. In the primary experiment $E$, give support $A\ne\varnothing$ the multiplicity
+\[
+                       w_{|A|}-(-1)^{|A|+1}e(A).
+\]
+Use $h$ in place of $e$ for $H$. The bound just proved ensures nonnegativity, with at least $r$ rows available on every singleton and two on each pair. M\"obius inversion gives the number of cases missed when $V$ is omitted as $B(|V|)-G_E(V)$ or $B(|V|)-G_H(V)$. The two row totals equal $B(n)$ as stated. At intermediate budgets $k$, the primary ceiling is
+\[
+                   B(n)-B(n-k)+1.
+\]
+There is a good set at every size, by Lemma~\ref{parity} or directly by construction. The ceiling increases strictly through completion. In the next two sections we replace some primary columns by blocks of physical tests and verify no extra can tie the optimum.
+
+\para{Exactly which rows change?}
+Let $R=T\setminus\{x,y\}$. For each $U\subseteq R$, the first side has one excess case on $U\cup\{x\}$ for even $|U|$, and one on $U\cup\{y\}$ for odd $|U|$. The second side has the opposite case. Everything else cancels. This follows from $e-h=\ind_y-\ind_x$ on supports. Thus we can reserve precisely one row of each of those respective types as the changing rows, leaving the common background. The guaranteed reserves of singleton and pair rows remain available in the common part.
+
+\para{A lower bound on cases.}
+The actual support difference already needs $2^{n-2}$ positive and as many negative cases. More generally any different primary score functions agreeing through $n-2$ tests have at least this cost on each side. A smallest differing projection has all proper sums zero, hence is alternating of nonzero integer amplitude in dimension at least $n-1$. Our construction gets the exponential order for fixed $r$.
+
+\newpage
+\section{Two extra tests for row order two}
+Use the physical implementation of the earlier \emph{Timing} design. Add $u,v$ with owners $x,y$ respectively. Set $B_x=\{x,v\},B_y=\{y,u\}$. In each changing row replace its endpoint by the corresponding $B$. Use one common singleton each of $x,y$ for a complementary pair of rows $B_x,B_y$, reversing them on the second side. On remaining rows let $u,v$ copy their owners, except for two common rows on $\{x,y\}$ which stay unexpanded.
+
+\para{Laws.}
+The difference is rank one since every nonzero change is the same signed vector up to sign. The changing rows are related by exchanging sign classes, and every unchanged row meets both classes equally. Thus case weights and pair intersections agree. For a set of at most $n-2$ physical tests, either none meets those four positions or a label in $R$ is unobserved. In the latter case toggle its membership in $U$ to pair the changing rows for the observed pattern. The complementary pair is just permuted.
+
+\para{Strict exclusion.}
+If the query contains only one of the four special positions and it is an extra, replace it by its owner on the opposite table. The active answers have the same total, all other old hits remain and the two plain pair rows are gained. If two or more of those positions occur, replace them by $x,y$, retaining every hit. For exactly two with at least one extra, strictness follows from a missed guard on the other owner if both have the same owner, a missed complementary row if they have the same sign, or the two plain rows if they are both extras. Each guard is an expanded private singleton. With more than two positions use the strict increase of the primary ceiling.
+
+\para{Full-library histograms.}
+If any label of $R$ is missing from a menu then toggling restores the score. Otherwise interchange the owners and their corresponding extras. This exchanges the sign classes. Among common rows not already hit, the singleton counts at $x,y$ agree after reserving the changing rows, and the remaining pair rows are symmetric. This map preserves the number of extras. It proves the histogram statement for each rank separately, without asserting preservation of inclusion across ranks.
+
+\newpage
+\section{One mask block at higher row order}
+Take $b\in R$ and $R'=R\setminus\{b\}$. For each $U\subseteq R'$ index two changing rows by $U$ and the endpoint $a\in\{x,y\}$. On the first side use $U\cup\{a\}$ with $b$ added exactly when $|U|+\ind\{a=y\}$ is odd. The second side reverses membership of $b$. This is the same multiset difference, with rows matched differently.
+
+Replace $b$ by all $2^r$ masks of $r$ bits, with the zero mask primary. Even masks use the designated $b$ response on the changing rows, odd ones the opposite. Allocate $r$ common private cases of $b$ to read one zero bit apiece. All masks copy $b$ on other rows.
+
+\para{Matching.}
+The change is rank one. Any $r$ observed cases meeting the changing list leave a guard bit free. Flipping that bit in the masks matches patterns. If at most $n-2$ tests are read, any observed mask and an unobserved member of $R'$ allow the toggle argument. With all of $R'$ and a mask observed, no endpoints and no second mask can be observed. For each $U$ the two endpoint rows give both answers. Without masks the answers coincide. For a single physical budget, if all of $R'$ are present with a mask, exchange $x,y$. The changing rows then match, and all unhit common rows have symmetric endpoint counts, as the block is represented. Otherwise the same menu works.
+
+\para{Strict exclusion.}
+One wrong mask compares to the primary score of one of the two tables with at least one guard lost. With several masks collapse to $b$. If $q\ge1$ primary labels are now missing, at most $2^{q-1}$ changing rows are missed. Indeed for each $U$ contained in the omitted part of $R'$ at most one row is missed, and this requires an omitted endpoint. If both endpoints are present there is no loss. The ceiling increases at the next purchase by at least $2^{q-1}+r-1$, by the formula for $B$. The possible additional hits cannot compensate for the wasted purchase. This finishes Theorem~\ref{flags}.
+
+\newpage
+\section{A stronger flag experiment with a wider library}
+The preceding lift is economical in columns, but it can leak information through extras. In the $n=4,r=3$ example, a uniform physical permutation of 11 labels gives scores $(35,42)$ at budgets $(2,3)$ on 12 ordered triples on the first side and 6 on the second. There are $11\cdot10\cdot9=990$ triples. This difference is present even without extra-count tags. In the $n=5,r=2$ instance scores $(53,64,71)$ at budgets $(2,3,4)$ occur on 24 versus 22 ordered prefixes out of 840. We therefore give a different construction.
+
+\begin{theorem}[Physical flags]\label{physical}
+There are examples with $P=n2^r$ tests satisfying the same two named laws, unique minimum cover, strict exclusion of extras, and the same binary primary losses as Theorem~\ref{flags}, for which every joint score law at up to $n-2$ physical budgets agrees under a uniform physical permutation. The agreement holds even if one discloses the whole sequence of masks and which positions share an owner, without the owners' names.
+\end{theorem}
+
+\begin{proof}
+Use the two primary systems above with $r=0$ in the row multiplicity formula only. Call their common case count $M$. Each primary still has a private case, since its singleton multiplicity is at least one. Give every owner all $r$-bit masks, with zero primary. Make two stacks of $M$ cases each, one from each primary system.
+
+On the first side, an even mask reads its owner's answers in the first stack and hits every case of the second. An odd mask reads the second and hits all of the first. Reverse the roles of mask parities on the other side, keeping the row labels. For each owner and bit add $G=M+1$ guard copies detected by masks of that owner with that bit zero. There are $2M+nrG$ rows.
+
+Any $r$ named rows meeting a stack leave a guard bit free. Flip it in every block. For test comparisons, a mixed-parity menu hits both stacks entirely. A pure nonempty menu reads one primary score on the represented owners and hits the entire other stack. At most $n-2$ owners give identical scores. Guards are the same. Inclusion--exclusion transfers all pattern counts.
+
+\newpage
+A primary menu of size $1\le k\le n$ scores $krG+M$ plus its primary-system score. Any menu involving an extra loses at least $G$ potential guard hits, because a nonzero mask earns at most $(r-1)G$ and hits on repeated guards count just once. The improvement in stack hits is at most $M$. This proves strictness and gives the same primary losses and unique completion.
+
+Condition on the complete sequence of masks and the partition of positions according to equal owners. All guard scores are fixed. Owner names in order of first appearance are a uniform permutation by relabeling symmetry. Before the first mixture of mask parities, scores are the prefix scores of this uniform order on one primary system plus fixed terms. The side changes only which primary system is read. Repeated ranks give no new information. After mixing the scores are fixed. Hence at most $n-2$ queried physical budgets can access at most $n-2$ intermediate primary ranks and give the same joint law. This proves the theorem.
+\end{proof}
+
+\para{Sharp number of observations.}
+With the disclosed pattern one may condition on all zero masks in the first $n$ purchases, a positive-probability event. Then $n-1$ observations separate the laws. Even without the pattern, a primary optimum at each of the first $n-1$ ranks certifies a perfect primary order, since extras are strictly excluded. This event has positive probability on the first side and zero on the second.
+
+\para{What this does not hide.}
+An observer who knows the two labeled tables and can name the omitted endpoint can distinguish them by querying a particular facet. Similarly, observing the names of the random purchases conditions the history on more than its score. The measurement model is essential. For the distinct problem of hiding information against \emph{chosen} labeled queries, see \emph{Parity}.
+
+\newpage
+\section{Verification and context}
+\para{Exact checks.}
+\sourcefile{code/flags.py} builds the colorings, primary rows and both physical expansions. \sourcefile{code/check\_flags.py} counts histories by subset recursion up through $n=12$ (representing $479{,}001{,}600$ permutations there), checks all signed coefficients, and performs the primary M\"obius check through $n=15$. It tests eleven narrow physical pairs including $P=19$. For $n=4,r=2$ the wide construction has 358 cases and 16 columns. The code classifies all $3^{16}-2^{16}=42{,}981{,}185$ strict nested pairs of physical sets by their sizes, numbers of extras and scores, and the histograms match. The output and the smaller narrow-library failures are in \sourcefile{evidence/check\_flags.jsonl}.
+
+\para{A failed construction.}
+Copying all first-side good cells to sets containing both twins preserved the signed difference but let a common perfect path through. The four-test example then had two perfect orders versus one. Requiring goodness on both old sides removes the unwanted facets and keeps the transform bounded.
+
+\para{Related work.}
+Billera and Hetyei, \emph{Linear inequalities for flags in graded posets}, \arx{math/9706220}, study the cone of flag vectors. The all-good joint counts here are chain counts on selected Boolean ranks with factorial multiplicities for the unobserved steps. The good cells alone need not form a pure graded poset. Spink and Tiba, \arx{1904.04080}, study colored chain avoidance. On ordering models see \arx{1101.1597}. On equal marginal laws see \arx{2103.07842}. Boolean inversion for coverage functions is classical, see Chakrabarty and Huang, \arx{1205.1587}, Theorem 1.1. The mask and two-extra methods adapt this project's \emph{Timing} draft.
+
+\para{Priority question.}
+Alternating signs and moment cancellation follow immediately from the observations. The candidate contribution is realizing the minimum nonzero difference by coloring a single Boolean lattice, retaining one versus zero perfect orders, and implementing that coloring by coverage systems with the named laws. The physical version uses more columns. We do not know whether that increase is necessary in general.
+
+\end{document}

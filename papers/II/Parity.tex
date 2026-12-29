@@ -1,0 +1,447 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Adaptive observations}{PARITY\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={The case cost of hiding a perfect order},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{|#1|}
+\newcommand{\pred}{\mathrm{pred}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\bin}{\{0,1\}}
+\newcommand{\hot}{\mathcal H}
+\newcommand{\lone}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\tagg}[1]{\medskip\noindent\side{#1}\quad}
+\begin{document}
+\dxtitle{INCREMENTAL COVERAGE}{The case cost of hiding\\a perfect order}{
+Suppose you can name any set of tests and ask how many cases it detects. You know the best achievable score at every budget. Can one order of purchases achieve all those scores?}
+
+\noindent We construct two distributions of experiments. Every experiment from the first admits a perfect order. None from the second does. Their answers have exactly the same joint law for any $h-1$ adaptive queries, even if the questions have nothing to do with successive purchases. Yet $h$ predetermined questions settle the matter with certainty in our construction.
+
+\displaybox{\key{How big must the experiments be?} Write $n$ for the number of tests needed to finish, $r$ for the public order of case comparisons and $s$ for the public order of test comparisons. For $n\ge s+2h-1$, the minimum number of unit cases is asymptotic to
+\[
+                    n+r+h(h+1)+h2^s
+\]
+as $h$ grows, uniformly in the other parameters, when the total number of distinct score functions is at most twice the minimum possible.}
+
+We do not assume the hidden information is encoded as bits read one at a time. A small support theorem for signed arrays supplies that structure or a controlled variant of it. The main cost argument then shows why two separate lower bounds must essentially be \emph{added}. We include an explicit construction and reproducible finite checks.
+
+\reviewline
+\sidenote{Companions. \emph{Flags} treats a single uniformly random order. \emph{Support} gives the small support argument used in the lower bound here. \emph{Restriction} extends the price to any fixed catalogue multiple.}
+
+\newpage
+\section{A named query model}
+Each of $N$ labeled cases is detected by a nonempty subset of $P$ labeled tests. Equal subsets may occur many times. Write $A$ for the $N\times P$ incidence matrix and
+\[
+ f(S)=\#\{i:\text{some }j\in S\text{ has }A_{ij}=1\},\qquad
+ g_k=\max_{|S|=k} f(S).
+\]
+There is a \emph{common unique} smallest set $T$ with $f(T)=N$, of size $n$. Its members are primary tests. An ordering of $T$ is perfect when each initial set of size $k$ scores $g_k$, including $k=0,n$. The optimum is over the entire library.
+
+\para{What is public?}
+All experiments have the same $n,N,P,T,g$ and the following named data.
+\begin{itemize}
+\item For each set of at most $r$ named cases, the number of tests realizing each bit pattern on them.
+\item For each set of at most $s$ named tests, the number of cases realizing each bit pattern on them.
+\end{itemize}
+At $r=s=2$ this includes both Gram matrices. For the second comparison it suffices to know $f$ on every set of size at most $s$, by inclusion--exclusion. The two types of data are given separately. A list of which tests realize each pattern would convey more.
+
+\para{What is hidden?}
+Two probability distributions, on yes and no instances respectively, are known. A table is drawn once. A query selects \emph{any} subset $S$ of the physical labels and receives just $f(S)$. We ask for identical transcript laws on the two sides through $h-1$ queries. Equivalently, all joint answer laws of that length agree. Indeed each leaf of a deterministic adaptive protocol fixes its own query list. Random seeds can be conditioned upon. Even infinitely many independent fresh draws with fewer than $h$ observations apiece do not break this equality.
+
+\para{Counting instances.}
+The catalogue size $M$ counts distinct full score functions with positive probability, combining the two sides. Reordering cases cannot increase this number. The two sides cannot share a function.
+
+\newpage
+\section{Results}
+Throughout $h\ge3,\ r,s\ge2$. Set $D=2^s$ and
+\[
+                    B=n+r+h(h+1)+hD.
+\]
+\begin{theorem}[Price]\label{main}
+Assume $n\ge s+2h-1$. Each side needs at least $2^{h-1}$ distinct functions. For any catalogue cap from $2^h$ to $2^{h+1}$ inclusive, the least possible $N$ subject to the cap is
+\[
+                        (1+o(1))B ,
+\]
+uniformly in $n,r,s$ as $h\to\infty$. Width $P$ is unrestricted in the lower bound.
+\end{theorem}
+\begin{theorem}[Attainment to first order]\label{construction}
+There is a family with $M=2^h$ and
+\[
+ N=n+r+h(h+1)+hD+O\big(hs+(1+h/s)D\big)
+\]
+using $P=n+2$ if $r=2$ and $P=n+2^r-1$ otherwise. Each physical query is a function of at most one of $h$ independent input bits before conditioning on parity. The yes and no laws are uniform on the two parities. Exactly $h$ fixed queries suffice for certainty.
+\end{theorem}
+All optima at budgets through $n$ are primary. Within either side, the tables are related by permuting columns, preserving $T$. Any terminal-bit pair at the reference orientation differs by a rank-one matrix. The two sides match the histogram of scores at every size, stratified by the number of extra tests. There is an odd-input order losing just one case at any one of $h$ prescribed stages and nowhere else. Every odd-input order loses at one of those stages.
+
+\para{Scope.}
+The width values are those in the earlier \emph{Timing} construction. The present case-cost theorem does not depend on its width lower bound. The hypothesis on $n$ is sufficient. We do not claim its necessity. For arbitrary catalogue sizes the curvature obstruction below still applies. \emph{Restriction} extends this price to every fixed catalogue multiple. Unrestricted support remains open here.
+
+\newpage
+\section{Why a small catalogue matters}
+Attach to each score function its entire vector of answers, one coordinate per possible query. Let $\sigma$ be the yes probability minus the no probability. It is a nonzero signed array on a finite product, with every marginal through $h-1$ zero. Each nonzero slice on a varying coordinate has this property one order lower. By induction, each sign needs at least $2^{h-1}$ atoms. At $h=1$ use zero total mass.
+
+\begin{lemma}[Minimum size]\label{literal}
+At total support $2^h$, the answers are functions of $h$ bits, each answer reading at most one bit. The signed weights are equal in magnitude and alternate with parity.
+\end{lemma}
+\begin{proof}
+Choose a shortest list of $j$ coordinates with nonzero projected array. Then $j\ge h$, and proper marginals of that projection vanish, so $2^j\le2^h$. Each of these $h$ coordinates takes exactly two values, by slicing. Thus the projection is the full binary cube, with alternating weights by its zero line sums and one atom per corner. For any other answer value, its indicator on this cube has zero mixed second differences. Indeed, fix all but two bits and include the answer in the margin. Hence it is affine. A Boolean affine function on a binary cube is constant or a bit or its complement, since two nonzero slopes would give at least three values on a square. Two nonempty disjoint level sets cannot be literals on different bits.
+\end{proof}
+
+\para{What if there are more functions?}
+The companion \emph{Support} proves the following two conclusions for $M\le2^{h+1}$. We state them here so one can read the proof for $M=2^h$ first. Fix an arbitrarily large constant $L$. After possibly conditioning on a bounded number of answers (bound depending on $L$), the remaining signed array has zero margins through $h'-1$ with $h'\ge h-O_L(1)$. Either its support is a literal cube as above or it is a cube on which an affine form with more than $L$ nonzero slopes removes its zeros. On the retained points every answer is still a constant or a function of just one bit. In both cases the remaining signs still distinguish perfection.
+
+\newpage
+\section{A lower bound from budgets}\label{budget}
+Write $a_i=g_i-g_{i-1}$ for $1\le i\le n$. They are positive integers. They are nonincreasing because a perfect order exists in a yes instance. At a prefix its next test realizes the largest possible marginal gain. Diminishing returns bounds all later gains by this one.
+
+Group the increments into consecutive runs according to the bands $\{1,2\},\{3,4\},\ldots$. A complete order tight at each internal boundary can be rearranged to a perfect one. Indeed between two successive tight endpoints rearrange the intervening purchases by largest marginal gain among the remaining purchases in that segment. The gains are then nonincreasing integers with the prescribed sum. They majorize the most balanced integral sequence of that sum. To see this, if the average is $q+r/l$ on $l$ steps with $0\le r<l$, a prefix of $u$ steps below $qu+\min(u,r)$ would have last gain at most $q$ and could not make up the shortfall. Inside one band the target sequence itself is that balanced sequence. Optimality prevents any overshoot.
+
+\begin{proposition}\label{tail}
+For any catalogue size,
+\[
+    N\ge n+h(h+1)+2sh,\qquad
+    N-g_k\ge n-k+(h-k)_+\big((h-k)_++1\big)
+\]
+for $0\le k\le n$, where $x_+=\max(x,0)$.
+\end{proposition}
+\begin{proof}
+Take one perfect order with positive probability on the yes side. Query its prefixes at internal boundaries beyond $s$. If there were fewer than $h$, the same answers would be possible on the no side. The earlier boundaries are public, and $T$ completes both, so rearrangement would yield a contradiction. Thus there are at least $h$ boundaries after $s$. The last $h$ such boundaries have preceding increments at least $2h+1,2h-1,\ldots,3$ in that order, since there is a later lower band in each case. The first $s$ increments are at least $2h+1$ too. Count the excess over one. After $k$ purchases at most $k$ of the $h$ charges have been lost.
+\end{proof}
+This is a certificate argument. Finding that order from black-box data can require other queries.
+
+\newpage
+\section{Splitting a cube of answers into trades}\label{split}
+Initially assume the full cube conclusion. For each bit vector $\theta$, write $c_A(\theta)$ for the multiplicity of primary support $A\subseteq T$. There are no empty primary supports. The missed count on $T\setminus U$ is
+\[
+                   N-f_\theta(T\setminus U)=\sum_{A\subseteq U}c_A(\theta).
+\]
+Every answer is affine in the bits. Boolean M\"obius inversion therefore gives affine integer counts. For each $A$ take the minimum of this affine function and apportion the rest, one coefficient at a time, to the bit value on which that coefficient adds positive mass. This gives a nonnegative fixed pool plus independently selectable lists. The two lists for each bit have disjoint supports and equal length, since total mass is constant.
+
+\para{Choosing the orientation.}
+There is a table in the remaining support and an $x\in T$ having at least $r$ private cases, that is, cases with primary support $\{x\}$. Indeed, suppose every primary in a chosen yes table had at most $r-1$ such cases. Each primary has at least one. Their intersection in the \emph{physical} library gives precisely that primary, because any extra hitting all of them could replace it. The public case data identify this singleton intersection in any no table, and appending one more case determines its entire incidence vector there. Distinct primary vectors transfer to distinct tests. They form a cover and thus the unique minimum cover. Transporting the order preserves its scores, a contradiction.
+
+Orient the lists positively at a table with such an $x$. Use $\mu_i$ for the difference of the two counting measures, positive list minus negative list. At least $h'$ different bits affect primary scores. Otherwise a query per used bit would recover the entire primary score function and determine perfection from the public $g$, violating zero margins. Keep $h'$ such bits in what follows. Other lists may be fixed at the chosen table.
+
+\newpage
+\subsection{Two useful properties}
+For a measure $\mu$ on subsets of $T$ define its miss sum
+\[
+                  m_\mu(S)=\sum_{A\cap S=\varnothing}\mu(A).
+\]
+First, $m_{\mu_i}(S)$ vanishes whenever $|S|\le s$, by the public test law. Choose a minimum-size set $Q_i$ with nonzero miss sum. Project the measure onto this set by intersection. Its only nonzero miss sum on the projected ground set is at the full set, so inversion gives the alternating array with integral amplitude at least one in absolute value. In particular,
+\[
+       s+1\le |Q_i|\le1+\floor{\log_2 N},\qquad V_i\ge 2^s=D,
+\]
+where $V_i$ denotes the length of either list. This is the elementary minimum-volume argument for trades. For the full cube it gives $N\ge h'D$.
+
+Second, for every $S\subseteq T$,
+\begin{equation}\label{orthog}
+                  m_{\mu_i}(S)m_{\mu_j}(S)=0\qquad (i\ne j).
+\end{equation}
+Only one bit can affect a given answer. This extra condition lets us add the leading trade cost to the cost of the late purchases, rather than taking their maximum.
+
+\displaybox{\key{What needs to be proved.}
+The trade lists might appear to supply the same cases that make the optimal gains decrease over many budgets. We will show that a small set of tests already hits essentially the entire mandatory trade mass, leaving the later budgets to be paid for separately.}
+
+\para{Convolution.}
+For signed measures on a finite power set put
+\[
+  (\alpha*\beta)(C)=\sum_{A\cup B=C}\alpha(A)\beta(B).
+\]
+Miss sums multiply, and they determine the measure. The norm $\lone{\alpha}=\sum_A|\alpha(A)|$ is submultiplicative, with equality if the two measures are supported on subsets of disjoint ground sets. In that case a union uniquely identifies both parts. Projection to fewer labels contracts the norm.
+
+\newpage
+\section{Covering the mandatory mass quickly}\label{fast}
+Use $l=h'$ trades and a current menu $U$ containing $x$. Let $t_i(U)$ count the positive cases of trade $i$ hit so far, \emph{excluding} all cases private to $x$. Put
+\[
+             d_i=(D-2-t_i(U))_+,\qquad W=\sum_i d_i.
+\]
+Let $\nu_i$ consist of the signed cases of $\mu_i$ missed by $U$. Its projection on $Q_i$ has positive mass at least $d_i$. Indeed at least $D$ cells of the original projection had net positive mass at least one. Discard the empty cell and the singleton $x$ if present. The decrease on all remaining positive cells costs at least as many removed positive cases, none private to $x$.
+
+For $i\ne j$ let $b_{ij}$ be the total absolute mass of $\nu_i$ on supports meeting $Q_j$. This counts both signs before projection.
+
+\begin{lemma}[Crossing]\label{cross}
+When $d_i,d_j>0$, either $b_{ij}>d_i/4$ or $b_{ji}>d_j/4$.
+\end{lemma}
+\begin{proof}
+Project both residual measures to $Q_i\cup Q_j$. Their convolution is zero, since each miss sum there is an original miss sum evaluated at the same query enlarged by $U$, and \eqref{orthog} applies.
+
+In the first projection let the main part come from the cases avoiding $Q_j$. The error has norm at most $b_{ij}$. The main norm $L_i$ is at least $d_i-b_{ij}$ by the projection onto $Q_i$. Define the second decomposition symmetrically. The main parts use disjoint labels, so their convolution has norm $L_iL_j$.
+
+If both alternatives failed, the errors would have norm at most one third of their respective main norms. The three other terms together have norm at most
+\[
+           (1/3+1/3+1/9)L_iL_j < L_iL_j.
+\]
+They cannot cancel the main product.
+\end{proof}
+
+\newpage
+\begin{lemma}[Purchase bound]\label{purchase}
+Starting from $\{x\}$, after at most $\ceil{16\ln l}$ purchases of entire sets $Q_j$, one can reach $W\le6D$. In particular at most
+\[
+            K=1+\ceil{16\ln l}(1+\floor{\log_2 N})
+\]
+individual labels suffice for a score at least $r+l(D-2)-6D$.
+\end{lemma}
+\begin{proof}
+Choose $j$ with probability $d_j/W$ while $W>0$. For each pair of positive deficits, select one of the alternatives in Lemma~\ref{cross}. If $b_{ij}>d_i/4$ is selected, buying $Q_j$ reduces $d_i$ by at least $d_i/8$ unless $i$ is exceptional. Indeed the newly hit positive and negative masses are equal unless bit $i$ affects $U$ or $U\cup Q_j$. There are at most two exceptions for any $j$. No newly hit case is private to $x$.
+
+Before exceptions, the guaranteed expected reduction sums to
+\[
+ \sum_{i<j}\frac{d_i d_j}{8W}
+               =\frac{W^2-\sum_i d_i^2}{16W}.
+\]
+Deduct at most $2D/8$ for the exceptions. The reduction is at least $(W-5D)/16$. Use a choice doing at least that well. The excess over $5D$ contracts by $15/16$ while positive. Initially $W\le lD$, proving the first claim. The private cases of $x$ and the counted positive cases are disjoint. Summing gives the stated score.
+\end{proof}
+
+\para{A finite bound at minimum catalogue size.}
+Taking $l=h$, the score above and Proposition~\ref{tail} give
+\[
+       N\ge B-2h-6D-(2h+2)K .
+\]
+Use the actual number of purchased labels if $K>n$. The loss bound follows since removing a step decreases the quadratic tail by at most $2h$ in addition to one unit of base cost.
+
+\newpage
+\section{Handling holes in the cube}\label{holes}
+This section is needed only for the larger catalogues in Theorem~\ref{main}. Use the conclusion of \emph{Support} stated after Lemma~\ref{literal}. In the exceptional case the occupied bit vectors are exactly those for which an affine form $\ell$ is nonzero. More than $L$ slopes are nonzero. Every primary score extends to an affine function of one bit. The constant scores on small menus stay constant. Each coordinate has an edge with both endpoints occupied, since fixing all other bits gives many choices of the intercept, and only two intercepts are forbidden. Thus all the inverted counts have integral coefficients and the empty count stays zero.
+
+Some extended counts might be negative on holes. If the minimum of such a count is $-t$, flipping any coordinate active in $\ell$ at the minimizing word leads to an occupied word. Hence each of these coefficients has magnitude at least $t$. The average over the whole cube of this affine count is at least $(L/2-1)t$. Nonnegative counts have nonnegative averages, and the averages sum to $N$. Add constant copies to repair the minima, of total mass at most
+\[
+                          C=2N/(L-2).
+\]
+These additions preserve every bit difference. Apply the decomposition and purchase lemmas to the corrected counts with $N+C$ in the logarithm. Choose the private label on an actual table before correction. At most $C$ hits must be subtracted to return to that table. The tail bound always uses the original optimum curve.
+
+\para{Limit.}
+Write $l=h-O_L(1)$ for the retained order. The resulting lower bound is
+\[
+  N \ \ge\ B-C-O_L\big(D+h+(h+1)(1+\log h)\log(2N)\big).
+\]
+For the minimum under any cap in the theorem it suffices to consider $N=O(B)$ by the construction below. Now $D/B\le1/h$, and $h(1+\log h)\log(2B)/B=o(1)$ uniformly for $B\ge h^2$. First fix $L$ and let $h$ grow. Then let $L$ be arbitrarily large. The repair term vanishes in relative size. This proves the required lower asymptote.
+
+\newpage
+\section{How to hide a parity}\label{construction-main}
+We turn to the upper bound. Let $m=h-1$. Use $s$ anchors $a_1,\ldots,a_s$, $m$ pairs $X_i=\{X_i^0,X_i^1\}$, a closing label $b$ and $n-s-2m-1$ fillers. The $h$ hidden bits $\theta_1,\ldots,\theta_{m+1}$ specify
+\[
+  z_1=\theta_1,\qquad z_{i-1}\oplus z_i=\theta_i\quad(2\le i\le m),
+                 \qquad z_m=\theta_{m+1}.
+\]
+Here $\oplus$ denotes addition modulo two. A feasible assignment exists just when the parity is even. We will force a perfect order to pick the anchors first, then one member of each pair in order, then the closer. Each of these last $m+1$ purchases checks one equation. Once bought, a sign cannot be changed while its pair is singly represented.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\z in {0/1,2.3/2,4.6/3,6.9/4}{
+  \node[draw=sea,fill=pale,rounded corners=4pt,minimum width=1.15cm,minimum height=.72cm] (v\z) at (\x,0) {$z_{\z}$};
+}
+\foreach \j/\k/\t in {1/2/2,2/3/3,3/4/4}{
+  \draw[thick,ink] (v\j) -- node[above] {$\theta_{\t}$} (v\k);
+}
+\draw[thick,rust,->] (-1.9,0) -- node[above] {$\theta_1$} (v1);
+\draw[thick,rust,->] (8.8,0) -- node[above] {$\theta_5$} (v4);
+\end{tikzpicture}
+\end{center}
+\figcap{Four choices and five checks. One endpoint fixes the first sign. Differences propagate it. The other endpoint checks compatibility. Dropping any check makes the system solvable.}
+
+\para{Why enforce one bit per query?}
+An observer might try to buy several informative labels out of order and read the sum of several errors at once. We include later tests on earlier cases so that this is impossible. An elementary version includes every later pair on every earlier equation. The version below reduces the number of bonus cases required when $2^s$ is large.
+
+\newpage
+\subsection{The active cases}
+Write $A=\{a_1,\ldots,a_s\}$ and $C=A\setminus\{a_s\}$. A row listing a pair $X_i$ includes both its labels. For now use \key{reference orientations}, with $\theta_i=0$ for $i\le m$ and $\theta_{m+1}=\delta$. The general inputs will be obtained by label flips.
+
+Partition $1,\ldots,m$ into consecutive blocks of length
+\[
+                   p=\ceil{m/\max(1,s-2)}
+\]
+with the last block possibly shorter. If $s>2$, assign each block a distinct anchor in $\{a_2,\ldots,a_{s-1}\}$. For $s=2$ there is just one unassigned block.
+
+\para{Padding for a nonterminal equation $i$.}
+Given the row's anchor subset $F$, append all later pairs in the same block. Also append all pairs of later blocks and $b$ if the assigned anchor is absent from $F$ or there is no assignment. Call the appended set $L_i(F)$. For $F=\varnothing$ this is every later pair and $b$.
+
+Put $p_F=|F|\bmod 2$. The following lists each have $D=2^s$ rows.
+\begin{enumerate}
+\item For the first equation take, for all $F\subseteq A$,
+\[
+                    F\cup L_1(F)\cup\{X_1^{p_F}\}.
+\]
+\item For equation $i=2,\ldots,m$ take, for $F\subseteq C$ and $y=0,1$,
+\[
+            F\cup L_i(F)\cup\{X_{i-1}^y,X_i^{y\oplus1\oplus p_F}\}.
+\]
+\item For the terminal equation take, for $F\subseteq C$ and $j=0,1$,
+\[
+         F\cup\{X_m^{p_F\oplus j\oplus\delta}\}
+                     \cup\bigl(\{b\}\text{ if }j=1,\;\varnothing\text{ otherwise}\bigr).
+\]
+\end{enumerate}
+In a row of the terminal list, $j$ is the indicator that the closer is present.
+
+\newpage
+\subsection{Why these rows answer only one question}
+For any input $\theta$, let $\delta=\bigoplus_{i=1}^h\theta_i$ and reverse the two names in pair $i$ when $\theta_1\oplus\cdots\oplus\theta_i=1$. Now the first exponent acquires $\theta_1$, each interior relation acquires $\theta_i$, and the last exponent uses $\theta_h$ in place of $\delta$. Row ordering is addressed in Section~\ref{physical}.
+
+Each list is an alternating array on $s+1$ binary slots. In the first these are $s$ anchor flags and the sign on $X_1$. In an interior list they are the $s-1$ anchor flags and two signs. In the last they are the $s-1$ anchor flags, the closer flag and one sign. Parity is fixed within a list. A named test reads a constant or a single literal. In particular the farther padding reads the opposite literal of the assigned anchor.
+
+A score changes with the list's bit only if every slot is read, no slot is read in both directions and no constant one is selected. Otherwise either everything is hit or a free slot pairs the possible misses. Consequently test orders through $s$ agree. Also two lists cannot both respond to the same query.
+\begin{itemize}
+\item For two nonterminal equations in one block, responding to the later requires touching its own pair. This silences the earlier by constant padding.
+\item For a later block, responding to the later requires its own pair \emph{and} the earlier block's assigned anchor. This reads both directions of the earlier slot. The terminal equation works the same way with $b$ instead of a new pair. In the unassigned case $b$ is constant padding.
+\end{itemize}
+
+\para{Reference path.}
+After all anchors, only $F=\varnothing$ can still be missed. If the first $t$ pairs are singly represented and $b$ absent, the number of active misses is
+\[
+            2(m-t)+1+\text{error in equation }t
+\]
+with error zero at $t=0$. Indeed for $0<t<m$, the next list has one miss, the following interior lists have two each, and both terminal cases are missed. At $t=m$ only one terminal case remains besides the current error. Adding $b$ leaves just the terminal error.
+
+
+\newpage
+\section{Forcing the purchases}
+Let $\eps=1$ if $r=2$, and $\eps=0$ otherwise. Begin with one private row per primary. Add $1+\eps$ further private rows at $b$. Each pair has a bonus for its first representative of
+\[
+                  w_i=2(m-i)+2+\eps.
+\]
+Use $w_i$ rows supported on $X_i$, except that when $\eps=1$ at $X_m$ replace one such row by a private row for \emph{each} member. The second purchase in this last pair then earns $\eps$ in bonuses.
+
+Finally give anchor $a_k$ the following additional private bonus. Put
+\[
+ H_k=\begin{cases} h\,2^{s-k}& k<s,\\2h-1& k=s,\end{cases}
+\]
+\[
+ R_k=w_1+1+\min\{H_k,(2p+2)k\,2^{s-k}+2h\}
+                   +r\ind\{k=1\}.
+\]
+These bonuses are nonincreasing, since $k2^{-k}$ is nonincreasing for $k\ge1$. At each $k\le s$ the first $k$ anchors leave $H_k$ active misses. For $k<s$ each list has $s+1$ slots with $k$ consistent pins. At $s$ use the reference path with $t=0$.
+
+\begin{lemma}[Early stages]\label{early}
+The indicated anchor purchases attain the optimum through stage $s$. Every primary optimum at or after $s$ contains all anchors.
+\end{lemma}
+\begin{proof}
+For $k<s$, a competing set of $k$ labels can improve the active score by at most
+\[
+                   \min\{H_k,(2p+2)k2^{s-k}\}.
+\]
+Indeed at most $kp$ lists have a selected constant padding label, at most $kp$ have their assigned anchor selected, and at most $2k$ are incident to a pair used in both directions in their sign slots. For all others there are at most $k$ consistent pins, hence at least $2^{s-k}$ misses. If the competitor omits an anchor purchase in favor of a nonanchor, it loses at least $R_k-w_1$ in bonuses. A different set of $k$ anchors earns no larger bonuses and has the same misses for $k<s$.
+
+\newpage
+For $k\ge s$, the reference order maximizes the bonuses alone by taking anchors, then first representatives in order, then $b$, then the second member of $X_m$, then remaining labels. It can be chosen with at most $2h-1$ active misses at each particular budget. Losing an anchor in favor of any lower purchase costs at least $R_s-w_1>2h-1$, enough even if it eliminates every active miss.
+\end{proof}
+
+\subsection{The middle stages}
+At $k=s+t$, $1\le t\le m$, the target has all anchors, one member of each of the first $t$ pairs and $2(m-t)+1$ active misses. It is attainable by satisfying equation $t$. We show all optima have that form.
+
+\para{Fewer than $t$ different pairs.}
+The lost bonus is at least $w_t-(1+\eps)=2(m-t)+1$, since the best substitute is $b$. If at least two pairs are lost, the inequality is strict. If exactly one is lost, equality requires $b$ and the first $t-1$ pairs. Then the last pair is absent, so a terminal case is still missed. Thus the competing set loses strictly.
+
+\para{Exactly $t$ different pairs.}
+Let $j$ be the largest touched index. If $j>t$, the bonus deficit is at least $2(j-t)$, with equality only for $1,\ldots,t-1,j$. The active misses beyond equation $j$ are $2(m-j)+1$. This already pays the target unless the bonus bound is exact and equation $j$ has no miss. But in the equality pattern $j-1$ is absent and $X_j$ singly represented, giving one miss there. This proves strictness. When $j=t$ the reference calculation gives the assertion.
+
+\para{Closing and completion.}
+At $s+h$ one can earn all the indicated bonuses and have zero active misses by taking $b$ after the first representatives with a terminally correct sign. The strict bonus gap forces this form. For all later budgets one may double $X_m$ immediately and complete arbitrarily. This proves the optimum curve on primary menus is common, with a strict increase at every purchase through $n$.
+
+\newpage
+\section{The physical library}\label{physical}
+We first fix the reference orientations. Each expansion keeps exactly the same primary rows on restriction, up to their ordering. Guard rows below come from existing private cases. All copies of a private case are separate named cases.
+
+\subsection{Case order two}
+Call the two final labels $x=X_m^0,y=X_m^1$ and add extras $u,v$, owned by $x,y$ respectively. Define sign classes $B_0=\{x,v\}$, $B_1=\{y,u\}$.
+\begin{itemize}
+\item In the terminal list expand the sign $a$ to $B_a$. The case index is $(F,j)$, so changing $\delta$ reverses these classes.
+\item Use one private row of each final label for two complementary sign rows $B_\delta,B_{1-\delta}$ in that order.
+\item Elsewhere an extra copies its owner, except the two cases on $X_m$ stay precisely $\{x,y\}$. This leaves one guard on $\{x,u\}$ and one on $\{y,v\}$.
+\end{itemize}
+All fixed rows meet the two sign classes equally. Reversing the changing rows preserves row sizes and pair intersections, so the named case data agree. The reference difference has rank one. In applying the input flips, if the last pair flips then also interchange its extras. These label permutations preserve the case laws at every order.
+
+\para{Scores.}
+In nonterminal lists replace each extra by its owner. In the terminal list read its opposite sign instead. The complementary rows together contribute according to the number of signs, independent of orientation. Thus terminal variation requires $C,b$ and a sign. Earlier variation requires the owner pairs as before. The one-bit proof and the through-$s$ proof are unchanged.
+
+\para{Strictness.}
+One selected extra alone among the four positions can be replaced by its owner on the opposite terminal input, gaining both plain pair cases and losing nothing in total. Two or more positions can be replaced by $x,y$, retaining every hit. With exactly two choices involving extras there is a strict gain from the other guard for one owner, a missing complementary sign for equal signs, or the plain pair cases for two extras. With more than two choices use the strict increase of the primary ceiling after collapsing.
+
+\newpage
+\subsection{Higher case orders}
+Replace $a_1$ by $2^r$ masks indexed by $r$ bits. The zero mask is the primary. Each of $r$ private rows is a guard reading one mask bit being zero. Apart from guards and terminal rows every mask copies $a_1$.
+
+Index the terminal rows by $(F',j,y)$ where $F'\subseteq C\setminus\{a_1\}$, the closer flag is $j$, and the sign is $y$. The primary anchor incidence is $y\oplus j\oplus\delta\oplus p_{F'}$. This is exactly a reindexing of the terminal list. An even mask reads that incidence, an odd mask its complement. Reversing $\delta$ gives a rank-one difference on these rows. For any at most $r$ observed cases including a terminal row, a guard bit is unobserved. Flipping it throughout the mask block matches the observed responses. Without a terminal row nothing changes. Input flips affect only the pair labels.
+
+\para{Scores.}
+In earlier lists, all selected masks act as a single $a_1$. At the terminal list both parities together hit everything. With just one parity a mask changes the terminal bit by that parity. With no mask the slot is free. All other lists use the old one-bit proof, since $a_1$ is never an assigned padding anchor. The guards convey no input bit. Again every menu of size at most $s$ is uninformative, including menus with several masks.
+
+\para{One wrong mask.}
+Replacing a lone nonprimary mask by the primary achieves the same nonguard score on one of the two terminal inputs. It improves the guard count strictly.
+
+\para{Multiple masks.}
+Collapse to $a_1$. When only one parity was present the preceding comparison and strict increase suffice. For mixed parities, the only possible loss relative to the original menu comes from missed terminal cases. The collapse frees at least one purchase. If the first absent anchor is $a_j$, at most $2^{s-j+1}$ terminal cases remain unhit on the primary menu. Indeed the first $j-1$ anchors are in $C$ and pin their slots. Buying $a_j$ earns strictly more than this in private rows by the definition of $R_j$, also for $j=s$.
+
+\newpage
+If all anchors are present and $X_m$ untouched, at most two terminal cases are unhit. Buying one member earns the first bonus plus its private row, strictly more than two hits. If one member is already present, adding the other covers all terminal cases and gains a private row. With both members present no loss was possible. Fill any remaining slots up to the budget. This proves strictness for every physical set of size at most $n$ involving extras.
+
+\section{Decoding, costs and observable consequences}
+At the $h$ budgets $s+1,\ldots,s+h$ the strictness and primary comparisons require all anchors, the first representatives in order, and then $b$. The signs persist. A perfect path is therefore possible precisely for even parity. For odd parity, flip any one equation and use the resulting consistent signs. This loses exactly one case at the corresponding budget. In the terminal-error case doubling the last pair repairs the error at once. Hence the optimal randomized worst expected loss against a fixed stopping budget is $1/h$ for odd inputs. The upper bound mixes these orders uniformly. For the lower bound every order must lose at one of the $h$ budgets.
+
+The $h$ reference prefixes with all signs zero reveal the individual bits as deficits and identify the answer. Every query reads at most one bit, so any $h-1$ joint answers have equal laws under the two uniform parity distributions. This proves the catalogue and query statements.
+
+\para{Counting rows.}
+There are $hD$ active rows. Besides the $n$ private units, the number of bonuses is
+\[
+ \sum_{j=1}^s R_j + m(m+1)+1+(m+2)\eps .
+\]
+The extra unit in the last pair when $\eps=1$ comes from replacing one pair case by two singletons. We have
+\[
+ \sum_j R_j\le r+O(hs)+(2p+2)D\sum_{j\ge1}j2^{-j}.
+\]
+The error is $o(B)$ uniformly. For $s\le 2\log_2 h$, $hs/B\le 2\log_2 h/h$. Above that cutoff use $s/2^s$. For the term $(1+h/s)D$ use $B\ge hD$ when $s$ is large, and $B\ge h^2$ for bounded $s$. This finishes both theorems.
+
+\newpage
+\subsection{An equivalent observation with two fixed tables}
+The two representative tables already show a stronger kind of histogram equality. Choose any $q<h$ physical menus, with arbitrary overlaps, then apply one uniform relabeling preserving $T$ to all of them. The joint score vector has the same law in the two tables.
+
+To see this, first apply independent uniform pair flips, carrying along the extras for $r=2$. For each representative this gives precisely the uniform input law of its parity. A uniform relabeling may absorb these flips by composition, so the equality follows for any prescribed menus. Equivalently, counts match even conditional on every cell size in the Venn diagram of the menus, separately among primary and extra labels. At $q=h$ nested primary sets at the $h$ special budgets give a positive probability of all optimum scores on one side and probability zero on the other.
+
+\displaybox{\key{Two different experiments.} In the hidden-bit experiment $h$ specified named queries recover the answer with certainty. Under arbitrary uniform anonymization, we claim a difference in laws at $h$, which may be very small. We do not claim certain recovery with $h$ queries under that second protocol.}
+
+\subsection{Example with seven primary tests}
+For $h=3$, $r=s=2$ we use $a_1,a_2$, two sign pairs and $b$. There are two extra labels and 55 unit cases. In order from budget zero to seven the common maximum scores are
+\[
+                 (0,21,34,42,48,52,54,55).
+\]
+The three queries buy the anchors and the first zero sign, then also the second zero sign, then also $b$. The deficits equal the three hidden bits. For example the input $101$ returns $41,48,51$ but allows a perfect path using signs $1,1$. Input $100$ agrees on the first two answers and has no perfect path. Any two queries, even chosen adaptively outside that schedule, leave a fair parity under a uniform input.
+
+
+\newpage
+\section{Checks and boundaries of the claim}
+\para{Literal enumeration.}
+\sourcefile{code/parity.py} constructs the two reference matrices and all input relabelings. \sourcefile{code/check\_parity.py} evaluates scores by actual unions of case sets. It compares the complete truth table of each query to a constant or a single input coordinate, verifies both projection laws by intersections, compares stratified histograms, checks strict exclusions, counts all perfect paths by subset recursion and checks the single-loss witnesses. It also checks the form of the terminal switch. Selected exhaustive rows are below.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$h$&$r$&$s$&$n$&$P$&$N$& input--menu pairs\\\midrule
+3&2&2&7&9&55&4,096\\
+3&3&2&7&14&50&131,072\\
+4&2&2&9&11&76&32,768\\
+5&2&2&11&13&99&262,144\\
+6&2&3&14&16&185&4,194,304\\
+4&3&3&11&18&111&4,194,304\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eleven full runs total $11{,}833{,}344$ input--menu pairs. Three additional two-table runs combine identical union states and track multiplicities by extra count. At $P=135$ that method used 378 mask states. These latter runs do not enumerate all input strings. See \sourcefile{evidence/check\_parity.jsonl}. The earlier constant-padding implementation has its own log.
+
+\para{Important limitations.}
+The component proofs use unit cases with repetitions. Grouping identical copies into one row with arbitrary real weight changes the counting problem. The asymptotic formula does not claim a good finite error at small $h$. The purchase lemma charges a logarithmic number of whole sets and can give a vacuous finite correction. For example the seven-test instance is a demonstration of exact query depth, not a minimum-size certificate. Nor does a list of $h$ successful queries solve unrestricted incremental optimization.
+
+\newpage
+\section{Related results and attribution}
+\para{Incremental optimization.}
+Bernstein, Disser and Gro{\ss}, \emph{General Bounds for Incremental Maximization}, \arx{1705.10253}, and Bienkowski et al., \emph{Incremental Submodular Maximization: Better Than Greedy}, \arx{2606.28558}, study guarantees across budgets. Exact nested solutions are classical in edge isoperimetry, for instance Bezrukov, Bulatovic and Kuzmanovski, \arx{2307.05332}. The objective here is the information needed to decide whether the exact condition holds.
+
+\para{Coverage queries.}
+Chakrabarty and Huang, \emph{Testing Coverage Functions}, \arx{1205.1587}, Theorems 1.1 and 2.2, characterize coverage by nonnegative coefficients and recover the weights with value queries. The missed-count inversion in this paper is the same transform in complement coordinates. See also Bshouty and Mazzawi, \emph{Optimal Query Complexity for Reconstructing Hypergraphs}, \arx{1001.0405}, on additive queries under a rank bound. The present menus are unrestricted and the data are unit cases of potentially high rank.
+
+\para{Trades, Gram matrices and regret.}
+The minimum trade volume is classical, see Ghorbani, Kamali, Khosrovshahi and Krotov, \arx{1810.02296}, Lemma 4. Kim and Kirkland, \arx{2304.07868}, treat Gram mates and rank-one changes. Mastin, Jaillet and Chin, \arx{1401.7043}, Corollary 3, already give the general scenario factor in randomized minimax regret. We use standard parity and finite averaging arguments. The proof builds on this project's earlier \emph{Timing} manuscript for the budget interpolation and masking designs.
+
+\para{Questions for independent review.}
+The possible contributions are the simultaneous realization for all named queries, the purchase bound via union convolution, and the resulting additive asymptotic at small catalogue size. See also \emph{Restriction} for the fixed-multiple extension. A useful challenge is to remove the catalogue cap, or construct a larger catalogue with a genuinely smaller leading cost. This draft makes no claim to priority.
+
+\end{document}

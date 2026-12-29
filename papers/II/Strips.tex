@@ -1,0 +1,413 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Two marginal orders on a line}{STRIPS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={When can a rank-one change hide a different covering number on a line?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\parity}{\operatorname{par}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cov}{\tau}
+\newcommand{\tiles}[2]{\foreach \row [count=\y from 0] in {#1}{
+\foreach \x in {1,...,6}{
+\pgfmathtruncatemacro{\b}{int(mod(floor(\row/pow(2,\x-1)),2))}
+\ifnum\b=1\filldraw[fill=#2,draw=white] (\x,-\y) rectangle ++(1,-1);
+\else\filldraw[fill=pale,draw=white] (\x,-\y) rectangle ++(1,-1);\fi
+}}}
+\begin{document}
+\dxtitle{ORDERED BINARY EXPERIMENTS}{When can a rank-one change hide a different covering number on a line?}{
+Suppose each row of a binary matrix has at most $d$ stretches of ones. A second matrix preserves the joint answer counts on every $r$ rows and on every $s$ columns. The change has real rank one. Exactly when can the two matrices require different numbers of columns to meet all rows?}
+\displaybox{For $r\ge2$ and $s\ge1$, a difference is possible exactly when
+\[
+       s<2d,\qquad 2^{r+1}+s-1\le 2d(r+1).
+\]
+The obstruction needs a linear order in only one matrix. The examples use one common order and achieve both size minima.}
+\begin{center}
+\begin{tikzpicture}[x=.35cm,y=.35cm]
+\tiles{3,52,56,15,34,18,4,8}{sea}
+\node at (4,.8){\small Three tests};
+\begin{scope}[xshift=3.75cm]
+\tiles{48,7,11,60,34,18,4,8}{rust}
+\node at (4,.8){\small Four tests};
+\end{scope}
+\end{tikzpicture}
+\figcap{The same pair counts on both axes. The last two rows force the two middle columns. The first table can finish with column two. The second needs column two and one more.}
+\end{center}
+\reviewline
+
+\newpage
+\section{The sharp threshold}\label{main}
+Let $E,H$ be $N$ by $P$ Boolean matrices with no empty row. The \emph{row law through $r$} lists, for every choice of up to $r$ named rows, how many columns give each binary word on them. The column law through $s$ is its transpose version. These laws equivalently list the counts of all-one patterns through the specified orders, by inclusion-exclusion. A row has $d$ runs or fewer if its support is a union of at most $d$ intervals of column positions. A cover is a set of columns meeting every row. Write $\cov$ for the minimum size.
+
+\begin{theorem}\label{sharp}
+Fix $d\ge1$, $r\ge2$, $s\ge1$. Require equal row laws through $r$, equal column laws through $s$ and $\operatorname{rank}_{\mathbb R}(E-H)=1$. Assume one matrix admits an ordering of its columns giving at most $d$ runs per row. Then $\cov(E)<\cov(H)$ is possible if and only if
+\begin{equation}\label{eq:criterion}
+          s\le2d-1,\qquad 2^{r+1}+s-1\le 2d(r+1).
+\end{equation}
+Every such gap satisfies
+\begin{align*}
+ P&\ge2^r+s,& N&\ge2^s+r+s,\\
+ \cov(E)&\ge s+1,&\cov(H)&=\cov(E)+1.
+\end{align*}
+When \eqref{eq:criterion} holds all lower bounds are attained together, with distinct rows, distinct columns and a common order for both tables. When both sizes are minimal the pair is unique up to common row and column permutations, before imposing an order.
+\end{theorem}
+
+Thus the largest ratio in this class, whenever it is greater than one, is $(s+2)/(s+1)$. The quantitative interaction between the two marginal orders is the term $s-1$ added to $2^{r+1}$.
+
+\newpage
+\section{Reading the parameters}
+The least allowed run count is
+\[
+    d_{\min}=\max\left\{\floor{\frac{s}{2}}+1,\
+                      \ceil{\frac{2^{r+1}+s-1}{2(r+1)}}\right\}.
+\]
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Row order $r$ & Column order $s$ & $d_{\min}$ & $N_{\min}$ & $P_{\min}$\\\midrule
+2&2&2&8&6\\
+2&3&2&13&7\\
+3&1&2&6&9\\
+3&2&3&9&10\\
+4&7&4&139&23\\
+5&9&6&526&41\\
+5&10&7&1039&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $r=3,s=2$, row triples alone permit two-run examples. The simultaneous pair counts exclude a rank-one example at two runs even if arbitrarily many rows or columns are offered and only one side has to be geometric. At three runs, nine rows and ten columns suffice. For $r=5,s=10$ the separate bounds $s<2d$ and $2^{r+1}\le2d(r+1)$ would permit $d=6$. Their interaction forces $d\ge7$.
+
+\para{Proof strategy.}
+A rank-one difference has rectangular support. On this rectangle, two types of rows trade complementary patterns. A cheaper cover singles out a number of unchanged columns and forces two distinct parity patterns, one in each direction. Reading the columns in physical order charges both patterns against a single budget of transitions. Conversely we order the two parity families using a cyclic Gray code with extra control of one direction. The proof of that auxiliary result is in Sections~\ref{gray}--\ref{quota}.
+
+\newpage
+\section{Two signed counts}\label{compression}
+We first make no assumption on ordering. The support of a real rank-one matrix is a Cartesian product $I\times J$. The entries of $E-H$ there are $\pm1$, so we can write them as $u_i v_j$ with both factors signs. Thus $E$ has a one precisely when the two signs agree there. On $I\times J$, $H$ is the complement. Call $I$ the changing rows and $J$ the active columns. Row and column totals give equally many signs of each kind along each axis.
+
+\para{The cheaper cover.}
+Take a minimum cover in $E$. It has active columns of exactly one sign, say positive. With both signs every changing row would be hit in $H$. Without active columns the answers would agree. Write $M$ for its columns outside $J$, called masks. Every negative changing row must be hit on $M$. Some positive changing row must be missed there or the cover would also work in $H$. Adding any negative active column makes the cover work in $H$. This proves the assertion on the absolute gap. The column law gives $\cov(E)>s$.
+
+\para{The elementary parity fact.}
+Suppose objects have signs and bits. Sum signs over the objects whose bits are all one on a given set of coordinates. If $T$ is an inclusion-minimal set with a nonzero sum, then for each word on $T$ the signed count of objects giving that word equals $\pm c$ for some fixed $c>0$, alternating with parity. Indeed fixing fewer bits gives zero by inclusion-exclusion. The signed counts on two words differing on one bit must therefore cancel. This argument works equally with an all-zero requirement. We write $\parity(x)$ for the sum of the bits modulo two.
+
+\newpage
+\para{Patterns on the selected masks.}
+On the changing rows the signed count missed by $M$ is positive. A minimal subfamily with nonzero signed count has size at least $s$. In fact any at most $s-1$ masks can be observed jointly with one positive active column. Compare the count with zero on those masks and one on the active column. Fixed rows cancel and the difference is the signed count in question.
+
+Use the elementary fact, keep just $s$ mask coordinates and fix the remaining coordinates of that minimal family to zero. Choose one changing row for each pattern $x\in\bits^s$ with sign alternating by parity. This is possible since its signed count on the full minimal family has that sign.
+
+\para{Patterns on rows missed by the masks.}
+Consider the unchanged rows missed by $M$. Some selected positive column has a set of hits there contained in no negative active column. Otherwise replace each selected active column by such a negative one. In $H$ this would cover all the previously hit unchanged rows as well as all necessary changing rows. The positive column's set of hits therefore has nonzero signed all-one count over the active columns, using $v$ as signs.
+
+A minimal subfamily of these rows with nonzero signed count has size at least $r$. On fewer rows include one changing row in the row law. Columns outside $J$ cancel and the signed count on $J$ vanishes. Keep $r$ of the minimal coordinates, set any others of that family to zero and choose an active representative for each word $w\in\bits^r$, again with signs alternating by parity. All the selected masks are zero on these $r$ rows.
+
+\displaybox{We can now delete everything except $2^r$ active columns, $s$ masks, $r$ fixed rows and $2^s$ changing rows. Any order inherited by deletion has no more runs in each row than the original. The compressed pair need not retain the gap in covering numbers. Only its patterns are used below.}
+
+\newpage
+\section{Minimum sizes and rigidity}
+The compression proves $P\ge 2^r+s$. For the extra $s$ rows, remove a particular mask of $M$ from the original cover and add any negative active column. The resulting selection in $H$ includes both active signs. It covers every changing row. It must fail on some unchanged row, which in the original cover was met only by the removed mask. This argument gives a separate unchanged private row for each mask. None is a fixed row used in the compression, because all those were missed by $M$. Consequently
+\[
+                   N\ge 2^s+r+|M|\ge2^s+r+s .
+\]
+
+\para{What happens at equality.}
+If both dimensions are minimal, $|M|=s$, all active representatives and changing rows are unique and there are no further columns. There is just one private unchanged row for each mask. The remove-and-add argument works for every negative column, so this row has no hit on any negative active column. The law of that row and one changing row balances the two active signs on the hits of the private row. Hence the row sees no positive active column either. It is a singleton.
+
+On the $r$ fixed rows all active words occur once. At least one active column is selected and there are $s$ masks. The selected active columns all have positive sign and must cover the $r$ rows. The following determines the sign convention as well. At $x=0$ the changing row missed by the masks requires positive columns in $E$ and negative ones in $H$. If the active column $w=1^r$ were negative, $H$ could finish with that column alone after the masks. This contradicts $\cov(H)>\cov(E)\ge s+1$. Thus $w=1^r$ is positive. All other signs and all entries are now determined.
+
+\newpage
+\section{The canonical pair}\label{canonical}
+Write a mask column as $m_j$, $1\le j\le s$, and the other columns as $w\in\bits^r$. The following pair will be used for the upper bound.
+\begin{itemize}
+\item For $x\in\bits^s$ put $x$ on the masks in both matrices. In $E$ use
+\[
+            \ind\{\parity(w)+\parity(x)\equiv r\bmod2\}
+\]
+on the active positions, and in $H$ its complement.
+\item Add $r$ rows reading one bit of $w$ each and zero on all masks.
+\item Add a singleton row for each mask.
+\end{itemize}
+Both kinds of columns are distinct and all rows are distinct for $r\ge2$. The difference is an outer product on its support. On any choice of up to $r$ rows containing a changing row, some individual bit of $w$ is unobserved. Flipping it matches the word counts on active columns. On any choice of up to $s$ columns containing an active column, some mask is absent. Flipping that bit of $x$ pairs the changing rows. These are the two required laws.
+
+The singleton rows force every mask. The only remaining changing row is at $x=0$, in addition to the $r$ single-bit rows. The column $1^r$ hits all of these in $E$. In $H$ this only candidate to hit all single-bit rows misses $x=0$. One more column of the opposite parity suffices.
+
+\para{What remains.}
+We have proved all the size and uniqueness assertions except for the ordering requirement. We first prove the necessary bound on runs in \emph{either} member of an arbitrary pair. Then we will order this same canonical construction for both at once.
+
+
+\newpage
+\section{Transitions in a single table}
+In the compressed array of Section~\ref{compression}, use the order of whichever table has the run restriction. Count transitions of a binary word including one extra zero at each end. This number is twice its runs. For the $2^r$ active representatives in order, let $v$ be their parity word with an overall complement if necessary. The changing row indexed by $x$ reads $x$ in the mask positions and
+\[
+                 v\oplus\parity(x)
+\]
+in the active positions. Number the bits of $x$ in the physical mask order. The symbol $\oplus$ means addition modulo two applied to each bit.
+
+\begin{lemma}
+We must have $s<2d$.
+\end{lemma}
+\begin{proof}
+If there are at least $2d$ masks, retain only $2d$, keeping rows with zero on the omitted ones. Include zero boundary bits around the retained masks. For each of the $2d+1$ gaps, there is a mask word with transitions at all gaps except this one. The two coincident bits there have value $a\in\{0,1\}$ and the word has weight $d+a$. For instance deleting one of the equal bits gives a strictly alternating string from zero to zero with $d$ ones.
+
+All $2d$ available transitions have been used. Every active bit in that gap must equal $a$. In the word $v$ this forces every such bit to be $a\oplus((d+a)\bmod2)=d\bmod2$. Doing this for each gap makes $v$ constant, impossible because both parities occur.
+\end{proof}
+
+The next count accommodates a subtlety of the one-table hypothesis. With the two tables available in one order we could add their transition counts. With one table the active phase has to agree with the parity of the chosen mask word.
+
+\newpage
+\begin{lemma}[Parity with gaps]\label{gaps}
+Let $L$ count unequal consecutive active bits of $v$, excluding the boundary. Let $F$ count the unequal pairs among them with at least one mask between the two. Then some changing row has at least
+\[
+               D-\ind\{F=0\},\qquad D=L+1+s-F
+\]
+transitions including the boundary.
+\end{lemma}
+\begin{proof}
+First choose the phase $y$ of $v\oplus y$ independently of $x$. Consider an interior gap with $\ell>0$ masks between two fixed active bits. Its largest transition count is $\ell$ or $\ell+1$, according to the required parity of changes between its endpoints. Call the extra unit a bonus. When the count is $\ell$, move the one missed transition by one position to obtain both parities on the mask bits without changing the count. Call such a nonempty gap flexible.
+
+Let $H_0$ be the number of nonempty interior gaps with a bonus, unaffected by changing the phase. Also count the bonuses $K_y$ in the two end gaps with the exterior zero as the other endpoint. Include end gaps of length zero in this count. Switching phase reverses both end bonuses, so $K_0+K_1=2$.
+
+The maximum ignoring the constraint $\parity(x)=y$ is
+\[
+                  D-1+H_0+K_y .
+\]
+Indeed empty interior gaps contribute $L-F$, and the gap lengths sum to $s$. If some nonempty gap is flexible we can satisfy parity for free. Otherwise flipping one mask bit costs at most two transitions.
+
+
+\newpage
+\noindent\emph{Proof of Lemma~\ref{gaps}, continued.}
+If $F=0$ we need only $D-1$. An end bonus sum of two is enough even at the cost of two transitions. Otherwise both sums are one. When $H_0\ge1$ the same cost is affordable. When $H_0=0$ any occupied interior gap is flexible. If all masks are at the ends we can choose the phase making a nonempty end gap flexible.
+
+Suppose $F>0$ and we need $D$. If $H_0=0$ there is a flexible interior gap. Choose $K_y\ge1$. If $H_0\ge1$ and $H_0+\max_y K_y\ge3$, pay two if necessary. This leaves just
+\[
+                    H_0=1,\qquad K_0=K_1=1 .
+\]
+A mask at an end allows a flexible choice of phase. Any nonempty interior gap without a bonus also suffices. Thus the only remaining situation has all masks in one interior gap with a bonus. Its endpoints differ since $F>0$. Full alternation across $s+1$ steps means $s$ is even. The two alternating mask words for opposite phases are complements. Their parities agree, so one has the required phase. This proves the lemma.\end{proof}
+
+\para{A small warning.}
+One cannot in general drop the one-unit allowance at $F=0$ for arbitrary signed words. For an initial mask followed by active bits zero and one, $D=3$ but both resulting rows, $001$ and $110$, have just two transitions. The proof below recovers the unit from the fixed rows whenever it is needed.
+
+\newpage
+\section{Charging the other rows}
+View the $r$ fixed bits as a path in the binary cube from zero to zero, passing through each word once as an active position. Every mask is zero there. The extra endpoints are zero, even when the word at the first or last active position is nonzero.
+
+\begin{lemma}
+The total transition count of the fixed bits is at least
+\[
+                  2^{r+1}-2-L+\max(1,F).
+\]
+\end{lemma}
+\begin{proof}
+Distinct consecutive active words have Hamming distance at least two for equal parity and at least one otherwise. These lower bounds sum to $2(2^r-1)-L$. Passing through a mask between two nonzero words of opposite parity costs at least three, saving us an additional two units of lower bound.
+
+When the unique active zero is at an end, the endpoint cost is at least one and at most one of the $F$ marked gaps touches zero. The extra is at least $1+2\max(0,F-1)$. With zero internal the corresponding estimate is $2+2\max(0,F-2)$. Each is at least $\max(1,F)$.
+\end{proof}
+
+Adding the changing row from Lemma~\ref{gaps} gives
+\[
+\begin{split}
+ 2d(r+1)&\ge 2^{r+1}-2-L+\max(1,F)\\
+        &\qquad+L+1+s-F-\ind\{F=0\}\\
+        &=2^{r+1}+s-1 .
+\end{split}
+\]
+Only the geometric table entered this calculation. This concludes necessity in Theorem~\ref{sharp}.
+
+\newpage
+\section{A marked Gray cycle}\label{gray}
+A cyclic Gray code on $n$ bits visits every binary word exactly once and returns to the start, flipping one bit at each step. Counts of flips are even. In this section all \emph{half-counts} are those counts divided by two. We call a list balanced if its entries differ by at most one.
+
+\begin{theorem}\label{rotation}
+For $n\ge2$ and $1\le q\le\floor{2^{n-1}/n}$ there is a cyclic Gray code with half-count $q$ at a designated coordinate $V$ and balanced half-counts at the other $n-1$ coordinates. If $q\ge2$ we can require the cyclic transition sequence to contain
+\[
+                           V,\ X,\ V
+\]
+for some $X\ne V$ in three successive steps.
+\end{theorem}
+
+This is a version of the four-layer construction of Robinson and Cohn, Bhat and Savage and van Zanten and Suparta. The local requirement on the marked direction is needed to accommodate all the masks without splitting a further run. We prove the precise version used, including its small cases. A balanced cycle in the ordinary sense follows by setting $q=\floor{2^{n-1}/n}$.
+
+\para{Induction, one pair of marked transitions.}
+The square has transition sequence $0,1,0,1$ and suffices for $n=2$. For $q=1$ and $n>2$ take two balanced cycles on $n-1$ bits from the induction hypothesis. Place one on each face perpendicular to $V$. Permute the coordinates of the second so its higher half-counts overlap those of the first as little as possible. The sums are then balanced. Open both cycles at an edge in the same ordinary direction of maximum total half-count. Translate the second cycle so the two opened edges align. Join corresponding ends across the faces. This adds two $V$ flips and subtracts one from a largest ordinary half-count sum. Balance is preserved.
+
+\newpage
+\section{The four-layer step}\label{splice}
+Let the old cycle be on $n-2$ bits with half-counts $a_i$. Select $2z$ of its edges, $z\ge2$, including a marked edge and both its immediate neighbors. Label the selected edges $1$ through $2z$ in cyclic order starting from the marked edge. Let $b_i$ be the number selected in ordinary or marked direction $i$.
+
+\begin{lemma}
+There is a cycle on $n$ bits with old half-counts $4a_i-b_i$, new half-counts $z,z$, and the marked three-step pattern in Theorem~\ref{rotation}.
+\end{lemma}
+\begin{proof}
+Use four copies of the old cycle on the layers
+\[
+                A=00,\quad B=01,\quad C=11,\quad D=10 .
+\]
+For a selected edge cut the two copies named below. At each end replace the missing incident edges by a join between the two layers.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Selected edge & Cut in\\
+\midrule
+1 & $A,D$\\
+even & $B,C$\\
+odd from 3 onward & $A,B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Before a final reconnection this produces two cycles. One consists of the $B,C$ segments from cut $2z$ around through position 1 to cut 2, joined at both ends. To see the rest, trace the matching through the alternating cuts $2,3,\ldots,2z$ in layers $A,B,C$. The first $B,C$ cut pairs those two entries on the left and leaves a path from $A$ on the left to $A$ on the right, with $B,C$ paired on the right.
+
+
+\newpage
+\noindent\emph{Proof continued.}
+Appending a cut on the other pair joins one end of the existing right pair to the through path, leaving the other end as the new exit. The new right pair is the cut pair. No loop forms because the two successive pairs intersect in exactly one letter. At the last cut we have a path between the two $A$ ends and a right pair $B,C$. Layer $D$ together with the joins at cut 1 closes the $A$ path. This proves the two-cycle assertion.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=.52cm]
+\foreach \y/\t in {3/A,2/B,1/C,0/D}{
+ \node[left] at (-.1,\y){\small $\t$};
+ \draw[linec] (0,\y)--(5,\y);
+ \foreach \x in {0,...,5}{\fill[ink] (\x,\y) circle (1.5pt);}
+}
+\draw[sea,very thick] (1,1)--(1,2);
+\draw[sea,very thick] (1,0)--(2,0) (1,3)--(2,3) (3,0)--(4,0) (3,3)--(4,3);
+\draw[sea,very thick] (2,0) .. controls (1.52,.4) and (1.52,2.6) .. (2,3);
+\draw[rust,very thick] (3,1)--(2,1)--(2,2)--(3,2);
+\draw[sea,very thick] (3,1)--(3,0) (3,2)--(3,3);
+\draw[sea,very thick] (4,1)--(4,2);
+\foreach \x/\t in {1.5/{2z},2.5/{1},3.5/{2}}
+ \node[above,font=\footnotesize] at (\x,3.15){$\t$};
+\end{tikzpicture}
+\figcap{Schematic around three consecutive cuts. Horizontal edges at cut 1 on $B,C$ are the two retained marked steps. The vertical join to their left gives the intervening flip. The $A,D$ join represents one edge of the layer square.}
+\end{center}
+At the common vertex position of cuts 1 and 2, replace the $A,D$ and $B,C$ joins by $A,B$ and $C,D$. They came from different cycles, so this merges them. Before this repair the two new directions had half-counts $z+1,z-1$. The repair equalizes them. Each selected old edge removed just two copies. Finally the $B,C$ join at the end of cut $2z$ is directly between the two surviving marked edges of cut 1, as required.\end{proof}
+
+
+\newpage
+\section{Choosing the cuts}\label{quota}
+We finish the induction for Theorem~\ref{rotation}. Take $q\ge2$ and let $p=\floor{q/4}+1$. At dimension $n-2$ use the marked half-count $p$. For now assume $p$ is admissible. Among the target ordinary half-counts choose two equal values $z$ to realize on the new directions. Match the remaining ordinary targets $t_i$ to the old ordinary half-counts $a_i$, largest to largest. Define
+\[
+                   b_V=4p-q,\qquad b_i=4a_i-t_i .
+\]
+Their sum is $2z$ by total counts. We have $1\le b_V\le 2p$ for $q\ge2$. It suffices that
+\begin{equation}\label{qcond}
+              z\ge2,\qquad 2\le b_i\le2a_i
+\end{equation}
+for every ordinary old direction. Indeed select a marked edge and both neighbors. Neither neighbor is marked, since equal successive flips would repeat a vertex. If the neighbors have the same label its quota still accommodates both. Fill the remaining quotas arbitrarily and apply the preceding splice.
+
+\para{Dimensions at least nine.}
+Since $p\le 2^{n-3}/n+1\le2^{n-3}/(n-2)$, the induction is available. Let $D,C$ be the target and old averages among the ordinary directions.
+\[
+ D=\frac{2^{n-1}-q}{n-1}\ge\frac{2^{n-1}}{n},
+ \qquad C=\frac{2^{n-3}-p}{n-3}.
+\]
+There are at most two target values and at least eight ordinary directions. Choose any repeated value. It exceeds two.
+
+\newpage
+Substitution gives
+\begin{align*}
+ 4C-D&=\frac{2D-b_V}{n-3}
+        \ge\frac{2^n/n-4}{n-3}\ge 7,\\
+ D-2C&=\frac{(n-5)D+b_V}{2(n-3)}
+       \ge\frac{(n-5)2^{n-1}}{2n(n-3)}\ge 3 .
+\end{align*}
+The last bounds hold at nine and persist by growth of the powers of two. Since $a_i$ and $t_i$ are within one of their averages, we get $4a_i-t_i\ge2$ and $t_i\ge2a_i$. This proves \eqref{qcond}.
+
+\para{Remaining dimensions.}
+For $n=4,6,7,8$ use the following choices with the same $p$. Direct division of $2^{n-1}-q$ among $n-1$ slots and $2^{n-3}-p$ among $n-3$ slots verifies both admissibility and \eqref{qcond}.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$n$ & Ranges of $q$ & Corresponding $z$\\
+\midrule
+4 & $2$ & $2$\\
+6 & $2$--$3$, $4$--$5$ & $6,5$\\
+7 & $2$--$5$, $6$--$9$ & $10,9$\\
+8 & $2$--$3$, $4$--$10$, $11$--$16$ & $18,17,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In dimension five use these transition sequences with marked direction zero, for $q=2,3$ in order.
+\begin{center}
+\texttt{01020131214121321202342413432434}\\
+\texttt{01020103012421312134042313424314}
+\end{center}
+The 32 successive words before the closing flip returns to the start are distinct in each case, as verified by recording prefix parities. Dimensions two and three have only $q=1$. This proves Theorem~\ref{rotation}.\hfill$\square$
+
+\newpage
+\section{Fitting the canonical pair on a line}
+Assume \eqref{eq:criterion}. We first consider the case $dr\ge 2^r$. Take a balanced Gray cycle on $r$ bits starting at the all-zero word. List only its even-weight words in cyclic order from zero. Then insert all $s$ masks. Finish with the odd-weight words of a second balanced cycle, in order just after its zero.
+
+\para{Checking the $r$ fixed rows.}
+Each cycle is read as a path from zero to zero. Deleting vertices cannot increase the number of changes in a particular coordinate. In the fixed rows the masks provide an all-zero break. Permute the coordinates of the second cycle to overlap the higher half-counts of the first as little as possible, as in Section~\ref{gray}. Adding the two lists of half-counts gives a balanced list of sum $2^r$, whose maximum is $\ceil{2^r/r}\le d$. These sums bound the runs.
+
+\para{Checking the changing rows.}
+Their active bits are constant on the first group and take the opposite value on the second. The two exterior transitions thus total one. Between these constant groups are $s$ arbitrary bits. The largest possible number of changes across that gap is the smallest odd number $s'$ at least $s$. Since $s\le2d-1$, this gives at most $1+s'\le2d$ transitions. Singletons present no difficulty.
+
+\displaybox{\key{Why a different cycle is needed.} When $dr<2^r$ this strategy would spend too many runs on the fixed rows. We give some changes to the changing rows instead. A short pattern of three flips then permits all $s$ masks to stay together.}
+
+\newpage
+\para{The tight case $dr<2^r$.}
+Set $q=2^r-dr$. The inequality in \eqref{eq:criterion} implies
+\[
+              q\le 2^r/(r+1),\qquad 2q-1+s'\le 2d .
+\]
+For the second bound note that $s'$ is $s$ or $s+1$, and $2q-1+s$ is odd when $s$ is even. We also have $q\ne1$. Otherwise $r$ divides $2^r-1$. The smallest prime $p$ dividing $r$ must then be odd. The order of $2$ modulo $p$ divides both $r$ and $p-1$, so is one, a contradiction.
+
+Use Theorem~\ref{rotation} on $r+1$ bits. The marked half-count is $q$ and every other half-count is $d$, since $2^r-q=dr$. Start between the first and second flips of the marked triple, translating this start to zero. Take every second vertex beginning with zero and delete the marked bit. The retained vertices are exactly the even-weight words of length $r+1$ before projection. We have listed all $r$-bit words, and their parity is the deleted bit.
+
+Each pair of successive flips uses distinct directions, including at closure. The marked bit therefore changes $2q$ times on the cyclic subsequence. The pair of flips immediately before zero and the pair just after zero each contain $V$. Thus the first and last active signs differ. Place all masks directly after zero in the first changing gap.
+
+For a fixed row, inserting zeros next to the zero word creates no transitions. For a changing row, including exterior zeros costs one, the other internal transitions cost $2q-2$, and the gap costs at most $s'$. This proves the desired bound $2q-1+s'\le 2d$ in both tables. Theorem~\ref{sharp} follows.\hfill$\square$
+
+\newpage
+\section{A numerical example at equality}
+Choose $(r,s,d)=(5,9,6)$. The inequality is tight since $64+9-1=72$. We have $q=2$. Number each five-bit column by its unsigned integer. The construction gives active order
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+0 &8&25&28&31&26&27&29\\
+30&24&20&6&12&15&9&5\\
+23&17&3&10&18&2&11&7\\
+19&22&14&4&21&13&1&16
+\end{tabular}
+\end{center}
+Insert all nine masks between 0 and 8. The last active integer 16 is a singleton in binary, so the implicit return to 0 also changes parity. The tables have 526 rows and 41 columns. Costs are ten and eleven.
+
+\para{What a computer can verify independently.}
+For a word layout the following dynamic program does not need to enumerate $2^s$ rows. Keep the largest run count ending in zero and one, initialized as $0,-\infty$. If the incoming pair is $a,b$, a free mask updates it to
+\[
+                        \max(a,b),\quad\max(a+1,b).
+\]
+At a prescribed active bit retain only the matching entry. Test separately with each initial active phase, thereby bounding both tables. For the fixed rows count directly.
+
+\para{What this leaves open.}
+The rectangle identity used to extract both signed counts is special to rank one. We have not shown that arbitrary higher-rank pairs compress to this form. The first natural test is whether simultaneous row triples and column pairs already determine the covering number on two-run matrices without any rank assumption.
+
+\newpage
+\section{Checks and antecedents}
+No large finite classification is needed in the proof. The following are tests of the argument and implementation.
+\begin{itemize}
+\item \sourcefile{rotations.py 14} generated 1,279 marked cycles through fourteen bits, checking 13,124,172 vertex visits. All have the prescribed spectrum and, when required, the three successive flips.
+\item \sourcefile{strips.py 13} tested 529 layouts using the dynamic program and 29 small full pairs by direct covering search and 4,945,574 intersection comparisons.
+\item \sourcefile{strips\_exhaust.cpp} checks all orders of the compressed template, ignoring permutations among masks, for $r=2$, $1\le s\le6$ and $r=3$, $1\le s\le3$. This gives 8,841,144 layouts in each of two separate phases and their joint requirement. At $(3,2)$ exactly 353,520 of 1,814,400 layouts attain the joint minimum of three.
+\item \sourcefile{transition\_words.cpp} maximizes over phase-constrained completions on all 7,141,672 words through length 14 containing both active and mask positions. In 52,722 the one-unit allowance of Lemma~\ref{gaps} is necessary.
+\end{itemize}
+
+\para{Provenance.}
+The unordered parity pair in Section~\ref{canonical} was already in the project's earlier \emph{Width} draft, together with a width bound without a rank assumption. Our additional claims concern the exact ordered threshold, minimum row count and classification at both minima for rank one, and the marked Gray cycle used here. The rectangle form of a rank-one change between Gram mates is established in S.\ Kim and S.\ Kirkland, \emph{Gram mates, sign changes in singular values, and isomorphism}, \arx{2304.07868}, Theorem 4.7. No priority claim is made for the sign rectangle or the parity argument.
+
+\newpage
+\section{Gray-code references}
+\begin{itemize}
+\item J.\ Robinson and M.\ Cohn, \emph{Counting sequences}, IEEE Transactions on Computers C-30 (1981), 17--23.
+\item G.\ S.\ Bhat and C.\ D.\ Savage,
+\href{https://doi.org/10.37236/1249}{\emph{Balanced Gray codes}},
+Electronic Journal of Combinatorics 3 (1996), R25. The four-layer cut pattern and the transition-count transformation in Section~\ref{splice} follow this method.
+\item A.\ J.\ van Zanten and I.\ N.\ Suparta,
+\href{https://old.math.nsc.ru/publishing/DAOR/content/2004/04/81.pdf}{\emph{Totally balanced and exponentially balanced Gray codes}}, Diskretnyi Analiz i Issledovanie Operatsii, Series 1, 11(4) (2004), 81--98. Theorems 2 and 3 extend the construction and give conditions on possible spectra. In particular the relaxation of the last adjacency condition is already in that paper.
+\item I.\ N.\ Suparta, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1n19/pdf}{\emph{A simple proof for the existence of exponentially balanced Gray codes}}, Electronic Journal of Combinatorics 12 (2005), N19. See Theorem 2.1 and its attribution to Knuth.
+\item T.\ M\"utze, \href{https://arxiv.org/abs/2202.01280}{\emph{Combinatorial Gray codes---an updated survey}}, Section 3.1. This gives the earlier history including Bakos.
+\end{itemize}
+
+\para{Priority question.}
+The construction of balanced cycles and the spectrum transformation are prior art. We need the marked count over its entire smaller range \emph{together with} two marked flips at distance two. Our proof selects a central cut and both neighboring edges to ensure that local feature. Existing general constructions might also imply it. A literature search is not a proof of originality.
+
+\end{document}

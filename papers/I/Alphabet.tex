@@ -1,0 +1,514 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Common settings}{MEASUREMENT DESIGN}
+\hypersetup{pdftitle={How many settings does a recurrent experiment need?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\ub}{\mathcal U}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\op}{\mathsf A}
+\newcommand{\oq}{\mathsf Q}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\tgt}{\tfrac1{10}}
+\begin{document}
+\dxtitle{THEORY\quad / \quad ONE FINAL INTERVENTION}{How many settings does a recurrent experiment need?}{Give a laboratory one box of calibrated values. It can write a value into a chosen hidden coordinate of two copies of a network. Each experimenter can choose freely from the box. How small can the box be if everyone must retain the best possible edit count?}
+
+\para{A computational barrier.} One \key{fixed seven-unit network}, with rational coefficients, turns any graph into a list of experiments. Each is individually solved with one edit. The minimum number of common values equals the vertex cover number. Only the input histories vary. A thirteen-unit version forces exactly two edits per experiment. The theorem allows arbitrary real settings and has inverse-polynomial margin slack.
+
+\para{An operational dimension.} A four-unit family gives a sharp scaling law. At resolution $w\downarrow0$, designable values cost $\Theta(w^{-s})$ and equally spaced values cost $\Theta(w^{-1})$. Any $0<s\le1$ is possible. The exponent $s$ is the box dimension of a reachable \emph{scalar projection}. This relationship follows from the available edits and the geometry of the decision rule.
+
+\displaybox{At 44 agreement steps the four-unit examples need exactly 256, 1,024, 24,488 and 32,684 values, respectively, over all $2^{44}$ histories. A product structure lets us count them without visiting $2^{44}$ pairs.}
+
+These are designed networks. A separate study, \emph{Nine}, asks the same optimization question on trained weights. Its finite counts have no assumed fractal interpretation.
+\reviewline
+
+\newpage
+\section{One task, two resources}
+
+A state $h$ in a tanh recurrent network evolves by
+\[
+ h^+=f(hW+uE+b),\qquad o=h^+O+d,\qquad f=\tanh
+\]
+with $f$ applied coordinatewise. Start at zero, present the cue $(c,1,0,0)$ with $c=-1$ or $+1$, and present $T$ signals $(0,0,u_t,u_t)$ with $u_t\in\{-1,1\}$. The two streams agree. Two copies with opposite cues thus have identical signal histories. The final challenge $(0,0,y,-y)$ has either orientation $y=\pm1$.
+
+Immediately before that challenge we may overwrite up to $k$ distinct coordinates by numbers from $[-1,1]$. Use the same indices and values in both copies. Success means opposite signs on the first output with both absolute values at least $\tau=1/10$. A stronger version requires the positive-cue output to have sign $y$ and the negative-cue output sign $-y$. We can also require the tag output to be positive on both with margin $\tau$. Our examples set that output to 1, and every separating edit works in the correct direction with $y=1$.
+
+\para{Coordinate cost.} For a history $z$, minimize the number of overwritten coordinates subject to success. Use $k+1$ if infeasible. A common finite set $S\subset[-1,1]$ restricts the possible values of \emph{each} overwrite. The choices may depend on $z$ and may repeat within a trial.
+
+\para{Alphabet cost.} For a collection $\cs$ of histories, $\op(\cs)$ is the smallest $|S|$ preserving the unrestricted coordinate cost on every $z\in\cs$. Let $\oq(\cs)$ denote the minimum for an arithmetic progression in $[-1,1]$, any offset or step. A full-span grid has both endpoints. A history requiring no edit, or infeasible with all values, imposes no constraint.
+
+\sidenote{This is an offline design problem. The history is known. Storage of the numbers, computation to find a witness, and the number of trials with an unknown history are separate costs.}
+
+\newpage
+\section{Resolution and simple upper bounds}
+
+For a finite instance one can retain all levels used by a single optimal witness on each positive feasible case. Therefore
+\[
+   \op(\cs)\le k|\cs|.
+\]
+If we require a uniform safety gap, we also have a bound independent of the number of histories.
+
+\begin{proposition}
+Suppose every positive feasible cost is attainable at margin at least $\tau+\ve$. For fixed edited indices, suppose the achieved margin is $L$-Lipschitz in the sup norm of the settings. Then a full-span grid with $1+\max(1,\ceil{L/\ve})$ values suffices.
+\end{proposition}
+\begin{proof}
+With $q$ equal subdivisions of $[-1,1]$ the nearest level is at most $1/q$ away. Rounding every edit changes the margin by at most $L/q$. Restriction cannot improve the cost.
+\end{proof}
+
+For a single update one may take $L=\|W\|_1\|O\|_1$, with the matrix norm equal to the largest absolute column sum. Tanh is 1-Lipschitz, as are minima and maxima of coordinate projections with possible sign changes. Section~\ref{sec:three} shows that the order $1/\ve$ is sharp for grids even for three histories and for optimized levels when the list can grow.
+
+\begin{center}
+\begin{tikzpicture}[x=4.0cm,y=.56cm]
+\foreach \y in {0,1.65}{\draw[linec] (-1,\y)--(1,\y);}
+\foreach \x in {-.89,-.78,-.715,.58,.67,.82}{
+\fill[sea] (\x,0) circle (2.5pt);}
+\foreach \i in {0,...,16}{\fill[rust] ({\i/8-1},1.65) circle(2.1pt);}
+\node[anchor=west,sea,font=\scriptsize\sffamily] (a) at (1.04,0) {Free levels};
+\node[anchor=west,rust,font=\scriptsize\sffamily] at (1.04,1.65) {Equal spacing};
+\end{tikzpicture}
+\end{center}
+\figcap{The same short high-resolution neighborhoods may be separated by a long empty interval. An arithmetic progression pays for crossing that interval. This illustration shows placement only.}
+
+\newpage
+\section{Two projections generated by one sign stream}
+
+Both constructions use two scalar states $a,b$ starting at zero after the cue. Driven by the first signal sign, they evolve by
+\[
+  a^+=f(\rho b+\delta u),\qquad b^+=f(a),
+  \qquad 0<\rho<1,\quad\delta>0.
+\]
+Define increasing contractions $\phi_\pm(x)=f(\rho f(x)\pm\delta)$, $X_0=\{0\}$, $X_{m+1}=\phi_-(X_m)\cup\phi_+(X_m)$, and $Y_m=f(X_m)$.
+
+\begin{lemma}\label{lem:product}
+After $2m$ signals the attainable pairs are exactly $X_m\times Y_m$.
+\end{lemma}
+\begin{proof}
+For $j\ge2$, $a_j=\phi_{u_j}(a_{j-2})$. Also $a_1=\phi_{u_1}(0)$. Hence the even and odd subsequences depend on disjoint choices of signs. The last value of $b$ is $f(a_{2m-1})$.
+\end{proof}
+
+Let $g$ be the positive fixed point of $\phi_+$, let $h=f(g)$ and $I=[-g,g]$. Both maps take $I$ into itself. There is a unique nonempty compact set $K=\phi_-(K)\cup\phi_+(K)$, by contraction of the map on compact sets in Hausdorff distance. It contains both endpoints. In particular
+\[
+ d_H(X_m,K)\le g\rho^m,\qquad d_H(Y_m,f(K))\le g\rho^m .
+\]
+The two first-level intervals cover $I$ exactly when $\rho f(g)\ge\delta$. Then $K=I$. Otherwise the images are disjoint.
+
+\para{What the product buys.} It lets us approximate the two endpoints of a chosen edge independently. Later, using \emph{every} history, it prevents a poorly covered portion of each projection from hiding behind a missing pair. Such a product condition need not hold for general networks.
+
+\newpage
+\section{A single network realizing vertex cover}\label{sec:vc}
+
+\begin{theorem}\label{th:vc}
+For every fixed integer $k\ge1$ there is one rational tanh network of width $6k+1$ and a polynomial-time construction taking an undirected simple graph $G$ with $n\ge2$ vertices to histories $\cs_G$ of length $O(\log n)$. Each history needs exactly $k$ edits. For all three success criteria
+\[
+             \op(\cs_G)=\text{minimum vertex cover size of }G .
+\]
+Each cover has a realization using dyadic levels of $O(\log n)$ bits. The equality holds simultaneously for thresholds in an inverse-polynomial neighborhood of $\tau$.
+\end{theorem}
+
+\para{The network.} Make $k$ copies $(a_j,b_j)$ of the preceding pair, using $(\rho,\delta)=(3/4,1/8)$. With inputs $(c,d,u,v)$ add states
+\[
+ s^+=f(2s+c-d),\qquad t^+=f(\beta t+d),\qquad \beta=7/8.
+\]
+The cue uses $d=1$. Subsequently $c=d=0$. Through the challenge, $s$ is zero for the positive cue and below $-9/10$ for the negative cue when untouched. The positive clock $t$ decays. Put $\lambda=2^{-24}$,
+\[
+ H(z)=2 f(1/4)-f(1/4+z/64)-f(1/4-z/64),
+\]
+\[
+ L=H(a_1+b_1)+\sum_{j=2}^k\bigl(H(a_1-a_j)+H(b_1-b_j)\bigr).
+\]
+Use first output $\tau+s^++\lambda t^+-L$ and constant tag 1. Calculate $L$ from the edited state through the new activations. Each of $2k-1$ differences needs two units. The shared $f(1/4)$ needs one. These units never feed back into the others. Total width is $2k+2+2(2k-1)+1$.
+
+\newpage
+\section{Why unintended edits cannot win}
+
+For $|z|\le2$, the triangular integral for a second difference gives
+\begin{equation}\label{eq:H}
+    2^{-14}z^2\le H(z)\le 2^{-11}z^2.
+\end{equation}
+Indeed $1/4\le -f''(x)=2 f(x)(1-f(x)^2)\le 2$ on $[3/16,5/16]$, using $x-x^3/3\le f(x)\le x$ for $x\ge0$. Integrate against the triangular kernel of base $2|z|/64$ and height $|z|/64$. The function $H$ is even and strictly increasing on $[0,2]$.
+
+Suppose $a,b\ge1/10$ immediately before editing. Allow margin $\tau+\sigma$ where $|\sigma|\le\ve\le\lambda/2$. Editing $s$ makes the responses identical. Otherwise the negative-cue output is below $-7/10$ even if the clock changes, since $L\ge0$. Thus success implies
+\[
+    L\le \lambda t^+-\sigma\le\lambda+\ve<2^{-23}.
+\]
+Every argument of $H$ has absolute value below $1/16$ by \eqref{eq:H}. If one copy of $a$ and one of $b$ were untouched, the triangle inequality would give $a+b<3/16$, impossible. An entire group was overwritten. This consumes all $k$ edits. Hence the clock is intact.
+
+Write $\eta=\lambda t^+$ for its unedited contribution at the query. If $|\sigma|<\eta$, set $w=H^{-1}(\eta-\sigma)$. A menu of values succeeds exactly when it meets
+\begin{equation}\label{eq:two}
+              [-a-w,-a+w]\ \cup\ [-b-w,-b+w].
+\end{equation}
+Necessity follows from the first term of $L$. Sufficiency follows by overwriting all copies in the opposite group with the same successful value. This also proves that fewer than $k$ edits fail, even with real values. All other coordinates, including auxiliary activations, have been accounted for.
+
+\newpage
+\section{Putting graph edges into binary histories}
+
+Number vertices $1,\ldots,n$. Let $\ell=\ceil{\log_2 n}$, $M=2^\ell$,
+\[
+ c_i=\tfrac18+\tfrac{i}{32M},\quad m=8(\ell+5),\quad
+ T=2m,\qquad \ve=2^{-32}\beta^{2m+1}.
+\]
+For edge $ij$, oriented in increasing order for definiteness, choose signs making $a$ close to $c_i$ and $b$ close to $c_j$. The required tolerance is $\Delta=(3/4)^m$.
+
+\para{Backward choice.} On $J=[-1/4,1/4]$ the image $\phi_+(J)$ contains $[0,1/4]$ in its interior. This follows by checking the endpoints with $x-x^3/3\le f(x)\le x$ for $x\ge0$. Reflect for $\phi_-$. The targets $c_i$ and $\arctanh(c_j)$ both belong to $J$.
+Repeatedly choose the branch of the same sign as the current target and apply its inverse. After $m$ choices, starting this composition at zero instead of the final inverse image costs at most $\Delta/4$. Apply $f$ once more on the second projection. Interleave the two sign lists in forward order by Lemma~\ref{lem:product}.
+
+\para{Turing model.} Each target admits a preimage with uniform clearance from the ends of $J$. One may choose the sign using a fixed small tolerance inside the overlap. At each stage approximate the chosen preimage to error at most $\Delta/16$, staying in $J$. The total forward error is at most $\Delta/4$ from these steps, plus at most $\Delta/4$ initially. The starting inverse tanh can likewise be approximated within $\Delta/16$. These are computations on compact subintervals where the series for $\arctanh$ converges geometrically. All intermediate values require only $O(m)$ bits of absolute precision. No exact sign decision at a near tie is required.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.51cm,font=\scriptsize\sffamily]
+\foreach \n/\x/\y in {1/0/0,2/1.5/2,3/3/0,4/4.5/2} {\coordinate (p\n) at (\x,\y);}
+\draw[thick,cool] (p1)--(p2)--(p3)--(p1) (p3)--(p4);
+\foreach \n/\col in {1/white,2/sea,3/sea,4/white} {\node[draw=sea,circle,inner sep=2pt,fill=\col,text=ink] at (p\n) {\phantom{\n}};}
+\foreach \n/\col in {1/ink,2/white,3/white,4/ink} {\node[text=\col] at (p\n) {\n};}
+\draw[thick,->,rust] (5.5,1)--(7,1);
+\foreach \y/\a/\b in {3/1/2,1.8/2/3,.6/1/3,-.6/3/4}{
+ \draw[linec] (8,\y)--(15,\y);
+ \foreach \i in {\a,\b}{\fill[rust] ({7.4+1.7*\i},\y) circle (2pt);}}
+\foreach \i in {2,3}{\draw[thick,sea] ({7.4+1.7*\i},-1)--({7.4+1.7*\i},3.5);}
+\end{tikzpicture}
+\end{center}
+\figcap{Four edges give four histories. The two dots on each row indicate the levels corresponding to its endpoints. Levels 2 and 3 jointly cover the graph.}
+
+\newpage
+\section{Separation, slack and both directions}
+
+If $t_0=f(1)$, $t_{i+1}=f(\beta t_i)$, then
+\[
+ \frac{\beta^q}{32}< t_q\le\beta^q,\qquad q\ge0.
+\]
+Indeed, $t_i\le\beta^i$ and $f(x)\ge x(1-x^2/3)$ on $[0,1]$. The factors multiplying $\beta$ in the lower recursion have product at least $\exp(-\sum_{i\ge0}\beta^{2i}/2)>1/16$, since $\log(1-z/3)\ge-z/2$ for $0\le z\le1$. Also $t_0>1/2$. Thus
+\[
+ 2^{-29}\beta^{2m+1}<\eta\le2^{-24}\beta^{2m+1}.
+\]
+
+\para{From a cover.} Choose the values $-c_i$ for the vertices in the cover. For an incident endpoint, editing the opposite group to that value gives
+\[
+ L\le 2^{-11}\Delta^2 < \eta/2 .
+\]
+For the strict inequality use $m\ge48$, $(6/7)^5<1/2$ and $6/7<\beta$. In particular $2^{18}(6/7)^{2m}/\beta<1/2$. This works even at threshold $\tau+\ve$.
+
+\para{Back to vertices.} At threshold $\tau-\ve$, every winning set of values must contain one within
+\[
+ \Delta+\sqrt{2^{14}(\eta+\ve)}<2^{-\ell-7}
+\]
+of $-c_i$ or $-c_j$. Indeed the square-root term is below $2^{-4}\beta^m$, $\beta^6<1/2$, and $\Delta/\beta^m=(6/7)^m<2^{-9}$. Both original coordinates exceed $1/10$. Since the label separation is $2^{-\ell-5}$, these neighborhoods are disjoint. Decode every value in one to its unique vertex and discard the rest. Every edge is covered. The preceding section forces exactly $k$ edits even at the relaxed threshold, proving Theorem~\ref{th:vc}.\hfill$\square$
+
+\newpage
+\section{Consequences for design}
+
+\para{Hardness.} Deciding whether $q$ levels suffice is NP-hard even for each of these fixed rational networks. This is a reduction from Vertex Cover, with the objective preserved exactly. The graph vertices used in the reduction are the \emph{settings}. All queries choose from the same constant number of neurons. On the promised encodings one may decode the incident labels to polynomial precision and use a vertex cover certificate. We make no claim of NP membership for arbitrary real networks and arbitrary thresholds.
+
+\para{What changes at one named coordinate.} With an editable group specified in advance for every history in the construction, the required values are intervals. Sort by right endpoint, choose the earliest such endpoint, delete all intervals hit by it, and repeat. The first remaining interval must be hit. Any hit in it can be moved to its right endpoint without losing a later interval. Thus this rule is optimal given the interval order. Allowing a choice of group produces the hard union of two intervals.
+
+\para{Can a setting occur naturally?} Even if each value must appear somewhere in these dynamics, the reduction survives. To represent $-c_i$ take the first projection produced by reversing all sign polarities in an encoding of $c_i$. It lies within $\Delta$ of the target. Now $L\le 2^{-11}(2\Delta)^2$. The sharper numerical inequality $2^{20}(6/7)^{96}/\beta<1/2$ leaves room even here. This argument permits reusing a scalar in a different coordinate. It does not require that the entire edited state occur naturally.
+
+\para{Scope of sensitivity.} The positive-cue memory is exactly zero, a fixed point of an expanding map. All statements take the specified signs and weights literally. The margin slack concerns the test threshold. Robustness to arbitrary perturbations throughout the recurrence would be a different assertion.
+
+\newpage
+\section{A four-unit instrument for measuring dimension}
+
+Use $k=1$, any fixed $0<\rho\le 3/5$ and $\delta=1/16$. The two code states $a,b$ are as before. The last two coordinates and the first logit are
+\[
+ s^+=f((\log 3)s+c),\qquad p^+=f(a+b),\qquad
+ o=s^+/5+p^+.
+\]
+Tag output is 1. Here $\log$ is natural. This four-unit example uses a specified nonrational coefficient. After the cue the two $s$ values are $\pm s_0$ with $s_0=f(1)$. On signals $s_{j+1}=f((\log3)s_j)$ for the positive copy. Put
+\[
+ r=\tfrac34\log3,\qquad
+ e_m=(s_{2m+1}-1/2)/5,\qquad w_m=\arctanh(e_m).
+\]
+
+\begin{lemma}\label{lem:clock}
+For some constant $C>0$, $w_m\sim C r^{2m}$. In particular $\rho^m=o(w_m)$.
+\end{lemma}
+\begin{proof}
+The map has a fixed point at $1/2$, with derivative $r$. On $[1/2,1]$ it is increasing, strictly concave and $r$-Lipschitz. Hence $z_j=s_j-1/2>0$ and $z_j\le r^j z_0$. Taylor expansion shows $z_{j+1}/(r z_j)=1+O(z_j)$. The product of these positive ratios converges to a positive constant. Use $\arctanh(x)\sim x$ and $r^2>3/5$.
+\end{proof}
+
+The two logits are $f(a+b)\pm(\tau+e_m)$. Without edits, success is equivalent to $|a+b|\le w_m$. Overwriting $s$ kills the difference and overwriting $p$ does nothing. Thus every other pair can be solved at cost one, with margin $\tau+e_m$ by exact cancellation. Its eligible values are precisely the two intervals in \eqref{eq:two} with $w=w_m$.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.59cm,font=\small\sffamily]
+\foreach \j/\text in {0/{Overwritten $a$},1/{Overwritten $b$}}{
+ \node[anchor=east,cool] at (0,\j) {\text};
+ \draw[linec] (.35,\j)--(7.2,\j);}
+\draw[sea,very thick] (1.05,0)--(2.25,0);
+\draw[rust,very thick] (4.7,1)--(5.9,1);
+\foreach \x/\y/\label in {1.65/0/{-b},5.3/1/{-a}}{\draw[ink] (\x,\y-.2)--(\x,\y+.2);\node[anchor=south] at (\x,\y+.15) {$\label$};}
+\end{tikzpicture}
+\end{center}
+\figcap{Two eligible intervals for one history. A setting near the negative of the untouched variable cancels its contribution. This is how a two-dimensional state creates a scalar design problem.}
+
+\newpage
+\section{Counting all experiments by two projections}
+
+Let $N(Z,w)$ be the minimum number of closed intervals of radius $w$ covering a set $Z\subset[-1,1]$. Centers can be clipped to $[-1,1]$. Write $X=X_m$, $Y=Y_m$, $w=w_m$, and $\op_m$ for the minimum number of levels over all $2^{2m}$ histories. Use the reflected level set $P=-S$.
+
+\begin{theorem}\label{th:proj}
+One has
+\[
+      N(Y,w)-1\le\op_m\le N(Y,w)\le N(X,w).
+\]
+The first two bounds give $\op_m=N(Y,w)$ if any of the following conditions holds.
+\begin{enumerate}
+\item $N(X,w)>N(Y,w)$.
+\item $N(X\cup Y,w)\ge N(Y,w)+2$.
+\item Both projections avoid $[-w,w]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Covering $Y$ suffices. Tanh maps a radius-$w$ cover of $X$ to one of $Y$, using images of centers. If $P$ misses some $b\in Y$ by more than $w$, every $a\in X$ it misses must lie within $w$ of $-b$. Otherwise the pair $(a,b)$, attainable by Lemma~\ref{lem:product}, requires an edit and receives no hit. One extra center therefore covers $X$. This proves the bounds and case 1.
+
+If a point in each projection is missed, add two centers to cover the union. This proves case 2. In case 3, on the positive halves all attainable pairs need an edit. Hence the positive centers cover at least one entire positive half. The smaller covering number there is that of $Y$, again by contraction. Apply the same reasoning to negative halves. The centers cannot be shared across signs.
+\end{proof}
+\figcap{The additive one can matter. With both projections equal to a singleton at zero the task requires no edit and each projection needs a center.}
+
+\newpage
+\section{A continuum of exponents}
+
+Let $\oq_m$ denote the minimum number if levels must be equally spaced. A single value and the empty set are allowed. Let $B_m$ be the analogous minimum on full-span grids.
+
+\begin{theorem}\label{th:dim}
+For each $s\in(0,1]$ some \emph{fixed} four-unit network above has a reachable limiting set $K$ of box dimension $s$, and
+\[
+ \op_m=\Theta(w_m^{-s}),\qquad
+ \oq_m=\Theta(w_m^{-1}),\qquad B_m=\Theta(w_m^{-1}).
+\]
+If $K=[-g,g]$, one has the sharper equivalents
+\[
+ \op_m\sim\oq_m\sim h/w_m,\qquad B_m\sim1/w_m,
+ \qquad h=\tanh(g).
+\]
+\end{theorem}
+
+\para{Transferring the exponent.} For $l_m=g\rho^m$ the cover numbers obey
+\[
+ N(f(K),w_m+l_m)\ \le N(Y_m,w_m)
+ \ \le N(f(K),w_m-l_m)
+\]
+for large $m$. Tanh is bi-Lipschitz on $I$. Thus two-sided power estimates on $K$ transfer through Theorem~\ref{th:proj}. More generally if the box dimension exists and is positive then
+\[
+       \lim_m\frac{\log\op_m}{\log(1/w_m)}
+       =\dim_{\rm B} K.
+\]
+The geometric object is the support of one scalar code. The product of both projections is used to force coverage. The exponent need not equal the dimension of the whole reachable state set.
+
+\displaybox{A factor of two increase in resolution costs about $s$ extra bits per setting index in the sense $\log_2 \op_m=s\log_2(1/w_m)+O(1)$ under the power bounds. Step-by-step ratios can oscillate.}
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.166cm,font=\scriptsize\sffamily]
+\foreach \y in {4,8,12,16}{\draw[linec] (0,\y)--(10,\y);\node[anchor=east,cool] at (0,\y) {\y};}
+\foreach \x/\t in {0/4,2/12,4/20,6/28,8/36,10/44}{\node[anchor=north,cool] at (\x,0) {\t};}
+\draw[cool] (0,0)--(10,0);
+\node[anchor=west,cool] at (0,18.2) {Bits, $\log_2\op_m$};
+\draw[thick,sea] (0,2.0000)--(1,2.0000)--(2,3.0000)--(3,4.0000)--(4,4.0000)--(5,5.0000)--(6,5.0000)--(7,6.0000)--(8,6.0000)--(9,7.0000)--(10,8.0000);
+\fill[sea] (0,2.0000) circle (.95pt);\fill[sea] (1,2.0000) circle (.95pt);\fill[sea] (2,3.0000) circle (.95pt);\fill[sea] (3,4.0000) circle (.95pt);\fill[sea] (4,4.0000) circle (.95pt);\fill[sea] (5,5.0000) circle (.95pt);\fill[sea] (6,5.0000) circle (.95pt);\fill[sea] (7,6.0000) circle (.95pt);\fill[sea] (8,6.0000) circle (.95pt);\fill[sea] (9,7.0000) circle (.95pt);\fill[sea] (10,8.0000) circle (.95pt);
+\node[anchor=west,sea] at (10.08,8) {$1/4$};
+\draw[thick,rust] (0,2.0000)--(1,3.0000)--(2,4.0000)--(3,5.0000)--(4,5.3923)--(5,6.0000)--(6,7.0000)--(7,8.0000)--(8,8.0000)--(9,9.0000)--(10,10.0000);
+\fill[rust] (0,2.0000) circle (.95pt);\fill[rust] (1,3.0000) circle (.95pt);\fill[rust] (2,4.0000) circle (.95pt);\fill[rust] (3,5.0000) circle (.95pt);\fill[rust] (4,5.3923) circle (.95pt);\fill[rust] (5,6.0000) circle (.95pt);\fill[rust] (6,7.0000) circle (.95pt);\fill[rust] (7,8.0000) circle (.95pt);\fill[rust] (8,8.0000) circle (.95pt);\fill[rust] (9,9.0000) circle (.95pt);\fill[rust] (10,10.0000) circle (.95pt);
+\node[anchor=west,rust] at (10.08,10) {$7/20$};
+\draw[thick,blue] (0,2.0000)--(1,4.0000)--(2,5.0000)--(3,6.4594)--(4,7.7415)--(5,8.9944)--(6,10.1267)--(7,11.2574)--(8,12.3723)--(9,13.4810)--(10,14.5798);
+\fill[blue] (0,2.0000) circle (.95pt);\fill[blue] (1,4.0000) circle (.95pt);\fill[blue] (2,5.0000) circle (.95pt);\fill[blue] (3,6.4594) circle (.95pt);\fill[blue] (4,7.7415) circle (.95pt);\fill[blue] (5,8.9944) circle (.95pt);\fill[blue] (6,10.1267) circle (.95pt);\fill[blue] (7,11.2574) circle (.95pt);\fill[blue] (8,12.3723) circle (.95pt);\fill[blue] (9,13.4810) circle (.95pt);\fill[blue] (10,14.5798) circle (.95pt);
+\node[anchor=west,blue] at (10.08,13.4) {$1/2$};
+\draw[thick,ink] (0,2.0000)--(1,3.5850)--(2,5.2479)--(3,6.6439)--(4,7.9658)--(5,9.1849)--(6,10.3902)--(7,11.5807)--(8,12.7277)--(9,13.8670)--(10,14.9963);
+\fill[ink] (0,2.0000) circle (.95pt);\fill[ink] (1,3.5850) circle (.95pt);\fill[ink] (2,5.2479) circle (.95pt);\fill[ink] (3,6.6439) circle (.95pt);\fill[ink] (4,7.9658) circle (.95pt);\fill[ink] (5,9.1849) circle (.95pt);\fill[ink] (6,10.3902) circle (.95pt);\fill[ink] (7,11.5807) circle (.95pt);\fill[ink] (8,12.7277) circle (.95pt);\fill[ink] (9,13.8670) circle (.95pt);\fill[ink] (10,14.9963) circle (.95pt);
+\node[anchor=west,ink] at (10.08,16.25) {$3/5$};
+
+\end{tikzpicture}
+\end{center}
+\figcap{Index length before rounding versus signal count $T$. Curves are labelled by $\rho$.}
+
+\newpage
+\section{Intervals and the cost of spanning empty space}\label{sec:three}
+
+The transition between a gap and an interval occurs at
+\[
+          \rho_*=\frac{\delta}{f(f(2\delta))}.
+\]
+Indeed at contact $\rho f(g)=\delta$, so $g=f(2\delta)$. The fixed point $g$ increases with $\rho$, by iteration or the implicit derivative. We have $\rho_*<3/5$. At and above contact the invariant set is all of $I$.
+
+For an interval of length $2h$, $N([-h,h],w)=\ceil{h/w}$. Thus the projection theorem gives $\op_m\sim h/w_m$. An equally spaced set covering that interval gives the same leading constant. A full-span grid of step at most $2w_m$ suffices. To see the matching necessity, take the positive interval $[h/3,2h/3]$. Each projection has points in it with gaps $O(l_m)$ including the gaps at the ends. The reflected grid must cover one of the two entire positive slices. Expanding the covering radius by $O(l_m)$ must cover a fixed central subinterval. For large $m$ this requires two or more connected intervals. Hence the spacing is at most $2w_m+O(l_m)$. This proves the claim about $B_m$.
+
+\para{Three histories already suffice for a large ratio.} Choose targets $h/3$, $h/3+6w_m$ and $2h/3$. Realize three histories with each of their two coordinates within $l_m$ of its target. Three freely chosen levels suffice and the feasible sets are disjoint for large $m$. Any progression meeting them has spacing at most $8w_m+2l_m$ and diameter bounded away from zero. Thus $\oq/\op=\Theta(1/w_m)$ even with a movable grid. As the optimum slack is $e_m\sim w_m$, the general rounding order is attained. This calculation concerns the selected three histories.
+
+\newpage
+\section{Disjoint interiors and the pressure formula}
+
+It remains to prove the range of powers below contact and the grid cost there. We include the classical one-dimensional pressure argument to make explicit where dynamics enters the proof.
+
+Suppose $0<\rho\le\rho_*$. Write $I_u=\phi_{u_1}\cdots\phi_{u_j}(I)$ for a word $u$ of length $j$, and $d_u=|I_u|/|I|$ for normalized length. Distinct first-level intervals have disjoint interiors. All derivatives on $I$ are between some $c>0$ and $\rho<1$. The functions $\log\phi_\pm'$ are Lipschitz there, with constant $L$.
+
+\begin{lemma}\label{lem:distortion}
+For $D=\exp(2gL/(1-\rho))$,
+\[
+ D^{-1}\le\phi'_u(x)/\phi'_u(y)\le D,\quad
+ D^{-1}d_ud_v\le d_{uv}\le Dd_ud_v .
+\]
+\end{lemma}
+\begin{proof}
+The log chain rule bounds the difference by the sum of $L$ times the distances after successive suffixes. The geometric series gives $\log D$. Compare average derivatives over $I_v$ and $I$ for the second assertion.
+\end{proof}
+
+For $t\ge0$ put $Z_j(t)=\sum_{|u|=j}d_u^t$. The logarithms are additive up to $t\log D$. Adding that constant makes the sequence subadditive and subtracting it makes it superadditive. The common limit
+\[
+ P(t)=\lim_j j^{-1}\log Z_j(t)
+\quad\text{satisfies}\quad |\log Z_j(t)-jP(t)|\le t\log D .
+\]
+Here $P(0)=\log2$, $P(1)\le0$, and for any $v>0$
+\[
+ v\log c\le P(t+v)-P(t)\le v\log\rho .
+\]
+There is exactly one zero $s\in(0,1]$.
+
+\newpage
+\section{Why the exponent is the dimension}
+
+Stop each infinite sign sequence at the first prefix $u$ for which $|I_u|\le w$, with $w<2g$. The stopped collection $\mathcal S$ is finite. Each length lies in $(\kappa w,w]$, where $\kappa=D^{-1}\min(d_+,d_-)>0$. Distinct stopped intervals have disjoint interiors, and their union covers $K$.
+
+For $j$ at least the largest stopping length, partition all words of length $j$ by stopped prefix. By bounded distortion,
+\[
+ Z_j(s)\asymp\sum_{u\in\mathcal S}
+             d_u^s Z_{j-|u|}(s)\asymp\sum_{u\in\mathcal S}d_u^s .
+\]
+Take $Z_0(s)=1$. Since $P(s)=0$, every $Z_i(s)$ lies between $D^{-s}$ and $D^s$. Therefore
+\[
+          |\mathcal S|\asymp w^{-s}.
+\]
+One interval of radius $w$ meets at most $2+2/\kappa$ stopped interiors up to endpoint conventions, hence at most a constant number of stopped sets. Each $I_u$ contains points of $K$, including both endpoints. Consequently $N(K,w)\asymp w^{-s}$.
+
+\para{Every exponent occurs.} For $\rho$ in any compact subinterval of $(0,\rho_*]$, the contractions and derivative bounds give a common distortion constant. Thus $j^{-1}\log Z_j(t)$ converges uniformly for $t\in[0,1]$. It is continuous in both parameters. The unique zero is continuous as well, by strict decrease and compactness. At $\rho_*$, $Z_j(1)=1$ for every $j$. As $\rho\downarrow0$, $s\le \log 2/\log(1/\rho)\to0$. This proves the full range by continuity.
+
+\sidenote{The argument proves a power bound with multiplicative constants for each fixed parameter. It does not assert convergence of the normalized covering numbers in the disjoint case.}
+
+\newpage
+\section{Why equal spacing still pays the full exponent}
+
+Choose a fixed positive cylinder $J=I_{++}$, of positive length and bounded away from zero. The reflected progression must cover either all positive $X_m$ or all positive $Y_m$ lying above some sufficiently small fixed $d>0$. Indeed if both have a missed point, take their pair. Both projections contain approximants to the two endpoints of $J$ or their images under $f$, as applicable. These force a span bounded below independently of $m$.
+
+\para{A short forced gap.} Let $c_0=\min_{I}f'>0$, $\kappa$ the child ratio bound from the last section. Follow descendants inside $J$ until first reaching length at most $16w_m/(\kappa c_0)$. For large $m$ this is a proper descendant. The two endpoints are separated by more than $16w_m/c_0$. They remain in $K$, and their images under $f$ are separated by more than $16w_m$. Choose the approximating points of whichever entire positive slice must be covered. The approximation costs $o(w_m)$ per endpoint.
+
+These two points require distinct levels. Their distance is $O(w_m)$, so the step of the progression is $O(w_m)$. A span bounded below then forces $\Omega(1/w_m)$ levels. A full-span grid of step at most $2w_m$ gives the reverse order. This completes Theorem~\ref{th:dim}.\hfill$\square$
+
+\para{Four histories in the disjoint case.} Choose three positive $X_m$ points in a cluster of diameter $O(w_m)$ with mutual gaps above $4w_m$, by using both endpoints and an interior point of a suitably larger stopped cylinder. The interior point can be taken at a child endpoint, at a fixed fraction from both ends by the child length bound. Do the same in $Y_m$. Pair corresponding points. Choose a fourth pair near the two negative extrema. Its targets are separated by a fixed distance from the first three. Two of the first three edits must target the same projection, forcing small spacing. This variant yields a bounded free cost and a diverging grid cost.
+
+\newpage
+\section{A finite verification of the dimension examples}
+
+Here are exact minima $\op_m$. The left column counts signals after the initial cue. A row corresponds to $2^T$ histories on each instrument.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$T$ & $\rho=1/4$ & $7/20$ & $1/2$ & $3/5$\\
+\midrule
+ 4 &4&4&4&4\\
+ 8 &4&8&16&12\\
+12 &8&16&32&38\\
+16 &16&32&88&100\\
+20 &16&42&214&250\\
+24 &32&64&510&582\\
+28 &32&128&1,118&1,342\\
+32 &64&256&2,448&3,063\\
+36 &64&256&5,302&6,783\\
+40 &128&512&11,434&14,941\\
+44 &256&1,024&24,488&32,684\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Finite algorithm.} At most $2^m$ locations per projection suffice. Sort them and place each interval of length $2w$ starting at the first uncovered point. Each such point forces a new interval and extending rightward is optimal. If a projected value is known to within $e$ and $l\le w\le u$, use radii $u+e$ and $l-e$ for rigorous lower and upper bounds. The resulting counts coincide in every row. Use Theorem~\ref{th:proj} to obtain $\op_m$. For $\rho=3/5$ at $T=16,24$, the union test matters. The lower bounds on $N(X\cup Y,w)$ were 104 and 622 respectively.
+
+\para{An important distinction.} These are finite counts of scalar settings. The number of candidate histories is far larger. There are at most two coordinates to choose between, even when the common set contains thousands of distinct values.
+
+\newpage
+\section{Checks on the limiting exponents}
+
+For the separated cases we can enclose the exponent independently of the finite-history counts. Each entry is an integer numerator over $2^{18}$. The inequalities are strict.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\rho$ & Lower & Upper & Approximate $s$\\
+\midrule
+1/4&130,287&130,296&0.4970\\
+7/20&171,626&171,642&0.6547\\
+1/2&258,297&258,343&0.9854\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a bounded positive test function with positive infimum on $J_0=[-1/4,1/4]$ consider
+\[
+  (\mathcal L_t v)(x)=
+  \sum_{\pm}\bigl(\rho(1-f(x)^2)(1-\phi_\pm(x)^2)\bigr)^t
+                       v(\phi_\pm(x)).
+\]
+Both maps preserve $J_0$. On $I$ the distortion lemma gives
+$\mathcal L_t^j v(x)\asymp Z_j(t)$ uniformly in $j$. Thus $\mathcal L_t v\ge c v$ with $c>1$ proves $P(t)>0$. The reversed inequality with $0<c<1$ proves $P(t)<0$. Continuity of $v$ is unnecessary.
+
+\para{How the test is certified.} Partition $J_0$ into 4,096 cells. Floating point suggests positive integers for a function constant on each cell. Enclose each derivative by bounding its two nonnegative factors separately. Use the minimum and maximum weights over every possible image cell. Powers with dyadic exponents are bounded by successive integer square roots on a $2^{84}$ scale, rounded downward and upward as needed. Compare the resulting integers in every cell. The bounds use only the final inequalities. No convergence claim for a numerical eigenvector is needed.
+
+\figcap{See \sourcefile{pressure.py} and \sourcefile{pressure.log}. The table checks the pressure zeros. It is independent of a regression or a trend fitted to the preceding table.}
+
+\newpage
+\section{The six-vertex experiment}
+
+The construction in Theorem~\ref{th:vc} with six vertices uses 128 signs. A separate shorter encoding takes just 44. It uses the \emph{same} network and the same levels
+\[
+               -\,\{33,34,35,36,37,38\}/256.
+\]
+For each of 15 possible edges, \sourcefile{edge-histories.json} gives a string with 11 hex digits. Preserve leading zeros. Each bit, most significant first, gives an agreement sign, 0 for $-1$ and 1 for $+1$. Endpoints here are indexed from zero in code.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Minimum levels & \multicolumn{3}{c}{Number of labelled graphs}\\
+\midrule
+0&&1&\\
+1&&171&\\
+2&&4,970&\\
+3&&21,837&\\
+4&&5,788&\\
+5&&1&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\para{How to verify the table.} Use the dynamics to generate the allowed choices on every edge. Enumerate all 64 menus on the proposed values for each graph. Separately, split on an edge and branch on which endpoint to take in an optimal cover. Both procedures give the same cost on all 32,768 graphs.
+
+Integer enclosures check that the natural coordinates for the short histories differ from their target values by at most $1/4096$. At threshold $\tau+2^{-36}$ both endpoints work. At $\tau-2^{-36}$ the universal necessary condition \eqref{eq:H} still places a successful value strictly within $1/512$ of one endpoint. Thus no real values can do better. A literal matrix evaluation using all choices of distinct edited indices and the six settings gives matching results on 645 and 43,305 history--edit combinations for $k=1,2$. That last replay is numerical.
+
+\newpage
+\section{Arithmetic checks and reproducibility}
+
+The proofs of the two main theorems do not depend on the following programs. These instructions reproduce the numerical examples from the bundle root. The last computation uses a temporary executable.
+
+\begingroup\small
+\begin{verbatim}
+python3 code/cover_graph.py edge.json
+python3 code/edge_network.py edge.json
+python3 code/pressure.py
+g++ -std=gnu++20 -O3 code/scale.cpp -o scale
+python3 code/scale_packet.py 22 | ./scale
+\end{verbatim}
+\endgroup
+
+\para{Small runs.} The interval scale is $2^{352}$. To enclose tanh of $|x|\le2$ use the positive Taylor sum of degree 48 for $\exp(|x|/2048)$ and square twelve times with outward rounding. The tail is below one unit. Each recurring Taylor term loses less than two units to floors, so adding 97 units suffices. Enclose the increasing quotient $(z-1)/(z+1)$. Exact zero is handled as a special case. The clock calculation uses
+\[
+ \log3=\sum_{j\ge0}(2j+1)^{-1}4^{-j}.
+\]
+After 190 terms the tail is below $2\cdot4^{-190}$. For the last inverse tanh use 23 terms with remainder below $2\cdot10^{-47}$ on $[0,0.1]$.
+
+\para{Millions of projections.} The faster scale is $2^{60}$. For $|x|\le1/4$ the degree-18 exponential sum at $2|x|$ has tail below one unit. With all floors the final tanh error is below 20 units. If the current error is $e$, the next two-step error is at most $.6(e+20)+21$. This stays below 83 from zero, giving at most 103 on the other projection. We allow 128. Sorting preserves a sup error bound on matched point lists. All comparisons to the fast clock intervals then use integers.
+
+\newpage
+\section{Where this fits}
+
+\para{Fractal memory.} Fractal activation patterns in recurrent networks are established. See \href{https://doi.org/10.1162/08997660360675099}{Ti\v{n}o and colleagues, \emph{Architectural bias in recurrent neural networks: Fractal analysis}} (2003), Mayer and Obst (\arx{2205.09348}) and Fadera (\arx{2501.11357}). Hutchinson's \emph{Fractals and self-similarity} (1981) gives the classical contraction framework. For the pressure and dimension background see Mauldin and Urba\'nski, \emph{Dimensions and measures in infinite iterated function systems} (1996). A related rigorous test-function method is developed by Pollicott and Vytnova (\arx{2012.07083}).
+
+\para{Hitting and control.} Karp's 1972 list includes Node Cover. Piercing unions of intervals is classical, for example Tardos, \emph{Transversals of 2-intervals}, and the literature surveyed in Zerbib (\arx{1703.02939}). Minimal reachability hardness in control is treated by Jadbabaie et al.\ (\arx{1710.10244}). For complexity of network explanations and circuit selection see \arx{1905.09163} and \arx{2410.08025}.
+
+\para{Actions across cases.} Global recourse methods, including \arx{2009.07165} and GLANCE (\arx{2405.18921}), study small reusable action sets. Counterfactual-faithful quantization (\arx{2605.17160}) studies how quantizing a model changes recourse. Our weights stay fixed. What we buy is access to scalar levels, reusable in different coordinates, while preserving each case's minimum number of coordinates.
+
+\para{Candidate contribution.} The precise reductions in Theorems~\ref{th:vc} and \ref{th:proj}, and the resulting comparison between free and equally spaced settings in Theorem~\ref{th:dim}, are the claims to check for precedence. The classical tools above are not priority claims. The constructions establish possibilities under exact dynamics, without drawing inferences about the prevalence of these structures in trained systems.
+\end{document}

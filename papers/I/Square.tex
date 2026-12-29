@@ -1,0 +1,471 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\renewcommand{\dxdate}{27 DEC 2026}
+\dxmark{Sharp sample sizes}{SQUARE\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={How few cases can conceal a failure of nesting?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\mc}[1]{m_{#1}}
+\newcommand{\hord}{\mathcal H}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ot}[1]{{\small\ttfamily #1}}
+\begin{document}
+\dxtitle{FURTHER RESULTS ON INCREMENTAL COVERAGE}{How few cases can conceal\\a failure of nesting?}{
+Two experiments have the same best scores at every budget and the same unique smallest complete menu of tests. In the first, a single ordering works optimally at every stage. In the second, every ordering fails somewhere, but randomizing can reduce the worst expected loss by the largest possible factor. How small can such a pair be?
+}
+
+Require all joint observations on any two tests and on any $r$ cases to match. Even if the entire score histogram must agree at each budget, the minimum number of cases for a common complete menu of size $n\ge5$ is
+\[
+              \boxed{\quad n^2 + 2\max(0,r-2n+4).\quad}
+\]
+It is achieved simultaneously with the fewest extra tests. At $n=4$ the answer is $17+2\max(0,r-3)$. We give the small exceptions when the change between the matrices must have rank one. At pair order on both axes all sharp sizes are achievable with the tests in a single common order in which every case occupies at most two intervals.
+
+\displaybox{\key{An example.} Six primary tests suffice to hide a difference in ordering even from every joint observation on eight cases at once. The minimum is 36 cases. Asking for agreement on nine at once raises the minimum to 38. An exhaustive score check of the first pair can be compressed despite a library of 261 tests.}
+
+This note gives the lower bounds, finite starting tables, extension rules and checks. The general theory of the stopping game and of minimum width is in \emph{Timing}. We repeat the arguments needed for the case bounds.
+\reviewline
+
+\newpage
+\section{Definitions and results}
+Each table has $N$ labeled cases and $P$ labeled tests. The binary entry at $(i,j)$ says whether test $j$ detects case $i$. The support of a case is its set of detecting tests. Repeated cases count separately. The score $f(S)$ is the number of cases hit by the chosen tests. Write $g_k$ for its maximum over $k$-sets, and $g_0=0$.
+
+For two tables $E,H$ require the following.
+\begin{enumerate}
+\item On every set of at most $r$ named cases the two multisets of column bit patterns agree. On every set of at most two named tests the multisets of row patterns agree. Here $r\ge2$.
+\item Both have the same unique minimum cover $T$, of size $n$. Call its tests primary. For each $k$, the score histograms of \emph{primary} $k$-sets agree. They include multiplicities.
+\item Some permutation of $T$ is perfect in $E$, attaining $g_k$ at every prefix. In $H$ put $D_k=g_k-f(S_k)$ for the first $k$ tests of a permutation, and require
+\[
+ d=\min_{\pi}\max_{1\le k<n} D_k(\pi)>0,\qquad
+ \min_\lambda \max_{1\le k<n}\Ex_{\pi\sim\lambda}D_k(\pi)=d/(n-1).
+\]
+Here $\lambda$ ranges over distributions on permutations of $T$.
+\end{enumerate}
+In these conditions each maximum uses the full library. The argument on page 4 shows every $H$ maximum is attained on primary tests, so the $g_k$ coincide through $n$. It follows that $n\ge4$, since test pairs already determine the scores through stage two.
+
+\begin{theorem}[Size]\label{th:size}
+The least $N$ under these conditions is
+\[
+ \begin{cases}
+ 17+2(r-3)_+ & n=4,\\
+ n^2+2(r-2n+4)_+ & n\ge5,
+ \end{cases}
+\]
+where $x_+=\max(0,x)$. Both lines are attained with $P=n+p_r$ where $p_2=2$ and $p_r=2^r-1$ for $r\ge3$, the minimum in \emph{Timing}.
+\end{theorem}
+
+\newpage
+\begin{theorem}[Cost of a rank constraint]\label{th:rank}
+At the minimum width, requiring $\operatorname{rank}_{\RR}(E-H)=1$ changes the preceding answers only in the following entries.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(n,r)$ & Any rank & Rank one & Rank one, width free\\
+\midrule
+$(4,2)$ & 17 & 21 & 17\\
+$(5,2)$ & 25 & 26 & 25\\
+$(5,r)$, $r\ge6$ & $2r+13$ & $2r+14$ & $2r+14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first two rows one more test suffices for the last column. In every entry rank two suffices for the unrestricted minimum at minimum width.
+\end{theorem}
+\begin{theorem}[Additional structure]\label{th:strong}
+All claimed minima admit distinct columns, $d=1$, strict inferiority of every set using extras through size $n$, and matching score histograms at every size even after stratification by the number of extras. When $r=2$ the columns can be ordered identically in both experiments so that every row has at most two runs of ones.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[x=.52cm,y=.26cm]
+\draw[->,ink] (0,0)--(17,0) node[right]{$r$};
+\draw[->,ink] (0,0)--(0,18);
+\foreach \i in {0,4,8,12,16}{
+  \draw[linec] (0,\i)--(16,\i);
+  \node[left,font=\small] at (0,\i){\i};}
+\foreach \i in {2,4,...,16}{\node[below,font=\small] at (\i,0){\i};}
+\draw[very thick,sea] (2,0)--(8,0)--(16,16);
+\foreach \i in {2,...,16}{\fill[sea] (\i,{max(0,2*(\i-8))}) circle(2.4pt);}
+\node[anchor=west,font=\small\bfseries\sffamily,text=sea] at (.5,14){Additional cases beyond 36};
+\draw[->,rust] (6.6,7) -- (7.95,.95);
+\node[left,font=\small,text=rust] at (6.9,7.7){Last free order};
+\end{tikzpicture}
+\end{center}
+\figcap{Six primary tests. Each unit of agreement past eight cases costs two more cases. The price in extra tests is already exponential in $r$. Lines between the integer data points are only a visual guide.}
+
+\newpage
+\section{Lower bounds}
+\subsection{Two adjacent purchases}
+The total loss on each order is at least $d$. Equality in the randomization requirement forces the minimizing mixture to use only orders with a sole loss of $d$, each of the $n-1$ positions appearing with probability $1/(n-1)$. This proves the assertion about common $g_k$. We call an optimal set tight and the order losing only at $j$ a witness at $j$.
+
+Write $a_i=g_i-g_{i-1}$, $c=a_n\ge1$, and $h_i=a_i-a_{i+1}-2d$ for $1\le i<n$. Swap the purchases in positions $i,i+1$ on the witness at $i$. Only the $i$th prefix changes, so its new loss $D'$ is at least $d$. Submodularity gives the identity
+\[
+        h_i=D'-d+\#\{\text{previously missed cases hit by both tests}\},
+\]
+where the count means cases missed before the two purchases and hit by \emph{both} of the two tests. Thus all $h_i$ are nonnegative and
+\begin{equation}\label{eq:mass}
+ N=nc+n(n-1)d+\sum_{i=1}^{n-1}i h_i\ \ge n^2 .
+\end{equation}
+At equality all $h_i=0$, $c=d=1$, and $g_k=n^2-(n-k)^2$.
+
+\para{Some immediate consequences.}
+If $h_1=0$, the first two tests in the witness at 1 are disjoint and have degree $g_1-d$ each. Here degree means the number of hits of the test. In general both of these tests are suboptimal as singletons.
+
+Let $m_j$ be the number of cases private to $j$ within $T$, with primary support exactly $\{j\}$. In the last-loss witness each of the last two tests has at least $c+d$ private cases, with sum at most $2c+2d+h_{n-1}$. The excess of the missed count at $n-2$ over their sum is the number of cases with primary support exactly that pair. In particular it is zero at $h_{n-1}=0$.
+
+\newpage
+\subsection{How many rows can stay private?}
+\begin{lemma}\label{lem:priv}
+In $H$ we have $r\le\max_{j\in T}m_j\le a_2-d$.
+\end{lemma}
+\begin{proof}
+A tight \emph{primary} set of size $k<n$ missing $j$ gains at least $m_j$ when $j$ is added. If $m_j>a_3$, every such tight set from size two on contains $j$. Thus $j$ lies in the first pair of the witness at 1, so it is a suboptimal singleton. In the witness at 2 it must be second or third. Swap the second and third if necessary. Adding $j$ to the tight singleton now gives gain at most $a_2-d$. When $m_j\le a_3$ the claim follows directly from the curvature bound.
+
+The intersection in the entire library of the supports of the $m_j$ private cases is exactly $\{j\}$. Otherwise another test could replace $j$. If $m_j<r$, row order $r$ transfers this unique position to $E$, including its full vector. Indeed the intersection still has size one, and intersecting with any further row specifies its entry. If all $m_j<r$ these $n$ distinct vectors would transfer the perfect order.
+\end{proof}
+With $\varepsilon=a_2-d-r\ge0$ eliminate $a_2$ using $a_2=c+2(n-2)d+\sum_{i\ge2}h_i$. This gives
+\begin{align}
+ N-2r={}& (n-2)c+(n^2-5n+10)d +h_1 \notag\\
+        &+\sum_{i=3}^{n-1}(i-2)h_i+2\varepsilon . \label{eq:rate}
+\end{align}
+Replacing $c,d$ by one gives $N\ge n^2+2(r-2n+4)$, hence the lower bound in Theorem~\ref{th:size} for $n\ge5$.
+
+\para{Why the second stage appears.}
+The first-stage witness places every unusually private test among two suboptimal singletons. The second-stage witness then limits how many genuinely new hits that same test can supply. A bound from its degree alone would be weaker.
+
+\newpage
+\subsection{A column that transfers only partially}
+We record a refinement for the exceptional cases below. Suppose $a_2-d=r>a_3$. Then some primary $z$ of $H$ has $m_z=r$ by Lemma~\ref{lem:priv}. There is just one. If two did, every tight primary pair would be the same. The witness at 3 could start an order through this pair and the witness at 1 could complete it perfectly.
+
+Every other primary column transfers to $E$ as an entire vector. The $r$ private rows of $z$ identify a single test in $E$ by intersection. Together with the transferred vectors this gives a cover. They cover respectively the original private cases of $z$ and every other case. Hence they are precisely the primary menu in $E$. The new column has exactly the same private cases relative to this menu, and the same degree as the old $z$, by comparing total primary degrees.
+
+Moreover its \emph{name} is $z$. It must belong to every tight primary pair in $E$ by $m_z>a_3$. The tight pairs are identical by the named test law and at least two distinct ones exist by the splicing argument. Their intersection is exactly $\{z\}$. We do not yet know that the other transferred columns keep their names.
+
+\para{A useful counting identity.}
+At $N=n^2$, writing $e_j$ for a degree and $w_S$ for the multiplicity of exact primary support $S$, one has in either table
+\[
+ \sum_{j\in T}(m_j-1)
+ =\sum_{j\in T}(2n-1-e_j)
+       +\sum_{\sz S\ge3}(\sz S-2)w_S .
+\]
+This counts incidences by rows and by columns. Every term on the right is nonnegative. We use it to exclude the first possible square.
+
+\newpage
+\section{Four stages}
+\subsection{The extra unit}
+Suppose $n=4$, $N=16$. Take the disjoint first pair $u,v$ in the $H$ witness at 1. Both degrees are six. The pair stays disjoint in $E$. For each of the other two tests its private count is determined by the named pair law, since the complementary triple includes $u,v$ and its triple intersection is zero.
+
+The first witness ends by installing a test outside $u,v$ having one private case. Also the perfect $E$ order must change score at size three, the only place it can fail in $H$. Hence one of $u,v$ has one private case in $E$ and, by the common histogram and the two fixed counts, one does in $H$ too. The witness at 3 forces two private counts of two. Thus both tables have private counts $1,1,2,2$.
+
+In the counting identity on page 6 the two degree-six tests already account for the left side. Neither table has a primary support of size three or larger. Inclusion--exclusion therefore fixes every primary score by the pair law. This contradiction gives $N\ge17$.
+
+\subsection{Extra row order}
+We also need $N-2r\ge11$. When $h_1=0$, the first disjoint pair argument still transfers the two private counts outside the pair. As before two distinct primary tests in $H$ have private count $c$, one inside the pair and one outside. The other two have at least $c+d$ each and sum at most $2c+2d+h_3$. Thus $r\le c+d+h_3$. By \eqref{eq:mass},
+\[
+           N-2r\ge 2c+10d+h_3\ge12.
+\]
+Suppose then $h_1\ge1$. By \eqref{eq:rate},
+\[
+             N-2r=2c+6d+h_1+h_3+2\varepsilon .
+\]
+To have a value smaller than 11 requires $c=d=1$ and $\varepsilon=0$. We rule this out next.
+
+\newpage
+\subsection{Resolving the remaining ambiguity}
+Now $a_2-1=r>a_3$, so use the partially transferred test $z$ from page 6. Call the tight pair reached by the last-loss witness $zx$ and that of the first-loss witness $zy$. These pairs are distinct by splicing. Let $v$ be the fourth label.
+
+Both $z,y$ are suboptimal as singletons, so $x$ is optimal. The last-loss witness gives $m_y,m_v\ge2$. The first-loss witness must therefore end with $x$, which has private count one. Every tight primary triple in $H$ omits $x$. The witness at 2 starts with $v$, an optimal singleton, then installs $y,z$ in some order.
+
+Write $D(ij)$ for the loss of a pair. The swap inequality applied at 2 gives
+\[
+       D(vy)+D(vz)\le 2+h_2,\qquad D(vz)\ge1.
+\]
+But the missed private cases of $x,z$ alone total $1+(a_2-1)=a_2$. Since a tight pair misses $a_3+a_4$, this gives $D(vy)\ge1+h_2$. Thus
+\[
+             D(vy)=1+h_2,\qquad D(vz)=1 .
+\]
+Also $D(xy)>D(vy)$ by counting missed private cases of $v,z$.
+
+\para{No hidden permutation remains.}
+On $x,y,v$ the transferred column vectors realize the same named singleton and pair scores. They must keep their names. Only $y$ is suboptimal, and the unequal pair scores with $y$ distinguish $x$ and $v$.
+
+In both tables adding $z$ to $v$ gains exactly $a_2-1=r$, the private count of $z$. Every nonprivate hit of $z$ is therefore already hit by $v$. On rows private to $x$ or $y$ among $\{x,y,v\}$, test $z$ cannot hit. Thus the true private counts of $x,y$ coincide between tables, as does that of $z$. The histogram fixes the remaining one at $v$. All triple scores would agree, which is impossible. This proves the four-stage lower bound.
+
+\newpage
+\section{Extra restrictions from rank one}
+For a rank-one change all nonzero difference rows are equal up to sign, by binary entries. On the changing rectangle write the two signs of columns as classes $L,R$. Each active row switches from precisely one class to the other within that rectangle. Row weights force $\sz L=\sz R$. Every unchanged row meets both classes equally by comparison with an active row using the row pair law. This is the elementary rank-one case in the theory of Gram mates.
+
+\subsection{Five stages at high row order}
+Let $n=5$, $r\ge6$, and suppose $N=2r+13$. By \eqref{eq:rate}, $c=d=1$, $h_1=h_3=h_4=\varepsilon=0$ and $h_2=r-6$. Page 6 applies. The test $z$ changes, since otherwise all primary vectors transfer.
+
+In fact each other primary vector stays fixed at its own label. Suppose a second primary changed. Its old vector, transferred to $E$, would have to occur at another changed primary of the opposite sign. A fixed copy would already have been present in $H$, violating uniqueness. Neither label of this matched pair is $z$, by the transfer description. These two columns agree on every unchanged row. On changing rows the one with the same sign as $z$ can hit only where $z$ hits. That member would have no private case in $H$, a contradiction.
+
+The degree of $z$ is $g_1-1=r+2$ since $h_1=0$. Its $r$ private cases leave just two nonprivate hits. The other labels on those two rows form two subsets $U,V$ of the remaining four labels. Each label's number of occurrences is fixed by the test pairs. One occurs twice, since adding $z$ in second position to the start of the second witness gains at most $a_2-1=r$ and at least $r$. One occurs zero times, since the first witness begins with a disjoint pair containing $z$.
+
+\newpage
+\noindent Thus at most two labels occur once. Even the unordered sizes $\sz U,\sz V$ are determined. Indeed the total missed counts over all $k$-subsets are
+\[
+       \sum_{j=1}^n w_j\binom{n-j}{k},\qquad
+       w_j=\sum_{\sz S=j}w_S .
+\]
+These determine the $w_j$ by triangular inversion. Compare with the identical table after erasing $z$. Each incidence at $z$ moves a row from size $j$ to $j+1$, so these differences determine all numbers moved from each size, starting at zero. This recovers the two sizes. With at most two singly occurring labels the two subsets are now determined up to exchange. All primary scores would coincide, a contradiction. The lower bound of $2r+14$ therefore applies at any width.
+
+\subsection{Only two extra tests}
+Now assume $r=2$ and $P=n+2$. Let the two extras be $u,v$. Call a position forced if a row is supported there alone. Every pair of unforced positions except $uv$ is itself a row support. Otherwise omitting just that pair leaves a competing $n$-cover. Neither $u$ nor $v$ is forced.
+
+Every position of the changing rectangle is unforced. Indeed one test of each sign would just give a permutation. For two or more of each sign no singleton there can arise, by the description on page 9. A class of size three or larger is impossible, since a pair within a class cannot then be a row support, and many such pairs would be required.
+
+Hence two positions have each sign. No unforced position can lie outside these four since a crossing pair between an outside position and a position in the rectangle cannot occur. Consequently $u,v$ lie inside it and have opposite signs. Otherwise the other same-sign pair is a support which switches to $uv$ alone, violating coverage.
+
+Call the primary positions in the rectangle $b,c$. Each has private count at least two in both systems, from its required pairs with the extras. There is also a row $bc$. All other private counts stay the same. Only a choice using exactly one of $b,c$ can change primary score.
+
+\newpage
+\subsection{Rank one at four stages with two extras}
+In a perfect $E$ order the tight triple has to change score. Thus the omitted position is one of $b,c$ and has private count at least two. So $c_{\rm end}:=g_n-g_{n-1}\ge2$ and \eqref{eq:mass} gives $N\ge20$. Equality would force $d=1$, $c_{\rm end}=2$ and every $h_i=0$.
+
+Write $a,z$ for the remaining two labels. Count active $H$ rows at each of the four patterns on $a,z$, with sign positive if $b$ occurs and negative if $c$ occurs. These counts sum to zero and sum to zero on either bit separately, by the named test law. The triple score change forces a nonzero count at $00$. Thus the four signed counts are a nonzero multiple of parity. In projection on the primary labels we see supports
+\[
+                       b,\quad ac,\quad zc,\quad azb
+\]
+or the $b,c$ interchange. Together with the $bc$ row this means every pair intersects. This contradicts the disjoint pair forced by $h_1=0$. Thus $N\ge21$.
+
+\subsection{Rank one at five stages with two extras}
+Suppose $N=25$. A tight quadruple omits a label outside $b,c$ since it must leave just one case. Its score is unchanged. A perfect $E$ order must therefore change score at its triple. Call that triple $a,z,c$ and call the remaining fifth test $t$. The tight quadruple must omit $t$, so $m_t=1$ in both tables.
+
+As above, count the active rows on $a,z$, now forgetting $t$. Their parity forces every pair among $a,z,b,c$ to meet. Consequently the disjoint pair starting the first witness in $H$ consists of $t$ and another label $x$. Their combined private count is at least four, since the complementary triple misses at least four and the pair is disjoint. Thus $m_x\ge3$.
+
+\newpage
+\noindent The witness starting with that pair ends by installing a different test of private count one. The last witness forces two private counts of two. Thus $x$ is the only label with private count at least three. It must be one of $b,c$. Otherwise the two private twos would be exactly $b,c$, but no case is supported on just the two final labels of the last witness, and there is a $bc$ row.
+
+The size-four histogram fixes the unordered private counts of $b,c$. The number of cases with exact primary support $tb$ also stays fixed. Indeed $tx$ is disjoint in both tables and the total number of $tb$ and $tc$ supports is unchanged by the rectangle switch. The perfect triple of $E$ leaves out $t,b$ with four misses instead of more than four in $H$, so $b$ must be the position whose private count decreases. Hence $x=b$. The $E$ misses would then be $1+2+0=3$, impossible. This proves all lower bounds.
+
+\section{Verification method for the upper bounds}
+The rest of the proof uses finite examples of at most seven primary labels and explicit extensions. A word denotes the exact support of one case. An exponent indicates multiplicity. We compare joint counts via intersections. For any core with a proposed curve compute
+\[
+     L(S)=g_{\sz S}-\sum_{R:R\cap S\ne\varnothing} w_R
+\]
+on all primary subsets and check nonnegativity. The reachable tight sets of size zero start with the empty set. At each size keep a tight set precisely when deleting a single member leaves a previously kept set. An empty level proves impossibility of perfection. A witness is checked by direct substitution on its prefixes.
+
+We give enough data to repeat the finite checks. The programs in the bundle also compare full histograms and verify the physical tests. The searches used to find the templates play no role in the lower bounds or the verification. These finite checks use ordinary integer arithmetic.
+
+\newpage
+\subsection{Two physical tables of rank difference two}
+For $r=2$ the following rows are already in common two-run order. Primary labels are the digits $0$ through $n-1$. Read each column by its label in the header.
+\begin{center}
+\begingroup\ttfamily\footnotesize\renewcommand{\arraystretch}{.95}
+\begin{tabular}{@{}cc@{\hskip 2.4em}cc@{}}
+\multicolumn{2}{c}{\side{Four stages}} & \multicolumn{2}{c}{\side{Five stages}}\\
+E & H & E & H\\
+\textcolor{rust}{012534} & \textcolor{rust}{012534} & \textcolor{rust}{0132645} & \textcolor{rust}{0132645}\\ \midrule
+001010 & 001010 & 0011000 & 0011000\\
+001010 & 001010 & 0011000 & 0011000\\
+001001 & 001001 & 0001001 & 0001001\\
+000110 & 000110 & 0010100 & 0010100\\
+000011 & 001100 & 0010001 & 0001100\\
+001100 & 000011 & 0001100 & 0010001\\
+001100 & 000011 & 0001100 & 0010001\\
+010000 & 100000 & 0100000 & 1000000\\
+010011 & 101100 & 0110001 & 1001100\\
+010011 & 101100 & 0110001 & 1001100\\
+100000 & 010000 & 1000000 & 0100000\\
+100000 & 010000 & 1000000 & 0100000\\
+101111 & 011111 & 1011000 & 0111000\\
+110000 & 110000 & 1100000 & 1100000\\
+110000 & 110000 & 1100000 & 1100000\\
+110110 & 110110 & 1111000 & 1111000\\
+111100 & 110011 & 1101100 & 1110001\\
+ &  & 0000010 & 0000010\\
+ &  & 0000010 & 0000010\\
+ &  & 0000010 & 0000010\\
+ &  & 0000010 & 0000010\\
+ &  & 0000010 & 0000010\\
+ &  & 0100010 & 1000010\\
+ &  & 1000111 & 0100111\\
+ &  & 1110110 & 1110110\\
+\bottomrule
+\end{tabular}\endgroup
+\end{center}
+For $k\ge1$ use $g_k=N-(n-k)^2$. In each line below first read a perfect $E$ path, then one $H$ witness at each of $1,\ldots,n-1$ in order.
+\begin{center}\ttfamily
+3021\qquad 2130\quad 3210\quad 3021\\
+34021\qquad 42130\quad 14230\quad 34210\quad 34021
+\end{center}
+\figcap{Full subset and path checks, including strictness for every extra through size $n$, and exact rational elimination for the rank, are in \sourcefile{short\_square.py}. The two matrices of a given size are compared row by row in the order printed.}
+
+\newpage
+\subsection{Rank one and two extra tests}
+Use three primary cores with labels in the order $a,z,b,c,t,e$, truncated to $m=4,5,6$ letters. Here a trailing numeral gives the multiplicity of the whole preceding word. The following are $H$ supports.
+\begin{quote}\small\ttfamily
+\side{L4}\quad a3 z3 b3 zb2 azb c2 ac2 zc2 bc abc2\\[3pt]
+\side{L5}\quad a2 z2 b4 azb c3 ac zc bc zbc2 t at3 zt2 azt azct bct\\[3pt]
+\side{L6}\quad a2 z2 b4 azb c3 ac zc bc2 zbc2 t6 azt act e\\
+\hspace*{2.1em}ae4 ze2 abce zte2
+\end{quote}
+For the physical tables add extras $u,v$. Mark as active one copy of each entry of the list
+\[
+                      b,\ ac,\ zc,\ azb,\ b,\ c .
+\]
+In active rows replace $b$ by $bv$ and $c$ by $cu$ in $H$. In $E$ use the opposite replacements $cu$ and $bv$. All other rows are neutral and shared. If only $b$ or only $c$ occurs among these two letters on a neutral row, replace it by $bu$ or $cv$ respectively. If both occur, leave them alone, except that in the single \ot{abce} of L6 also insert $u,v$.
+
+This difference has rank one. A neutral row meets $bv,cu$ equally often. Intersections within and between rows therefore agree. For columns, on active rows each of the two signs occurs three times. Each outside letter occurs equally often under each sign. This proves the pair law in both directions.
+
+\begin{center}\begin{tabular}{@{}lcll@{}}
+\toprule
+ & $N$ & Common order & $g_k$ for $k\ge1$, $q=m-k$\\\midrule
+L4&21&\ot{abzucv}& $21-q(q+1)$\\
+L5&26&\ot{azbvtcu}& $26-q^2$\\
+L6&36&\ot{bzavcuet}& $36-q^2$\\
+\bottomrule
+\end{tabular}\end{center}
+The common orders have at most two runs per row on both sides.
+
+\newpage
+\subsection{Small verifications and extension of L6}
+Here are perfect $E$ orders followed by $H$ witnesses in increasing stage order.
+\begin{center}\small\ttfamily
+czab\qquad azbc\quad bazc\quad bcaz\\
+cazbt\qquad abzct\quad zabct\quad cazbt\quad ctbaz\\
+ctazbe\qquad btazce\quad abtzce\quad azbtce\quad ctazbe\quad ctebaz
+\end{center}
+The primary reachable tight families in $H$ are as follows. Each bar advances one cardinality and the next layer after the printed list is empty.
+\begin{quote}\small\ttfamily
+L4\quad b c | zc bc\\
+L5\quad z c | ac ct | bct\\
+L6\quad a z c | az ct ce | act cte | bcte
+\end{quote}
+Verify the score bounds on physical subsets by the rule on page 12. With $a,z$ both selected interchange $b,c$ and $u,v$ on the choice of tests. Otherwise keep the choice. The score in $H$ equals that of the resulting choice in $E$, checked on at most $256$ subsets. Every use of extras is strictly suboptimal up to size $m$.
+
+\para{Extension.}
+In L6 take $F=n-6$ new labels and append them to the common order. Insert a singleton for each, and two copies of each pair involving at least one new label. Replace every such pair touching $b$ or $c$ by its old letter alone, expanded neutrally as before. This preserves the two-run property. It adds $F^2+12F$ rows, giving $N=n^2$.
+
+For $x\le6$ physical core tests and $i$ new labels selected, write $B$ for the number of blocks $\{b,u\},\{c,v\}$ represented, and $o$ for the number selected outside them in the core. Loss from $n^2-(n-x-i)^2$ equals core loss plus
+\[
+      2i(2-B) + 2(F-i)(x-o-B).
+\]
+Indeed the new misses are $(F-i)^2+2(4-o)(F-i)+2F(2-B)$. The second correction in the loss counts repeated purchases from the same block.
+
+\newpage
+\noindent Both corrections are nonnegative. If $x>6$ but $x+i\le n$, the new singleton and new--new pair misses alone total $(F-i)^2>(n-x-i)^2$. This proves strict exclusion. The histogram map still works, since it preserves $B,o$ and hence the added misses for any $x$, also above the horizon.
+
+Any perfect primary path restricts to a perfect path in the core by nonnegativity. The perfect $E$ order and the first five $H$ witnesses extend by appending the new tests. For a later loss insert some of them after \ot{cteb} in the last witness and append the others. Both blocks are represented there, so this moves the sole loss by the desired number of stages.
+
+\section{A single block with many copies}
+The remaining constructions will replace one primary label $z$ by a family of masks. First work only with primaries. Use the following seeds.
+\begin{center}
+\begin{tabular}{@{}lrrrll@{}}
+\toprule
+Seed & $n_0$ & $N_0$ & $z$ & Private at $z$ & Intended use\\
+\midrule
+C4 & 4 & 17 & 3 & 3 & $n=4$\\
+C5 & 5 & 25 & 1 & 5 & $n=5,\ r\le5$\\
+W5 & 5 & 25 & 4 & 6 & $n=5,\ r\ge6$\\
+V5 & 5 & 26 & 1 & 6 & same, rank one\\
+C6 & 6 & 36 & 1 & 8 & $n\ge6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=2$ these constructions use three extra tests, so use C4 and C5 only for the last column of the table on page 3. For $r\ge3$ they give the required minimum width.
+
+\para{How to read a seed.}
+The next page gives three lines per seed. First come $H$ row supports on the labels $0,\ldots,n_0-1$. A superscript counts copies of a whole word. Second come the active supports, one copy each. To obtain $E$ toggle $z$ on precisely the active rows. For W5 only, then interchange names $1,2$ throughout $E$. Call this last permutation $\sigma$, the identity on all other seeds. The third line gives the perfect $E$ order followed by the $H$ witnesses, as before.
+
+\newpage
+\subsection{Primary data}
+\begin{flushleft}\ttfamily\small
+\side{C4}\quad 0 1$^2$ 01 2$^2$ 02$^2$ 012$^2$ 3$^3$ 03 13 013 123\\
+\hspace*{2.8em}\textcolor{rust}{01 2 03 123}\\
+\hspace*{2.8em}\textcolor{blue}{0312\qquad 2310 1320 0312}\\[7pt]
+\side{C5}\quad 0$^2$ 1$^5$ 2$^2$ 012$^2$ 3 03 13 23$^3$ 4 04$^2$ 24$^2$ 34$^2$ 034\\
+\hspace*{2.8em}\textcolor{rust}{2 13 03 012}\\
+\hspace*{2.8em}\textcolor{blue}{31024\qquad 14203 20134 31024 31402}\\[7pt]
+\side{W5}\quad 0 1 01$^2$ 2$^2$ 02 12$^2$ 012 3$^2$ 03$^2$ 13$^2$ 023 4$^6$ 034 234\\
+\hspace*{2.8em}\textcolor{rust}{234 13}\\
+\hspace*{2.8em}\textcolor{blue}{04132\qquad 14320 34120 04231 04123}\\[7pt]
+\side{V5}\quad 0$^3$ 1$^6$ 2 3$^2$ 23$^2$ 023$^2$ 4$^2$ 24$^2$ 024 0124$^2$ 034$^2$ 134\\
+\hspace*{2.8em}\textcolor{rust}{24 0124 034 134}\\
+\hspace*{2.8em}\textcolor{blue}{01342\qquad 13402 41302 01342 01234}\\[7pt]
+\side{C6}\quad 0 1$^8$ 2 02$^2$ 3$^2$ 03 23$^2$ 4$^6$ 034$^2$ 5$^2$ 05$^2$ \\\hspace*{2.8em}25$^2$ 0125 035 135 2345 02345\\
+\hspace*{2.8em}\textcolor{rust}{25 0125 035 135}\\
+\hspace*{2.8em}\textcolor{blue}{014352\qquad 142530 514230 314502 014352 014235}
+\end{flushleft}
+For each seed the curve at $k\ge1$ is $N_0-(n_0-k)^2$. To facilitate verification the lists below give the reachable tight sets in $H$, through the last nonempty layer.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & $k=1$ & $2$ & $3$ & $4$ \\\midrule
+C4 & 0, 1 & 03 & &\\
+C5 & 2, 3 & 13 & 134 &\\
+W5 & 0, 3 & 04 & 014 &\\
+V5 & 0, 2, 4 & 01, 12 & 012 &\\
+C6 & 0, 3, 5 & 01, 13 & 014 & 0124\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intersection counts through test pairs agree. Score histograms match even conditional on whether $z$ is selected. These are direct counts by the rule on page 12. For the conditional comparison, tally the triple
+\[
+              (\sz S,\ind_{z\in S},f(S))
+\]
+for each of at most 64 subsets. The script \sourcefile{core\_check.py} carries out all these checks using sets. It also compares all permutations. W5 needs the named interchange to pass the test-pair comparison.
+
+\newpage
+\subsection{Enlarging the seeds}
+\para{More primary tests.}
+For C6 append $F=n-6$ new labels in both tables and insert one singleton per new label and two copies of every new pair as for L6. This time only pairs touching $z$ are replaced, by $\{z\}$. Thus we have $n^2$ cases including $8+2F=2n-4$ private to $z$. For a choice comprising core set $S$ and $i$ added tests the loss from the square ceiling is the original loss plus
+\[
+                    2i\ind_{z\notin S}.
+\]
+Consequently the conditional histograms still match. No perfect path appears in $H$. Append all added tests to extend any witness, or insert some after the first four tests in the last $H$ witness to move the sole deficit later. The selected four already include $z$.
+
+\para{Higher row order.}
+With $r_0$ private cases at $z$ after the above operation, let $t=(r-r_0)_+$. Add $t$ copies each of $\{z\}$ and $T\setminus\{z\}$. This preserves both primary comparisons and adds $2t$ to the number of cases. The singleton ceiling rises by $t$. For every $k\ge2$ raise the ceiling by $2t$. Each such choice gains exactly $2t$ if it includes $z$, otherwise only $t$. Every witness printed for a seed that might need this operation has $z$ among its first two tests. C5 never needs it. All the witnesses therefore survive, and $H$ remains imperfect.
+
+\para{Effect on increments.}
+After both operations the new ceiling has increments at least $2(n-k)-1$ in passing from $k$ to $k+1$. This holds at $k=0$ as well, since the base has at least $n^2$ cases. This simple inequality will control the use of more than one mask.
+
+After augmentation every label retains a neutral singleton and $z$ has at least $r$ such cases. There is at least one case of each response to $z$ among active rows. The latter number with either response is at most two.
+
+\newpage
+\subsection{Installing the masks}
+Replace the position $z$ by tests labeled with all $2^r$ binary strings of length $r$. Identify the primary $z$ with the zero string. In both tables perform the following operations.
+\begin{enumerate}
+\item Choose $r$ of the neutral private cases of $z$ as guards. Guard $j$ is hit exactly by masks having bit $j$ zero.
+\item On other neutral rows repeat the old response of $z$ across all masks.
+\item On an active row repeat the old response for even-weight masks and reverse it for odd-weight masks.
+\end{enumerate}
+The primary tables are unchanged. Masks are distinct by the guards. Nonmask columns are distinct from one another and from masks by their own singleton cases. The only changed entries are on a rank-one rectangle of active rows and mask columns, with the additional transposition on W5. That transposition contributes at most one more rank. It is independent there, since a neutral singleton of label 1 changes while all mask entries on that row are fixed.
+
+\para{Cases.}
+A set of at most $r$ cases sees the same multiset of responses on the nonmask columns by $\sigma$. Among the masks, if the choice sees any active row then some bit is unguarded. Flipping it pairs the responses between tables. Without an active row use the identity.
+
+\para{Tests.}
+Among nonmask columns the named pair comparison already holds. Two masks see identical joint counts on neutral cases and the two active responses are balanced. For a mask and a fixed nonmask label, contributions from the neutral rows must be included. An even mask has exactly the primary pair counts except for a fixed loss of guard hits. An odd mask in $E$ has the primary pair counts in $H$ with the nonmask label relabeled by $\sigma$, again with the guard adjustment. An odd mask in $H$ likewise reads $E$ under the same $\sigma$, since it is an involution. The named primary equalities therefore suffice in all cases.
+
+\newpage
+\subsection{Scores for the whole library}
+Fix an arbitrary selection of masks and vary the remaining nonmask labels at fixed cardinality.
+\begin{itemize}
+\item With no masks, the scores match under $\sigma$.
+\item With just one parity present, use the primary scores with $z$ included on the same side or, for odd parity, the other side after applying $\sigma$. Subtract the number of guards missed by all selected masks. It depends only on those masks. The conditional histograms agree.
+\item With both parities present all active rows are covered. On neutral rows the scores match after applying $\sigma$.
+\end{itemize}
+This proves the full histogram assertion. One nonzero mask on its own in the mask block incurs a strictly positive guard loss. For at least two masks at total size $k\le n$, compare with the primary choice in $H$ obtained by collapsing the masks to $z$ and undoing $\sigma$ if coming from $E$. At most two additional active hits are available beyond this choice. If its size is $n-q$ with $q\ge2$, the next ceiling increment is at least three. If $q=1$ a missing nonmask label still has its private neutral singleton, and $k=n$. In either event there is strict loss against the ceiling.
+
+For $r=2$ label the masks in increasing binary order, starting with $z$ and then using $n,n+1,n+2$. In C4 and C5 respectively the physical orders
+\[
+                       \mathtt{0123645},\qquad \mathtt{01725634}
+\]
+give at most two runs on every row in both systems. This finishes the constructions. In each case absence of a perfect $H$ path gives loss at least one somewhere on every path, while a uniform mixture of the listed witnesses gives exactly $1/(n-1)$ at every stage. This proves all three theorems. \hfill$\square$
+
+\figcap{For physical checks see \sourcefile{capacity.py} and \sourcefile{square.py}. Large finite subset counts there use grouping by column union or, where labeled, sampling. The unbounded extensions above are mathematical arguments.}
+
+\newpage
+\section{Interpretation and provenance}
+The sample cost is flat for many row orders, although the number of tests grows rapidly. For instance with the C6 seed there are only 36 cases even with $r=8$. Yet there are
+\[
+               6+(2^8-1)=261
+\]
+physical tests. Keeping 36 cases and asking for $r=9$ is impossible even if the library size is unrestricted. The obstruction is local. At least one test has to have $r$ private cases for the hidden difference to survive. But a good sequence except at the first budget and another such sequence except at the second jointly cap that private count.
+
+\para{Scope of the claims.}
+The horizon concerns orders finishing with a prescribed unique minimum cover. Histograms compare scores without attaching each score to its actual subset. With those identities attached all optimal paths could be read off directly. The samples are integral and repeats count. Arbitrary real weights would require a normalization and a different extremal statement.
+
+\para{Previous work.}
+The general scenario-count factor for randomized regret is known, including equality in an abstract identity game. See Mastin, Jaillet and Chin, \arx{1401.7043}, Corollary 3. For incremental maximization see Bernstein, Disser and Gro{\ss}, \arx{1705.10253}. For binary Gram mates and rank-one changes see Kim and Kirkland, \arx{2304.07868}, \S4.1. The companion \emph{Timing} discusses more closely related work, proves the minimum extra-test count, and gives the sharp answer to a different question about lists of unavoidable budgets.
+
+\para{Checks and a rejected seed.}
+A preliminary six-label seed balanced the neutral row counts incorrectly and failed conditional histogram comparison. The correct C6 supports are on page 17. The rejected version is preserved in research note 80. The proofs of the minimum counts in this paper are ordinary mathematical arguments with finite verifications. The general curvature lemma and lower square obstruction are also consequences of the formal timing results. No mechanized proof of all the assertions of this paper is claimed.
+\end{document}

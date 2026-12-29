@@ -1,0 +1,258 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Runs on a line}{INTERVALS\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={What interval experiments reveal from a few rows or a few columns},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\nuu}{\operatorname{runs}}
+\newcommand{\X}{\mathcal X}
+\begin{document}
+\dxtitle{RECONSTRUCTION\enspace / \enspace SHARP CUTOFFS}{What interval experiments reveal from a few rows or a few columns}{
+A series of tests is arranged on a line. Each case responds on at most $d$ intervals. From the joint responses on a few named cases, can we recover the cost of covering all of them? What if we measure a few named tests instead?}
+\begin{center}
+\begin{tikzpicture}[x=.39cm,y=.36cm]
+\foreach \word [count=\y from 0] in {010011100011,011011110000,110001111000,000111001111}{
+\foreach \x in {0,...,11}{
+\pgfmathparse{int(\x+1)}
+\edef\col{\pgfmathresult}
+\pgfmathparse{int(mod(floor(\x/3),2))}
+\filldraw[fill=pale,draw=white] (\x,-\y) rectangle ++(1,-1);}}
+\foreach \i/\j/\k in {1/2/0,4/7/0,10/12/0,1/3/1,4/8/1,0/2/2,5/9/2,3/6/3,8/12/3}
+{\filldraw[fill=sea,draw=white] (\i,-\k) rectangle (\j,-\k-1);}
+\draw[line width=1pt,rust,dashed] (-.35,-1.01) -- (12.35,-1.01);
+\begin{scope}[xshift=6.2cm]
+\foreach \i in {0,1,2,3,4,5,6,7,8,9,10,11}
+\filldraw[fill=pale,draw=white] (\i,0) rectangle ++(1,-4);
+\foreach \i/\j/\k in {1/2/0,4/7/0,10/12/0,1/3/1,4/8/1,0/2/2,5/9/2,3/6/3,8/12/3}
+{\filldraw[fill=sea,draw=white] (\i,-\k) rectangle (\j,-\k-1);}
+\foreach \i in {1,4,7,10}
+\draw[line width=1.1pt,rust] (\i,.15) rectangle ++(1,-4.3);
+\end{scope}
+\end{tikzpicture}
+\figcap{The two observation directions. A row law counts response words along the tests. A column law counts response words down the cases. The top row in this illustration needs three intervals.}
+\end{center}
+\displaybox{With all cases nonempty, the two exact thresholds are
+\[
+  \text{rows}\ \ K(d)=\max\{k:2^k\le 2dk,\ k\ge2\},
+  \qquad \text{columns}\ \ 2d.
+\]
+Either threshold forces reconstruction in its corresponding direction even if just one table is known to have the interval structure. Below the threshold even the optimum cover size can differ.}
+At $d=2$, matching row pairs, triples and quadruples allows sharp cost ratios $3,2,1$, respectively. Matching column triples and row pairs at once still allows ratios approaching two.
+\reviewline
+\newpage
+\section{Conventions}
+Each of two Boolean tables $E,H$ has $N$ rows and $P$ columns. A row is a case and a column is a test. The cover cost $\tau$ is the minimum number of columns whose union hits every row. Rows are nonempty except in the specific discussion of empty words. Duplicate rows or columns are allowed unless stated otherwise.
+
+A row law through $r$ counts, for each selection of at most $r$ named rows, how many columns show each binary word. By inclusion-exclusion it suffices to know the number showing all ones in each selection, including the empty selection. The column law is defined by transposition. These are counts. Rearranging columns never affects a row law. When a column law is used, the names of the columns must be matched.
+
+A table is $d$-interval if in one order of its columns each row is a union of at most $d$ runs of consecutive ones. Order the geometric side first and, when needed, use that same order on the other side. We do not assume that every row of the other table has few runs in that order.
+
+\begin{center}
+\begin{tabular}{rcc@{\hspace{.7cm}}rcc}
+\toprule
+$d$&$K(d)$&$2d$&$d$&$K(d)$&$2d$\\ \midrule
+1&2&2&6&6&12\\
+2&4&4&7&6&14\\
+3&4&6&8&6&16\\
+4&5&8&10&7&20\\
+5&5&10&20&8&40\\ \bottomrule
+\end{tabular}
+\figcap{The two thresholds have the same small values but grow at very different speeds. $K(d)=\log_2 d+\log_2\log_2 d+O(1)$ as $d\to\infty$.}
+\end{center}
+
+\para{A separate joint question.}
+When both laws are specified, the result may be stronger. The companion draft \emph{Strips} solves that question for changes of real rank one. The results below place no restriction on rank.
+
+
+\newpage
+\section{Looking along rows}
+\begin{theorem}\label{row}
+If $E$ is $d$-interval and the row laws match through $K(d)$, the multisets of whole columns are equal. The order is best possible for deciding $\tau$, even when both tables are $d$-interval in a common order.
+\end{theorem}
+\begin{proof}
+If the multisets differ, choose a smallest set of $k$ rows on which the word counts differ. The differences on two words differing in one position must sum to zero. Thus the count difference is a nonzero multiple of parity on those $k$ bits. In particular $E$ exhibits every word of one parity.
+
+Follow the projected columns of $E$ in their geometric order, with an extra zero word at both ends. The total number of bit transitions is at most $2dk$. Any two different words of one parity cost at least two transitions to join. If the required parity is even, the closed walk visits all $2^{k-1}$ even words including zero. Following first visits from zero and returning to zero costs at least $2^k$ for $k\ge2$. For odd parity, the first and last journeys between zero and an odd word cost at least one each and the intervening first visits cost $2(2^{k-1}-1)$ or more. Again $2^k\le2dk$. This contradicts $k>K(d)$.
+
+For sharpness put $k=K(d)$. Use a cyclic binary Gray code on $k$ bits in which the flip counts are even and differ by at most two. Such balanced codes exist for every $k\ge2$ by the balanced Gray code theorem. Its largest count is $2\lceil 2^{k-1}/k\rceil\le2d$. Begin at zero and return to zero. For $E$ read just the words of the same parity as the all-one word and for $H$ those of opposite parity. Restriction cannot increase the transition count per coordinate, so each row has at most $d$ runs.
+
+\newpage
+Every selection of fewer than $k$ of these rows sees the same frequencies since one free bit balances the remaining parity. Add a common all-one row to ensure nonempty columns. The costs are one and two. In $H$ no single column works, but the two words missing just the first or just the second bit cover everything together.
+\end{proof}
+For $k=2$ the side containing $11$ has identical variable rows. For $k\ge3$ all rows and columns in this construction are distinct within each table. The balance of coordinate pairs rules out equality of two variable rows.
+
+\section{Looking down columns}
+\begin{theorem}\label{col}
+Suppose $E$ is $d$-interval and the column laws match through $2d$. If both tables have only nonempty rows, their row multisets are equal in the named coordinates. The order $2d$ is best possible even for $\tau$. When $d\ge2$ the counterexamples one order below it also have matching row pairs.
+\end{theorem}
+
+\para{Why a promise on one side suffices.}
+Use the column order of $E$ and represent a row by $x=(x_1,\ldots,x_P)$, with $x_0=x_{P+1}=0$. Its run count is
+\[
+ J(x)=\sum_{j=1}^P x_j(1-x_{j-1}).
+\]
+The polynomial $\prod_{i=1}^d(J(x)-i)$ has degree at most $2d$. Its sum over rows is determined from the column law by expansion and multilinear reduction $x_i^2=x_i$. On nonempty words the polynomial is nonnegative and it vanishes exactly for at most $d$ runs. Its sum for $E$ is zero. Hence every row of $H$ has at most $d$ runs in this same order, even though that was not part of its specification.
+
+
+\newpage
+\para{Reconstruction by boundary products.}
+Start with $h=d$ and remove rows with exactly $h$ runs before proceeding to $h-1$. If $B\subseteq\{1,\ldots,P+1\}$ has size $2h$, consider
+\[
+             (-1)^h\prod_{j\in B}(x_j-x_{j-1}).
+\]
+On the remaining rows this is one exactly for the word with change set $B$ and zero otherwise. Indeed one needs a change at every specified boundary, there can be at most $2h$ changes left, and the changes alternate in sign. The first bit outside the line is zero so the word is unique. The polynomial sum is computable by subtracting the contributions of all previously recovered rows from the original moments. This recovers the multiplicity of each word and proves the upper bound in Theorem~\ref{col}.
+
+\para{The underlying interpolation.}
+Including zero, the number of admissible words is
+\[
+ \sum_{i=0}^{d}\binom{P+1}{2i}
+          =\sum_{j=0}^{2d}\binom{P}{j}.
+\]
+This is exactly the number of multilinear monomials up to degree $2d$. The reconstruction is square after including the empty word, obtained last from total mass. It works over the integers with no division, hence gives a unimodular evaluation matrix. The same holds after deleting the zero word and the constant column, by expanding along that row.
+
+The abstract interpolation bound is classical. A set of $2d+1$ positions cannot be shattered since the alternating word starting and ending in one needs $d+1$ runs. The VC dimension is $\min(P,2d)$ since every labeling on a consecutive block of that size extends. The usual VC bound on interpolation degree already gives identifiability under a two-sided support promise. Here we get an explicit integer inverse and the additional one-sided test.
+\newpage
+\section{What happens if zero rows are allowed?}
+Cover costs may then be infinite. For reconstruction there is a small parity effect.
+
+\begin{proposition}
+With a $d$-interval promise solely on $E$, the uniform column threshold for row reconstruction has the following dependence on empty rows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Permitted in $E$ & Permitted in $H$& Threshold\\\midrule
+No & No & $2d$\\
+No & Yes & $2d$ if $d$ even, $2d+1$ if $d$ odd\\
+Yes & Yes & $2d+1$\\\bottomrule
+\end{tabular}
+\end{center}
+With both tables promised geometric in a common order it is $2d$ regardless of empty rows.
+\end{proposition}
+\begin{proof}
+The one-sided product at zero equals $(-1)^d d!$. With $d$ even and $E$ nonempty in each row, the product remains nonnegative and its sum must be zero, so no empty rows are possible in $H$. In general $2d+1$ suffices. The pattern $1010\cdots01$ on any $2d+1$ increasing positions is absent in $E$, hence absent in $H$. Every word with more than $d$ runs exhibits it. Apply the common-order reconstruction.
+
+On exactly $2d+1$ positions, the sole forbidden word is that alternating pattern. Take as $E$ the parity class excluding it, as $H$ the other. They agree through $2d$ columns. For odd $d$ the forbidden word has even weight, so $E$ then contains no empty row. The remaining lower bounds follow from the next construction, which has no empty rows on either side.
+\end{proof}
+
+
+\newpage
+\section{A nested family at the last insufficient order}\label{nested}
+For $d=1$ take the four intervals $[1,3],[1,1],[3,5],[5,5]$ on five points, and compare to the three singleton odd points together with $[1,5]$. The column totals on both sides are $(2,1,2,1,2)$, whereas the cover costs are two and three.
+
+For $d\ge2$ put $t=2d-1$ and choose any $m\ge1$. In this order place $m$ two-column blocks $U_i$, a point $c$, then $m$ two-column blocks $V_i$ in reverse order, followed by exterior positions $e_1,\ldots,e_{t-1}$. The following drawing uses $m=3,d=2$.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.48cm]
+\foreach \p/\name in {0/U_1,2/U_2,4/U_3,7/V_3,9/V_2,11/V_1}{
+\filldraw[fill=pale,draw=white] (\p,0) rectangle ++(2,1.2);
+\node at (\p+1,.6){\small $\name$};}
+\foreach \p/\name in {6/c,13/e_1,14/e_2}{
+\filldraw[fill=sand,draw=white] (\p,0) rectangle ++(1,1.2);
+\node at (\p+.5,.6){\small $\name$};}
+\foreach \p/\h in {1/2.1,3/1.4,5/.7}{
+\draw[sea,line width=1pt] (\p,-.12) -- (\p,-\h) -- (13-\p,-\h) -- (13-\p,-.12);}
+\end{tikzpicture}
+\figcap{Each arc identifies two alternative local blocks. Selecting the central and exterior points will be mandatory.}
+\end{center}
+
+For every $i$ and every $x=(z,x_1,\ldots,x_{t-1})\in\bits^t$, include a changed row. It has value $z$ at all points strictly between the two blocks of index $i$, and $x_j$ at $e_j$. In $E$ put ones on both positions of $U_i$ for even $x$, on both of $V_i$ for odd $x$. In $H$ reverse that decision. Everything else is zero. The local block and any central stretch form one run. At most $d-1$ further runs fit in the exterior.
+
+\newpage
+Add two unchanged rows per index, each joining the second position of $U_i$ to one of the two positions of $V_i$, using the two possible choices. Finally add singleton rows for $c$ and the exterior positions. Every row has at most $d$ runs.
+
+\begin{proposition}
+These two simple tables have $(2^t+2)m+t$ rows, $4m+t$ columns, matching row pairs and matching column laws through $t$. The costs are
+\[
+          \tau(E)=m+t,\qquad \tau(H)=2m+t.
+\]
+\end{proposition}
+\begin{proof}
+Fix the index of a changed row. For the column law over its $2^t$ possible words, the entries are constants, copies of bits of $x$, or copies and complements of its parity bit. Up to $t$ named columns either avoid the parity bit or omit a free bit of $x$. Reversing parity thus preserves the law on this block of rows.
+
+Each changed row preserves its weight. Two changed rows of the same index use the same local block precisely when their parities agree, regardless of side. Rows of different indices see each other's switched entries only against equal bits, since the blocks are nested. A local unchanged row has one point in each local block of its own index, and the singleton rows avoid all blocks. All row intersections are preserved.
+
+The singleton positions are forced. They cover all changed rows except $x=0$. In $E$ the second position of $U_i$ then suffices at each index and some local position is necessary. In $H$ the zero word requires a position of $V_i$. No such position hits both unchanged local rows, so two are required and two suffice.
+\end{proof}
+
+
+\newpage
+For simplicity, read the outermost occupied pair of blocks in a changed row to recover $i$, then read the central and exterior positions. The unchanged two-point rows occupy both blocks at their own index. The pins occupy neither. Conversely the pins single out their columns, and at each index changed rows with $z=0$ and either parity isolate either local block among the block columns. The unchanged two-point rows split the two positions in each block. This verifies distinct nonzero rows and columns.
+
+\section{The two-run ratios}
+\begin{theorem}\label{rat}
+For two-run tables the largest possible ratio of cover costs under matching row pairs is three. Under matching row triples it is two. Both are attained with distinct nonempty rows and columns.
+\end{theorem}
+
+\para{The upper bounds.}
+Take an optimal cover of $E$, and for each selected column form a cluster of all rows it hits. In $H$ every pair within a cluster intersects, since the count witnessing an intersection is preserved. By Kaiser's theorem a pairwise intersecting family of two-intervals can be hit with at most three points. This is the general two-interval result. The stronger bound for intervals separated on two tracks would not apply here. Discrete data cause no issue. Realize each run as a closed interval between its first and last integer and round any noninteger point down.
+
+With matching row triples, within each cluster every three or fewer rows intersect. Let $a$ be the largest first occupied position and $b$ the smallest last occupied position. Pairwise intersection gives $a\le b$. Take rows attaining $a$ and $b$. Intersecting those with any other row shows that every row meets $[a,b]$. Each row has a point at or to the left of $a$ and one at or to the right of $b$. If it missed both $a$ and $b$, it would need a third run in between. Thus the two endpoints hit the cluster. Summing the bounds over the cover proves both assertions.
+
+\newpage
+\para{Three versus one with matching pairs.}
+Here are all the rows, in a common column order.
+\begin{center}
+\begin{tabular}{r@{\quad}cc}
+\toprule
+Row&$E$&$H$\\\midrule
+1&\texttt{0001001111}&\texttt{1110110000}\\
+2&\texttt{0001110011}&\texttt{1110001100}\\
+3&\texttt{0001111100}&\texttt{1110000011}\\
+4&\texttt{0111110000}&\texttt{1000001111}\\
+5&\texttt{1101110000}&\texttt{0010001111}\\
+6&\texttt{1111000001}&\texttt{0000111110}\\
+7&\texttt{1111000010}&\texttt{0000111101}\\
+8&\texttt{1111000100}&\texttt{0000111011}\\
+9&\texttt{1111001000}&\texttt{0000110111}\\
+10&\texttt{0001100111}&\texttt{1110011000}\\
+11&\texttt{1111111111}&\texttt{1111111111}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first ten rows are complemented and have weight five. This preserves each pair intersection, since $10-5-5=0$. The last row sees the common weights. In $E$ column 4 hits all rows. In $H$ columns 1, 3 and 5 work. For each pair $i<j$ in $H$, the following triangular array gives a row missed by both. Read row $i$ starting at $j=i+1$.
+\begin{center}
+\ttfamily\small
+\begin{tabular}{r|rrrrrrrrr}
+&2&3&4&5&6&7&8&9&10\\\hline
+1&5&6&5&5&5&9&8&7&6\\
+2&&4&4&4&4&9&8&7&6\\
+3&&&4&4&4&9&8&7&6\\
+4&&&&2&2&1&1&1&1\\
+5&&&&&2&3&3&2&2\\
+6&&&&&&3&3&2&2\\
+7&&&&&&&1&1&1\\
+8&&&&&&&&1&1\\
+9&&&&&&&&&1
+\end{tabular}
+\end{center}
+
+\newpage
+\para{Two versus one with matching triples.}
+For the four variable rows, read the even four-bit words in $E$ and the odd words in $H$. The order below works in both. The bottom row keeps the columns nonempty.
+\begin{center}
+\begin{tabular}{cc}
+\toprule $E$&$H$\\ \midrule
+\texttt{01001110}&\texttt{01001110}\\
+\texttt{00111010}&\texttt{00111010}\\
+\texttt{00010111}&\texttt{00010111}\\
+\texttt{01100011}&\texttt{10011100}\\
+\texttt{11111111}&\texttt{11111111}\\ \bottomrule
+\end{tabular}
+\end{center}
+Any three rows see identical counts. Column 7 works alone in $E$, and columns 1 and 7 work together in $H$ where no single column suffices.
+
+\para{Two simultaneous laws.}
+A difference survives simultaneous row order two and column order three in Section~\ref{nested}. The upper bound of three and limiting lower bound of two leave a genuine question. With row order three and column order two, \emph{Strips} rules out a rank-one cover gap at $d=2$. Its proof uses the rectangular shape of such a difference and cannot simply be applied to a sum of rectangles.
+
+\para{Finite checks.}
+The standard-library program \sourcefile{code/intervals.py} verifies the displayed examples and runs the nested construction through selected sizes up to $d=6$. It checks 2,956,389 row and 335,302 column intersection counts for the nested panels. It checks examples from balanced tours through $d=100$ and reconstructs 16,177 word multiplicities from low-order moments across its small parameter grid. All sizes and counts are in \sourcefile{evidence/intervals.jsonl}. These calculations test implementations. The proofs handle unbounded parameters.
+
+\newpage
+\section{What is already known?}
+\begin{itemize}
+\item The packing and hitting bounds for unions of intervals go back to work of Gy\'arf\'as and Lehel, Tardos and Kaiser. See G.\ Tardos,
+\href{https://www.renyi.hu/~tardos/ecm2.pdf}{\emph{Transversals of $d$-intervals---comparing three approaches}}, especially Theorem 8 and the discussion of $g(2,1)$. We use the ordinary bound $d^2-d+1$ for matching number one. Sharpness of that piercing bound is classical. Our example also specifies a second matrix and matches the named pair statistics.
+\item For balanced cyclic Gray codes see G.\ S.\ Bhat and C.\ D.\ Savage, \href{https://doi.org/10.37236/1249}{\emph{Balanced Gray codes}}, Electronic Journal of Combinatorics 3 (1996), R25. See also T.\ M\"utze, \emph{Combinatorial Gray codes---an updated survey}, \arx{2202.01280}, Section 3.1, for precedence and variations.
+\item For the polynomial interpolation bound see S.\ Moran and C.\ Rashtchian, \href{https://arxiv.org/abs/1511.08245}{\emph{Shattered Sets and the Hilbert Function}} and references therein, including the attribution to Gurvits. The general relation between shattering and low-degree representation is prior work.
+\end{itemize}
+\para{Scope of the question.}
+The potentially useful results are the paired cutoffs for linearly ordered experiments, the explicit simultaneous lower family, and the precise distinction between a promise on one side and matching support conditions on both. They need specialist review for overlap with discrete tomography, VC theory and trades. These are exact measurements in a finite model. The thresholds do not by themselves imply stability under measurement error.
+\end{document}

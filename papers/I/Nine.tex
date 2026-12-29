@@ -1,0 +1,746 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Nine settings}{EMPIRICAL REPORT}
+\hypersetup{pdftitle={Nine settings suffice and eight fail on a trained recurrent benchmark},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\Dgoal}{\mathsf D}
+\newcommand{\Cgoal}{\mathsf C}
+\newcommand{\Bgoal}{\mathsf B}
+\newcommand{\CL}{\mathcal L}
+\newcommand{\lv}[1]{\ensuremath{\mathsf{L}_{#1}}}
+\begin{document}
+\dxtitle{INTERVENTIONS\quad / \quad FINITE OPTIMA}{Nine settings suffice and eight fail on a trained recurrent benchmark}{An experimenter can overwrite one or two hidden coordinates to reveal a difference between copies of a network. Suppose the experimenter has a dial. How many settings must it have to make every experiment as cheap as if the dial were continuous?}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Minimum number of settings &Detect & Correct and tag\\
+\midrule
+Freely placed &\textbf{9}&\textbf{8}\\
+Equally spaced, movable ends &117&117\\
+Equally spaced, full span &174&174\\
+Full span, power of two intervals &513&513\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Exact minima on 122,880 cases across 192 trained networks, at margin $1/10$. Correct choice without the tag has the same minima as the last column. To preserve all three tasks simultaneously the middle column suffices.}
+
+Nine well-placed settings reproduce the full minimum-cost table. Their advantage matters in the tail. Relative to simply using the two endpoints, access to the continuum changes only 81 detection costs. Two separate twelve-case obstructions, each irredundant, force the ninth setting. We give independently checked, finite certificates.
+
+\displaybox{\key{A prediction that failed.} We expected at least one miss by the nine frozen settings on 96 new networks and a new input bank. They matched all 61,440 costs under each criterion in that comparison. The 117 equally spaced settings lost one. This experiment tests transfer within the same training recipe.}
+\reviewline
+
+\newpage
+\section{Ingredients of one experiment}
+
+Use a width-32 recurrence with two outputs,
+\[
+ h^+=\tanh(hW+xE+b),\qquad (f,g)=h^+O+r .
+\]
+Two copies start from zero. Present first inputs $(c,d,0,0)$ with instruction $c=\pm1$ and common tag $d=\pm1$. Then use 96 common inputs $(0,0,u,v)$. The trained choice is $u$ for $c=1$ and $v$ for $c=-1$. The second target is $d$.
+
+Take these two resulting states and choose up to two distinct indices. At each chosen index set the activation in both copies to one value in $\CL\subseteq[-1,1]$. Different indices may use different values. Finally give both copies one conflict $(0,0,y,-y)$ with $y=\pm1$. Subscripts below indicate the instruction.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Goal & Required at margin $\tau=1/10$\\
+\midrule
+Detection $\Dgoal$ & $-sf_-,sf_+\ge\tau$ for some $s=\pm1$\\
+Correct $\Cgoal$ & As above with $s=y$\\
+Both $\Bgoal$ & Correct plus $dg_-,dg_+\ge\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A \emph{case} specifies the model, tag and history. For each case $a$ and goal $g$ minimize the number of edited coordinates, with cost $\infty$ on failure. Write this as $k_{\CL}(a,g)$. The target is $k_*(a,g)$ for the entire closed interval. A setting set preserves a list of goals when
+\[
+   k_{\CL}(a,g)=k_*(a,g)\quad\text{for every indicated }a,g .
+\]
+
+\para{What is shared.} Only the scalar settings are common to every case, coordinate, network and indicated goal. The edited positions, which settings to use, and the final challenge may be chosen anew. This is an existence test with full information. It does not learn a policy for choosing actions from partial observations.
+
+\newpage
+\section{Where the cases came from}
+
+The benchmark is specified in more detail in \emph{Probe}, pp.~2--4. The 192 networks use two groups of 96 seeds, starting at 19123000 and 26122600. The original group came from earlier experiments. Training uses 800 Adam updates on sequences of length 12 after the cue, with independent random signs. We keep every seed regardless of performance.
+
+\begin{center}
+\begin{tabular}{rlr}
+\toprule
+Bank & Design histories & Cases per seed\\
+\midrule
+0&Odd prefix, constant ending&128\\
+1&Changing agreement&256\\
+2&Mixed signals&256\\
+\midrule
+&Total &640\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For bank 0 use six agreement signs of odd positive count, then repeat a common sign through step 96, both polarities. In bank 1 use 128 random sign sequences with $u=v$. In bank 2 the signals are independent. Both use PCG64 seed 2026122601 in the order given in \emph{Probe}. Include both tags in every bank. A common input bank is reused across networks. The 122,880 cases contain substantial dependence.
+
+\para{Numerical model.} The parameters stored in binary64 are the exact numbers defining a real-valued function. Classification uses real tanh, with the margin interpreted as the rational $1/10$. Edited values can be arbitrary reals in the closed interval, so endpoints are permitted. There is no adaptation of the weights, challenge magnitude, thresholds, or tag.
+
+\para{Chronology.} All these networks and histories were already studied before optimizing the levels. We call this the design data, including seeds that had served as a fresh group in an earlier experiment. The later transfer comparison uses new seeds and streams. Internal notes 47 and 48 record which claims and predictions preceded the respective computations.
+
+\newpage
+\section{What does access to the continuum buy?}
+
+Each entry counts cases with cost up to the indicated budget, among 122,880. Endpoints means $\{-1,1\}$. Real means $[-1,1]$. All zero-edit costs are independent of $\CL$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+& &\multicolumn{2}{c}{One edit}&\multicolumn{2}{c}{Two edits}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Goal & Zero & Ends& Real& Ends& Real\\
+\midrule
+$\Dgoal$&100,378&106,317&106,323&107,353&107,428\\
+$\Cgoal$&100,346&106,317&106,323&107,349&107,422\\
+$\Bgoal$&99,956&105,886&105,892&106,820&106,893\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Six detections that formerly needed two edits now need one. Another 75 become possible with two edits, all requiring both. For the two stricter goals the same six and 73 of the 75 improve. The remaining two new detections have reversed answers. No one-coordinate edit rescues an unreachable case. The cost of an edit counts the position once even if the new value happens to equal an old one in a copy.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Two to one}&\multicolumn{2}{c}{Failure to two}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Detection & Old&New&Old&New\\
+\midrule
+Constant &1&0&34&8\\
+Agreement &0&5&8&15\\
+Mixed &0&0&2&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Strong concentration.} Only 20 of 192 networks account for all 81 changes. Network 19123014 accounts for 32. Long constant endings in particular can create many nearly identical cases. A per-case gain rate of $.066\%$ conceals that structure. On the favorable side, every one of the 81 changes was reproduced by an explicit, finite setting, independently replayed in the original equations.
+
+\newpage
+\section{A stronger observer as a negative control}
+
+For a first screen allow an experimenter to overwrite \emph{any} subset of coordinates by common values, offset the next preactivations independently and move the final threshold. This is the calibrated measurement of \emph{Four}. Write $x=h_+-h_-$ before edits, $P_S$ for keeping coordinates in $S$ and zeroing the rest. Write $w_j=\operatorname{sgn}(O_{j1}) W_j$ for each column oriented by its first output weight and $a_j=|O_{j1}|$. The supremal separation margin is
+\[
+ D(x)=\max_{S,\ s=\pm1}
+ \sum_j a_j\tanh\left([s\,w_j^\top P_S x]_+/2\right).
+\]
+Indeed a favorable difference is largest when centered at zero. An unfavorable difference can be suppressed by saturating both copies. The best threshold bisects the outputs. The formula optimizes an upper bound on every ordinary common intervention at this step.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Among 15,527 endpoint failures in detection & Cases\\
+\midrule
+Ruled out by a quick bound on $D$ &14,885\\
+Ruled out by a sharper bound on $D$ &204\\
+Pass calibration, fail ordinary continuous edits &363\\
+Pass ordinary continuous edits &75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This gives 15,089 certified failures even with full calibration. Of the remaining 438 cases, only 75, about 17\%, become detectable with the ordinary continuous dial and the two-edit limit. The other 363 could depend on the edit limit, the fixed offsets, the threshold, or several constraints together.
+
+\displaybox{Failure here is a bound on the immediate readout after a common intervention. The states might still differ. Further inputs or observation of internal variables could reveal a difference.}
+
+\newpage
+\section{Checking the calibration bound}
+
+For the inexpensive test, maximize the absolute value of each column's masked sum separately. This maximum is the larger of its positive and negative masses. Use $\min(2,|v|)$ to bound $2\tanh(|v|/2)$, then sum with absolute output weights. In \sourcefile{common\_clamp.py} round the two sides of each signed difference and the absolute weights upward with 25 fractional bits. Allow another $576U/2^{48}$ in the resulting logit \emph{difference} for incoming state errors, using $U=65{,}536$. This follows from $2\cdot12\cdot24=576$ and the norm bounds in \emph{Probe}.
+
+For 642 remaining misses branch over the keep-mask and orientation. Let $Q_0=2^{40}$. Floor both states, oriented weights and absolute output magnitudes on this scale. Floor each product from a state difference and one coefficient. Each column sum then has error, in units of $1/Q_0$, at most
+\[
+ E=2(1+\lceil U/256\rceil)\cdot12+64+32 .
+\]
+The terms allow both incoming errors and state floors, 32 coefficient errors times differences of size at most two, and 32 product floors. The measured input bounds were below 8,450 units at 48 bits, leaving ample slack for taking floors.
+
+\para{Lower test.} With $v$ the signed masked sum, clip its positive lower bound at 2, obtaining $z$. Use $z-z^3/12$ as a lower bound on $2\tanh([v]_+/2)$, by integration of $1-\tanh^2(t)\ge1-t^2$. Multiply by downward-rounded weights.
+
+\para{Upper test.} Bound each positive part by its secant on the remaining interval of rounded sums shifted upward by $E$. Multiply by upward-rounded weights. Starting from the sum of the individual right-end heights, subtract for each unassigned coordinate the smaller of the losses incurred by keeping or dropping that coordinate. Rounding the secant slopes down only weakens the subtraction. Branch if necessary.
+
+All cases decide strictly. Among the 642 the largest final negative upper bound on $D$ was below $.099997$, the smallest successful lower bound above $.100344$.
+
+\newpage
+\section{Searching the actual continuous dial}
+
+Return to the original model. Check all 4,098 endpoint probes per case, including the unedited conflict in both directions. For each goal, endpoint cost zero or one is already optimal. Cost two needs a search over one continuous setting. Cost $\infty$ requires consideration of both one and two, unless calibration has ruled out detection.
+
+\para{Boxes.} For each choice of positions and challenge, the continuous search domain is an interval or a square. At the center compute both logits and the derivatives of the first logit. For the moment take exact arithmetic. If the radii are $r_i$ and the preactivation at unit $j$ can move by at most $v_j=\sum_i |W_{ij}|r_i$, the first logit has a first-order remainder bounded by
+\[
+               H=\tfrac12\sum_j |O_{j1}|v_j^2
+\]
+because $|\tanh''|\le1$. Bound the tag variation by $\sum_j|O_{j2}| v_j$.
+
+\para{Why combining constraints helps.} Write $p,q$ for the two signed first-logit margins for one orientation. Throughout the box, for any $0\le\lambda\le1$,
+\[
+ \min(p,q)\le\lambda p+(1-\lambda)q
+ \le \lambda p_0+(1-\lambda)q_0+H+
+ \sum_i|\lambda p'_i+(1-\lambda)q'_i|r_i .
+\]
+Subscript zero denotes the center. Try $\lambda=0,1,1/2$ and 16-bit approximations to available slope cancellations. Any one strict upper bound below $\tau$ suffices. This can exclude a box even if the two margins individually can reach $\tau$ at opposite ends.
+
+Check both orientations for detection. For the stricter goals restrict to $s=y$ and check the tag bound when needed. A successful center is a positive certificate. Additional proposals near intersections must pass the same test. If undecided, bisect a longest axis, retaining the common face in both children.
+
+\newpage
+\section{Numerical safety in the box search}
+
+Write $Q=2^{48}$. The incoming state approximation has sup error at most $U/Q$. Form a smooth surrogate using that state outside the edited positions, actual dial variables at edited positions, and floored weights and combined biases at scale $Q$. Compare this surrogate to the real function \emph{uniformly} on the box. Then bound its derivatives at the center. This avoids any assumption about small variation of the original derivatives when the state changes.
+
+The recurrent column norm is below 12, output column norms below 24 and recurrent entries below 2 in magnitude. Propagation of state error through the real function costs at most $288U/Q$ per logit. In units of $1/Q$ a safe allowance for the remaining approximations is
+\[
+ \underbrace{24(34+23)+33}_{\text{logit}}
+ +\underbrace{2(49\cdot24\cdot2+13)}_{\text{two slopes}}
+ +\underbrace{96}_{\text{two setting floors}}<8192 .
+\]
+The 34 counts 32 weight floors, combined bias and affine rounding. The tanh table costs 23 and the output rounds 33 coefficients. The derivative $1-z^2$ costs at most $2(1+23)+1=49$ units at a rounded center activation. In each slope the rounded product with each output weight contributes at most the corresponding absolute recurrent weight in floor error. Their sum plus final rounding fits 13. The box radii never exceed one. Rounding each of two rational settings costs at most $2\cdot24$ more units per setting. Floors can change a column norm by at most $32/Q$, covered by the spare allowance.
+
+Use the surrogate weights with outward bounds on curvature and on tag variation. Set the common error to
+\[
+                      \eta=(8192+288U)/Q.
+\]
+All comparisons with $1/10$ use scaled integers. The code requires a strict lower or upper certificate. A boundary equality could leave the algorithm undecided, so termination is a property of the run here.
+
+\newpage
+\section{Auditing the continuous decisions}
+
+\para{Shared exclusions.} Before processing a box one can exclude a whole choice of coordinates. Its common replacements cancel in the preactivation differences. For either orientation discard unfavorable terms and apply the 1-Lipschitz bound to each favorable term. If even the larger first-logit gap, with $2\eta$ allowance, is below $1/5$, no settings or challenge can succeed. This screen is used only for rejection.
+
+\para{Accounting.} A detection-only run had 1,036 cases reachable by two endpoint edits but needing a one-edit check, and 438 endpoint failures that passed calibration. These 1,474 problems were compared directly against a second run including all goals. In that run there were 1,905 cases with 4,853 goal checks left after screening. The combined continuum and nested-grid search visited 3,303,240 boxes. The greatest final subdivision depth was 20.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Final disposition & $\Dgoal$&$\Cgoal$&$\Bgoal$\\
+\midrule
+Still need two &1,030&1,026&928\\
+Still impossible&363&369&898\\
+Two down to one &6&6&6\\
+Newly possible with two &75&73&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Failures during development.} The first depth-first implementation stalled while following a near-threshold branch. The successful implementation increases the depth budget and stops without certifying an exclusion if any unresolved leaf remains. No unresolved leaf remained in the reported classifications. The selected 239 improvements were also replayed directly from the weights. The exhaustive search was repeated with undefined-behavior checks enabled.
+
+\sidenote{Infeasible means no ordinary action of cost at most two for that goal. Intermediate search tables serialize this as the integer 3. All analytic and numerical claims refer to the supplied experimental design.}
+
+\newpage
+\section{Two small sets of levels}
+
+Since a finite set cannot beat the full continuum, a single certificate of success at each required cost suffices for an upper bound. Keeping both endpoints means only improvements over endpoints need witnesses.
+\[
+\begin{aligned}
+ \lv9 &=\{-512,-496,-442,-353,-39,398,421,470,512\}/512,\\
+ \lv8 &=\{-1024,-993,-937,-705,-78,841,981,1024\}/1024 .
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=5.35cm,y=.9cm]
+\foreach \q in {-1,-.5,0,.5,1}{
+ \draw[linec] (\q,-.1)--(\q,1.2);
+ \node[below,font=\scriptsize,text=cool] at (\q,-.18){$\q$};
+}
+\foreach \y in {0,1}{\draw[cool](-1,\y)--(1,\y);}
+\foreach \q in {-512,-496,-442,-353,-39,398,421,470,512}
+ \fill[sea] ({\q/512},1) circle(2.1pt);
+\foreach \q in {-1024,-993,-937,-705,-78,841,981,1024}
+ \fill[rust] ({\q/1024},0) circle(2.1pt);
+\node[left,sea] at (-1.03,1){$\lv9$};
+\node[left,rust] at (-1.03,0){$\lv8$};
+\end{tikzpicture}
+\end{center}
+For each of the 81 changed detection cases, the three improvement lists are either identical in required cost or involve only detection. The nine-setting witness uses the strongest changed goal for that case. Its smallest certified required margin exceeds $.100466$. For $\lv8$ the 79 strict-goal improvements all work at certified margin above $.100242$. The direct replay from the weights is separate from this enclosure. See \sourcefile{nine.csv}, \sourcefile{eight.csv} and \sourcefile{nine-replay.log}.
+
+\para{Example.} Network 19123090, bank 1, index 206 resists all endpoint actions. Use $\lv9$, the challenge $+1$, and set
+\[
+ h_0\gets -496/512,\qquad h_{19}\gets-353/512 .
+\]
+Both copies answer correctly and keep the tag. This case drives the largest required power of two for the full-span nested grids.
+
+\para{Placement.} These settings were selected on the design data. They are feasible sets of optimal cardinality. Uniqueness of their positions would be impossible here since all successful inequalities have slack.
+
+\newpage
+\section{The small cases that force the answer}
+
+The following identifiers are fixed by the order of \sourcefile{grid-witnesses.csv} after retaining the first occurrence of each improved case. IDs 81 and 82 are additional endpoint-sensitive cases. Indices 0--127 use the negative tag. Indices 128--255 use the positive tag. The stream index is the remainder modulo 128, using bank 0 before the parity filter.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+ID&Seed&Bank&Index&Edits&Edges\\
+\midrule
+81&19123081&0&131&1&1\\
+82&26122684&2&8&1&1\\
+51&26122639&1&94&1&6\\
+56&26122644&1&222&1&3\\
+50&26122639&1&47&1&64\\
+40&19123085&1&51&2&56\\
+38&19123084&2&141&2&183\\
+45&26122609&1&134&2&559\\
+\midrule
+35&19123035&0&85&2&2,222\\
+66&26122646&2&134&2&400\\
+1&19123006&1&183&2&8,956\\
+\midrule
+57&26122644&2&5&2&187\\
+76&26122650&0&229&2&8,984\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{The last column counts candidate unordered edges, including loops, after enclosing all successful detection settings in 1,024 bins. A candidate edge need not contain a success.}
+
+\para{Claims.} The first eight cases force eight settings for any of the three goals. The first eleven together with \emph{either} 57 \emph{or} 76 force nine for detection. ID 35 is a detection by reversal. Every other listed case attains the given cost even with the tag requirement. Forcing the weaker goal at that cost is a necessary condition for the stronger one on those twelve other cases.
+
+\newpage
+\section{The graph necessary condition}
+
+Divide $[-1,1]$ into 1,024 closed bins of width $1/512$ numbered from 0. At a shared boundary assign a value consistently to one bin. On each case form an undirected graph with loops. Overestimate what the dial can do as follows.
+\begin{enumerate}
+\item For a one-edit case, retain a loop on a bin if the bin may contain a successful setting, allowing any position and challenge.
+\item For a two-edit case, retain an edge on a pair of bins if their product in either order may contain a successful pair. Two values in one bin produce a loop. Even if two different settings are necessary within that bin, we charge just one occupied bin.
+\end{enumerate}
+Every feasible dial gives a set of occupied bins containing an edge of every graph. It can have fewer occupied bins than levels. The converse can fail because a shared bin might need incompatible values for different cases.
+
+\para{Construction.} Apply the box bounds on every choice of positions, both challenge directions and both detection orientations. Exclude rectangles impossible throughout, and keep all cells on any rectangle certified successful throughout. Subdivide the rest down to bin resolution and retain any undecided bin product. This gives the graphs in \sourcefile{core-1024.npz}. An alternative check on page 15 proves the necessary condition directly using that file.
+
+\para{Five unavoidable costs.} The first five cases give only loops. Their supports are pairwise disjoint, namely
+\[
+\begin{array}{ll}
+81:\ \{0\},&82:\ \{1023\},\\
+51:\ 472\text{--}477,&56:\ 158\text{--}160,\\
+\multicolumn{2}{l}{50:\ 190\text{--}208,\ 344\text{--}351,\ 619\text{--}629,\ 802\text{--}812,\ 926\text{--}940.}
+\end{array}
+\]
+Every dash here includes both integer endpoints. Call the union of the first four sets $F$ and the last set $B$. Charge four bins for $F$ and allow \emph{all} of $F$ in subsequent tests.
+
+\newpage
+\section{A short exhaustion with integer sets}
+
+Cases 40, 38 and 45 have no edge incident to $B$. Assuming at most eight levels, we can use at most three bins outside $F\cup B$. Start with the family $\{\varnothing\}$. For each of the three cases, in order, replace each surviving set $X$ by all
+\[
+                  (X\cup e)\setminus F,\qquad e\text{ an allowed edge}.
+\]
+Keep inclusion-minimal sets of size at most three. This is exact for existence within the relaxation, since a superset can always be added back later. The counts are small.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+After case & Singles & Pairs & Triples\\
+\midrule
+40&7&42&0\\
+38&0&104&1,645\\
+45&0&0&3,425\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus at least $4+1+3=8$ are necessary for the first eight cases. At eight, exactly one bin from $B$ can be used and the other three must be one of those triples. Try its 64 choices. Count pairs of a triple and that bin whose union with $F$ still meets all edges required so far.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Added case & Triples with choices & Surviving pairs\\
+\midrule
+35&3,030&64,802\\
+66&976&6,277\\
+1&42&525\\
+57 alone after 1&0&0\\
+76 alone after 1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves both nine-level lower bounds. Check all counts with \sourcefile{python3 code/twelve.py evidence}. A separate 512-bin proof uses all thirteen cases and just $356\cdot34$ combinations in its last stage.
+
+\newpage
+\section{Are those cases essential?}
+
+\para{Eight-case obstruction.} The five one-edit cases each take a single setting, using $-1,+1$ on cases 81 and 82. Each of the other three cases can use either endpoint together with one additional setting. Thus deleting any one case allows at most seven. The table gives actual actions. Within each ordered pair the first entry is for the first listed coordinate. Values in the last two columns are numerators over 256.
+\begin{center}
+\begin{tabular}{rcrrr}
+\toprule
+ID & Coordinates & $y$ & Using $-1$ & Using $+1$\\
+\midrule
+40 &22,25&$+$&$(-256,247)$&$(-248,256)$\\
+38 &3,21&$+$&$(-256,235)$&$(-241,256)$\\
+45 &9,6&$-$&$(-256,225)$&$(-221,256)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the one-edit cases other than 81 and 82 use the actions on $\lv9$. All these choices work for the strongest goal.
+
+\para{Two twelve-case obstructions.} Delete any of the eleven shared cases and a single dial with eight settings handles the rest, even including both 57 and 76. Delete the one extra case instead, and the shared eleven admit eight levels. The latter fit was harder to find. A search on successively finer candidate grids missed it. A continuous adjustment near a surviving bin pattern succeeded. Its eight numerators over $2^{28}$ are
+\[
+\begin{gathered}
+ -268079567,\ -260152933,\ -233887495,\ -184462486,\\
+ -167052575,\ -19334431,\ 248324858,\ 268100876 .
+\end{gathered}
+\]
+The remaining dials and all 143 required actions are in \sourcefile{deletions.csv}. Direct high-precision replay gives margin above $.10016$. Every case other than 35 also satisfies the strongest criterion.
+
+\para{Scope.} Each obstruction is minimal under deletion. Smaller obstructions elsewhere in the data might exist. The proof needs only the cases shown here.
+
+\newpage
+\section{A second verification of the small obstruction}
+
+The second implementation reads the raw weights and regenerates the 13 histories. It checks every position, challenge and smaller cost, including no edit. At the stated cost it needs to rule out only settings \emph{outside} the given edge relations.
+
+\para{Independent arithmetic.} Rebuild the trajectories in base 10 with 180 significant digits, using correctly rounded exponentials. At each step, absolute affine inputs stay below 20 and absolute intermediate dot sums below 40. Each elementary operation there loses below $10^{-176}$ in absolute value. Use $(\exp(2|x|)-1)/(\exp(2|x|)+1)$ with the appropriate sign. At $|x|\le20$ the relative exponential error is below $10^{-179}$, and its absolute error below $10^{-160}$. Denominators are at least one. An allowance of $10^{-155}$ per step is ample. Even propagating it by a factor of 12 at each step gives error below $10^{-48}$ through the final readout. Direct replay checks all the positive witnesses here.
+
+\para{Complement check.} Floor states and coefficients at $Q=2^{48}$. For each unit a box gives two preactivations $u+t,v+t$, with $|t|\le r$. Individual extrema of tanh are at endpoints. The absolute difference is largest at the point closest to $-(u+v)/2$ and smallest at the farthest endpoint. This follows from monotonic decay of $\operatorname{sech}^2$ on $[0,\infty)$. Evaluate these extrema and add signed bounds across units. Reject an orientation if either required logit cannot reach its margin or the directed gap cannot reach $1/5$.
+
+Four exponential factors computed at 64 decimal digits give error at most $2/Q$ each after floors. As before the activation costs at most 23 units, plus input rounding and rounding the center shift. Allow 26. Including state and coefficient errors gives fewer than $24(24+33+26)+33<8192$ units per logit. Use twice that allowance for a difference. Bisect until excluded or inside an allowed bin pair.
+
+All 123,272 boxes in this check were resolved with maximum binary depth 40. This check uses no slope or curvature estimates from the original solver.
+
+\newpage
+\section{How much does equal spacing cost?}
+
+If the dial must span $[-1,1]$, write $n$ for its number of equal intervals. The settings are $-1+2i/n$ for $0\le i\le n$. We need only the improved cases because both endpoints are available. For nested dyadic grids, $n=2^b$, the histogram of the \emph{first} exponent reaching the continuum cost is
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$b$&1&2&3&4&5&6&7&8&9\\
+\midrule
+Detection&3&17&9&39&6&2&3&1&1\\
+Correct&3&17&8&38&6&2&3&1&1\\
+Both&3&17&8&38&6&2&3&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every earlier grid is contained in every later one. Thus $2^9+1=513$ levels are necessary and sufficient for each goal separately and all together.
+
+\para{Allow arbitrary subdivision counts.} Testing all integer $n$ through 512 gives a very different answer. The first successful interval counts for all goals together are
+\[
+     173,\ 179,\ 193,\ 199,\ 218,\ 224,\ 231,\ 232,\ldots
+\]
+The first of these gives \key{174 levels}. Checking the weakest detection constraints on just the 79 cases that improve on all goals rules out $1\le n<173$ even for each goal separately. The winning grid attains all 81 requirements. The weakest lower margin at those witnesses exceeds $.100284$.
+
+\para{Why test them individually?} For instance, 173 works and 174 intervals fail. Increasing the number of settings need not preserve particular usable values unless the grids nest. The check uses a binary split of the integer index ranges. Bound their interval hulls and use the box exclusion test. At a singleton certify success or failure at the actual rational setting. All ambiguous points would block a negative answer.
+
+\sidenote{The number of settings measures the size of the shared set. It omits the storage cost of specifying each real number or distributing a codebook. In particular the dyadic exponent counts interval subdivisions, not the bits to index all settings.}
+
+\newpage
+\section{Allow the grid to move}
+
+Write the left and right endpoints as $-1+l$ and $1-r$, so
+\[
+            x_i=\left(1-\frac in\right)(-1+l)+\frac in(1-r).
+\]
+For feasibility the two necessary one-edit cases 81 and 82 force both end bins, hence $0\le l,r\le1/256$. This slightly enlarged range already follows from the 512-bin check. A singleton cannot reach both ends. We ask if any positive integer $n<116$ can work at any real $l,r$.
+
+\para{Exclusion.} For a rectangle in the two parameters, each index is enclosed by evaluating the appropriate opposite corners. For a range of indices use the first lower bound and last upper bound. For each case, edit positions and challenge, split the index ranges to test possible hits, pruning by the continuous box bounds. If one required case has no candidate on the rectangle, exclude it. Otherwise split the longer parameter interval and repeat. Allowing indices to come from different parameter choices only weakens an exclusion.
+
+The computation closes all 115 trees. It needs just cases 40, 41, 51, 56, 66 and 81 in addition to the initial end constraints. Case 41 is the example on page 10. All checks use detection, on cases that reach their optimum for all three goals. There are 126 terminal exclusions in total. See \sourcefile{ap-excluded.log} for the count at each $n$.
+
+\para{Upper certificate.} Use $n=116$ with
+\[
+                 l=23/16384,\qquad r=1/8192.
+\]
+Since neither original endpoint remains, checking just the 81 improvements would be invalid. For each case and positive finite cost, take the strongest goal with that cost. All 7,121 such requirements pass. The weakest verified lower margin exceeds $.10000487$. Unedited observations are unchanged. A smaller menu cannot improve on continuum costs. This verifies the exact minimum of \key{117 levels} even allowing arbitrary placement of an equally spaced grid.
+
+\newpage
+\section{A frozen transfer test}
+
+Freeze the two dials $\lv8,\lv9$, both endpoints alone, the three optimal progressions and the full interval. For every case and goal compute all seven costs. A failure of transfer is a cost different from the full interval on that \emph{same} case. Every mismatch makes the action more expensive or impossible.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+& Design inputs & Second inputs\\
+\midrule
+192 design networks &122,880&122,880\\
+96 new networks &61,440&61,440\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry gives a count of cases. For the second inputs switch the parity of the six-letter constant-bank prefix to even. These contexts had been used in earlier discrete-panel research, so this part is a control. The new changing banks use PCG64 seed 2026122689, starting fresh before the first changing bank and continuing to the mixed bank. Use both tags throughout.
+
+Train seeds 27122600--27122695 using the same procedure. All 96 again attain perfect accuracy on the fixed training-length evaluation sample. Keep all seeds. The primary outcome recorded in note 48 is the number of detection mismatches for $\lv9$ on the bottom right cell. We predicted at least one. The changing inputs within that cell are the strongest test. These commitments were local and preceded training this third group. We did not publish a preregistration.
+
+\para{Independent of the discovery states.} The transfer program computes the trajectories from the inputs and exact dyadic weights within the integer checker. It then uses $U=2$ in the box calculations. This avoids taking saved state or calibration classifications as input. It still shares core numerical algorithms with the design study. Exact original-table cost reconciliation is an important check.
+
+\para{Reproducible unit.} Each compressed record contains the model seed, split identifier and $640\times7$ bytes. Each byte stores the three costs in successive two-bit fields, detection first. The all-infeasible code is 63.
+
+\newpage
+\section{The primary result and its denominator}
+
+The jointly new arm produced zero mismatches for $\lv9$. In the crossing of new models with new changing streams alone the result is zero of 49,152. Most cases were uninformative for the comparison since even the endpoints could do as well as any real setting.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Detection & Zero & One only & Two only & Fail\\
+\midrule
+Constant &9,282&856&214&1,936\\
+Agreement &18,956&2,238&367&3,015\\
+Mixed &23,171&81&33&1,291\\
+\midrule
+Total &51,409&3,175&614&6,242\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Exclusive minimum costs using the entire interval. Among all cases in this cell, 22 real improvements over endpoints were possible. Of those, 14 had constant endings, seven were changing agreement and one was mixed.}
+
+\para{Actual opportunities.} All 22 improvements rescued cases unreachable with endpoints. They came from only six networks. Seed 27122649 contributed 13. The nine settings captured all 22, including all eight among changing streams. Eight settings captured 18, including seven of the eight changing instances. The four misses came from two networks. The full-span progressions captured all improvements.
+
+\para{A different kind of miss.} The movable 117 levels captured all 22 as well. However, they had discarded both endpoints. They made a previously one-edit case in changing agreement require two edits, on seed 27122647. Counting only recoveries from failure would have hidden this loss. The mismatch counts in this arm were the same for each goal, despite different absolute costs.
+
+\displaybox{It would be misleading to infer universal performance from 61,440 matches. Only 22 cases could have exposed a miss from an endpoint-containing set. These were highly concentrated, and the next comparison does expose misses.}
+
+\newpage
+\section{Where the frozen settings break}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Detection misses & Ends & Eight & Nine & 117 & New losses\\
+\midrule
+Design &81&2&0&0&0\\
+New inputs only &73&14&11&3&2\\
+New models only &31&10&8&1&0\\
+Both new &22&4&0&1&1\\
+\midrule
+Total &207&30&19&5&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Each entry through column 117 compares with the continuum. The last column counts cases where the 117 settings did worse than the endpoints alone. The grids of 174 and 513 had zero misses in every cell. The original data reproduced the aggregate censuses and all named improvements.}
+
+\para{New inputs alone.} The 11 misses with $\lv9$ came from eight models. Four came from seed 26122644. Two occurred under constant endings, seven under changing agreements and two under mixed streams. One case required a second coordinate. The other ten became impossible. This is 11 misses out of 73 opportunities overall, including nine of 31 under changing streams.
+
+\para{New models alone.} These eight misses came from six models, no more than two per model. All eight became impossible. Three had constant endings and five had changing agreements. They account for eight of 31 opportunities overall and five of 13 under changing streams.
+
+\para{Stricter goals.} Across all four cells, $\lv9$ and the movable progression failed on the same cases for each goal separately, with the same respective loss types. The eight settings missed 28 instead of 30 on each stricter task. For those tasks only 204 opportunities existed.
+
+\displaybox{Across the three transfer cells the nine settings recovered 107 of 126 possible detection gains. The 19 misses are 0.0077\% of all 245,760 cases in those cells but 15.1\% of the gains. Shared streams and concentration by model make case-level iid confidence intervals unsuitable.}
+
+\newpage
+\section{Refitting on all 368,640 cases}
+
+We now use all data for design, including the transfer failures. For detection, the respective counts at zero, one, two and infinite cost are 303,641, 18,161, 3,436 and 43,402. Relative to endpoints, eight cases fall from two edits to one and 199 from failure to two. Every gain except three has the same target for all three goals. The others concern detection alone.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Exact minimum & Original design$^*$ & Pooled\\
+\midrule
+Arbitrary placement &9&\key{12}\\
+Keep the original nine &9&\key{14}\\
+Equally spaced, movable ends &117&\key{174}\\
+Equally spaced, full span &174&174\\
+Full span, power of two intervals &513&513\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{$^*$All goals simultaneously. The pooled numbers apply both to every goal separately and to all three together. These are descriptive optima on finite tables.}
+
+\para{One successful set.} Divide these integers by 4096,
+\[
+\begin{array}{rrrrrr}
+-4096&-3992&-3967&-3866&-3528&-3295\\
+-2825&-307&3196&3366&3679&4096 .
+\end{array}
+\]
+An exploratory continuous search followed by rounding found this dial. One trial removing a bit of precision lost two cases. A single unsuccessful rounding does not rule out other 12-point solutions on coarser grids.
+
+\para{Preserving compatibility.} To extend $\lv9$ instead, add
+\[
+            \{-998,-933,-902,-813,922\}/1024 .
+\]
+Both proposals include the endpoints. Check all 207 gains and two endpoint-sensitive controls, 81 and 82. Integer lower bounds exceed $.100028$ and $.100010$ respectively. Replaying the 418 witnesses with 180-digit trajectories gives the same verdicts. See \sourcefile{pooled12.csv} and \sourcefile{pooled14.csv}.
+
+\newpage
+\section{Why eleven levels cannot work}
+
+Only 27 cases are needed. IDs 0--82 retain their meanings. Subsequent IDs are in \sourcefile{pooled.csv}. Use 1,024 equal bins and the weakest goal on these cases, which have the same optimal cost even for the strongest goal. Here is one of two finite searches. Its input is the graph for each requirement, with loops costing one bin. The trajectories and exclusions were also checked using the direct range method of page 15.
+
+\para{Six mandatory choices.} Rows $81,82,51,56,50,145$ force a bin apiece in disjoint domains of sizes $1,1,6,3,64,90$ respectively. This leaves five slots. For now grant all bins in all six domains at once. That is, subtract these bins from each permitted edge, keeping the remaining sets including any singletons. A remaining edge may be empty, in which case its row is free.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Added row & One & Two & Three & Four & Five\\
+\midrule
+174 &8&17&0&0&0\\
+141 &2&57&246&106&0\\
+40 &0&53&363&727&247\\
+57 &0&0&730&11,946&46,980\\
+83 &0&0&17&16,845&323,883\\
+176 &0&0&17&11,276&338,902\\
+149 &0&0&0&4,584&295,528\\
+164 &0&0&0&4,584&288,702\\
+194 &0&0&0&4,584&282,302\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Numbers of inclusion-minimal sets of spare bins as the indicated constraints are added.}
+
+\para{Induction.} Start with the empty set. At each row keep a current set if already successful. Otherwise union it with each allowed residual edge, retaining only sets of size at most five. Delete strict supersets. Every solution still contains a retained set. See \sourcefile{pool\_core.py}.
+
+\newpage
+\section{Finishing the 27-case proof}
+
+Take the 282,302 lists of length five. Also take each of the 4,584 lists of length four with every possible extra bin, including repeats. In each of these
+\[
+                282{,}302+4{,}584\cdot1024=4{,}976{,}318
+\]
+trials put back the two forced endpoint bins. All remaining choices must be one representative apiece from the four domains. Any true menu of size at most eleven has such a representation. Additional copies in a mandatory domain can use spare slots.
+
+\para{Restricting the domains.} Check all 27 rows including the remaining twelve,
+\[
+     1,41,128,136,140,142,143,150,155,173,183,186 .
+\]
+Grant the whole domains for 51, 56 and 145. Each unsatisfied row now needs its representative from 50 to work either alone or with one of the available bins. Intersect those conditions on the 64 possibilities. Then, for each survivor, retract the grant for 145 and make the same test on its 90 choices. The final two domains have only $6\cdot3$ combinations per survivor.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Search stage & Trials or survivors\\
+\midrule
+Five spare slots and the two end bins &4,976,318\\
+With representative of 50 &365,451\\
+With representatives of 50 and 145 &4\\
+Trials with all domains restricted &72\\
+Satisfied all 27 conditions &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A separate search subdivides bins into two children at each refinement, applying necessary conditions at every scale. This also finds no solution. Neither search proves that every case in the obstruction is essential. Feasibility in a bin model can disappear when we require consistent real values.
+
+\figcap{The packed graphs are in \sourcefile{pooled-core.npz}. The second stage of the explicit exhaustion is \sourcefile{pool\_finish.cpp}. The multiscale code is \sourcefile{refined.cpp}.}
+
+\newpage
+\section{The price of keeping the original nine}
+
+There are exactly 19 missed cases, of which 18 need a pair of edits and one needs a single edit. For the lower bound, allow free access to every bin containing an original level, choosing one closed bin per level where two meet. The bin indices starting at zero are
+\[
+         0,\ 16,\ 70,\ 159,\ 473,\ 910,\ 933,\ 982,\ 1023 .
+\]
+Each free bin can supply any of its values, even different ones within the same case. Subtract the free bins from each permitted edge. Discard strict supersets and encode any empty edge by allowing every singleton. We need only eight of the resulting requirements.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Added row & One & Two & Three & Four\\
+\midrule
+174&8&17&0&0\\
+141&2&57&246&106\\
+140&0&46&2,321&23,976\\
+145&0&0&4,140&208,890\\
+83&0&0&540&126,810\\
+149&0&0&0&11,218\\
+164&0&0&0&1,022\\
+142&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Counts of minimal extra sets by size. The update is again union with allowed edges followed by deletion of strict supersets, now limited to four slots. Replay with \sourcefile{nine\_plus.py}.}
+
+\para{Cross-check.} In an independent enclosure of the continuum, mark each diagonal allowed in this relaxation, plus every edge incident to such a diagonal for two-edit cases. Verify that the prohibited part of the square, or interval in the one-edit case, cannot contain a success. Successes with fewer edits are excluded separately. See \sourcefile{extension-direct.log}.
+
+\displaybox{Thus four new levels cannot suffice. The five on page 21 do. Refitting all levels saves two compared with keeping the original nine.}
+
+\newpage
+\section{A single new case changes the grid minimum}
+
+For the original design the optimal movable progression has 117 levels. Adding just one of the new cases forces 174. The case in question was already solvable with endpoints.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+ID & Seed & Split & Bank & Index & Cost\\
+\midrule
+40 &19123085 &0&1&51&2\\
+41 &19123090 &0&1&206&2\\
+51 &26122639 &0&1&94&1\\
+56 &26122644 &0&1&222&1\\
+82 &26122684 &0&2&8&1\\
+209&19123005 &1&1&146&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{ID 209 uses changing agreement on the second bank. Its positive tag and stream 18 give index 146. The split column distinguishes the two experiments. All six rows attain their target under the strictest criterion.}
+
+\para{Force both ends.} Put $S=2^{19}$. With one edit in case 209, any successful level for detection must be in $[-1,-1+28/S]$. In 82 the level must be in $[1-728/S,1]$. These enclosures follow by halving the entire dial until rejection or radius $1/S$, keeping every unresolved closed interval. The two ranges are disjoint. In a grid with $n$ gaps, the level at position $i$ must therefore lie in
+\[
+ \left[-1+\frac{2i}n-\frac{728\,i}{nS},
+       -1+\frac{2i}n+\frac{28(n-i)}{nS}\right].
+\]
+Independently offer this entire range at each use of each index. In particular, even the two coordinates of one experiment need not agree on the position of the endpoints. The true progression is a special case.
+
+\para{What this excludes.} A tempting 130-point progression with $n=129$ and $l=r=1/1024$ passed the improvements and the old controls. Testing it on all 21,845 positive finite requirements found two misses. Case 209 is one. Dropping original successes from the evaluation would change the problem.
+
+\newpage
+\section{Six cases suffice and each matters}
+
+For each $1\le n\le172$ use cases 56, 51, 40, 41 in that order. For each case try every choice up to its edit limit and both challenges. Bound ranges of grid indices by the hull of the corresponding intervals on the preceding page. Use the direct tanh bounds of page 15. If a box cannot yet be rejected, halve a range of indices until each index is single. Retain the whole interval at a single index.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First case ruling out the relaxed grid & Number of $n$\\
+\midrule
+56 &151\\
+51 &11\\
+40 &5\\
+41 &5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No endpoint subdivision is needed. The method uses only the six histories specified above. It agrees with an independent progression search using Taylor bounds and subdivision of the two common offsets on a larger list. See \sourcefile{ap\_direct.py}, \sourcefile{ap\_direct.cpp} and \sourcefile{pooled-ap-direct.log}.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Omit & Gaps $n$ & Left gap $l$ & Right gap $r$ & Levels\\
+\midrule
+40 &148 &0&0&149\\
+41 &161 &0&0&162\\
+51 &167 &0&0&168\\
+56 &171 &0&0&172\\
+82 &172 &0&$2/256$&173\\
+209&172 &$3/256$&0&173\\
+None&173&0&0&174\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Each omission has a shorter grid even for correct choice with tag. The 36 positive witnesses have margin above $.100015$. See \sourcefile{pooled-ap-six.csv}.}
+
+This proves irredundancy for the six-case obstruction. The frozen 174-level grid works on every pooled case. Its sufficiency and the 513-level result follow from the replay and the design lower bounds.
+
+\newpage
+\section{What these computations establish}
+
+\para{Action sets.} A small global stock of actions can help different individuals. That motivation is shared with work on summaries of actionable recourse (\arx{2009.07165}) and GLANCE (\arx{2405.18921}). Here a stock item has no coordinate attached. A solver can combine two values, or use a value twice, and change its action entirely from one example to another. We require every optimum edit count to be preserved. The weights of the model do not change. For work on changing model precision and the effect on recourse see \arx{2605.17160}.
+
+\para{Verification.} For recurrent and differential verification see \arx{2005.13300} and \arx{2007.10135}. Our common-input search takes advantage of the one-step location of the intervention. The latent states have a long common input history, but the continuous optimization has at most two variables. Extending the intervention through many recurrent steps would require new bounds.
+
+\para{Discrete selection.} A finite graph per case gives a problem of buying a minimum number of vertices so the induced set contains an edge of each required type. One relative is Min-Rep, where the types come from specified pairs of groups (\arx{1807.00936}). The reduction here is numerical, and outer edges can be false positives. The matching constructions are essential to identifying an exact minimum.
+
+\para{Interpretation.} A clamp can create an artificial state. Neither a successful nor a failed clamp identifies the network's purpose. For discussion of interpretability risks see \arx{2309.16042} and \arx{2311.17030}. The networks in this study were deliberately trained on a synthetic binary task. Generalization to different learning rules, thresholds and architectures remains unmeasured.
+
+\displaybox{The research claim is a set of finite optima and a transfer comparison with small, inspectable obstructions. This literature check does not establish publication priority. The companion paper \emph{Duplex} includes a constructed family for which even two hidden units can require arbitrarily many levels.}
+
+\newpage
+\section{Route through the evidence}
+
+\para{Start with the small grid proof.} The six histories on page 25 are fully specified by seed and index. The standalone input generator and checker on page 26 need only the first two weight files. They do not read the original optimal-cost table. Compare the checker's output with \sourcefile{pooled-ap-direct.log}. Check the omission witnesses with \sourcefile{ap\_six.cpp}.
+
+\para{Check the design.} The two 12-case exclusions can be inspected from the saved graphs using \sourcefile{twelve.py}. Reconstruct their enclosures independently with the fine-grid replay. The positive deletion tests are in \sourcefile{deletions.csv}. For a full empirical claim also check the original census, endpoint comparison and continuum improvements from the network files.
+
+\para{Check the transfer.} The six compressed files whose names start with \sourcefile{x-} give the complete crossed table. Run \sourcefile{transfer\_summary.py} and \sourcefile{transfer\_detail.py} on the evidence directory. The latter omits rows with zero misses. The frozen plan and its digest are in note 48 and \sourcefile{nine-plan.sha256}. The 209-row pooled list contains 207 gains and two anchor controls. ID 209 itself is the first \emph{additional} control in the movable-grid check, after IDs 0--208.
+
+\para{Check the refit.} For the two stored graph certificates first verify the combinatorics, then regenerate the graph bounds from parameters and histories. The independent replay also reconstructs the positive margins. The files contain inputs and results of deterministic computations. The numerical routines, small graph searches and training procedure have not been formalized in Lean.
+
+\para{Reproduction.} The bundle provides code, recipes, weight identifiers and environment details. Training on a different numerical stack can give different last bits. Compare the file digests before comparing the numbers. Bounds relative to specified parameters are logically separate from exact reproduction of training.
+
+\reviewline
+\end{document}

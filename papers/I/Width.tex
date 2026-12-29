@@ -1,0 +1,318 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Extremal theory}{MINIMUM WIDTH\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={How many tests can hide a different cover number?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\dHam}{d_{\mathrm H}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\parit}{\operatorname{par}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\dxtitle{EXTREMAL SET SYSTEMS}{How many tests can hide\\a different cover number?}{
+Two known binary experiments can have matching small joint counts both across states and across tests, while requiring different numbers of tests to rule out a reference state. We show that the least width allowing this is $2^r+s$, for row order $r\ge2$ and test order $s\ge2$. At row order two we give a four-coordinate normal form for extremal width. Minimizing the number of alternatives next forces a reversal of the ranking for fixed identification and a tie for adaptive identification. This last classification includes two finite computations.}
+
+\section{The problem}
+Write a binary experiment as a table with $n$ labeled alternative rows, $P$ labeled tests, and an extra reference row of zeros. A $1$ means that this test distinguishes the alternative from the reference. Require each alternative to have a nonempty support. The number $C(T)$ is the minimum size of a test set meeting every row support. Equivalently it is the cost of ruling out all alternatives on the reference path. A noiseless adaptive algorithm cannot beat this cost for deciding reference versus alternative, since that path must meet every support. Conversely one can use a cover in a fixed order and stop at the first $1$.
+
+Two tables $E,H$ on the same labels have \emph{row order $r$} if for every choice of at most $r$ named rows, the multiset of column patterns there is identical. They have \emph{test order $s$} if for every choice of at most $s$ named columns, the multiset of row patterns there is identical. Each compares one marginal at a time. We count multiplicities. The extra zero row can be kept or omitted for either comparison. All-one counts suffice by inclusion--exclusion. At $r=s=2$ these conditions are precisely
+\[
+  EE^\top=HH^\top,\qquad E^\top E=H^\top H .
+\]
+In particular they preserve every Hamming distance on both axes. Differences in $C$ show that the geometry of binary pairs can omit information needed to choose a panel.
+
+\newpage
+\section{Results and the smallest example}
+\begin{theorem}[Width]\label{th:width}
+Suppose $r,s\ge2$ and $C(E)<C(H)$ under the two matching laws. Then
+\begin{equation}\label{eq:main}
+ s+1\le C(E)<C(H)\le P-2^r+2.
+\end{equation}
+In particular $P\ge 2^r+s$. For every $r,s$ equality in this width bound is attained with $2^s+r+s$ alternatives, with distinct rows and distinct columns.
+\end{theorem}
+The upper bound on $C(H)$ uses just row order $r$ and the strict inequality. We also study $F$, the shortest fixed panel separating every row including the reference, and $D$, the smallest worst-case depth of an adaptive decision tree for full identification. These require distinct rows.
+
+\begin{theorem}[Row order two]\label{th:class}
+At $r=2$ and $P=s+4$, the least number of alternatives allowing a strict cover gap is $2^s+s+2$. At that size, up to a common relabeling of the tests, the two \emph{multisets} of rows are unique. For every permissible pairing of the rows the three costs are
+\[
+\begin{array}{c|ccc}
+ & C & F & D\\ \hline
+ E&s+1&s+3&s+2\\
+ H&s+2&s+2&s+2
+\end{array}
+\]
+The classification at $s=2,3$ includes finite searches. Theorem~\ref{th:width} is independent of them.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=.465cm,y=.402cm]
+\def\splitmask#1#2#3#4#5#6{\def\vals{#1,#2,#3,#4,#5,#6}}
+\foreach \x/\tone/\lab/\rows in {0/sea/E/{110011,110000,001110,001101,101000,100100,000010,000001,000000},12/rust/H/{001111,001100,110010,110001,101000,100100,000010,000001,000000}}{
+  \node[anchor=east,font=\bfseries,\tone] at (\x-.15,1.1){$\lab$};
+  \foreach \j in {1,...,6}{\node[font=\sffamily\scriptsize,cool] at (\x+\j,1.1){\j};}
+  \foreach \w [count=\i from 0] in \rows{
+   \expandafter\splitmask\w
+   \foreach \val [count=\j] in \vals{
+     \ifnum\val=1\def\shade{\tone}\else\def\shade{linec!55}\fi
+     \fill[\shade,rounded corners=.6pt] (\x+\j-.4,-\i-.4) rectangle (\x+\j+.4,-\i+.4);
+   }
+   \ifnum\i=8\node[anchor=east,font=\sffamily\scriptsize,cool] at (\x-.1,-\i){ref};
+   \else\node[anchor=east,font=\sffamily\scriptsize,cool] at (\x-.1,-\i){\the\numexpr\i+1\relax};\fi
+  }
+}
+\end{tikzpicture}
+\end{center}
+\figcap{The pair at $s=2$. Color denotes $1$. The last two tests are forced by the singleton rows. On the nonzero rows with outer word $00$, $E$ shows three edges sharing test 1. The corresponding edges in $H$ form a triangle. One needs one more test in $E$ and two in $H$.}
+
+\newpage
+\section{Construction and the lower end of the cost interval}
+Every particular panel of size at most $s$ misses the same number of alternatives in the two tables. Thus $C(E)\ge s+1$. Here is the example attaining width $s+2^r$. Write $\parit$ for parity, and $\oplus$ for addition modulo two.
+\begin{itemize}
+\item Use $s$ outer tests and one inner test for each $u\in\bits^r$.
+\item For each $x\in\bits^s$ there is a row with outer word $x$. Its inner response at $u$ in $E$ is
+\[
+  \ind\{\parit(u)\oplus\parit(x)=r\bmod 2\}.
+\]
+Use its opposite in $H$.
+\item Add $r$ common rows, with outer word zero and respective inner responses $u_1,\ldots,u_r$. Add $s$ common singleton rows forcing the outer probes.
+\end{itemize}
+
+Any list of at most $r$ rows seeing a change observes at most $r-1$ of the individual $u$ coordinates. Flipping an unseen coordinate matches the patterns among the inner tests. Similarly, any list of at most $s$ tests containing an inner test omits an outer coordinate. Flip that bit of $x$ on the first family of rows. The other rows coincide. This proves the two laws.
+
+All outer tests are forced. In $E$, $u=1^r$ handles all remaining rows. In $H$ that test is the only one hitting the $r$ literal rows simultaneously but it misses $x=0$. A second inner test of opposite parity finishes. Row and column distinctness follow from the literal and singleton rows, the outer words, and the difference between parity functions and literals for $r\ge2$.
+
+\subsection{The last two possible costs}
+If $C(H)=P$, every coordinate has a singleton support and its necessity transfers by row weights and row intersections. If $C(H)=P-1$, each pair of coordinates contains an entire row support. Pin the distinct coordinates forced by singleton rows. Their correspondence between tables follows from the row Gram matrix, which also determines every row's answers at these positions. For each pair of unpinned positions an $H$ row must have support exactly that pair. The corresponding $E$ rows are distinct weight-two rows avoiding the pins, so they exhaust all such pairs too. This rules out a strict gap for either cost. In particular $C(H)\le P-2$, proving \eqref{eq:main} at $r=2$.
+
+\newpage
+\section{The general upper end of the cost interval}\label{sec:upper}
+Suppose a strict gap holds. Cancel common columns as multisets and call the remaining ones residual. The common columns are still available for testing. Cancellation is used to analyze the difference. Let $k$ be the least number of rows on which the projected column multisets differ. Such a $k$ exists by the strict gap. Put $d=k-1\ge r$ and $m=2^d$. We prove
+\[
+                  C(H)\le P-m+2.
+\]
+For $k=3$ this was just proved. Henceforth $k\ge4$.
+
+On the $k$ chosen bits, indexed in sign coordinates $v\in\{-1,1\}^k$, the difference of counts $H-E$ is $\lambda\chi(v)$, where $\lambda$ is a positive integer and $\chi$ is the full parity character with a suitable choice of sign. Indeed the sum over either value of each one coordinate vanishes, so neighbors have opposite differences. Write $G=\{\chi=1\}$. In particular each point in $G$ has a residual $H$ column. Choose one such column over each point, forming a transversal $B$ of size $m$.
+
+\para{Two consequences of equality through $d$.}
+For a row $y$, let $n_H(v,y)$ count residual columns projecting to $v$ with $y$-entry one, and similarly in $E$. Then
+\begin{equation}\label{eq:h}
+ n_H(v,y)-n_E(v,y)=\chi(v)h(v)
+\end{equation}
+with $h$ affine. To see this, the left side is orthogonal under counting measure to every sign monomial of degree at most $k-2$, by including $y$ as an extra observed row. The sign monomials are an orthogonal basis and multiplication by $\chi$ sends the remaining degrees to zero and one. Likewise the corresponding difference $\Delta_z$ requiring both $y$ and another row $z$ to have answer one is orthogonal to all monomials of degree at most $k-3$.
+
+Also, any positive residual row weight is at least $2^{d-1}$. Restrict the two residual lists to columns with a one on this row. Their laws still agree through $d-1$. They have no common column, so taking a least disagreement and repeating the parity argument proves the claim.
+
+\para{Aim.} A set $T$ of $m-2$ residual $H$ columns can be deleted if no alternative has its entire support in $T$. In seeking a row $y$ violating this, all its ones in $H$ would be residual. We will use \eqref{eq:h} to localize its possible projections.
+
+\newpage
+\subsection{Even \texorpdfstring{$k$}{k} and the four-bit case}\label{sec:even}
+Omit an antipodal pair of $G$ from the transversal $B$, leaving $T$. Suppose some row $y$ is supported inside $T$. In \eqref{eq:h}, $h$ is nonpositive at the two omitted points and nonnegative everywhere on the opposite parity class. Their averages both equal the constant term of $h$. Thus $h$ vanishes on the opposite parity class and everywhere, since the constant and degree-one characters are orthogonal on that class. Hence the occupied $y$ cells coincide and have multiplicity one. At any occupied point, if every $\Delta_z$ vanishes, the two unique columns there with $y=1$ agree everywhere, contrary to cancellation.
+
+On $G$, a character is up to sign the character of the complementary set of coordinates. Thus characters through degree $\floor{k/2}$ span all functions on $G$. For $k\ge6$ this degree is at most $k-3$, so each $\Delta_z$, supported on $G$, vanishes. This proves deletability.
+
+\para{When $k=4$.}
+There are four antipodal axes in $G$. Their representative vectors are mutually orthogonal, as two nonopposite distinct points differ in two positions. Orthogonality of $\Delta_z$ to affine functions makes its two values on each axis equal, and the four axis values sum to zero. At any occupied point at least one $\Delta_z$ is nonzero. Thus $y$ must occupy two or three complete axes among the three retained. At each end of each occupied axis at least two residual $H$ columns are available, because the residual $E$ count there is at least one and $H$ has strict excess.
+
+Two supports of such rows can never intersect in exactly one column. Otherwise the two-row intersection has size one in both tables, and intersections with each third row force the two unique columns to be identical.
+
+Call an axis eligible if each end admits at least two residual choices. If there are fewer than three eligible axes, omit one eligible axis if possible. At most one remains and the six-set is deletable. Otherwise retain three eligible axes. At each of their six ends choose two different representatives and let a bit select one. If none of these $64$ six-sets is deletable, the six-bit cube is covered by patterns fixing the two bits on each of two or three whole axes. Each pattern records the choices supporting one row. No two patterns agree at exactly one of their common fixed positions, by the intersection restriction. The next lemma gives a contradiction.
+
+\newpage
+\begin{lemma}\label{lem:pat}
+Patterns on three pairs of bits, each prescribing two or three entire pairs, cannot cover the cube if any two agree at a number of common fixed positions different from one.
+\end{lemma}
+\begin{proof}
+Call the pairs $A,B,C$. A two-pair pattern has type $AB,AC$ or $BC$. If types $AB$ and $AC$ both occur, the $A$ strings on all such patterns have a common parity. Indeed a string from one and a string from the other must agree in zero or two positions. Choose $A$ of the opposite parity. If type $BC$ also occurs, use the same reasoning on $AB,BC$ to choose the opposite parity for $B$. Two assignments satisfying these restrictions can differ in five positions, by complementing $A$ and $B$ and flipping one bit of $C$. Both must use full patterns, which would agree at just one position.
+
+If the only two-pair type is $AB$, consider its four-bit strings. They form an independent set in the graph on four-bit words with edges at distance three. This graph is bipartite and four-regular. It is connected since the four weight-three vectors form a binary basis. By counting edges an independent set has size at most eight, with equality only for a whole parity class, since then its complement is also independent. Thus two complementary strings remain unused, by counting if the size is smaller than eight and by parity otherwise. Extend them with $C$ strings at distance one to obtain the same contradiction. If there are no two-pair patterns use any two assignments at distance five.
+\end{proof}
+
+\subsection{Odd \texorpdfstring{$k\ge5$}{k at least 5} with an extra residual column}
+Suppose there is a residual $H$ column $b$ outside $B$, projecting to $v_b$. Choose a face of the cube fixed in coordinate $j$ opposite to $(v_b)_j$. In that face choose two points of $G$ differing in all remaining $k-1$ coordinates. Choose a third point of $G$ in the other face different from $v_b$. Delete these three representatives from $B$ and add $b$ to obtain $T$ of size $m-2$.
+
+If $y$ is supported there, the same midpoint and affine orthogonality argument on the first face gives $h=0$ on it. The dimension of this face is at least four. The affine function is now constant on the other face. It is nonpositive at the third omitted point and nonnegative at an opposite-parity point different from $v_b$ on that face. Thus $h=0$ on both faces.
+
+\newpage
+\noindent We must still exclude a hidden match within a doubled projection cell. First suppose $v_b\in G$. All counts are on $G$, so degree $\floor{k/2}\le k-3$ again shows that $\Delta_z$ vanishes for every $z$. Every occupied cell of multiplicity one would yield identical columns. Only the cell over $v_b$ could have multiplicity two. Thus the row has residual weight at most two, contradicting $2^{d-1}>2$.
+
+If $v_b\notin G$, every projected cell of $T$ has multiplicity one. The support of $\Delta_z$ is now contained in the retained part of $G$ plus $v_b$. The monomials through degree $k-3$ span all functions on this set. Indeed we can interpolate on $G$ as before. To adjust just the extra value, when $k\ge7$ add a multiple of the difference of two complementary characters of degrees $\floor{k/2},\ceil{k/2}$, with a sign chosen so that it vanishes on $G$.
+
+For $k=5$ take an omitted point $v\in G$ and write $\chi_S(w)=\prod_{i\in S}w_i$. The degree-two polynomial
+\[
+            K_v(w)=\sum_{\sz S\le2}\chi_S(v)\chi_S(w)
+\]
+has value $16$ at $v$ and zero elsewhere on $G$, by orthogonality of these $16$ characters on $G$. At distances $1,3,5$ it has values $6,-2,6$, respectively, by expansion of $1+a+(a^2-5)/2$ with $a=5-2\dHam(v,w)$, writing $\dHam$ for Hamming distance. This gives the required adjustment. Thus every $\Delta_z$ vanishes, again impossible.
+
+\subsection{Odd \texorpdfstring{$k$}{k} with exactly \texorpdfstring{$m$}{m} residual columns}
+In this final case $H$ has exactly one residual column over each point of $G$ and $E$ one over each point of the other parity class. Equation~\eqref{eq:h} for an arbitrary row gives a Boolean affine function $h$ on the whole cube, taking its values on the two parity classes in the two tables respectively. It is constant or a literal. Indeed if two linear coefficients were nonzero, varying just those two bits would give at least three different values.
+
+On either parity class three points suffice to hit all the nonzero such functions. Take two points differing in all coordinates except one, and a third differing from their common value there. Write $c=P-m$ for the number of common columns.
+
+\newpage
+\noindent Suppose $C(H)>c+2$. Any solution in $E$ using at most $c-1$ common columns yields an $H$ cover with those same common columns and at most three more. This is because a row missed by the chosen common columns must have a nonzero residual function in both systems. Consequently every optimal $E$ solution uses all $c$ common columns. Also $C(H)=c+3$. Among the rows missed by all common columns, both literal orientations of each coordinate must occur. In fact any two $G$ points agreeing only in that coordinate fail to cover, forcing the opposite literal. Both choices of their common value are possible.
+
+For odd $k$, two points of the same parity cannot be complementary. Hence two residual $E$ columns cannot cover all those literals either. This contradicts $C(E)<C(H)$ and completes the proof of Theorem~\ref{th:width}.\hfill$\square$
+
+\section{Why four positions appear at row order two}
+We now assume only equal row Gram matrices and $C(H)=P-2$, $C(E)=P-3$. These costs are forced by $r=2$ at the minimum width in Theorem~\ref{th:width}.
+
+\begin{proposition}[Four-position form]\label{prop:block}
+After separate permutations of the columns, the tables agree outside four positions. On these four every row has even weight. Exactly the weight-two patterns are complemented. The separate permutations describe the structure and need not preserve the original test names.
+\end{proposition}
+\begin{proof}
+The equality of row Gram matrices yields an isometry of the row spans, carrying each $H$ row to its $E$ partner. Adjoin the all-one row to both tables first. Its inner products are the known row weights. Extend the isometry to an orthogonal map $O$ fixing the all-one vector, acting on row vectors from the right. Thus $HO=E$.
+
+A distinct coordinate pinned by a singleton row in $H$ maps to a coordinate pinned in $E$. Temporarily delete these coordinates and restrict to rows silent on them. This gives an orthogonal map on the coordinate complements still fixing the all-one vector. Every remaining row is nonzero and there are no singleton rows. Every triple of remaining $H$ coordinates contains a row support, by the cost assumption. In $E$ some remaining triple contains none, since the complementary optimal panel includes all pins.
+
+
+\newpage
+\para{Counting the obstructed triples.}
+Put an edge between two remaining coordinates whenever that pair occurs as a row support. Use each edge once. The isometry induces a bijection of the two edge sets preserving pairwise intersection sizes. It also matches the distinct size-three supports containing no edge, because containment of an edge is detected by an inner product. If $u$ coordinates remain, the number of triples containing an edge is
+\[
+ (u-2)\cdot\#\mathrm{edges}-\#\mathrm{intersecting\ edge\ pairs}
+                  +\#\mathrm{triangles}.
+\]
+A triple with $j\ge1$ edges contributes $j-\binom j2+\ind\{j=3\}=1$. Since exactly these triples and the edge-free triple supports are obstructed, $H$ has more triangles.
+
+\para{A triangle sent to a star.}
+Three pairwise intersecting edges are either a triangle or a three-edge star. Take an $H$ triangle carried to a star with four-vertex support $D$. Write $b_i$ for a row of the restricted $O$, numbering the triangle vertices $1,2,3$. The three vectors $b_i+b_j$ for $1\le i<j\le3$ are the indicators of the star edges. Adding two of the equations and subtracting the third shows each $b_i$ is supported on $D$ with three $+1/2$ entries and one $-1/2$, negatives in distinct places. Let $v$ be the remaining such vector. These four are orthonormal and their sum is $\ind_D$.
+
+For $j>3$ the restriction of $b_j$ to $D$ is $a_jv$. Orthogonality and preservation of ones give $\sum a_j^2=\sum a_j=1$. Every row supported outside the triangle has its $a_j$ sum zero, since a nonzero multiple of $v$ cannot be binary. Every triple outside the triangle therefore contains a nonempty zero-sum subset. At most two $a_j$ are positive.
+
+If there is one positive entry, it is one by the two sum conditions. If there are two, there must be a negative or the sum of squares would be less than one. Take both positives and one negative. Their sum is at least one, as every omitted entry is nonpositive. So the required zero-sum subset cancels one positive against the negative. The remaining positive is at least one, contradicting the sum of squares. Thus exactly one additional row of $O$ equals $v$.
+
+\newpage
+\para{Forcing all other coordinates to be ordinary.}
+After reordering, we have an isolated orthogonal block
+\[
+                       \tfrac12 J_4-I_4
+\]
+with $J_4$ the all-one matrix. Hence only even input weights in this block map to binary patterns, and the weight-two ones are complemented. No pair edge can cross this block. If all six possible edges are present, both sides have an isolated complete four-vertex graph there. Set aside any such blocks for triangle counting. Each accounts for four triangles on each side. Distinct such blocks are disjoint since they are isolated connected components.
+
+On what remains, triangles carried to triangles inject into the other side's triangles. There must still be some triangle sent to a star as the count is strictly larger. Its four-block is missing an edge. For any exterior coordinate $j$ take that missing pair and $j$ as a triple. A support within it must include $j$ because the pair is absent and singletons were removed. Its image on the exterior is exactly $b_j$ there. Thus $b_j$ is binary, hence a unit coordinate vector by orthogonality. This works for every exterior coordinate including those in any blocks put aside for counting. Restoring the pins proves Proposition~\ref{prop:block}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.9cm,>=Stealth]
+\foreach \x/\y/\lab in {0/1/1,1/1/3,.5/0/4,1.45/0/2}{
+\node[circle,draw=rust,inner sep=3.1pt,font=\small,text=rust,fill=sand] (a\lab) at (\x,\y){\lab};}
+\foreach \x/\y/\lab in {4.2/.5/1,3.3/1.22/3,3.3/-.22/4,5.3/.5/2}{
+\node[circle,draw=sea,inner sep=3.1pt,font=\small,text=sea,fill=pale] (b\lab) at (\x,\y){\lab};}
+\draw[rust,very thick] (a1)--(a3)--(a4)--(a1);
+\draw[sea,very thick] (b3)--(b1)--(b4) (b1)--(b2);
+\draw[->,thick,cool] (1.77,.5)--(2.73,.5);
+\node[font=\sffamily\small,below,rust] at (.68,-.5){$H$ needs two};
+\node[font=\sffamily\small,below,sea] at (4.22,-.5){$E$ needs one};
+\end{tikzpicture}
+\end{center}
+\figcap{At the zero outer word, a triangle of supports requires two tests and a star requires one. Labels in this sketch use the common naming of the final canonical pair. The proof permits different names before using the test law.}
+
+\subsection{Consequences of the block form}\label{sec:normal}
+Call the four positions inner and the remaining $s$ outer. For the moment use the separate matching of Proposition~\ref{prop:block}. Hold the outer tests of an optimal $E$ cover fixed. Every row they miss must have nonempty even inner support in both systems, so three inner tests cover all those rows. The cost of $H$ implies at least $s-1$ outer tests were used.
+
+\newpage
+\noindent If exactly $s-1$ were used, $H$ would need three inner tests, so every inner pair occurs as a remaining support. The same holds in $E$, contradicting the use of only two inner tests. Consequently every optimal $E$ cover uses the $s$ outer tests and a center $c$.
+
+On the zero outer word every $E$ pair must contain $c$. All three star pairs must occur, since their complementary pairs in $H$ cannot share a common vertex. An all-one inner pattern is also permitted. In particular the center is unique. If a singleton test row is absent at outer coordinate $j$, apply all other outer tests. At least three inner tests are needed in $H$. Since no silent row now has zero inner weight, all six inner pairs occur on the remaining rows. Thus at the unit word $e_j$ all three opposite edges to the original star occur in $E$. In particular this unit word occurs at least three times. This last conclusion applies to the corresponding outer position on either side, even after restoring names.
+
+\section{Minimizing the number of alternatives}\label{sec:minimum}
+From here on we use the \emph{original common names}. Call the $E$ outer coordinates $X$ and index them in any order. The $s+1$ tests $X\cup\{c\}$ cover in $E$ and fail in $H$. Their projected counts agree on all proper marginals, so the difference of counts $E-H$ is $+t$ on odd words and $-t$ on even words, for some integer $t\ge1$. In particular for each outer word $x$ there are at least $t$ rows in $E$ with center bit $1\oplus\parit(x)$. Let $n_x$ count the rows at $x$, identical in $E,H$ by the law on $X$.
+
+\begin{lemma}\label{lem:aligned}
+If the same four names are inner in both tables, then $n\ge2^s+s+2$. At equality, up to a common permutation of tests, the two row multisets are the following.
+\begin{itemize}
+\item Take one row for each outer word $x$. For even $x$ put the inner pair $12$ in $E$ and $34$ in $H$. For odd $x$ reverse the assignment.
+\item Add the common rows with inner pairs $13,14$ and zero outer word. Add one common singleton per outer coordinate.
+\end{itemize}
+\end{lemma}
+
+\newpage
+\begin{proof}
+We have $n_0\ge3$, and $n_{e_j}\ge2$ for every outer unit word. Indeed if either table has no singleton there, Section~\ref{sec:normal} gives at least three. If both have one, a single row there in each would give the same center count, impossible. With $n_x\ge1$ everywhere this proves the bound.
+
+At equality there are three rows at zero, two at every unit word, and one elsewhere. Since some nonunit word is nonzero, $t=1$. There is one singleton at each unit in each table. To justify uniqueness here, the separate permutations of Proposition~\ref{prop:block} preserve the total number of singleton rows. At every unit the center count in $H$ exceeds that in $E$ by one, so $H$ has exactly one singleton and therefore $E$ does too.
+
+At zero the center has degree three in the $E$ star and hence degree two in the $H$ triangle. Name it 1, name the isolated vertex in the triangle 2, and call the remaining vertices 3 and 4. The inner one-bit count differences at zero in these names are $(1,1,-1,-1)$. For each inner bit, its count difference at $x$ is the difference at zero times $(-1)^{\parit(x)}$, since its joint counts with any $s-1$ outer probes agree. Remove the common singleton at each unit word. There is now just one row on each side for every $x\ne0$, determined by these differences. The rows at zero were already determined.
+\end{proof}
+
+\para{When $s\ge4$.}
+The four inner columns in $H$ have XOR zero on every row. The law on those four names transfers that identity to $E$. There is only one nonempty parity dependency among $E$ columns. The star at $x=0$ forces every inner coefficient of a dependency to be equal. Their contribution is then zero on every row because inner weights are even. All outer words occur, forcing the other coefficients to vanish. Therefore the original inner names agree, and Lemma~\ref{lem:aligned} applies.
+
+\para{When $s=3$.}
+It is enough to consider $n\le13$. A mismatch of the inner names would force some $E$ row to have odd parity on the $H$ quartet, since the $E$ dependency is unique. Although four-bit counts are no longer given directly, their differences must be a multiple of parity by test order three. We use this fact to narrow the following finite check.
+
+\newpage
+\subsection{Finite verification procedure}
+Each finite search uses full row lists with multiplicities. For both $s=2,3$, work in the separate coordinates of Proposition~\ref{prop:block}. The center is the fourth inner position. Generate the following $E$ lists.
+\begin{enumerate}
+\item Include the three star pairs at zero. For each outer unit word include either an outer singleton or all three inner pairs avoiding the center.
+\item For each other nonzero outer word $x$, include any one even inner pattern with center $1\oplus\parit(x)$.
+\item Add any multiset of further rows up to the size limit, allowing every even inner word unless the row would miss the prescribed $E$ panel. Replication is allowed. Discard redundant permutations of the three leaves.
+\item Form $H$ by complementing inner weight-two patterns. Try every permutation of its column labels against $E$, pruning as soon as a completed intersection of at most $s$ columns has different size. Check all successful alignments.
+\end{enumerate}
+This covers every possible extremizer by Section~\ref{sec:normal} and the projection argument preceding Lemma~\ref{lem:aligned}. It retains at least one representative of every allowable pair since the preliminary separate permutations are undone by testing relative alignments. Additional repetitions among search seeds are harmless.
+
+For $s=2$ there are no alignments below eight alternatives and just one pair of row multisets at eight, after simultaneous column permutations. A second search independent of the four-block proposition is described below. At $s=3$, under the filter specified in the next paragraph, no misaligned pair occurs at or below thirteen.
+
+\noindent Specifically, under misalignment the $H$ quartet has odd parity on some $E$ row by the unique dependency in $E$. Its signed count difference on the four bits is a nonzero multiple of parity by order three. In particular every even pattern on that quartet occurs in $H$. Since $H$ is obtained by complementing the weight-two patterns in the block description, every even pattern must occur on the $E$ quartet in $E$ too. This proves the validity of that filter with no uniqueness assumption on $H$.
+
+\newpage
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$s$&$n$&Lists generated&After filters&Qualifying alignments\\
+\midrule
+2&6&4&2&0\\
+2&7&112&36&0\\
+2&8&1,632&411&4\\
+\midrule
+3&10&256&0&0\\
+3&11&15,360&0&0\\
+3&12&469,248&1,077&0\\
+3&13&9,728,000&64,494&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Reproducible with \sourcefile{normal.py} and its \sourcefile{mixed} option. For $s=3$ the last column counts misaligned inner quartets only and the filter requires all eight even patterns. For $s=2$ every alignment is tried. At smaller sizes the necessary base lists already exceed $n$.}
+
+\para{Independent six-test computation.}
+The program \sourcefile{minimum.cpp} instead starts with a three-test panel covering all alternatives in $E$. Its projected counts differ from $H$ by parity. Seed each odd profile in $E$ and each even one in $H$ with the same multiplicity $t\ge1$. Extra projected profiles coincide and are nonzero. Enumerate the latter as multisets up to permutations of the three initial tests. Extend by three pairs of columns, including repetitions. Enforce equal weights and equal intersections with earlier columns, and that no triple covers in $H$. Require complete detection by $H$. Search for a bijection of rows preserving all row inner products.
+
+At $n=4,5,6,7,8$ the respective counts reaching the row matching step are $0,0,0,8{,}156,753{,}753$. Only the last size succeeds, with $24$ matched candidates and one canonical pair of row multisets. The search starts with a different symmetry convention, so these intermediate counts need not equal the first table. The finite checks are computer-assisted arguments, with source and outputs supplied for replication.
+
+\newpage
+\section{Pairings and the forced ranking reversal}
+The canonical pair of Lemma~\ref{lem:aligned} has distinct rows. For $s=2$ the unique finite output is that same pair, which also matches directly by the construction. Restoring labels, one may pair the $s$ singleton rows using a permutation $\pi$. Intersections with the singletons force the row at each nonzero outer word $x$ to pair with the row at $\pi x$ after the singletons have been accounted for. The special row at $x=0$ is distinguished among the three edges by its overlap of two with a nonzero even outer word. The other two edges may be exchanged or held fixed. Let $\epsilon=1$ for that exchange and $0$ otherwise. All $2s!$ choices preserve the Gram matrix, by checking the intersections.
+
+The simultaneous automorphisms of the two row lists permute the outer names and may exchange $3,4$. The center in $E$ and the isolated point in $H$ are distinguished. Thus, up to simultaneous renaming of tests and rows, pairings are classified by cycle type of $\pi$ and the bit $\epsilon$. Their real difference ranks are
+\[
+           \operatorname{rank}(E-H)=1+s-\#\mathrm{cycles}(\pi)+\epsilon .
+\]
+The singleton differences span the outer contribution. The changed rows add the direction $(1,1,-1,-1)$ on the inner four, and an exchange adds the independent direction $e_3-e_4$. In particular rank one picks a unique class.
+
+\para{Fixed identification.} Every outer bit is essential to distinguish its singleton from the reference. At $x=0$ one must distinguish the reference and three edges. A star needs three inner tests. Two containing the center leave two edges alike, and two avoiding it miss an edge. A triangle needs two. Positions $2,3,4$ in $E$ and $1,3$ in $H$ suffice respectively, including at every unit word. This proves the fixed costs.
+
+\para{Adaptive identification.} For $H$ the reference lower bound and fixed upper bound already agree. In $E$ a depth $s+1$ tree must use all outer tests and test 1 alone on the reference path. If 1 is last the three edges at zero cannot be resolved. If an outer test is last its singleton and the special row at the same unit word survive together. Conversely ask 1 first. On zero use all outer tests then 3. On one use 2, then either $s-1$ outer bits for the even words, or 3 for the two remaining edges. This gives depth $s+2$ and finishes Theorem~\ref{th:class}.\hfill$\square$
+
+\newpage
+\section{Scope and related work}
+The binary pair-law problem is exactly a question about \emph{Gram mates}, studied by Kim and Kirkland \cite{KK}. Their work includes rank-one and rank-two changes and isomorphism. Our two cost functionals on fixed panels are standard. The first is a hitting number for row supports, equivalently a teaching set size for the reference inside the row class. The second is Test Cover \cite{CG}. In the classification a common permutation of tests preserves the named comparison. A separate column permutation is used only as a structural step and is accounted for in the finite procedures.
+
+The use of signed families with matching marginals is part of the theory of trades \cite{G,K}. The lower bound of $2^r$ residual members per side after cancellation is a standard minimum-volume phenomenon. The strict cost inequality in Theorem~\ref{th:width} requires more. It controls how many columns can be removed from the larger-cost table, accounting for rows needed only on one side. The four-coordinate reflection is the half-neighborhood complementation familiar from Godsil--McKay switching \cite{ABH}. The rigidity step here forces that operation from the cover gap near full width.
+
+\para{Remaining questions.}
+We have not determined the least number of alternatives at minimum width for every $r>2$, or the complete structure when the width is larger. A proof eliminating the finite step at $s=2,3$ would strengthen the classification. The lower and upper width inequalities are proved directly for all $r,s\ge2$. The proof files in the companion archive cover specified results. They do not certify this entire manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{ABH} A. Abiad, A. E. Brouwer and W. H. Haemers. Godsil--McKay switching and isomorphism. \arx{1406.4170}.
+\bibitem{CG} R. Crowston, G. Gutin, M. Jones, G. Muciaccia and A. Yeo. Parameterizations of Test Cover with bounded test sizes. \arx{1209.6528}.
+\bibitem{G} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov. On the volumes and affine types of trades. \arx{1810.02296}.
+\bibitem{KK} S. Kim and S. Kirkland. Gram mates, sign changes in singular values, and isomorphism. \arx{2304.07868}.
+\bibitem{K} D. S. Krotov. On the gaps of the spectrum of volumes of trades. \arx{1811.00015}.
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

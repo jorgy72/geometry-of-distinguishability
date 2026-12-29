@@ -1,0 +1,640 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{Sparse calibration}{INVERSE PROBLEMS}
+\hypersetup{pdftitle={How many coordinates identify a calibrated response distance?},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cl}{\mathcal K}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\Dist}{\mathsf D}
+\newcommand{\dpar}{d_{\mathrm{par}}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Rk}{\operatorname{rank}}
+\newcommand{\calT}{\mathcal T}
+\begin{document}
+\dxtitle{CALIBRATED MEASUREMENTS\quad / \quad INVERSE THEORY}{How many coordinates identify a calibrated response distance?}{Two copies of a tanh layer receive the same interventions. How far apart can we push their scalar responses? Suppose we can measure only this optimal separation as we vary the difference between the input states. Which features of the layer can we recover?}
+
+We give an inverse theorem for this measurement. In a regular class of fixed width, probing differences on at most \key{four coordinates} always suffices, using just first and third order information. Three can fail even with access to every amplitude. With four-coordinate probes, a fixed design needs order $d^4$ directions in dimension $d$. Sequential choices reduce this to order $d$.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Setting, width fixed & Coordinates & Fixed & Adaptive\\
+\midrule
+Regular signed layers & 4 & $\Theta(d^4)$ & $\Theta(d)$\\
+Positive columns & 3 & $\Theta(d^3)$ & $\Theta(d)$\\
+Distinct active magnitudes & 2 & $\Theta(d^2)$ & $\Theta(d)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Worst cases over the stated classes. The last line uses higher derivatives. The table counts directions at the indicated sparsity. Thresholds on width and the angular convention are on page 4. The complete local classification by width starts on page 24.}
+
+The cubic inverse has a sharp small-radius noise cost. We give a separate global identifiability criterion, exhibit a unit invisible to \emph{every} local order and check structural conditions on 384 scalar outputs of 192 small trained networks. The continuous distance assumes powerful calibration. The companion study \emph{Probe} tests a much more restricted menu.
+\reviewline
+
+\newpage
+\section{A measurement on a pair of states}
+Take $d$ input coordinates and $p$ hidden units. Write a scalar output as
+\[
+ f(z)=b+\sum_{j=1}^{p} o_j\tanh(W_j^\top z+c_j).
+\]
+Drop silent units $o_j=0$. Set $a_j=|o_j|$ and $w_j=\sg(o_j)W_j$. We use $W$ below for the matrix of \emph{oriented} columns $w_j$ unless explicitly writing raw parameters. The two inputs differ by $x$. Allow three choices, identical for the two copies.
+\begin{enumerate}
+\item Keep the coordinates in any $S\subseteq[d]$. Overwrite each other coordinate by a common value. The difference becomes $P_S x$, where $P_S$ is coordinate projection with zeros elsewhere.
+\item Adjust the offsets of individual preactivations by arbitrary amounts. Each pair of preactivations can thus be centered independently.
+\item Place a common decision threshold on the scalar output.
+\end{enumerate}
+Require opposite answers, with either orientation allowed. Optimize the smaller distance to threshold, allowing limiting values. Equivalently, measure half the supremal absolute difference.
+
+\begin{proposition}[Exact formula]
+Writing $[v]_+=\max(v,0)$, the measurement is
+\[
+ \Dist(x)=\max_{\substack{S\subseteq[d]\\s=\pm1}}
+   \sum_{j=1}^p a_j \tanh\!\left(\frac{\pos{s\,w_j^\top P_Sx}}{2}\right).
+ \tag{1}
+\]
+\end{proposition}
+\begin{proof}
+The best threshold bisects the two outputs. For fixed $S,s$, a favorable difference $v>0$ yields at most $2\tanh(v/2)$ before weighting. The integral of $\operatorname{sech}^2$ over an interval of length $v$ is largest when centered at zero. An unfavorable difference can only subtract. Moving both arguments far into the same saturated region makes its loss arbitrarily small. Take the supremum separately at every unit.
+\end{proof}
+\sidenote{A strict upper bound applies to every ordinary common clamp followed by one shared input. A positive lower bound in this stronger model may need operations absent from an ordinary experiment.}
+
+\newpage
+\section{What the distance can encode}
+Formula (1) is even and subadditive. Indeed, $u\mapsto[u]_+$ is subadditive, $\tanh$ is increasing and subadditive on the nonnegative line, and the maximum preserves the resulting inequality. Thus $\Dist(x-y)$ is a translation invariant pseudometric. It is a metric exactly when every coordinate has some nonzero coefficient. To see this, isolate one nonzero input coordinate with a singleton mask.
+
+\para{The tangent.}
+For $t\downarrow0$ put
+\[
+  \Dist(tx)=t L(x)-\frac{t^3}{24}C(x)+O_x(t^5).
+  \tag{2}
+\]
+For each branch $(S,s)$ define $v_j=[s\,w_j^\top P_Sx]_+$. The linear coefficient $2L$ is the largest $\sum a_jv_j$. Among tied maximizers $C$ is the \emph{smallest} $\sum a_jv_j^3$. This follows by comparing finitely many one-sided analytic expansions. In particular,
+\[
+  2L(x)=\max_{S\subseteq[d],\,T\subseteq[p]}
+     \left|\sum_{i\in S,\,j\in T} x_i w_{ij}a_j\right|.
+\]
+This is a rectangular cut norm, with the convention of unrestricted subsets of the two index sets.
+
+\displaybox{\key{First order loses the length of a column.}
+Replacing $(w_j,a_j)$ by $(\lambda w_j,a_j/\lambda)$ for any $\lambda>0$ preserves $L$ everywhere. The next coefficient can separate these parameters.}
+
+\para{Target.}
+Recover the pairs $(w_j,a_j)$ up to column permutation and a \emph{single} common reversal of the $w_j$. Formula (1) erases the biases, the raw joint sign of each unit and its output weight, and the common orientation. The theorem concerns a single scalar layer. When a recurrent matrix occurs as the input to this layer, we treat its input axes as named coordinates. We make no inference about how histories reach these inputs.
+
+\newpage
+\section{The measurement theorem}
+For every coordinate $i$ define
+\[
+ s_i=\sg\sum_j a_j w_{ij},\qquad
+ T_i=\{j:s_i w_{ij}>0\},\qquad g_i=\sum_{j\in T_i}a_j s_i w_j.
+\]
+Call a parameter point \key{regular} here when
+\begin{enumerate}
+\item the columns are linearly independent and every $w_{ij}$ is nonzero,
+\item all $s_i$ and all entries of every $g_i$ are nonzero,
+\item every column lies in some $T_i$.
+\end{enumerate}
+These are genuine hypotheses. Coverage in the third line can fail on an open set. Work on known compact subsets of this class. This supplies a sufficiently small angular step before taking data. Equivalent explicit lower margins and upper bounds also suffice.
+
+\begin{theorem}[Locality and number of directions]\label{th:rates}
+For fixed $p$ the three lines on page 1 hold, with the following conventions. In the first and second lines an observation is $(2L,C)$ in one chosen direction. In the last line it gives the odd coefficients through degree $2p+1$. The upper bounds hold throughout the respective classes. The worst-case lower bounds occur already on suitable compact families, and hold even if one observation gives \emph{all} amplitudes and directions on its coordinate support.
+\end{theorem}
+\begin{itemize}
+\item For arbitrary regular points the four-coordinate threshold and the fixed lower bound apply for $d\ge p\ge8$.
+\item For all $w_{ij}>0$ they hold with three coordinates for $d\ge p\ge4$.
+\item If the numbers $|w_{ij}|,\ j\in T_i$, are pairwise distinct within each $i$, they hold with two coordinates for $d\ge p\ge3$.
+\end{itemize}
+The three settings can overlap. All counts concern scalar measurements, with derivative order bounded at fixed $p$. There is no charge for the internal maximization in (1). Sections below give a version using ordinary values at positive radii, as well as a stability statement.
+
+\newpage
+\section{Finding a cubic polynomial inside a maximum}
+Fix an axis $i$. At $e_i$, the maximizing orientation in (1) at first order is $s_i$, and all optimal masks include $i$. The strict gaps to the wrong orientation and to dropping $i$ persist in a neighborhood. For any mask keeping $i$, all unit signs stay fixed there. For $u$ small with $u_i=0$ the linear optimization becomes
+\[
+ 2L(e_i+u)=g_{ii}+\sum_{k\ne i} [g_{ik}u_k]_+,
+ \qquad g_{ik}=(g_i)_k.
+\]
+Here $g_{ii}=2L(e_i)>0$. Subtract the measurements at $e_i+\eta e_k$ and $e_i-\eta e_k$ and divide by $\eta$ to learn $g_{ik}$. Take $\eta>0$ small enough to work for up to three successive perturbations, uniformly on the given compact set.
+
+Set $b_k=\sg(g_{ik})e_k$, including $b_i=e_i$. At $h=e_i+\eta\sum_{k\in M}b_k$ for any multiset $M$ of size at most three, all nonzero coordinates must be kept. Dropping a favorable coordinate strictly lowers the slope. Hence
+\[
+ C(h)=\mathcal T_i(h,h,h),\qquad
+ \mathcal T_i=\sum_{j\in T_i} a_j(s_i w_j)^{\otimes3}.
+ \tag{3}
+\]
+At zero transverse entries either choice gives the same branch on this input.
+
+\para{Individual entries.}
+Apply three forward differences to $C$ at $e_i$ with steps $\eta b_k,\eta b_l,\eta b_m$. The result is
+\[
+ 6\eta^3\mathcal T_i(b_k,b_l,b_m).
+\]
+The identity holds with repeated indices. Thus each entry costs at most eight readings on a single support of at most four coordinates. Preselecting both transverse signs incurs only a constant factor. This is the source of the fourth coordinate. The anchor $i$ selects the correct branch even for a coefficient involving three other coordinates.
+
+\newpage
+\section{Resolving one active group}
+The contraction at the anchor is a positive semidefinite matrix
+\[
+ A_i=\mathcal T_i(e_i,\cdot,\cdot)=
+       \sum_{j\in T_i} a_j |w_{ij}|\, w_jw_j^\top.
+ \tag{4}
+\]
+Its rank is $m=|T_i|$. Choose $m$ coordinates $P$ for which $A_i[P,P]$ is invertible. Write $Z$ for the square matrix of columns $s_i w_j$ restricted to $P$, for $j\in T_i$. It is invertible.
+
+\para{Two contractions.}
+Let $B=A_i[P,P]$. Restrict all three indices of $\mathcal T_i$ to $P$ and contract one with $h\in\RR^m$, obtaining $F$. Then
+\[
+ FB^{-1}
+ = Z\,\operatorname{diag}
+ \left(\frac{Z_j^\top h}{|w_{ij}|}\right) Z^{-1}.
+\]
+Choose $h$ outside the finite union of hyperplanes giving a repeated ratio. For instance, test successive moment-curve vectors until the eigenvalues are simple. The forbidden polynomials have degree at most $m-1$. This is the classical simultaneous diagonalization step \cite{LRA}.
+
+\para{Lifting and scaling.}
+Lift each resulting line to $\RR^d$ by $A_i[:,P]B^{-1}$, which maps $Z_j$ to $s_i w_j$. Normalize each lifted vector $u_j$ to entry 1 at $i$. In the unique decompositions
+\[
+ g_i=\sum c_j u_j,\qquad A_i=\sum d_j u_j u_j^\top
+\]
+we have $c_j=a_j|w_{ij}|$ and $d_j=a_j|w_{ij}|^3$. The missing length in this normalization is $\sqrt{d_j/c_j}$. Now $a_j=c_j/\sqrt{d_j/c_j}$.
+
+\para{Assembly.}
+Fix the overall sign at the first group. In each later group choose one previously known column $w_j$. It belongs to $T_i$ exactly when its \emph{line} occurs there. Membership gives $s_i=\sg(w_{ij})$, absence gives $s_i=-\sg(w_{ij})$. This works even for disjoint groups.
+
+\newpage
+\section{Why follow-ups change the cost}
+A fixed design can take all the entries in (3), for every $i$, using $O(d^4)$ directions. We give an adaptive bound of $O(dp^2+p^4)$.
+
+\para{Step 1. Read the axes.}
+Write $m_i=2L(e_i)$. With a set $J$ of known atoms, in a consistent orientation, form
+\[
+ \wt m_i=\max_{s=\pm1}\sum_{j\in J} a_j[s w_{ij}]_+.
+\]
+Exactly the rows with $m_i>\wt m_i$ have an unseen active atom. The true losing side already falls short, and removing any member of the winning side strictly reduces its sum. If all predictions match, coverage proves that every atom is known.
+
+\para{Step 2. Resolve one such group.}
+Read the slopes around $i$. To learn $A_i$ query its diagonal, select any positive diagonal pivot and query that column. Subtract its rank-one contribution and repeat on the residual. The residual is the positive semidefinite Schur complement, padded by zeros. A positive semidefinite matrix with zero diagonal is zero, so after $m$ steps the whole matrix is known and the pivot set is a valid $P$ for page 6. This takes $O(dm)$ entries. Each requires at most three coordinates. Now read the $O(m^3)$ restricted tensor entries using at most four. Apply page 6 and add the new atoms.
+
+\para{Step 3. Repeat.}
+There are at most $p$ passes, since each adds an atom. No direction outside the chosen supports is required. This completes the adaptive upper bound.
+
+\displaybox{\key{A lower bound even with perfect data.}
+On a closed ball in the regular class, start at an interior point. If the probes never touch a given coordinate, perturb its row slightly. Every previous answer and hence every subsequent choice along this run is unchanged. Even adaptive recovery therefore needs at least $\ceil{d/k}$ supports of size at most $k$.}
+
+\newpage
+\section{Why four coordinates can be necessary}
+We now build a pair with identical distances on \emph{every} support of size at most four except one predetermined four-set. Equality will hold at every amplitude on those supports. The fixed-design bound follows by relabeling.
+
+Label the distinguished rows $a,b_1,b_2,b_3$. Call $a$ the anchor, $b_i$ the variable rows and all others the padding rows. Start with four columns of weight 1. They have entry 1 outside the variable rows. Their three variable entries are $1+x_i$ for one word $x$ each. Use the two choices
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Even & 000 & 011 & 101 & 110\\
+Odd  & 111 & 100 & 010 & 001\\
+\bottomrule
+\end{tabular}
+\end{center}
+Any two variable positions see the same multiset. Thus whenever even one variable is absent the two projected lists of columns are identical up to permutation.
+
+\para{Four common columns of weight 100.}
+Use entry $+1$ on the anchor in each. All other entries are negative, with magnitudes in this table. Here $\boldsymbol1$ is the row of four ones.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Row & Magnitudes in the common columns\\
+\midrule
+$b_i$ & $\boldsymbol1+7e_i$\\
+Pad 0 & $\boldsymbol1+7e_4$\\
+Pad $l$ for $1\le l\le3$ & $\boldsymbol1+7e_4+e_l/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use at least one pad of each type and repeat any for larger $d$. For $p>8$ add common weight-100 columns with positive anchor, negative elsewhere, all magnitudes in $(1,8)$, preserving independence. This is possible since a proper subspace cannot contain an open orthant box.
+
+\newpage
+\subsection{Independence and a cone calculation}
+The first eight columns are independent. On the anchor and four distinct pads, the four weight-1 columns are all the same constant. That constant and the four common columns give five independent vectors there. Subtracting pad 0 from the three other pads isolates the first three common coefficients. The last common coefficient and the constant then separate on the anchor and pad 0. Finally, the four parity words are affinely independent in three dimensions for either parity. This proves the claim.
+
+On the anchor all atoms are active. On every other row exactly the common high-weight atoms are active. All entries of $g_i$ are nonzero by dominance. Thus both points are regular.
+
+\para{Suppose the anchor is absent.}
+Only the three variable rows and perhaps one pad require attention. Each weight-1 column on these rows is a positive combination of the \emph{magnitudes} of the four basic common columns. To check this, append a temporary pad 0 if needed. In row order with the pad last the positive magnitude matrix is
+\[
+ H=7I+J+\delta e_4e_l^\top,\qquad
+ \delta\in\{0,1/2\},\quad 1\le l\le3,
+\]
+where $J$ is all ones. Take $h\in\{1,2\}^3$ and solve $Hc=(h,1)^\top$.
+With $s=\sum c_i$ the solution satisfies
+\[
+ s=\frac{\sum h_i+1-\delta h_l/7}{11-\delta/7},
+ \quad c_i=(h_i-s)/7\quad(i\le3),\quad
+ c_4=(1-s-\delta c_l)/7 .
+\]
+We have $0<s<2/3$ and $\delta c_l\le1/7$, hence all four coefficients are positive.
+
+\displaybox{If a weighted difference favors any of the four small columns, at least one large column must have unfavorable sign. We next bound the effect of magnitudes and saturation.}
+
+\newpage
+\subsection{An argument at every amplitude}
+Fix an oriented masked input $sP_Sx$ on the given rows. Write it as $r-u$ with disjoint nonnegative parts. Let $R=\|r\|_1$ and $U=\|u\|_1$. The large columns have negative entries, so the part $-u$ favors them. When every small column contributes zero, dropping $r$ can only help.
+
+Otherwise the cone calculation gives a basic large column with nonpositive oriented input. Consider two cases.
+\begin{itemize}
+\item If $R\le8U$, dropping $r$ gains at least $100\tanh(U/2)$ from this large column alone. The total lost to small columns is at most $4\tanh(R)\le64\tanh(U/2)$ by monotonicity and subadditivity.
+\item If $R>8U$, every large column is off. Reversing orientation and retaining $r$ alone yields at least $100\tanh(R/2)$ from one large column. The small columns could have given at most $4\tanh(R)$.
+\end{itemize}
+The improved choices are allowed, and the small contributions vanish there. The distance is determined by the common columns on all these supports.
+
+\para{The exceptional support.}
+At $e_a$ include small negative perturbations on the three variable rows. These agree with the signs of $g_a$. The cubic coefficient of the product of their three coordinates differs by magnitude 6. Indeed the parity difference of the sums of $\prod_{i=1}^3(1+x_i)$ has magnitude 1. All lower-support terms cancel. Hence these networks have different distances.
+
+\para{Counting.}
+For each four-set there is a pair agreeing on all the other allowed supports. A fixed design must therefore include at least $\binom d4$ supports. This is true on a compact class consisting of all these pairs. One may add small closed regular neighborhoods for the adaptive lower bound. For a randomized fixed design with failure probability $\delta<1/2$ at every point, each four-set must be visited with probability at least $1-2\delta$, by coupling the two runs on its pair.
+
+\newpage
+\subsection{Two checks on the construction}
+\para{Exact signs, ranks and cubics.}
+For $d=p=8$, \sourcefile{code/locality.py} checks 156 supports by equality of projected multisets. On the other five nonexceptional supports it verifies the positive combinations and constants of the domination argument. On the distinguished support take the first four entries $(1000,-1,-1,-1)$. The two values of $2L$ are 407,282. The cubic penalties are
+\[
+ 413{,}939{,}254{,}298\quad\text{and}\quad413{,}939{,}254{,}292.
+\]
+The difference is small relative to the common scale. Tests that compare only tangents must miss it in the selected direction.
+
+\para{An adaptive run.}
+\sourcefile{code/active.py} doubles all input coefficients to use integers, repeats pads and puts the anchor last. The estimator sees sparse coefficient queries, each scored by enumeration of every submask and both orientations on its support. It learns four atoms in the first group and four more in the final group. The two members gave identical counts.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & Distinct directions & Distinct supports & Fixed lower bound\\
+\midrule
+8&264&90&70\\
+16&528&194&1,820\\
+32&1,056&402&35,960\\
+64&2,112&818&635,376\\
+128&4,224&1,650&10,668,000\\
+256&8,448&3,314&174,792,640\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the universal worst-case requirement for a fixed design. The middle columns record example runs. The numerical eigensolver and scaling step yielded maximum matched error below $3\cdot10^{-8}$ in these runs. The comparison sums the largest coordinate error and the absolute weight error within each atom. Exact coefficient checks and numerical inversion have different assurance levels.
+
+\newpage
+\section{When three coordinates suffice}
+A useful intermediate condition concerns the vectors
+\[
+ b_j=(\ind_{\{j\in T_i\}} |w_{ij}|)_{i=1}^d.
+\]
+Suppose no two $b_j$ are proportional. Measure all $g_i$ and $A_i$. The latter need only three coordinates at once by (3) and (4).
+
+\para{Simultaneous recovery.}
+The sum $B=\sum_i A_i$ has rank $p$ by coverage. Take independent pivots $P$ in $B$. On $P$ the pencil formed by $\sum_i u_i A_i$ against $B$ has eigenvalues
+\[
+ \frac{u^\top b_j}{\boldsymbol 1^\top b_j}.
+\]
+Here and throughout, the lines are the ordinary right eigenlines of the first matrix times the inverse of the second. Nonproportionality makes the eigenvalues distinct for generic $u$. Lift by $B[:,P]B[P,P]^{-1}$. In that basis the nonzero diagonal coefficients of $A_i$ reveal $T_i$. Recover the scales and signs from the groups as before. This gives the fixed $O(d^3)$ bound for a class larger than the positive case in the table.
+
+\para{Positive case with follow-ups.}
+Suppose all $w_{ij}>0$. Every group includes all columns, and $b_j=w_j$. Learn one full $A_i$ by adaptive positive pivots in $O(dp)$ entries. Its $p$ independent pivots work for every $A_k$. For the pencil, read only $A_k[P,P]$ for each $k$, at cost $O(dp^2)$. Lift with the first full $A_i$ instead of $B$. Its $g_i$ fixes the remaining scales. This requires only three-coordinate observations.
+
+\para{Sharpness.}
+Take the four weight-1 columns alone from page 8, in dimension $d\ge4$, and extend to width $p\le d$ with positive independent common columns. The triple of variable rows is necessary for that pair and detects it already by its cubic on the all-positive triple. For $p=4$ the two penalties there are $402$ and $408$. Relabel to obtain the fixed lower bound $\binom d3$.
+
+\newpage
+\section{A different tradeoff with higher orders}
+Suppose the magnitudes $|w_{ij}|$ are distinct among $j\in T_i$ for each $i$. Use ray coefficients through degree $2p+1$. All odd Taylor coefficients of $\tanh$ are nonzero. Indeed, the equation $y'=1-y^2$ shows inductively that their signs alternate and the sums defining their absolute values are positive.
+
+\para{Recover one group on pairs.}
+Determine $g_i$. On the favorable side of $e_i$ in directions $e_k$, the coefficient of degree $2h+1$, after dividing by the known Taylor constant, is the restriction of
+\[
+   \sum_{j\in T_i} a_j(s_i w_j^\top x)^{2h+1}.
+\]
+Take its derivative at $e_i$ along each $e_k$, dividing by $2h+1$. One-sided polynomial interpolation uses at most $2p+2$ directions per $k$ for all orders together. Restore the sign of each $e_k$ if reversed. The $i$ entry also follows from the axis value. This gives
+\[
+ v_h=\sum_{j\in T_i} a_j s_i w_j\, (w_{ij}^2)^h,\qquad 0\le h\le p.
+\]
+
+\para{Vector moments.}
+Let $m=|T_i|$. The first $m$ vectors are independent by the independence of the columns and the invertibility of the Vandermonde matrix. The first relation $v_m=\sum_{h<m}c_hv_h$ reveals the monic polynomial
+\[
+ z^m-\sum_{h<m}c_h z^h
+\]
+with roots precisely the $w_{ij}^2$. Read the vectors $a_j s_i w_j$ by Vandermonde inversion. Their $i$ entries are positive, determining $a_j$ from the roots. This is the elementary vector version of a Prony reconstruction.
+
+\para{Costs.}
+Use every axis, or choose at most $p$ by the same excess rule as on page 7. The bounds are $O(pd^2)$ fixed and $O(dp^2)$ adaptive, with two-coordinate probes. The angular spacing must keep all interpolation points within the local branch.
+
+\newpage
+\subsection{An arbitrary pair can be essential}
+Choose distinct coordinates $a,b$ and $d\ge3$. Use one weight-1 column and two weight-100 columns. The only difference between the two layers is the highlighted entry.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Axis & Small & Large 1 & Large 2\\
+\midrule
+$a$ & 1&2&3\\
+$b$ & $\textcolor{rust}{4/5\ \text{or}\ 6/5}$ &$-3/2$&$-9/2$\\
+All others &1&$-2$&$-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Away from $a$ the small column is a positive combination of the absolute large columns. Its ratio at $b$ to any other such row lies strictly between $3/4$ and $3/2$, the ratios for the two large columns. This combination is unique, and the opposite signs at the anchor force full independence of the three original columns. The active magnitudes are distinct. Regularity follows as on page 9.
+
+When $p>3$ append independent common large columns, positive at $a$ and negative elsewhere, all magnitudes in $(3/2,9/2)$ and avoiding ties on every row. The cone domination proof on page 10 applies on any support omitting $a$. The largest to smallest ratio of the large magnitudes is at most 3. If $R\le3U$, the single small contribution is at most $(18/5)\tanh(U/2)$. If $R>3U$, take $r$ alone and reverse. If $b$ is absent, the projected systems are identical.
+
+On the pair, $e_a-\eta e_b$ detects the change already in the slope. Consequently at least $\binom d2$ supports are needed by a fixed design on this class. This completes the proof of Theorem~\ref{th:rates}.
+
+\displaybox{\key{A limitation of the hierarchy.}
+The classes in the three rows have different hypotheses. The two-coordinate inverse takes higher order information. No claim is made that $2p+1$ is the least possible Taylor order.}
+
+\newpage
+\section{The price of small amplitudes}
+Use Euclidean norm on the full array of parameters after orientation. Minimize over permutations and a common reversal to get $\dpar$. Write $\Dist_\theta$ for (1) at parameter point $\theta$. Fix $d,p$ and a compact regular class $\cl$.
+
+\begin{theorem}[Cubic stability]\label{th:stability}
+There are a fixed finite list $H$ of $O(d^4)$ four-sparse vectors of norm at most 1 and constants $c,t_0>0$ such that, for all $\theta,\theta'\in\cl$ and $0<t<t_0$,
+\[
+ \max_{h\in H} |\Dist_\theta(th)-\Dist_{\theta'}(th)|
+       \ \ge\ c\, t^3\,\dpar(\theta,\theta').
+ \tag{5}
+\]
+A corresponding upper estimate for all differences of norm at most $t$ holds with a constant times $t\,\dpar$. If $\cl$ contains a nontrivial segment of reciprocal column rescalings, the exponent 3 on the lower bound cannot be improved, even allowing arbitrarily many dense probes.
+\end{theorem}
+
+\para{Why the stability lower bound is natural.}
+For $z\ge0$ the inequalities
+\[
+ z-z^3/3 \le \tanh z \le z-z^3/3 + 2z^5/15
+\]
+follow by integrating $1-\tanh^2 z$ twice in succession, first using $\tanh z\le z$ and then $\tanh^2 z\ge z^2-2z^4/3$. For the latter inequality the right side is trivial where negative. The second correction is thus cubic. Reciprocal rescaling removes all the linear evidence simultaneously. The issue is whether other losses can do worse.
+
+\sidenote{The constants in (5) depend on the family, including separations used in selecting the active groups and inverting matrices. There is no claim of a useful uniform constant across parameter classes or as dimension grows.}
+
+\newpage
+\subsection{From coefficients to finite readings}
+Take the fixed recovery directions from pages 5--7 with both transverse sign choices, rescaled by one fixed common factor so all have norm at most 1. Let $\jj$ be the array of $(2L,C)$ in these directions. Near any point of $\cl$ the maximizing mask on each support is unique after ignoring zero input coordinates. Indeed, after selecting $s_i$ every nonzero transverse entry is kept exactly when favorable. Every decision used here has a strict first-order gap. Compactness and finiteness make this true for small positive radii as well.
+
+On such neighborhoods $\jj$ is smooth. It has a smooth local left inverse given the fixed reconstruction choices at the center. One can hold all axis groups, pivot rows, mixtures, signs and orderings fixed. Simple eigenlines vary smoothly by the implicit function theorem after local normalization. The rank and membership decisions are then locally constant, and all divided quantities are nonzero. The remaining operations use smooth linear systems and positive square roots. One chooses representatives locally for the finite ambiguity group.
+
+For each chosen $h$ write $R(t)=2\Dist(th)/t$. Use the two measurements at $th$ and $th/2$ to form
+\[
+ \wt A=\frac{4R(t/2)-R(t)}3,\qquad
+ \wt C=\frac{16}{t^2}\big(R(t/2)-R(t)\big).
+\]
+Equation (2) gives $\wt A=2L(h)+O(t^4)$ and $\wt C=C(h)+O(t^2)$. The errors have these orders also in first parameter derivatives, locally uniformly, since each winning expression is analytic. Include $h/2$ in $H$.
+
+\displaybox{Thus a pair of ordinary positive-radius values yields a smooth map approaching the coefficient map in $C^1$. We need that derivative control because two parameter points being compared can approach each other even faster than $t$ approaches zero.}
+
+\newpage
+\subsection{The uniform lower bound and optimal noise law}
+If a uniform inverse bound failed for the array $(\wt A,\wt C)$ along $t\downarrow0$, take two sequences in $\cl$ with ratios of array distance to parameter distance tending to zero. Pass to limits. Global recovery from $\jj$ implies the limits agree up to symmetry. Align them using the finite group. Normalize the parameter difference to length 1 and pass to a limiting direction. By the integral mean value formula along the small segment between the points, local $C^1$ convergence makes the normalized transformed difference converge to the derivative of $\jj$ in that direction. The smooth local inverse implies that derivative is nonzero. This is a contradiction.
+
+Forming the estimates amplifies measurement errors at most $O(t^{-3})$. This proves (5). For the upper estimate, each branch of (1) is Lipschitz in the parameters with constant $O(t)$ on a bounded set, hence so is the maximum.
+
+\para{Sharpness.}
+Rescale one column by $\lambda>0$ and divide its weight by $\lambda$. On every fixed branch its contribution changes as $a\,\tanh(\lambda z)/\lambda$ for $0\le z\le C t$. The derivative in $\lambda$ is $O(t^3)$ uniformly on a compact positive interval. The maximum has the same bound on its increments. Shrink the segment so the parameter distance is comparable to $|\Delta\lambda|$. This proves sharpness.
+
+\begin{corollary}[Bounded errors]
+Assume $\cl$ contains such a segment. Under absolute errors at most $\ve$ per measurement, the best worst-case parameter error with probe norm at most $t$ is of order
+\[
+ \min\{1,\ve/t^3\}.
+\]
+\end{corollary}
+\begin{proof}
+Choose any parameter in $\cl$ consistent within the error. Compare it to the truth by (5). Conversely choose two nearby segment points separated by a small constant times the displayed expression. Their responses everywhere differ by at most $2\ve$. Midpoint answers are consistent with both throughout any adaptive experiment.
+\end{proof}
+
+\newpage
+\subsection{The same rate with sparse follow-ups}
+We explain why the adaptive upper bound also survives the move to ordinary values. This is a uniform statement on a compact regular class at fixed $d,p$. Assume $t$ is small and $\ve/t^3$ is sufficiently small. For larger errors a bounded estimate suffices.
+
+Use the two-scale estimates to run the selections on page 7, with tolerances. The number of possible choices can be kept finite. The axes are finite. Choose maximum residual diagonal pivots. For a pencil of size $m$, try a fixed list of $1+(m-1)\binom m2$ integer moment-curve points and choose a largest minimum gap. The list contains a separating point. Use the convention of no gap test at $m=1$.
+
+\para{Justifying the tolerances.}
+In the exact scheme thresholds distinguish zero from positive excesses, residuals and separations. At an excess the gap is at least the lesser of a winning atom contribution and the lead over the losing side. Both have positive uniform lower bounds. At a positive maximum pivot the residual rank is still positive. Successive chosen principal minors stay nonsingular uniformly by compactness and fixed rank. The same holds if choices attain at least half the largest positive pivot or separating gap. Induct on the finite sequence of choices. For each fixed previous path with those weak inequalities the eligible points form a compact set, on which the next positive maximum has a positive minimum when needed. Separate these decisions by thresholds in the gaps. Membership by line matching is likewise stable by independence. Thus small errors can only select paths that are valid in the exact scheme, allowing the half-maximum inequalities.
+
+\para{Final estimation.}
+Use any parameter in $\cl$ consistent with the raw readings. In the limit of vanishing coefficient error, the recorded directions on the selected path determine the point uniquely. Indeed the observed pivot columns and diagonal force the whole positive semidefinite matrix, including the zero residual. The restricted tensor and $g_i$ then force its atoms. At termination the observed axis maxima exclude any others. These operations give the same smooth local inverse on that path. Apply the compactness argument of page 17 on the finitely many valid paths. This proves the $O(\ve/t^3)$ bound with $O(dp^2+p^4)$ readings.
+
+\newpage
+\section{What can remain invisible}
+The regularity assumptions have distinct roles. In particular, failure of coverage may erase an entire unit from every local Taylor coefficient.
+
+\begin{proposition}
+Take two columns $(1,1)^\top,(-a,-b)^\top$ with both weights 1 and $0<a<b<1$. The metric in a neighborhood of zero equals that for the first column alone, although the columns are independent.
+\end{proposition}
+\begin{proof}
+For inputs of the same sign the first column dominates, using the full mask. For opposite signs let the magnitudes be $r\ge s$. Keeping only the larger gives $\tanh(r/2)$. In the full mask with the orientation favorable to the first column, the second can add at most $bs/2$. The first loses at least $\operatorname{sech}^2(r/2)s/2$, which exceeds this gain for small $r$ if $s>0$. The other orientation yields at most $\tanh(br/2)$. Singletons never do better.
+\end{proof}
+
+For arbitrarily large inputs this invisibility can disappear. Choose $x=(1,-c)$ with $a/b<c<1$. Both columns then give positive projections and $\Dist(tx)\to2$ as $t\to\infty$. The one-column distance never exceeds 1.
+
+\para{Permanent loss in a different class.}
+In one input dimension, columns $1,-a$ with $0<a<1$ and weights 1 give exactly $\tanh(|x|/2)$ for all $x$. The two signs compete and the second always loses. Such examples preclude global uniqueness without assumptions on the columns.
+
+\displaybox{\key{Two different data sets.}
+Access to all directions near zero is a local data set. Extending the radius can change the answer even with complete knowledge of the local distance. An inverse theorem for one range cannot simply be assumed in the other.}
+
+\newpage
+\section{A global uniqueness result without axis coverage}
+\begin{theorem}[All radii]
+Consider layers with positive magnitudes $a_j$ and oriented columns lying in a common open half-space through the origin. Equivalently, some $x$ satisfies $w_j^\top x>0$ for every $j$. Suppose each row has nonzero entries with pairwise distinct absolute values. Then the function $\Dist$ on all of $\RR^d$ determines the parameters up to the stated ambiguities.
+\end{theorem}
+Column independence implies the half-space condition, but is not required. This result places no bound on the support of the attaining input.
+
+\para{Step 1. Expose a branch using every unit.}
+Choose an inclusion-minimal support $S$ admitting such a positive vector $x$. Perturb within $S$ so all the numbers $y_j=w_j^\top x$ are distinct. Each equality excluded is a proper hyperplane since each nonempty row restriction distinguishes the columns.
+
+Put $A=\sum a_j$. Along $tx$ as $t\to\infty$ the positive full branch tends to $A$. Thus $\sup\Dist=A$. Any mask omitting even one coordinate of $S$, in either orientation, yields at most $A-\min a_j$ by minimality. The reverse orientation on $S$ yields zero.
+
+\para{Step 2. Include the remaining inputs.}
+At $tx$ the derivative of the positive sum in an omitted coordinate $k$ is
+\[
+ \tfrac12\sum_j a_j w_{kj}\operatorname{sech}^2(t y_j/2).
+\]
+At sufficiently large finite $t$ this is nonzero because the term with smallest $y_j$ decays strictly slowest. Add a small perturbation in the favorable sign on every missing coordinate. Including all then strictly beats every proper subchoice by the first derivative test and finiteness. The earlier strict losses persist. On a nonempty open set the metric is consequently the ordinary sum of all the positive tanh ridges.
+
+\newpage
+\subsection{An analytic continuation argument}
+\para{Step 3. Compare two layers.}
+Suppose their global metrics agree. The second has finitely many candidate analytic expressions
+\[
+ \sum_{j\in J} a'_j\tanh\big(s(w'_j)^\top P_U x/2\big),
+ \qquad (U,s,J)\ \text{fixed in each expression}.
+\]
+At every point some such expression attains the common value. Intersect with the open set from Step 2. At least one candidate agrees on an open subset, since a finite union of closed sets of empty interior cannot cover an open set. The two sums are real analytic on all of $\RR^d$, so the identity holds everywhere.
+
+\para{Step 4. Independence of the ridges.}
+Functions $\tanh(v^\top x)$ for a finite list of nonzero, distinct vectors modulo sign are linearly independent. Restrict to $x=tz$ with every $|v^\top z|$ positive and distinct. Absorb the signs. Subtract the limiting constant as $t\to+\infty$. The slowest remaining exponential in
+\[
+   \tanh(ct)-1=-2e^{-2ct}+O(e^{-4ct}),\quad c>0,
+\]
+determines its coefficient. Repeating proves independence. This elementary argument is consistent with the classical identifiability theory of minimal tanh networks \cite{Suss}.
+
+\para{Step 5. Undo the branch.}
+Every row occurs in the first sum. A proper $U$ could not reproduce that sum, by Step 4. Thus $U$ is full. The sum of the absolute coefficients in the first expression is $A$. The total available weight in the second layer is also $A$ by its global supremum. Discarding or canceling any positive weight is impossible. Distinctness modulo sign then identifies the lists up to permutation and the one common $s$. This proves the theorem.
+
+\displaybox{The global argument only asserts uniqueness. The exposed open set may be far from zero and quite small. The local results give controlled support and finite observation counts under different hypotheses.}
+
+\newpage
+\section{A check on learned parameters}
+The study \emph{Probe} uses 192 trained recurrent networks with 32 hidden coordinates. We treat one update followed by one scalar readout as a layer, holding the coordinate names fixed. Check both outputs separately. The calibrated distance is a new mathematical observable evaluated on these parameters. The intervention records by themselves need not determine this observable.
+
+\para{Structural checks.}
+\sourcefile{code/cubic.py} treats every binary64 weight as an exact dyadic rational. Multiply by $2^{80}$, verify exact conversion, use fraction-free elimination for independence, and check all sign, coverage, distinctness and mixture conditions with integers or rationals. Every one of the 384 scalar layers passes. Even the least frequently active column belongs to eight preferred axis groups.
+
+\para{Numerical recovery.}
+Use $g_i$ and the matrices (4). A single prespecified linear mixture with integer coefficients separated the eigenvalues for every layer. The smallest gap was about $1.17\cdot10^{-5}$. The largest measured spectral condition number of $\sum A_i$ was approximately $3.83\cdot10^7$. In binary64 simultaneous diagonalization, after alignment for scoring, the largest absolute entry errors were
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Quantity & Maximum error & Model and output\\
+\midrule
+Oriented weights & $1.42\cdot10^{-7}$ or less & 26122689, tag\\
+Readout magnitudes & $1.95\cdot10^{-8}$ or less & 19123089, tag\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Where the data came from.}
+For the full sweep compute the response coefficients by the exact formulas. For the choice output of 19123084 and the tag output of 26122654, additionally recompute using 52,704 sparse directions per output and optimize \emph{all} their submasks and both orientations. The resulting integer slopes and contractions were identical entry by entry. These are checks of the mathematics and its implementation on learned parameters. They are not blind experiments on unknown models.
+
+\newpage
+\subsection{A finite precision version}
+Here is a deliberately conservative exact decoding bound for these data. Write $Q=2^{80}$. The absolute oriented entries are below 2, and the sum of readout magnitudes is below 24. Use integer directions $v$ with $\|v\|_1<2^{33}$ and $t=2^{-256}$. The check uses $2^{32}e_i$ plus at most six units of perturbation and verifies the required sign inequalities.
+
+On each branch of (1), write $r_j=[s w_j^\top P_Sv]_+<2^{34}$ and
+\[
+ A=\sum a_j r_j\in Q^{-2}\mathbb Z,\qquad
+ B=\sum a_j r_j^3\in Q^{-4}\mathbb Z,\qquad B<2^{107}.
+\]
+By page 15 the scaled reading $2\Dist(tv)/t$ on the branch is
+\[
+ A-t^2 B/12+E,\qquad 0\le E\le t^4\,2^{175}/120 .
+\]
+The correction is too small to overcome one grid unit in $A$. On the tied branches use the least $B$, with the same error interval on the maximum. Given $\Dist(tv)$ to absolute error $2^{-1100}$, round the scaled measurement to the $Q^{-2}$ grid for $A$. Subtract it from the recovered $A$ and multiply by $12/t^2$ to obtain $B$ within 0.006 grid units. Rounding therefore recovers both coefficients exactly.
+
+\para{Implementation.}
+\sourcefile{code/dyadic.py} checks the inequalities by rational arithmetic and tests recovery on the two directional sweeps using the interval above. It additionally evaluates 32 directions for each channel directly at 490 decimal digits. These 64 evaluations are a numerical cross-check.
+
+\displaybox{\key{Precision matters.}
+The bound uses about 331 decimal places of absolute precision. It is sufficient, and likely very conservative. None of these counts imply practical recovery from physical measurements or from the signs of two logits.}
+
+\newpage
+\section{The complete local threshold by width}
+The preceding global examples prove sharpness even with unlimited amplitude, once $p$ is large enough. For genuinely local measurements the small widths admit an exact classification too.
+
+\begin{theorem}[Small widths]\label{smallw}
+Fix $d\ge\max(2,p)$ and consider regular layers of width $p$. With first and third order directional coefficients, the following worst-case local rates hold at fixed width, under the angular convention of page 4.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Width & Least support & Fixed & Adaptive\\
+\midrule
+$1$ &2&$\Theta(d)$&$\Theta(d)$\\
+$2$ &2&$\Theta(d^2)$&$\Theta(d)$\\
+$3,4$ &3&$\Theta(d^3)$&$\Theta(d)$\\
+$\ge5$ &4&$\Theta(d^4)$&$\Theta(d)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds hold even for the entire germ of the distance on each probed coordinate subspace. For general signed regular layers of any fixed width with pairwise nonproportional $b_j$ from page 12, three coordinates and $O_p(d)$ adaptive coefficient queries suffice.
+\end{theorem}
+
+\para{A germ.}
+Here two functions have the same germ if they agree on a whole neighborhood of zero within the specified subspace. A query for the entire germ is at least as informative as the two Taylor coefficients of every ray there. The lower constructions below are literal identities on small neighborhoods.
+
+\para{Plan.}
+We first show how three-coordinate probes leave only finitely many possible explanations for a single group. This gives a linear adaptive cost whenever we already have injectivity from the full three-coordinate design. Then we give the separate argument for widths one and two, and exhibit the obstructions.
+
+\newpage
+\subsection{A finite ambiguity lemma}
+Choose $i$ and determine $g_i,A_i$ as on page 7. For $m=\Rk A_i$, take the first pivot to be $i$ and write $P$ for the resulting $m$ pivots. At three-coordinate cost, read
+\[
+ H_{kl}=\mathcal T_i(e_k,e_k,e_l),\qquad k,l\in P.
+\]
+Even if neither $k$ nor $l$ is the anchor, this costs at most three coordinates including $i$. Set $B=A_i[P,P]$. Normalize the active columns to $z_j=w_j[P]/w_{ij}$ and put $d_j=a_j |w_{ij}|^3$. Then
+\[
+ B=\sum d_j z_j z_j^\top,\qquad
+ H=\sum d_j z_j^{\circ2} z_j^\top,\qquad
+ z_j^{\circ2}=HB^{-1}z_j .
+\]
+Here $z^{\circ2}$ squares entries separately. The last identity uses the invertible matrix with columns $z_j$.
+
+\begin{lemma}
+There are at most $2^{m-1}$ possible normalized vectors $z$ satisfying $z_i=1$ and $z^{\circ2}=HB^{-1}z$.
+\end{lemma}
+\begin{proof}
+On the solution set, replace every square of a variable by a linear combination of variables and replace $z_i$ by 1. Total degree drops. Thus the restrictions of all polynomials are spanned by the squarefree monomials in $m-1$ variables. On any finite subset of distinct solutions, polynomials can interpolate arbitrary values. For example, choose a separating linear functional and interpolate on the line. This bounds every finite subset and hence the whole set.
+\end{proof}
+
+Any proposed basis of $m$ candidates lifts by page 6. Check the coefficients obtained from $B$ and $g_i$ for consistency and positivity. The number of possible groups is bounded in terms of $p$ only. This is an algebraic information bound. Enumerating the real solutions may be expensive.
+
+\newpage
+\subsection{Uniqueness at low width and bounded branching}
+For $m=1,2$ there are at most $m$ candidate lines. For $m=3$ any two triples among at most four lines share two. Each basis is orthogonal in the $B^{-1}$ inner product, by the decomposition of $B$. The third line is the unique orthogonal complement. Hence the entire group is determined when $m\le3$.
+
+For $p=4$, suppose some group has size four. If there is a smaller group, it supplies at least one known atom in every full group. We can subtract that atom from the latter's linear and cubic coefficients on the selected branch. Its sign within that group is fixed by positivity at the anchor. Repeat the preceding argument for the remaining three, choosing pivots for the residual. If every group is full, the $b_j$ are the columns after one common row sign adjustment and are independent. Page 12 applies. These arguments use only the complete three-coordinate design.
+
+\para{From fixed identifiability to adaptive sparsity.}
+Explore all consistent branches of the excess rule on page 7. After each chosen axis, keep every viable candidate basis from the lemma. Align by a previously known column if available. Require at least one new atom per step, and never exceed $p$. Every true branch meets these requirements and remains in the list. Stop each branch when all axis predictions are met, retaining only valid full models. There are at most $p$ passes on any branch and at most $C(p)$ branches altogether. Each chosen group costs $O(dp+p^2)$ readings.
+
+If the fixed three-coordinate design is injective on the class, distinguish each remaining inequivalent pair by a separating reading from that design. Only the surviving candidates are used to select these readings, and their count depends on $p$ alone. This proves the linear adaptive upper for $p=3,4$ and for the signed class on page 12 at any fixed width.
+
+\sidenote{The finite branching argument assumes exact coefficients and known class conditions. We do not assert a conditioning bound for this enumeration. For the four-coordinate method a finite-radius stability theorem was proved separately.}
+
+\newpage
+\subsection{Two-coordinate inversion at widths one and two}
+At width one, $g_i$ and the cubic on $i$ give the column and weight up to sign using only transverse pairs with $i$.
+
+At width two, read one group at axis $i$. Along each pair $i,k$, the coefficients of the cubic in (3) give
+\[
+  \sum_{j\in T_i} d_j z_{kj}^s,\qquad
+  s=0,1,2,3,\qquad z_{kj}=w_{kj}/w_{ij}.
+\]
+Indeed the four terms arise from zero to three occurrences of $k$ in the tensor. A positive measure on at most two points is determined by these four moments. Zero variance gives one location. Otherwise the monic quadratic orthogonal to 1 and the coordinate is unique by the positive moment matrix and has the two locations as roots. The first two moments give their masses.
+
+If all coordinates have one location, the group is a singleton by independence. If any coordinate has two, the group is full. With distinct masses one can align the two locations across all $k$, taking a shared location twice where necessary. The linear coefficients and the masses give the lengths and readouts.
+
+If the two masses are equal, choose a row $k$ with distinct locations. At $k$ either the two signs differ, giving a singleton group, or both signs agree. In the latter case the new masses are the old masses multiplied by $|z_{kj}|^3$, hence distinct. A second axis therefore resolves at least one atom.
+
+Whenever a single atom is known, choose an excess row for the other. Its group size is determined as above. A singleton gives the new atom directly. A full group permits subtraction of the known atom. This costs $O(d)$ pair readings adaptively or $O(d^2)$ fixed. For $p=1$ only one anchor and its pairs are needed.
+
+\displaybox{\key{Why a singleton observation alone fails.}
+Already at width one, changing the sign of a single input coefficient preserves all one-coordinate distances while changing the relative orientation when $d\ge2$.}
+
+\newpage
+\subsection{Small local obstructions}
+For a designated support of size $k=2,3,4$, take an anchor and $k-1$ variable rows. Use $2^{k-2}$ unit-weight columns, with entries 1 plus the bits of one parity class on those variables and 1 elsewhere. Compare the two parities. Add a common column of weight 100, with anchor entry 1 and other entries $-1$, except that for $k=3$ the second variable entry is $-2$.
+
+These have respective widths $2,3,5$ and are regular. For $k=3$ the unequal negative entries prevent dependence for the even pair. For the odd pair a linear combination of the two unit columns whose anchor is 1 has variable sum 3. For $k=4$ the anchor and an extra pad witness independence of the common column from the parity simplex. For $k=2$ the rows have opposite sign behavior. Add further common weight-100 columns if needed, with the same signs and magnitudes in $(1,2)$, preserving independence.
+
+When any variable is absent the two projected systems coincide up to permutation. With no anchor let $R,U$ be as on page 10. If $R\le4U$, dropping $r$ increases the positive part of the input on one large column by at least $\min(R,U)$. On a sufficiently small ball the gain is at least $25\min(R,U)$ after weighting and applying tanh. The small columns contribute at most $4R$. If $R>4U$, all common columns are off. Reverse and keep $r$ alone. Thus all supports missing the anchor have the same germ.
+
+On the designated support use small favorable perturbations at the anchor. For $k=2$ the linear term distinguishes. For $k=3,4$ the product of all variable entries contributes a nonzero parity difference to the cubic (include one factor of the anchor for $k=3$). Relabeling forces $\binom dk$ fixed supports. This completes Theorem~\ref{smallw}.
+
+\sidenote{\sourcefile{code/width\_layer.py} checks the minimum-width examples with exact arithmetic. In the positive four-atom example the square equations have eight roots and exactly two admissible orthogonal bases, so the finite ambiguity can be real.}
+
+\newpage
+\section{Position and open questions}
+There are strong precedents for uniqueness of ordinary tanh input-output maps \cite{Suss}, recovery of ridge functions from samples via derivative information \cite{FVD}, joint diagonalization of tensor contractions \cite{LRA} and nonlinear layer sensitivity bounds \cite{CP}. Our inversions use these kinds of tools. The hypothesis here is access to a \emph{maximum over common interventions} with the signs, winning mask, individual derivatives and biases hidden.
+
+The results to compare with prior art are the sharp sparse support thresholds for (1), the adaptive versus fixed rates, the exposure lemma for all radii and the small-radius stability exponent. A targeted search did not establish priority. The following problems remain natural.
+
+\begin{enumerate}
+\item For growing $p$, close the gap between the adaptive upper bound $O(dp^2+p^4)$ and parameter-count bounds under a specified observation model.
+\item Can the finite branching procedure for three coordinates be made polynomial in $p$ with a usable stability guarantee?
+\item Characterize the equivalence classes when coverage fails, or replace arbitrary shifts by bounds on their size. The two-dimensional example shows why local and global versions differ.
+\item Give useful condition estimates for particular trained weights. Finiteness of a stability constant on a compact set gives little guidance for choosing a physical measurement scale.
+\end{enumerate}
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{Suss} H. J. Sussmann. Uniqueness of the weights for minimal feedforward nets with a given input-output map. \emph{Neural Networks} (1992). \href{https://doi.org/10.1016/S0893-6080(05)80037-1}{DOI link}.
+\bibitem{FVD} M. Fornasier, J. Vybíral and I. Daubechies. Robust and resource efficient identification of shallow neural networks by fewest samples. \arx{1804.01592}.
+\bibitem{LRA} S. E. Leurgans, R. T. Ross and R. B. Abel. A decomposition for three-way arrays. \emph{SIAM J. Matrix Anal. Appl.} 14 (1993), 1064--1083.
+\bibitem{CP} P. L. Combettes and J.-C. Pesquet. Lipschitz certificates for layered network structures driven by averaged activation operators. \arx{1903.01014}.
+\end{thebibliography}
+\endgroup
+\end{document}

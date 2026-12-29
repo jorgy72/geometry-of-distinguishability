@@ -1,0 +1,268 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.10}
+\dxmark{The two ends of the cube}{MOMENT RECONSTRUCTION}
+\hypersetup{pdftitle={The cost of reconstructing Boolean moments at the ends of the cube},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Set}{\mathcal S}
+\newcommand{\norm}[1]{\left\|#1\right\|_1}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\Op}{\mathcal L}
+\begin{document}
+\dxtitle{INTEGER REPRESENTATIONS \enspace / \enspace FIRST PAPER}{The cost of reconstructing Boolean moments at the ends of the cube}{Suppose all joint counts through order $r$ are given for a family of binary words. How expensive is it to reproduce those counts using words with only a few ones or only a few zeros, allowing integer subtraction?}
+
+\noindent We give a geometric estimate of the minimum total absolute weight. It uses two centered moment tensors, a constant term and a bias term. The tensors use orders $r-1,r$ even when counts are given at \emph{all} lower orders. Repeated indices in those tensors matter.
+
+\displaybox{For each fixed $r\ge2$, three costs have the same order, with constants independent of word length. They are the best real signed representation cost, the best integral signed representation cost and the geometric estimate. The estimate works for arbitrary signed inputs.}
+
+A random integer linear formula achieves this bound in expectation on each input. Every draw reproduces the moments exactly. The randomness affects only the size of the coefficients. We give uniform exponential-in-$r$ comparisons using a grouped norm.
+
+The companion paper \emph{Sections} asks what changes if one integer linear formula must work efficiently for every input. Its answer involves the largest prime power at most $r$.
+
+\para{Scope.}
+A signed family permits cancellations. It need not be a probability distribution. A final application uses the signs to construct genuine pairs of binary experiments with matching observations.
+\reviewline
+
+\newpage
+\section{The representation problem}
+Fix $n\ge1$ and $r\ge2$. A binary word is identified with its one set $S\subseteq[n]$. Write $X_i(S)=\ind_{i\in S}$ and
+\[
+ v(S)_J=X_J(S)=\prod_{i\in J}X_i(S),\qquad |J|\le r .
+\]
+In particular $v(S)_\varnothing=1$. For a signed family $w$ write $Vw=\sum_S w_S v(S)$. Every pattern count on up to $r$ named coordinates follows from $Vw$ by inclusion--exclusion. We use \emph{raw} moments, including the total mass, so normalization is unnecessary.
+
+The permitted output words form the dictionary
+\[
+ \D=\{S:\min(|S|,n-|S|)\le r\}.
+\]
+For an integral moment vector $m$ let
+\[
+ \tau_{\mathbb Z}(m)=
+ \min\left\{\sum_{S\in\D}|z_S|: Vz=m,\quad z_S\in\mathbb Z\right\}.
+\]
+Use $\tau_{\mathbb R}$ for the relaxation. Both are finite. The words of size at most $r$ already give an integer basis. Explicitly a list of incidences $f_T$ can be realized by weights on those small sets as
+\begin{equation}\label{eq:inv}
+ z_I=\sum_{\substack{T\supseteq I\\ |T|\le r}}(-1)^{|T|-|I|} f_T .
+\end{equation}
+The absolute mass here is at most $2^r\sum|f_T|$. This direct formula can cost order $n^r$ on a single all-ones word, which itself belongs to $\D$.
+
+\para{Two roles of small sets.}
+A second incidence list can record which coordinates are \emph{zero} on the large words. We invert it by exactly the same rule, then complement the output supports. When the dictionaries overlap we add their coefficients. Combining the two lists economically is the problem.
+
+\newpage
+\section{A norm visible from the data}
+Set $\rho_S=|S|/n$, $c_i(S)=X_i(S)-\rho_S$ and
+\[
+ M_j=\sum_S w_S c(S)^{\otimes j},\quad
+ m_0=\sum_S w_S,\quad m_1=\sum_S w_S(1-2\rho_S).
+\]
+Each entry through order $r$ is obtained from $m=Vw$ by linear expansion, since $X_i^k=X_i$ for $k>0$. To avoid paying many times for permutations and repeats, define
+\[
+ Y_j=\sum_{\substack{\varnothing\ne I\subseteq[n]\\ |I|\le j}}
+ \ \max_{\{i_1,\ldots,i_j\}=I}|M_j(i_1,\ldots,i_j)| .
+\]
+The set inside the maximum discards multiplicity while the tensor entry retains it. Thus $Y_j\le\norm{M_j}\le j^jY_j$, where $\norm{\cdot}$ sums over ordered tuples. Our geometric estimate is
+\[
+ \mathcal G_r(m)=|m_0|+|m_1|+Y_{r-1}+Y_r.
+\]
+
+\begin{theorem}\label{th:main}
+For an absolute constant $C>1$ and all integral $m$,
+\[
+ C^{-r}\mathcal G_r(m)\le\tau_{\mathbb R}(m)
+ \le\tau_{\mathbb Z}(m)\le C^r\mathcal G_r(m).
+\]
+There is a distribution, independent of $m$, of integer linear maps $R$ with $VR=I$ and $\Ex\norm{Rm}\le C^r\mathcal G_r(m)$ for each $m$.
+\end{theorem}
+\para{Lower estimate.}
+For a single permitted word $\sum_i|c_i|\le2r$ and each $|c_i|\le1$. Therefore $Y_j$ is bounded by $\prod_i(1+|c_i|)\le e^{2r}$. Each scalar term costs at most one. Use the triangle inequality on any real representation. The middle inequality is immediate. The rest of the proof constructs the maps.
+
+\newpage
+\section{A two-ended expansion}
+Work first with a single word $X$ and one indeterminate $u$. For $L\subseteq[n]$ write $\Delta_L(u)=\prod_{i\in L}(X_i-u)$. If $j=|J|\le r$ then
+\begin{equation}\label{eq:exp}
+ X_J=\sum_{L\subseteq J}\Delta_L(u)\,u^{j-|L|}.
+\end{equation}
+For each $L$ put $l=|L|$ and $M=r-l$. Take $M$ independent Bernoulli bits of parameter $u$. Break majority ties in favor of zero. Let
+\begin{align*}
+ Z_k(u)&=\Pr(\text{first $k$ bits are 1, majority 0}),\\
+ Y'_k(u)&=\Pr(\text{first $k$ bits are 0, majority 1}).
+\end{align*}
+Both are integer polynomials of degree at most $M$. They vanish for $k>M/2$ and are divisible by $[u(1-u)]^k$. Indeed each contributing string has at least $k$ of each bit. This includes $M=0$ by taking $Z_0=1$, $Y'_0=0$ there.
+
+By splitting the event of $v$ specified ones according to the majority, then applying inclusion--exclusion on zeros in the second class,
+\begin{equation}\label{eq:split}
+ u^v=Z_v(u)+\sum_{k=0}^v(-1)^k\binom vk Y'_k(u),\qquad v\le M.
+\end{equation}
+This identity of probabilities holds as a polynomial identity.
+
+\para{An example at $M=3$.}
+Here $Y'_0=3u^2-2u^3$, $Y'_1=u^2(1-u)$, $Z_0=1-Y'_0$ and $Z_1=u(1-u)^2$. At $v=3$ the right side is $Y'_0-3Y'_1=u^3$. One can thus represent data of order three with residual lists on zero or one coordinate beyond the prescribed set $L$.
+
+\newpage
+\section{An integer evaluation of the indeterminate}
+For every $L$ and every $K$ disjoint from it with $k=|K|\le M/2$, add to the low and high incidence lists at $T=L\cup K$ the polynomials
+\[
+ f_T\mathrel{+}=\Delta_L Z_k,\qquad
+ g_T\mathrel{+}=(-1)^l\Delta_L Y'_k .
+\]
+By \eqref{eq:exp}--\eqref{eq:split},
+\begin{equation}\label{eq:raw}
+ X_J=f_J+\sum_{T\subseteq J}(-1)^{|T|}g_T .
+\end{equation}
+In the high part each $K\subseteq J\setminus L$ contributes sign $(-1)^k$ as required. The right side gives the one-set moments after two applications of \eqref{eq:inv}, with the second family complemented.
+
+We can replace $u^a$ by any integer depending on the word, provided the rule is linear on polynomials and fixes $1$. To keep dependence linear on the \emph{given moments}, we will require that its value on $u^a$ is a multilinear polynomial of degree at most $a$ in the bits. Every summand above has total degree at most $r$ in $X,u$. Consequently the resulting formula uses only $Vw$.
+
+\para{Averages over slots.}
+Draw $2r-1$ independent uniform labels from $[n]$, called anchors, once for the whole calculation. Repeated labels are allowed. For $b=r,\ldots,2r-1$ define
+\[
+ L_b(u^a)=\binom{H_b}{a}/\binom ba,\qquad
+ H_b=\sum_{i=1}^b X_{\text{anchor } i}.
+\]
+This averages products of the bits in $a$ distinct slots of the first $b$. It has the right degree. A priori it is rational. We next give an integral linear combination of these rules which preserves the cost estimates.
+
+\newpage
+\section{Clearing the denominators}
+\begin{lemma}\label{lem:evaluate}
+There are integers $w_b$ with $\sum_b w_b=1$, $\sum_b |w_b|\le C^r$ for an absolute $C$, and $w_b$ divisible by all $\binom ba$ for $0\le a\le r$.
+\end{lemma}
+\begin{proof}
+Let $d_b$ be the least common multiple of these binomials. For each prime $p\le r$ take the largest power $h$ of $p$ at most $r$, and $b=(\floor{r/h}+1)h-1$. This lies in $[r,2r-1]$. Its lower base-$p$ digits are all $p-1$ and its leading digit is $\floor{r/h}$. Every $a\le r$ has all digits bounded by the corresponding digits of $b$. Thus $\binom ba$ is nonzero modulo $p$, by expanding $(1+x)^b$ in the factors $1+x^{p^i}$ modulo $p$. All prime divisors of $d_r$ are at most $r$. Hence $\gcd_b d_b=1$.
+
+Each $d_b$ divides $\operatorname{lcm}(1,\dots,2r)$. Indeed the factorial valuation formula gives at most one unit per prime power at most $2r$ in the valuation of a binomial. This lcm is at most $C_0^r$. For example the ratio of the lcms through $2m$ and $m$ divides $\binom{2m}m$ by the same valuation formula on powers in $(m,2m]$. Iterate over powers of two.
+
+Modulo $d_r$ every residue is a sum of $d_b$'s, allowing repetition, since the finite additive semigroup generated is the whole group. A shortest path to $1$ uses at most $d_r-1$ terms, by avoiding repeated residues. Adjust the total to exactly $1$ with a multiple of $d_r$. Grouping terms gives the stated exponential bound.
+\end{proof}
+
+Take $\Op=\sum w_b L_b$. It is an integer-valued rule on integer polynomials. For order one, a single slot already suffices. With fixed anchors \eqref{eq:raw} gives an integral right inverse $R$ after summing over the input family and applying \eqref{eq:inv}.
+
+\newpage
+\section{Charging the centered tensors}
+We estimate the expected absolute cost \emph{after} summing over input words. For each $l,k$ it suffices to bound
+\begin{equation}\label{eq:charge}
+ \frac{n^k}{k!}\sum_{|L|=l}
+ \Ex\left|\sum_S w_S L_b\big(\Delta_L Z_k\big)\right|
+\end{equation}
+and the same expression for $Y'_k$. The prefactor bounds the number of choices of $K$. The two inversions and integer combination have only exponential cost. In this section $w_S$ denotes the input family, distinct from the coefficients $w_b$ of the preceding lemma.
+
+\para{Separate the linear factors.}
+Each probability polynomial is a sum of at most $2^M$ products of $u$ and $1-u$. Each product contains $k$ disjoint pairs $u(1-u)$. To evaluate $L_b$ of a product of at most $r$ affine factors of $u$, give each factor a distinct uniformly chosen slot among the first $b$, in random order, and replace its $u$ by the bit in that slot. Averaging gives exactly $L_b$, by expansion into monomials. Use the \emph{same} slot assignment for every input word. By convexity we can estimate the average absolute cost over assignments.
+
+Symmetrize the two slots inside each pair first. Their product becomes $(X_a-X_{a'})^2/2$. An ordinary target factor becomes $X_i-X_a$. The remaining slots have values $X_z$ or $1-X_z$, linear combinations of $1$ and $1-2X_z$ with absolute coefficient sum one. Pair up the latter factors using
+\[
+ (1-2X_a)(1-2X_b)=1-2(X_a-X_b)^2.
+\]
+After another expansion at most one sign factor is left. All changes above increase the sum of absolute numerical coefficients by at most $C^r$, uniformly. Slots with different names are independent uniform labels before evaluating $X$.
+
+\newpage
+\section{Controlling a remaining sign}
+If a difference is present, an unpaired sign is absorbed using one of the binary identities
+\begin{align*}
+ (X_i-X_a)(1-2X_z)&=(X_i-X_z)^2-(X_a-X_z)^2,\\
+ (X_a-X_b)^2(1-2X_z)&=(X_a-X_b)^2\\
+ &\hspace{3mm}\cdot\big[(X_a-X_z)+(X_b-X_z)\big].
+\end{align*}
+The second holds because a nonzero difference implies $X_a+X_b=1$. Each target factor and each of the $k$ required pairs continues to use at least one slot in its own group. In the first identity, assign the extra sign slot $z$ to the target group. These $l+k$ groups are disjoint.
+
+For a positive total degree below $r-1$, increase the power of any existing difference by an even integer until the total degree is $r-1$ or $r$. This is exact since binary differences lie in $\{0,\pm1\}$. The degree before this operation is at most $r$ by the construction. Now write each difference as $c_i-c_j$ and expand. Each resulting monomial of degree $e\in\{r-1,r\}$ uses $h$ distinct slots with
+\[
+ l+k\le h\le e\le r .
+\]
+These count \emph{formal positions}. Two positions may later receive the same label.
+
+\para{Why centering works.}
+The moment of a monomial after summing over $S$ is one entry of $M_e$. All factors in that product refer to the same word, and the same labels were used for all words. Taking absolute values too early would lose the cancellation that distinguishes $\mathcal G_r$ from a sum of single-word prices.
+
+\para{The two exceptional terms.}
+Only $l=k=0$ can leave a constant or a lone sign. The first costs $|m_0|$. The second has expected cost at most $|m_1|+(2/n)\norm{M_1}$. We bound this last term on the next page.
+
+\newpage
+\section{Finishing the estimate}
+For a centered monomial, sum over all ordered choices of the $l$ target labels instead of all $l$-sets, dividing by $l!$. One may first average each estimate over the target order, since the polynomial being estimated is symmetric in those labels. After absolute values, allow repetitions in the targets to get an upper bound. Anchor slots are averaged uniformly. Thus the scaled contribution of a monomial in \eqref{eq:charge} is at most
+\[
+ \frac{n^{l+k-h}}{l!\,k!}
+ \sum_{x_1,\ldots,x_h\in[n]}
+  \left|M_e\big(x_{\pi(1)},\ldots,x_{\pi(e)}\big)\right|,
+\]
+where $\pi$ is onto the $h$ slots used. For each set of distinct labels the number of assignments is at most $\min(h,n)^h$. Therefore this is bounded by
+\[
+ \frac{r^{l+k}}{l!\,k!}\,Y_e\ \le\ e_{\rm nat}^{\,2r}Y_e ,
+\]
+where $e_{\rm nat}$ is the base of natural logarithms. Here $l+k\le h$ absorbs the excess positions even when $n<r$.
+
+Finally, with $o$ the odd member of $\{r-1,r\}$,
+\[
+ c_i=\frac1n\sum_a(X_i-X_a)^o .
+\]
+Expand differences into centered entries as before. In the average $n^{-1}\norm{M_1}$ each monomial uses one or two independent uniform positions. The very same counting bound gives $C^rY_o$.
+
+Combining the estimates, summing over $l,k$ and absorbing all exponential factors into one constant proves Theorem~\ref{th:main}.\hfill$\square$
+
+\para{Two consequences.}
+The mean of the linear maps gives one real linear formula that works uniformly. For any one integral input we can select an integral map with cost no larger than the bound. Trying all anchor lists gives a deterministic algorithm with $n^{O(r)}$ choices for fixed $r$.
+
+\newpage
+\section{A geometric price for a specified set of tests}
+Let $\mathcal F$ be any nonempty family of distinct nonconstant cuts on $n$ labels, taken up to reversal. Write $p=2\floor{r/2}$. Define
+\[
+ \Phi_p(\mathcal F)=\norm{\sum_{S\in\mathcal F}c(S)^{\otimes p}} .
+\]
+This is independent of the chosen orientation. Include exactly one copy of \emph{each orientation} for every cut and ask for the signed cost of reproducing those moments with the two-ended dictionary.
+\begin{corollary}\label{cor:cut}
+At fixed $r$ this cost is $\Theta_r(\Phi_p(\mathcal F))$.
+\end{corollary}
+\begin{proof}
+The odd tensor and scalar bias vanish, and the even tensor doubles. The grouped and ordered norms differ by a factor bounded for fixed $r$. To control the mass term, restrict the ordered tensor to tuples with equal consecutive pairs. Those entries are nonnegative and sum to
+\[
+ \sum_{S\in\mathcal F}\left(\sum_i c_i(S)^2\right)^{p/2}
+ =\sum_{S\in\mathcal F}
+ \left(\frac{|S|(n-|S|)}{n}\right)^{p/2}\ge2^{-p/2}|\mathcal F| .
+\]
+Apply Theorem~\ref{th:main}.
+\end{proof}
+\para{Orientation can matter.}
+For odd $r$, a single balanced word with just one orientation has $\norm{M_r}=(n/2)^r$. Both orientations together cost order $n^{r-1}$. The paired claim concerns a prescribed symmetric family. It does not estimate the minimum when arbitrary further large cuts may be added. New cuts can change the absolute value of a sum of tensors substantially.
+
+\para{Example.}
+At order two take the nonconstant parity cuts on $2^m=n$ binary labels. With one representative per cut the tensor is $(nI-\mathbf1\mathbf1^\top)/4$ by orthogonality. Its absolute sum is $n(n-1)/2$. Adding the separate prices of the individual cuts would give order $n^3$.
+
+\newpage
+\section{From signed data to an identification experiment}
+Suppose $\mathcal F$ separates all labels and every cut has more than $r$ labels on both sides. In the signed cancellation put the prescribed words and their complements on the positive side, subtracting the representation from Corollary~\ref{cor:cut}. All extra words are small on one side. Discard empty words and use the marker, steering and pad construction in \emph{Price}, Sections 5--6, for any fixed test order $s\ge2$.
+
+\begin{proposition}
+We obtain two binary tables with $\Theta_{r,s}(n)$ distinct states, balanced tests distinct up to reversal, matching row and test laws through $(r,s)$ and $O_{r,s}(\Phi_p)$ tests. On their common slice of $n$ labels the only cuts of $A$ with more than $r$ labels on each side are exactly the two orientations of $\mathcal F$. Every test of $B$ there has at most $r$ exceptions. Thus $D(B)\ge(n-1)/r$ and a separating panel of $f$ tests from $\mathcal F$ gives $F(A)\le f+O_{r,s}(\log n)$.
+\end{proposition}
+Here the slice has $x=0,z=0$. For a polynomial number of tests there are just $O_{r,s}(\log n)$ additional marker rows. There is no need to restrict to a particular subsequence of label counts. The following extension also handles exponentially many tests.
+
+\para{Many markers.}
+Since $|\mathcal F|\le2^n$, the number of marker rows is $O_r(n)$ even for an exponential catalogue. Use a full address for all labels and markers with $\ceil{\log_2(n+\#\mathrm{markers})}$ bits. A high address bit vanishing on principal labels appears just once as a common marker test if nonzero. Use consecutive reserved addresses. Each high bit used takes a distinct nonzero pattern on markers, and every lower bit occurs on principals as in \emph{Price}. The requirement of $\Omega(\log n)$ positive cuts follows from separation, so common tests fit the claimed price.
+
+\newpage
+\section{Scope and checks}
+\para{Necessity in the paired experiment.}
+If every extra cut of $A$ and every cut of $B$ on the indicated slice has at most $r$ exceptions on one side, equality of the centered $p$th moment tensors gives
+\[
+ 2\Phi_p(\mathcal F)\le 2P(2r)^p ,
+\]
+where $P$ is their common width. Indeed each exceptional cut has $\norm{c}\le 2r$. Hence the price is also necessary in that specified-slice model.
+
+\para{Computation.}
+The implementation in \sourcefile{code/seeded.py} uses the majority expansion with a more economical seed described in \emph{Sections}. A second implementation in \sourcefile{code/tensor.py} uses Boolean characters, parity interpolation and a quadratic-difference identity, recorded in notes 32--33. It checks the full input basis at $(n,r)=(6,2),(7,3),(8,4),(9,5)$ and signed mixtures through $r=8$. The reverse zeta transform independently checks the resulting moments. Large absolute integer coefficients are possible. The theorem bounds ratios as a function of order, and offers no small numerical constant for practical data. The argument here is on paper.
+
+\para{Context.}
+Signed families with identical moments are standard in design theory \cite{In,Tr}; their differences are null designs \cite{Nu}. The specific question here restricts the support of the replacement and estimates its minimum absolute mass. The companion uses the same replacement dictionary for a different problem, the cost of requiring a single linear section.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{In} E. Ghorbani, G. B. Khosrovshahi, Ch. Maysoori and M. Mohammad-Noori. Inclusion matrices and chains. \arx{0709.3144}.
+\bibitem{Nu} M. Hirao et al. Null designs and switching in polynomial spaces. \arx{2611.16178}.
+\bibitem{Tr} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov. On the volumes and affine types of trades. \arx{1810.02296}.
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

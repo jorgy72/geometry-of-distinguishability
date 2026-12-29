@@ -1,0 +1,302 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Stability}{RANK AND COST\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={The cost of changing a binary experiment without changing distances},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\parit}{\operatorname{par}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gap}{\mathcal G}
+\begin{document}
+\dxtitle{QUERY COMPLEXITY}{The cost of changing a binary experiment without changing distances}{
+Given two binary tables with identical distances between corresponding rows, how many extra tests suffice to run a strategy for one on the other? We give an order-sharp bound in the real rank of the difference. At rank one the leading constant is sharp, even under simultaneous matching of higher joint counts on both axes. A rounding result for fractional separation of prescribed pairs gives the upper bound.}
+
+\section{Experiments and results}
+There are $N\ge2$ possible states and $P$ available tests. A known table $T$ supplies the answer $T_{ic}\in\bits$ when test $c$ is applied to the unknown state $i$. Let $F(T)$ be the least number of tests identifying every state when chosen in advance, and $D(T)$ the least worst-case number when each choice can depend on earlier answers. Write $\rho=\rk_{\RR}(A-B)$.
+\begin{theorem}\label{th:cost}
+For two tables on the same labels with identical row Hamming distances, any strategy transfers to the other table after a fixed panel of
+\[
+ O\big(\rho\ln(1+N/\rho)\big)
+\]
+extra tests, with cost zero at $\rho=0$. In particular this bounds both $|D(A)-D(B)|$ and $|F(A)-F(B)|$ for distinct rows. For $\rho=1$ the overhead is at most $\floor{\log_2 N}+2$.
+\end{theorem}
+Both orders are attained by families of examples. For any fixed $r,s\ge2$, we can also require equality of the pattern counts on each list of at most $r$ named rows over the tests and each list of at most $s$ named tests over the rows. These are the \emph{two matching laws}. At $r=s=2$ they say $AA^\top=BB^\top$ and $A^\top A=B^\top B$. These pairs are called Gram mates \cite{KK}. Our lower examples have distinct probes even up to complementation. The bounds remain sharp in order for balanced probes.
+
+\newpage
+\section{Learning the difference row}
+The strategy knows both tables. It needs the vector $(A-B)_{i*}$ for the state actually present. Given this vector it can translate the answer to every requested test by adding or subtracting the corresponding entry. This simulates the entire transcript, including adaptive choices and any randomization. For a fixed panel, the extra tests can be specified before seeing an answer.
+
+Set $V=A-B$. For now take $\rho>0$. Denote by $\ell_c$ the squared length of the projection of coordinate vector $e_c$ onto the row span of $V$. Then $\sum_c\ell_c=\rho$. For two states $i,j$ with unequal $V$-rows let $u=V_{i*}-V_{j*}$ and $b=B_{i*}-B_{j*}$. Equality of squared distances gives
+\[
+ 2\langle -b,u\rangle=\|u\|_2^2.
+\]
+Let $S$ be the coordinates separating $i,j$ in $B$. The entries of $u$ are integers, and projection gives $u_c^2\le\ell_c\|u\|_2^2$. Consequently
+\[
+ \tfrac12\|u\|_2^2\le \sum_{c\in S}|u_c|
+ \le\sum_{c\in S}u_c^2\le \|u\|_2^2\sum_{c\in S}\ell_c .
+\]
+Drawing a test with probability $\ell_c/\rho$ separates this pair with probability at least $1/(2\rho)$. The same calculation works in $A$. Apply Theorem~\ref{th:round} below with $f=2\rho$ to the graph joining distinct $V$-types. The result for the table in use suffices. The union of the two panels works in both.
+
+\para{Rank one.}
+Every nonzero $V$-row is $v$ or $-v$ for a fixed nonzero ternary $v$. On $K=\supp v$, the two types in $A$ have complementary words. In $B$ these words are exchanged. Every unchanged row lies halfway between them on $K$, by equality of distances to a changed row. Sample $k$ coordinates uniformly on $K$ with replacement. Each unchanged row mimics either word on the sample with probability at most $2^{1-k}$. For $k=\floor{\log_2 N}+2$ a union bound is strictly below one. The sample then distinguishes types on both sides, with repeated tests discarded. This proves the rank-one bound.
+
+\newpage
+\section{Rounding a fractional panel}
+A graph on the states specifies the pairs to distinguish. A fractional panel assigns nonnegative weights to tests with sum at least one on the separators of each edge. Its cost is the sum of all weights. Equivalently a distribution separates every edge with probability at least $1/f$ if a fractional panel of cost $f$ exists. We treat a nonempty graph.
+
+\begin{theorem}\label{th:round}
+For $1\le f<N$, put $t=\ceil{N/f}$. A fractional panel of cost $f$ admits an integral panel of size at most
+\[
+ f\big[2\ln t+\ln(1+\ln t)+8\big].
+\]
+For $f\ge N$ use $N-1$. The leading coefficient $2$ is sharp when $N/f\to\infty$, even for the complete graph.
+\end{theorem}
+\para{First control the smaller sides of cuts.}
+Keep the cells of states with equal answers so far. While some test splits some cell into two parts of size at least $t$, ask it across all cells. Each query reduces
+\[
+ \sum_{\text{cells }C}\max\big(\floor{|C|/t}-1,0\big)
+\]
+by at least one. Indeed if both parts are large, the sum of their floors cannot exceed the original floor, and we subtract one twice. Other splits never increase the potential. Thus at most $N/t$ tests suffice. Freeze these cells. Within each, designate a smaller side of every test, breaking ties arbitrarily. Its size is less than $t$.
+
+Write $p_i$ for the probability that a test from the normalized fractional panel puts $i$ on its designated side. Within the same cell let $p_{ij}$ be the probability that both states are on it. Then
+\[
+ \sum_{j\in C\setminus\{i\}}p_{ij}\le t p_i,\qquad
+ d_{ij}=p_i+p_j-2p_{ij}\ge\delta=1/f
+\]
+where the second relation holds for remaining edges and $d_{ij}$ denotes their separation probability. Orient each such edge from an endpoint $i$ with $p_i\ge\delta/2$. For every such source choose in advance one witness test putting it on its designated side.
+
+\newpage
+\section{Sampling and repairs}
+Set $L=2\ln t+\ln(1+\ln t)$ and $T=fL$. Sample a Poisson number of independent tests with mean $T$. If a source $i$ has never been on its designated side in this sample, add its preassigned witness. The expected number of these additions is bounded by
+\[
+ N\exp(-T\delta/2)\le N/t\le f.
+\]
+Finally add one separating test per remaining edge. We bound the expected count of these last repairs by charging edges to their sources.
+
+\para{No sampled hit at the source.}
+For $i\to j$ to remain, $j$ must be on the designated side of the witness for $i$. There are at most $t$ choices for $j$, fixed before sampling. Each edge survives the original sample with probability $\exp(-T d_{ij})\le e^{-L}$. Charge at most $t e^{-L}$ in expectation to $i$.
+
+\para{A sampled hit at the source.}
+Survival requires no sampled separation and at least one common designated-side hit. These are disjoint categories for a single draw. The two counts are independent Poisson variables, so the probability is
+\[
+ e^{-T d_{ij}}\big(1-e^{-T p_{ij}}\big).
+\]
+At most $2t$ neighbors have $p_{ij}\ge p_i/2$. Their total charge is at most $2t e^{-L}$. For the other neighbors, $d_{ij}\ge p_i-p_{ij}\ge p_i/2$. Using the first inequality on the preceding page, their combined charge is at most
+\[
+ t T p_i e^{-T\max(\delta,p_i/2)}\le 2tL e^{-L}.
+\]
+The last step uses that $x e^{-x}$ decreases for $x\ge 1$ and $L\ge1$.
+
+All repairs together have expected cost at most $Nt(3+2L)e^{-L}\le6N/t$. Add the first cuts, sample, witnesses and repairs. Some realization meets the stated bound, and duplicates may be removed. For any $f$ we can always keep splitting cells containing edges, each step increasing the number of cells. This gives the $N-1$ alternative and finishes the upper bounds in Theorems~\ref{th:round} and~\ref{th:cost}.\hfill$\square$
+
+\newpage
+\section{Why the factor two is necessary}
+We prove the lower assertion of Theorem~\ref{th:round} for the usual linear program on \emph{all} pairs. In this section $m\to\infty$ and $\theta=1/\ln m$. Draw $m$ rows with $m^2$ columns of independent Bernoulli$(\theta)$ entries. With probability tending to one all row densities and column densities are $(1+o(1))\theta$ and all relative pairwise row distances are $(1+o(1))2\theta(1-\theta)$. This follows by multiplicative Chernoff bounds and a union bound, for instance with relative errors $1/\ln m$.
+
+Take $\eta=6\ln\ln m/\ln m$ and
+\[
+ k=\floor{\frac{(1-\eta)\ln m}{-\ln(1-\theta)}} .
+\]
+For any particular $k$ tests the expected number of all-zero transcripts is at least $m^\eta=(\ln m)^6$. A binomial lower-tail bound puts the probability of fewer than two below $\exp(-\Omega((\ln m)^6))$. There are at most $m^{2k}=\exp(O((\ln m)^3))$ panels. Thus some realization satisfies the concentration requirements and has no identifying panel of size $\le k$.
+
+\para{Scaling the fractional cost.}
+Make $g$ disjoint copies of this realization, zero outside each block. Then $N=gm$. The uniform distribution on all tests separates every within-block pair with probability $(1+o(1))2\theta/g$, and every cross-block pair has the same estimate by row density. Conversely a single test separates at most a $(1+o(1))2\theta/g$ fraction of all pairs by column density. Summing the separation constraints shows that the fractional optimum is $f_*=(1+o(1))g/(2\theta)$. Every identifying panel uses more than $k$ tests per block. Hence
+\[
+ \frac{F}{f_*}\ge(2-o(1))\ln(N/f_*).
+\]
+The estimate is uniform in $g\ge1$. This proves sharpness for the fractional relaxation. A comparison between a greedy algorithm and the \emph{integral} optimum is a separate approximation question \cite{cover,greedy}.
+
+\newpage
+\section{A block with two costs}
+We now construct the lower bounds in Theorem~\ref{th:cost}. Let $r,s\ge2$ be the matching orders and $a,g\ge1$ be integers. The rank will be $g$. Work over the binary field inside a block of tests. Put
+\[
+ d=(r-1)a+1,\qquad W=\{w\in\bits^d:\wt(w)\le a\}.
+\]
+There is one local test for every $y\in\bits^d$. Three kinds of responses will appear. Here $\oplus$ is XOR, $R(y)=\parit(y)$ and $L(y)=1\oplus R(y)$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Kind of row in this block & $A$ & $B$\\
+\midrule
+Changed, orientation $\phi$ & $L(y)\oplus\phi$ & $R(y)\oplus\phi$\\
+Fixed active, label $w$ & $w\cdot y$ & $w\cdot y$\\
+Inactive & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\para{Row matching.}
+On a list of at most $r$ rows involving a changed row, the union of supports of the fixed active labels has size at most $(r-1)a<d$. Flip one unused bit of $y$. Every changed response flips, while every fixed response stays put. This bijection of the tests proves the row law on each block.
+
+\para{The local obstruction.}
+Test $y=0$ alone separates $L$ from every fixed active word. To distinguish $R$ from all of them requires exactly $a+1$ tests. Indeed, if $Y$ has $k\le a$ chosen vectors as rows, the target transcript is $Y\mathbf 1$. This is a sum of at most $k$ columns by using a basis. So $Yw=Y\mathbf 1$ for some $w\in W$. Conversely $a+1$ different coordinate vectors suffice.
+
+The obstruction is a statement about joint zeros of linear forms on $\{\mathbf 1+w:w\in W\}$. The smallest number of such forms having no common zero on this set is its binary matroid critical number. The next step embeds the obstruction in two tables with the named test law as well.
+
+\newpage
+\section{Orientations invisible to short lists}
+Use a tag $z$ of $b=5\ceil{s/2}$ bits. Every base state has one copy at each tag. Read each tag bit as a common test. Form $v\in\bits^5$ from the parities of five disjoint equal chunks of the tag. Set $\phi(z)=0$ when $v$ is any of the following words or their complements,
+\[
+ 00000,\quad\text{the five unit words},\quad 00011,\quad 00101 ,
+\]
+and set $\phi(z)=1$ otherwise. Exactly sixteen words give zero and they occur in complementary pairs. Thus $\phi$ is fair even after observing any one bit of $v$. Knowing at most $s-1$ bits of $z$ fixes at most one chunk parity, with the others still independent and fair. Also $\phi(0)=\phi(e_j)=0$ for every unit tag.
+
+\para{Test matching.}
+All changed blocks of a state use this same orientation. In each design below, conditional on a base state with some changed blocks, every common test depends on at most one tag bit. Any list of at most $s$ tests containing a changed test therefore sees $\phi$ fair given all common answers. The fixed local answers on this base state have no tag dependence. Swapping $A$ and $B$ is equivalent on this list to flipping the fair $\phi$. If no change occurs the claim is immediate. Averaging proves the second matching law.
+
+\para{Rank.}
+In each of the $g$ blocks the local difference is either zero or $\pm(L-R)$ as a real vector. Common columns vanish in the difference. Hence the rank is at most $g$. Both designs attain $g$.
+
+\displaybox{\key{Two ways to use the block.}
+With adaptive tests, all $g$ blocks can act as independent obstacles on the same path through a decision tree. With fixed tests, different groups of states can each require their own panels. We give exact costs for these two separate constructions.}
+Throughout, addresses of a list of size $k$ are the ordinary binary words for $0,\ldots,k-1$ of length $\ceil{\log_2 k}$, including an empty address for $k=1$.
+
+\newpage
+\section{Exact adaptive costs}
+\begin{theorem}\label{th:adaptive}
+There are matched tables of rank difference $g$ on $N=2^b(d+1+g|W|)$ states with
+\[
+ D(A)=b+d+g,\qquad D(B)=b+d+g(a+1).
+\]
+\end{theorem}
+Use the following base states. The tag is additional.
+\begin{itemize}
+\item $D_0,D_1,\ldots,D_d$ change all $g$ blocks.
+\item $U_{i,w}$ for $1\le i\le g$ and $w\in W$ changes every block except $i$, where it is fixed active with label $w$.
+\end{itemize}
+In addition to the tag and local tests, add $d$ common tests detecting $D_j$ for $1\le j\le d$. Add $gb$ common tests
+\[
+ [\text{base state is of type }U_{i,*}]\, z_j .
+\]
+The patterns of changed blocks include $\mathbf 1$ and $\mathbf 1-e_i$ for every $i$. At tag zero their differences exhibit all $g$ independent directions.
+
+\begin{proof}
+Follow the path of $D_0$ at tag zero. Changing just one tag bit does not change its orientation and affects only that tag test. The $D_j$ alternatives at zero force all $d$ singleton tests. For each $i$, the states $U_{i,w}$ at tag zero agree with the target except inside block $i$. The local obstruction forces one query there for $A$ and $a+1$ for $B$. These costs add on this one path.
+
+Conversely read the tag. If nonzero, ask the $g$ common indicators at a set tag bit. At tag zero, use $y=0$ per block in $A$, or $a+1$ coordinate vectors per block in $B$. In either case this locates the fixed active block if present. Finish with $d$ coordinate vectors there to recover $w$, or the $d$ singleton tests to identify the $D$ state. This achieves both bounds.
+\end{proof}
+The same path proves a gap of $ga$ in \emph{testing this target alone}. The target changes between the two tables. A common zero target obeys a different bound in Section~\ref{sec:null}.
+
+\newpage
+\section{Exact fixed costs}
+\begin{theorem}\label{th:fixed}
+Put $h=\ceil{\log_2 g}$ and $m=\ceil{\log_2|W|}$. There are matched tables of rank difference $g$ on $N=2^{b+1}g|W|$ states with
+\[
+ F(A)=b+m+h+g+1,\quad F(B)=b+m+h+g(a+1)+1 .
+\]
+\end{theorem}
+For each $(i,w)$ take two base states, $D$ and $U$. Only block $i$ is active. It is changed on $D$ and fixed with label $w$ on $U$. The $D$ states exhibit the $g$ independent changes. Common tests read the tag and the binary addresses of group $i$ and label $w$. A final common flag reads $[U][z\ne0]$. This depends on the full tag only on states with no changed blocks, as required in the test-law argument.
+
+\begin{proof}
+Read the common tests. The flag distinguishes the two kinds for nonzero tags. For zero tags add $y=0$ in every block on side $A$, or $a+1$ coordinate vectors per block on side $B$. This works by the local obstruction.
+
+For necessity, tag bits are forced by $D$ at zero and unit tags. The $D$ states at fixed tag and group vary with $w$ only in the $m$ address bits. At $w=0$ and zero tag the $U$ states vary with group only in the $h$ address bits. Comparing $D$ and $U$ at each common address and zero tag forces at least one or $a+1$ local tests per block respectively.
+
+Suppose these bounds suffice without the flag. On side $A$ a single probe per block cannot distinguish $U_0$ from both orientations of $D$. On side $B$ a matrix $Y$ of $a+1$ local tests must have full row rank. Otherwise $Y\mathbf1$ uses at most $a$ columns. On any column basis its coefficients must all be one for the same reason. Then the distinct vector $Y\mathbf1+\mathbf1$ has at least one zero coefficient in that basis, hence equals $Yw$ for some $w\in W$. This causes a collision at an orientation-one tag. At least one further test is necessary.
+\end{proof}
+
+\newpage
+\section{Simplicity and leading constants}
+Within any local block, the fixed rows with unit labels distinguish distinct $y$ and the zero label excludes complementary columns. Between different blocks, varying $w$ in one distinguishes any nonzero position from a position in the other. Two positions $y=0$ in different blocks are distinguished by taking one block fixed and the other changed, or one changed and the other inactive. They cannot be complements since a changed response varies with the tag. In the fixed design take a $D$ state in the first block to see this variation. In the adaptive design use a $U$ state in the first block.
+
+Local probes are nonconstant and differ, even up to a flip, from common probes on the $D$ states by the fairness of the orientation given one tag bit. The common probes themselves are nonconstant and distinct up to a flip by their definitions. For example, all are zero on $D_0$ at tag zero in the adaptive design, and on the first $D$ address at zero in the fixed design. The two decoders prove row distinctness.
+
+\para{Growth.}
+In both examples $\log_2(1+N/g)=\Theta_{r,s}(a)$ since $2^a\le |W|\le2^d$. The gap $ga$ therefore attains the order in Theorem~\ref{th:cost}. At $r=2$, $W$ consists of all words except $\mathbf 1$, so the gap is $g(\log_2(N/g)-O_s(1))$ and the number of probes is $O_s(N)$. In particular at rank one the gap is $\log_2 N-O_s(1)$.
+
+\para{Balance.}
+Optionally take two copies of each state indexed by a pad bit $u$. Add test $u$ and XOR $u$ into every old answer. Every test is now exactly balanced. All columns remain distinct up to a flip since the originals were nonconstant. Conditioning on $u$ gives the test law. For the row law, project a named list back to the original states and flip the corresponding answers, allowing repetitions. The difference matrix gains a negative copy of its rows and a zero column. Each identification cost increases by zero or one, by restriction to $u=0$ and by reading $u$ first. This preserves every asymptotic assertion.
+
+\newpage
+\section{Higher matching orders at rank one}
+The leading term $\log_2 N$ at rank one also survives every fixed pair of matching orders $r,s$. We give a probabilistic variation, losing $O_{r,s}(\log\log N)$ in the additive term. The block need only have the following properties.
+\begin{enumerate}
+\item $\mathbf1$ lies outside the binary span of any $r-1$ or fewer words in $W$.
+\item For every matrix $Y$ with $t$ rows and $d$ columns there is $w\in W$ with $Yw=Y\mathbf1$.
+\end{enumerate}
+For the first property, given the fixed active labels in a list containing a change, choose a vector orthogonal to them having dot product one with $\mathbf 1$. Translation of $y$ by that vector proves the row law. The second property requires more than $t$ probes per block on side $B$. The upper strategies for $A$ still work. Include zero and all units in $W$ to ensure simplicity.
+
+\para{Existence.}
+Let $a$ be large, $d=ra$, $t=a-\ceil{3\log_2 a}$. Adjoin $2^a$ independent uniform words to zero and the units. A sum of at most $r-1$ distinct chosen indices involving a random word is uniform. No such sum of just units and zero is $\mathbf1$. The probability of failure of the first property is at most
+\[
+ O_r\big((2^a+d+1)^{r-1}2^{-d}\big)=o(1).
+\]
+Each of the $2^{dt}$ systems in the second property has at least $2^{d-t}$ solutions. The probability that any system is missed is at most $2^{dt}\exp(-2^{a-t})=o(1)$. Discard duplicate labels. At least $2^{a-1}$ distinct random labels remain with high probability by the expected number of colliding pairs, which is $O(2^{2a-d})$.
+
+Now $\log_2(N/g)=a+O_s(1)$. The adaptive gap is at least $gt$ by the same target path. For fixed tests the forced addresses and local tests give at least $gt-1$ even without a separate flag lower bound. Set $g=1$ for the claimed leading term. The probabilistic argument is closely related to critical-number estimates for random binary matroids \cite{mat}.
+
+\newpage
+\section{When the reference stays zero}\label{sec:null}
+Let both tables have a common zero row and every other row nonzero. Let $C$ be the minimum number of tests that rule out every other row on the reference path. This is the transversal number of the nonzero row supports. It requires much less overhead.
+
+\begin{proposition}
+If corresponding row weights agree, $|C(A)-C(B)|\le\rho$. The bound is attained for each positive integer $\rho$ even with both Gram matrices fixed.
+\end{proposition}
+\begin{proof}
+Let $J$ be an optimal cover in $A$ and $V=A-B$. On every row missed by $J$ in $B$, the sum of the columns $V_c$ for $c\in J$ is strictly positive. By equal weights the complementary sum is strictly negative on all these rows. Write that sum as a nonnegative combination of at most $\rho$ columns. Indeed, while positively weighted columns are dependent, subtract a multiple of a dependence, oriented with a positive entry, until the first weight vanishes. Each missed row has a negative entry in at least one retained column and so is covered there in $B$. Exchange the tables for the reverse inequality.
+
+For rank one use the six-test example with these eight rows and an extra zero row,
+\[
+\begin{array}{c|l}
+ A &110011,\ 110000,\ 001110,\ 001101\\
+ B &001111,\ 001100,\ 110010,\ 110001\\
+ \text{both}&101000,\ 100100,\ 000010,\ 000001 .
+\end{array}
+\]
+The change has rows proportional to $(1,1,-1,-1,0,0)$. Direct multiplication gives equal Grams. The last two tests are forced and the uncovered rows form a star versus a triangle, costing one versus two more tests. Take $\rho$ disjoint copies on disjoint tests, extending by zeros and using one reference. Ranks and cover numbers add.
+\end{proof}
+A general target may be normalized separately by XORing its answers into every row. The rank \emph{after} that operation can be much larger. This accounts for the different behavior of the target in Theorem~\ref{th:adaptive}.
+
+\newpage
+\section{A direct obstruction on difficult subsets}
+The estimate below can be useful when a subset of especially difficult states is known. It avoids the fractional argument, though it gives no general upper bound on fixed panels.
+\begin{proposition}
+Suppose $A,B$ have equal row distances. Let $W_0$ be a set of $w$ states on which each column of $B$ differs from some constant in at most $b$ entries. Then
+\[
+ w\ \le\ 2b\rho+1+bD(A).
+\]
+\end{proposition}
+\begin{proof}
+On the current subset retain just coordinates on which $V=A-B$ is nonconstant. The omitted coordinates contribute equally to the sum of pairwise distances in $A$ and $B$. For each retained coordinate with minority size $k$ on a set of $w'$ states its contribution is $k(w'-k)$. This increases for $0\le k\le w'/2$. If any coordinates remain, some retained coordinate therefore has minority size at most $b$ in $A$ too. Delete the two minority sets of this coordinate.
+
+If the set becomes empty, we have the claimed size estimate. Otherwise the dimension of the span of differences of current $V$-rows drops by at least one. Indeed all remaining differences vanish on the selected coordinate and at least one former difference did not. After at most $\rho$ such steps the remaining $V$-rows coincide.
+
+On this remainder every $A$ test has minority at most $b$. Answer according to the corresponding majority on the whole remainder. So long as more than $b$ states survive, each step retains a nonempty set, losing at most $b$ possibilities. If the remainder exceeded $1+bD(A)$ this would contradict identification.
+\end{proof}
+For example, if $B$ has worst-case depth at least $\alpha N$ for fixed $\alpha>0$, some subset of order $N$ has this property for $b=\ceil{3/\alpha}$. Otherwise split off more than $b$ on either branch until fewer than $\alpha N/3$ remain, then eliminate singly. This would have depth less than $\alpha N$ for large $N$. Thus if $D(A)=o(N)$ we need $\rho=\Omega(N)$.
+
+\newpage
+\section{Checks and interpretation}
+The following costs were computed directly on the generated tables. Each line compares two sides of \emph{one} construction.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Design & $(r,s)$ & $g$ & $a$ & $N$ & $P$ & $A$ & $B$\\
+\midrule
+Adaptive & $(2,2)$&1&0&96&13&7&7\\
+Adaptive & $(2,2)$&1&2&352&21&9&11\\
+Adaptive & $(2,2)$&2&1&288&25&9&11\\
+Adaptive & $(3,2)$&1&1&256&21&9&10\\
+Fixed    & $(2,2)$&1&3&960&26&11&14\\
+Fixed    & $(2,2)$&2&2&896&26&12&16\\
+Fixed    & $(3,2)$&1&1&256&16&9&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{The first row is the degenerate control $d=1$, $W=\{0\}$. The code checks exact costs on the rows printed here. Larger marginal checks are separately marked in the log.}
+\para{Reproduction.}
+Run \sourcefile{python3 code/rank\_exact.py}. The adaptive solver branches on all cuts with capacity and forced-neighbor bounds. The fixed solver enumerates minimal pairwise difference supports and solves the transversal problem recursively. Marginal checks use integer XOR counts. The supplementary \sourcefile{rank.py} contains the direct sums and earlier examples. These are computational checks. The general arguments here are on paper.
+
+\para{Relation to prior work.}
+The rank constraint links the Gram-mate literature, including the rank-one forms in \cite{KK}, to the cost of identifying a row by selected coordinates. The rounding lemma isolates a question about the fractional relaxation of Test Cover. Greedy ratios against integral optima are studied in \cite{cover,greedy}. Our leading $2$ for that relaxation does not imply the best leading constant for rank $\rho>1$. That constant remains open in this analysis.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{cover} K. M. J. de Bontridder et al. \href{https://research.tue.nl/en/publications/approximation-algorithms-for-the-test-cover-problem-2}{Approximation algorithms for the test cover problem} (2003).
+\bibitem{greedy} P. Cui. A tighter analysis of Setcover Greedy Algorithm for Test Set. \arx{0705.1750}.
+\bibitem{mat} \emph{Evolution of random representable matroids: minors, circuits, connectivity and the critical number}. \arx{2404.17024}.
+\bibitem{KK} S. Kim and S. Kirkland. Gram mates, sign changes in singular values, and isomorphism. \arx{2304.07868}.
+\end{thebibliography}
+\endgroup
+\reviewline
+\end{document}

@@ -1,0 +1,618 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\dxmark{Matched observations}{BLIND\enspace / \enspace REVIEW DRAFT}
+\hypersetup{pdftitle={Matched spin statistics and incompatible optimal orders at distance one},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\CP}{\#\mathbin{\cdot}\mathrm{NP}}
+\newcommand{\sgn}{\operatorname{par}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}
+\dxtitle{GRAPH STATISTICS AND SEQUENTIAL CHOICE}{Matched spin statistics and\\incompatible optimal orders\\at distance one}{
+Take a regular graph and replace two disjoint edges by two others, keeping every degree fixed. Can this destroy the possibility of growing an optimal vertex set one vertex at a time while leaving extensive statistics exactly unchanged?}
+
+\displaybox{\key{Proposed answer.} Fix any finite number of spin states. There are pairs related by one such switch that agree for every choice of vertex and pair weights on those states. One graph has an optimal ordering. In the other, every sufficiently short list of sizes can be met, yet no ordering works at all sizes. The shortest conflicting list can have length proportional to the graph order.}
+
+The same construction matches many marked observations, the adjacency spectrum and a linear number of transverse-field coefficients. The conflict can encode a quantified decision problem even when the other graph and one of its successful orders are supplied.
+
+The input-size constants are extremely large. The theorem is about exact distinguishability. We give a paper argument and test smaller components separately.
+
+\reviewline
+\sidenote{Uses the concentration estimates in \emph{Linear}. Key precedents include Cai, F\"urer and Immerman on counting logic and Yue Wang on state hierarchies. The fixed-state collision statement alone is known.}
+
+\newpage
+\section{Two questions about the same graph}
+For a simple undirected graph $G$ let $e(S)$ be the number of edges induced by $S$, and put $g_j=\max_{|S|=j}e(S)$. Call a permutation \emph{perfect} if each prefix of length $j$ induces $g_j$ edges. A list of cardinalities is \emph{compatible} if one permutation works at the requested sizes. Write $\lambda(G)$ for the size of a smallest incompatible list, or $\infty$ if a perfect order exists. On regular graphs this is the nested edge-isoperimetric problem, since the boundary of $S$ has size $\deg(G)|S|-2e(S)$.
+
+For $k$ states, $\PP_k(G)$ records every coloring by its vertex counts and edge counts by unordered color pair, including equal pairs. Equivalently it is the full graph homomorphism polynomial
+\[
+ \PP_k(G;h,A)=\sum_{\sigma:V\to[k]}
+             \ \prod_{v\in V}h_{\sigma(v)}
+                  \prod_{uv\in E} A_{\sigma(u),\sigma(v)}
+\]
+in independent vertex activities $h_a$ and entries of a symmetric matrix $A$, including its diagonal. Coloring is unrestricted. Taking two states already records the full joint histogram of $|S|,e(S)$ and hence the maximum and the number of maximizing sets at every size.
+
+\para{Additional individual marks.}
+Allow $p$ further distinct colors, each used exactly once. The \emph{marked data} are the coefficients of $\PP_{k+p}$ of degree one in each of $h_{k+1},\ldots,h_{k+p}$ individually. This records adjacencies among the marked vertices and the number of neighbors each has in each remaining color, summed over placements. There is no pointwise identification between the marked vertices of two public graphs.
+
+\para{A single switch.}
+Two edges with four distinct endpoints are removed. Two previously absent edges on those endpoints are inserted to preserve every degree. The new and old edges alternate on a four-cycle. This is the smallest nonempty change between simple graphs on a common vertex set having the same named degrees.
+
+\newpage
+\begin{theorem}\label{main}
+For each fixed $k\ge2$ there are $c_k>0$ and pairs $G_+,G_-$ of arbitrarily large common order $n$ with the following properties.
+\begin{enumerate}
+\item The graphs are related by one switch. They are regular, and both graphs and their complements have diameter two.
+\item They have identical $\PP_k$, and identical marked data for every $p\le c_k n$. In particular they have the same curve $g$. They also have identical adjacency spectra.
+\item $G_+$ has a perfect order, while $c_k n\le\lambda(G_-)<\infty$.
+\item In the bijective pebble game Duplicator can maintain a partial isomorphism for arbitrarily many moves with up to $\floor{c_k n}$ pebbles.
+\item For a uniform transverse-field Ising Hamiltonian, the traces of every power agree coefficient by coefficient through degree $\floor{c_k n}$ in the transverse field, with no cutoff on the other two parameters.
+\end{enumerate}
+\end{theorem}
+Parts 2 and 5 have explicit bounds before converting to $n$. The constants depend strongly on $k$. The paired graphs are necessarily nonisomorphic by part 3. Part 5 makes no assertion of equality of the full quantum spectra.
+
+\begin{theorem}\label{hard}
+Testing whether every list of at most $d'$ sizes works remains $\Pi_2^{\mathrm P}$-complete for the designated $G_-$ in this construction. The reductions supply the true curve, $G_+$ and a perfect order for $G_+$. The two possible shortest conflicts have lengths $d'$ and $d'+2$, both linear in $n$. With the true curve supplied as thresholds, counting compatible lists of length $d'$ is $\CP$-complete under metric reductions.
+\end{theorem}
+
+Here $\CP$ counts strings admitting an NP witness, ignoring witness multiplicity. These are hardness restrictions on ordinary problems. The upper bounds do not require verifying the promises. The reductions supply graphs with equal statistical data. They need not compute all the common coefficients.
+
+\newpage
+\section{Structure of the construction}
+The four components serve different purposes.
+\begin{enumerate}
+\item A circuit determines which sets of ordinary requests have a common witness. Its control bit $\beta$ can bypass all restrictions.
+\item Parity equations on a cubic graph couple $\beta$ to the program bit $s$. Additional bits record the parities of independently chosen permutations. A disagreement can move along a path of equations.
+\item The ordinary requests and the permutations are tested at separate times in building a large induced subgraph. An entire order forces all the permutations to be the identity. A static coloring misses a transposition of two like-colored terminals.
+\item A clique of anchors realizes unary scores. Two halves and extra cross edges make the result regular. The variable $s$ is set by a single movable missing edge and a balancing cross edge.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=sea,fill=pale,rounded corners=4pt,minimum width=3.5cm,minimum height=1cm] (a) at (0,1.9) {Ordinary flags $x$};
+\node[draw=sea,fill=pale,rounded corners=4pt,minimum width=3.5cm,minimum height=1cm] (b) at (0,0) {Circuit with $\beta$};
+\node[draw=blue,fill=pale,rounded corners=4pt,minimum width=3.6cm,minimum height=1cm] (c) at (5,0) {Parity equations};
+\node[draw=rust,fill=sand,rounded corners=4pt,minimum width=3.6cm,minimum height=1cm] (d) at (5,1.9) {Program bit $s$};
+\node[draw=blue,fill=pale,rounded corners=4pt,minimum width=3.6cm,minimum height=1cm] (e) at (5,-1.9) {Permutations};
+\node[draw=rust,fill=sand,rounded corners=4pt,minimum width=3.5cm,minimum height=1cm] (f) at (0,-1.9) {Ranked terminals};
+\draw[cool,thick] (a)--(b) (b)--(c) (d)--(c) (c)--(e) (e)--(f);
+\end{tikzpicture}
+\figcap{Two ways to satisfy the parity equations after a switch. One can change the circuit's control, or exchange two labels in a permutation. The order tests force both choices to matter.}
+\end{center}
+\para{Terminology.}
+We call the internal copies used for graph construction \emph{columns}. They are called colors in \emph{Linear}. States in the polynomial above are external observations, independent of those columns.
+
+\newpage
+\section{Hard assignments}
+Fix $q\ge2$. A downward-closed family $\KK$ on $[q]$ contains every singleton. A verifier $F(x,z)$ represents it in the sense
+\[
+    I\in\KK\ \Longleftrightarrow\
+      \exists x,z:\ F(x,z)=1,\quad x_i=1\text{ for all }i\in I .
+\]
+The ordinary logic requires $\beta\lor F(x,z)$. Thus $\beta=1$ allows all flags. Implement it as in \emph{Linear}, with signed not-all-equal triples, pins to zero, and equality chains. Each variable occurs in at most four positions. Use a dedicated $\beta$ linked by equality to the first circuit copy so there is room for one further occurrence. All designated $x_i$, $\beta$ and pins are distinct.
+
+Let $b=k+1$, and use a connected loopless cubic multigraph $B_0$ on $w+2$ vertices with $w\ge b$. Different edges between the same endpoints are different variables. Use an edge bit at each edge and one control bit at each vertex, in the list
+\[
+                              s,\ \beta,\ y_1,\ldots,y_w.
+\]
+At a vertex require even parity of its three incident bits and its control bit. Summing the equations shows necessity of
+\begin{equation}\label{sum}
+                        s\oplus\beta\oplus\bigoplus_i y_i=0.
+\end{equation}
+It suffices, by setting nontree edge bits to zero and solving up a spanning tree. No assignment of unused witnesses is required for a bypassed ordinary circuit other than choosing any such inputs and computing the gate values.
+
+In block $i$, choose an ordered list $\sigma_i$ of labels $0,\ldots,b-1$ without repetition. Require $y_i=\sgn(\sigma_i)$, its inversion count modulo two. Write $r_i(j)$ for the zero-based position of label $j$ in this list. All identity lists give $\beta=s$. One transposition permits $\beta\ne s$. We will distinguish these choices by asking for entire prefixes of the rankings at certain budgets.
+
+\newpage
+\section{Building the object graph}
+Here and in the next sections the objective is induced edges plus integer unary bonuses. Use
+\[
+\begin{split}
+ U&=\max\{27,\ b!+8,\ b!(b-1)/2+b-1,\ 2+\tbinom b2\},\\
+ D&=U+2(b-1),\quad B=\max\{400,12D+1\},\quad C=5B+1 .
+\end{split}
+\]
+There are $C$ columns. Every row has one object in each column. Rows are grouped as follows.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Type of group & Rows & Basic bonus\\\midrule
+Binary variable, including spare ones &2&$5B$\\
+Ordinary local triple &6&$4B$\\
+Local parity equation &8&$4B$\\
+Local permutation & $b!$ &$4B$\\
+Each of $A_1,D_1,\ldots,A_q,D_q$&1&$3B$\\
+Each terminal $(i,j)$ &1&$2B$\\\bottomrule
+\end{tabular}
+\end{center}
+An ordinary or parity row describes a satisfying local pattern in the given positions. A permutation row describes the full list. Count all rows before spares as $r$. Add $10r$ unconstrained binary variables as spares. Thus the number of objects is $m=21rC$. The spares provide a large supply of fixed anchors later.
+
+Start from the complete multipartite graph on the columns. Remove cross-column edges between different rows of the same group. A matching of shift $j$ from row $R$ to row $S$ means all pairs $(R,c),(S,c+j)$ modulo $C$. All shifts used for deletions are positive and less than $C$.
+
+\para{Truth constraints.}
+In ordinary and parity rows, delete two matchings from the local row to the wrong variable row for each position $i$ using shifts $2i-1,2i$. Account for signs on ordinary literals. In a permutation row delete shifts one and two to the wrong $y_i$ row. A selected one on a pin costs two by a unary charge.
+
+\newpage
+\para{Ordinary markers.}
+Within each column add all edges at distances one and two in the list $A_1,D_1,\ldots,A_q,D_q$. Give the first two markers unary increases two and one. Delete a shift-one matching from $A_j$ to row zero of $x_j$ and from $D_j$ to row one.
+
+\para{Ranked terminals.}
+From a permutation row for block $i$ delete matchings to terminal row $(i,j)$ with shifts $1$ through $r_i(j)$. If the permutation row is full, each selected terminal object of that label pays its rank. On column zero alone charge each such terminal an additional $j$ through its unary bonus. Call these $b$ objects in a block the \emph{distinguished terminals}. There is no external label charge in the other columns.
+
+\para{Program.}
+On the unwanted value row of $s$, charge one on the object of column $C-1$ only. Denote this program charge and all the rank charges in column zero as the \emph{extra} unary charges. We will need to treat them separately during degree correction.
+
+\para{Bound on sparse changes.}
+Let $f_1$ be all the terms just specified after the basic same-group deletions, with negative charges and positive rewards. A single insertion or deletion changes $f_1$ by at most $U$.
+\begin{itemize}
+\item An ordinary variable row meets at most six charges per triple occurrence, plus a pin or port. Allow eight for the single parity occurrence of $\beta$ in place of one ordinary occurrence. An edge variable has at most 16 incident charges. The $s$ variable has at most nine. Each $y_i$ has at most $8+b!$.
+\item A local row has at most six, eight or $2+\binom b2$ charges by type. A marker has at most four rewards, including virtual predecessors, and one charge.
+\item At each terminal label the internal ranks sum to $b!(b-1)/2$ over all possible lists. The extra charge is at most $b-1$.
+\end{itemize}
+All deleted matchings are between distinct groups. Different shifts prevent multiplicities even on repeated literals. Thus the object graph is simple.
+
+\newpage
+\section{Priority, concentration and partial groups}
+We give the estimates to make explicit how the larger groups affect \emph{Linear}. Let $h\le h_*=\max(8,b!)$ be the number of rows in a group. Then $C\ge60h_*$. At size $t=aC+z$ in the group, $0\le z<C$, the number of selected pairs in distinct rows and distinct columns is
+\[
+            P_0(t)+Q,\quad P_0(t)=(C-1)\left(C\binom a2+az\right),\quad Q\ge0.
+\]
+Full rows and one partial row attain $Q=0$. At a multiple of $C$ equality requires whole rows.
+
+Indeed, the complementary objective inside the group is the induced edge count in the rook graph. Rows are cliques of size $C$ with less than $C/4$ neighbors per vertex outside. The concentration proof of Lemma~3 in \emph{Linear} applies unchanged. Briefly, when partial rows lie on opposite sides of $C/2$, transferring to finish the larger or empty the smaller gains at least $C/2$ within rows per transfer on average. When all are small one can fill a largest row if their sum permits it, gaining more than $C/4$ per transfer, or put the whole partial total into one clique. When all are large, use complementary selections in the regular rook graph. Counting for concentrated rows gives $P_0$.
+
+If $y$ is the number of cells outside a largest row, the actual pair count is at least $(t/2-h_*+1)y$. The number of edits to fill the largest row and empty the rest is $C-t+2y$. For $C/2\le t\le C$, $2y\le9Q/C$. For $C\le t\le2C$, $2y\le5(P_0(t)+Q)/C$ with $P_0(t)=(C-1)(t-C)$. Outside this range $C+t\le3|t-C|$. Thus
+\begin{equation}\label{rounding}
+               C-t+2y\le 9Q/C+6|t-C|.
+\end{equation}
+
+\newpage
+\subsection{Turning the estimates into global bounds}
+A group with basic bonus $a_0$ has successive marginal slots $a_0-j(C-1)$, each repeated $C$ times. Their order is first variable rows, first local rows, markers, terminals, second variable rows, then remaining local rounds in order. Gaps between distinct levels are at least $B$. Write $K(d)$ for the sum of the highest $d$ basic slots.
+
+Let $S$ have size $d$ and column counts $n_c$. Let $u$ be the minimum number of occupied slots needing replacement to reach a highest-slot count, working only with group sizes. Write $Q$ now for the sum of surpluses. With $f$ the object objective,
+\[
+ f(S)\le\binom d2-\sum_c\binom{n_c}2+K(d)-Bu-Q+f_1(S).
+\]
+To see the $Bu$ loss, retain as many units of the active level as possible. Each remaining exchange is from a lower level to a strictly higher level. Group count differences have absolute sum $2u$.
+
+Correct the counts accordingly. Where a completed first choice is required to remain a single row, use \eqref{rounding}. This includes every local group during the second-variable phase. At actively filling or empty groups only correct the count. Thus one obtains $S'$ with
+\[
+                 e=|S\mathbin{\triangle}S'|\le 9Q/C+12u.
+\]
+This correction is for estimating $f_1$ only. We keep the original column counts in the complete multipartite term.
+
+At phases without column bias the smallest $\sum_c\binom{n_c}2$ occurs at balanced counts. In the marker and terminal phases the extra column-dependent losses will be extended to all integer counts with Lipschitz constant at most $2(b-1)$ in each coordinate. Correcting $f_1$ and returning the losses to the original counts therefore costs at most
+\begin{equation}\label{strict}
+          De\le (9D/C)Q+12Du< Q+Bu\quad\text{if }Q+u>0 .
+\end{equation}
+Once attained, the bounds exclude every wrong-priority or positive-surplus maximizer.
+
+\newpage
+\section{Flag and rank tests}
+Let $H$ count all variable and local groups. In the first two phases no positive corrections are present in $S'$. A hard assignment with $s=\beta$ and all identity lists, followed by its matching rows, earns zero secondary loss. Take entire rows successively, one column at a time. This balances the counts at each size. Such hard assignments exist since ordinary singletons are feasible in either program.
+
+\subsection{Ordinary requests}
+In one column with $\ell$ markers, the correction for them is at most $2\ell-\floor{\ell/2}$. Indeed, let $v$ positions be unpaired and $a$ earlier rewards be missing. Every selected run after a gap loses at least as many rewards as its number of unpaired positions. The initial run has at most one. Hence $v\le1+a$, and $(\ell-v)/2$ complete pairs each pay one. For odd $\ell$ any $a>0$ gives strict loss. At odd equality the set is the prefix and $x_{(\ell+1)/2}=1$. A prefix with this bit true works, and all even prefixes work.
+
+For $S'$ the per-column counts of markers are $n'_c-H$. Transfer the floor penalty to $n_c-H$ using \eqref{strict}. The integer function
+\[
+                          \binom z2+\floor{(z-H)/2}
+\]
+is convex with strict kinks at $z-H$ odd. Balancing therefore attains the bound given the preceding hard choices and any necessary single true flag. Individual optima exist even in a rejecting program.
+
+In the ordinary band
+\begin{equation}\label{ordinary}
+                  I_j=\big(C(H+2j-2),C(H+2j)\big)\cap\mathbb Z
+\end{equation}
+some column of any optimum has exactly $2j-1$ markers. If the average is immediately below that odd length, no column can go above it, by strict improvement on transferring across the kink. The analogous statement applies above it and at the center. Hence optimality forces $x_j=1$ and no hard or program losses. It also forces one whole row per variable and per local group. Those rows cannot change on a nested chain within either testing phase.
+
+\newpage
+\subsection{Terminal requests}
+Put $H'=H+2q$. At the start of this phase the marker correction is $3Cq$. For corrected column counts let $z$ be the number of terminal objects of the column, $0\le z\le bw$. Its internal charges must be at least the sum of the $z$ smallest ranks. Each rank occurs $w$ times, once per block. In column zero the external labels separately have the same bound. Thus set
+\[
+      R(z)=\sum_{i=0}^{z-1}\floor{i/w},\qquad
+      a_c=1+\ind\{c=0\}.
+\]
+The loss in a column is at least $a_c R(z)$, even for arbitrary chosen permutation rows. We extend the combined per-column charge outside the physical interval as specified below. Transferring the bound to $z=n_c-H'$ is justified by \eqref{strict}. This avoids an assumption that an arbitrary competitor has a coherent assignment or the intended column counts.
+
+For the combined penalty
+\[
+                      \binom{H'+z}2+a_cR(z)
+\]
+the successive slopes for $0\le z<bw$, suppressing the common $H'$, are
+\begin{equation}\label{slopes}
+                     z+a_c\floor{z/w}.
+\end{equation}
+There is a boundary issue here. Outside the interval the extended convex functions might favor a column already at its maximum. We address this explicitly below. Within the interval their minimum at fixed total is obtained by merging the sorted slope lists. With identity lists, take labels in order within each column. This meets both rank lower bounds. Any merge of the sorted slopes, paired with these choices, gives a nested sequence of intended scores.
+
+\para{Bounding out-of-range counts.}
+A corrected column has $0\le z'\le bw$. For use with the \emph{original} counts, extend the full loss $a_c R$ above $bw$ instead by slope $2(b-1)$ on every column. Retain slope zero below zero. This is convex, has the same Lipschitz bound, and agrees on the physical interval. The next unused slope of each extended column is now larger than every last physical slope. All negative-index slopes are smaller than every first physical slope. The unrestricted minimum for the required total therefore has physical counts, as needed.
+
+\newpage
+\begin{lemma}\label{terminal}
+For $1\le t\le b-1$ let $M(u)$ count the slopes \eqref{slopes} strictly less than $u$ over all $C$ columns in the physical range. The terminal band, relative to the start $CH'$ of the phase, is the closed integer interval
+\[
+ J_t=\big[M(t(w+2)-2),\ M(t(w+2))\big]\cap\mathbb Z.
+\]
+At each such budget every optimum takes in every block of column zero exactly the labels $0,\ldots,t-1$, and these are also that block's first $t$ ranks as a set. The bands are disjoint, with length $C$ for $t=1$ and $2C-1$ for $2\le t<b$.
+\end{lemma}
+\begin{proof}
+The slope for the $tw$-th item of column zero is $tw+2t-3$ and the next is $tw+2t$. From the end of the first tied level up to just before the next starts, the count in this column is forced at $tw$. The minimum of its external label sum requires every label below $t$, and the minimum of its internal rank sum requires every rank below $t$. Both lower bounds and all hard constraints must be exact, since the total bound is attained.
+
+To count interior slopes, the two possible values are $tw+2t-2$ and $tw+2t-1$. Other columns have slopes $tw+t,\ldots,tw+t+w-1$ in this tier, with the preceding value $tw+t-2$. Thus at $t=1$ just the second of the two values occurs. At $2\le t<b$ both occur since $w\ge b$. Add one for the inclusive interval. The strict increase in the zero-column slopes and $w\ge3$ give disjointness.
+\end{proof}
+
+\para{What all bands force.}
+If the requests meet every $J_t$, the permutation rows persist by inclusion. Every initial set of labels is fixed in each block. Taking successive differences gives the identity permutation in every block. All $y_i=0$, so \eqref{sum} forces $\beta=s$.
+
+\newpage
+\subsection{A way past any one missed terminal band}
+Suppose the requests omit $J_t$. In the first block interchange the successive labels $t-1,t$ in the identity list and leave every other block unchanged. This toggles $\beta$ for fixed $s$. Take the other columns in order of internal rank. They have no external charge.
+
+In column zero take labels in the ordinary external order. In tier $t-1$ take the altered block last. In tier $t$ take it first. The two affected costs change from $2(t-1),2t$ to $2t-1,2t-1$. Thus the extra charge is exactly one when the count there is $tw$, zero otherwise.
+
+In the merged order for the original slopes take the $tw$-th column-zero object last among ties and the next object first among ties. Exactly on $J_t$ is the count then $tw$. This order attains all the required bounds except for that single unit throughout $J_t$. It works at every requested size.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.8cm]
+\foreach \x/\t in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/8,9/9,10/10,11/11}{
+ \pgfmathtruncatemacro{\w}{int(\x/4)}
+ \pgfmathtruncatemacro{\g}{int(\x+2*\w)}
+ \pgfmathtruncatemacro{\h}{int(\x+\w)}
+ \node[fill=pale,rounded corners=1pt,minimum width=.62cm] at (\x,1.3) {\small$\g$};
+ \node[fill=sand,rounded corners=1pt,minimum width=.62cm] at (\x,0) {\small$\h$};
+}
+\node[cool,anchor=east] at (-.6,1.3) {\small$0$};
+\node[cool,anchor=east] at (-.6,0) {\small$c\ne0$};
+\foreach \x in {3.5,7.5}{\draw[sea,very thick] (\x,.91)--(\x,1.71);}
+\end{tikzpicture}
+\figcap{Slopes for $b=3$, $w=4$. At the first bar the zero-column slope goes from 3 to 6. Only 5 occurs between them in the other columns. At the second it goes from 9 to 12, with both 10 and 11 present. Treating the two bands as equal in size would give an incorrect counting reduction.}
+\end{center}
+
+\para{Sharp location.}
+Within a specified band, all optima fix that initial set. Outside that band, the same adjacent transposition can be used in a single order that meets all other terminal requests. Arbitrary ties chosen independently at the two ends would not give this conclusion.
+
+\newpage
+\section{Completing the object order}
+We must still ensure that the remaining budgets give no extra restriction. Once all terminals are selected, their internal charges sum to $Cw\binom b2$ with one permutation row per block, regardless of the chosen lists. Their external charges sum to $w\binom b2$. Every marker pair is complete.
+
+\subsection{Second variable values}
+For a variable group with $C+d_i$ selected objects, $0\le d_i\le C$, at least $d_i$ give the wrong value in each position referring to that variable, since the corrected local choices are whole rows. Count one position per permutation parity test. The additional charge is at least $c_i d_i$ before the one-unit program pin, where
+\[
+        c_i=2\,\mathrm{occ}_i+2\ind\{i\text{ pinned}\}
+                         +\ind\{i\text{ an ordinary marker bit}\}.
+\]
+Pins force at least $d_i$ wrong choices. A complete pair of marker rows charges every selected variable object once, whichever value it has. The fixed baseline per port is already included in the marker correction. The same reasoning covers unused variables with zero cost.
+
+The variable $s$ has $c_s=2$. Its extra unit is compulsory when $d_s=C$. Thus use $C-1$ costs of two and one cost of three for that group. All other groups give $C$ copies of their own $c_i$. The lower bound for any number of extra objects is the sum of that many smallest costs. This is realized by taking ordinary rows in increasing base cost, putting $s$ last among the cost-two rows, with the charged column last within it. Every later row costs at least three. A hard starting assignment gives exactly the stated number of wrong positions. Corrected estimates return to arbitrary sets by \eqref{strict}.
+
+\subsection{Later local rounds}
+Both values of every variable are now complete. Each new ordinary, parity or permutation local object costs exactly
+\[
+                        6,\qquad 8,\qquad 2+\binom b2 ,
+\]
+respectively, using the terminal ranks for the last type. Within a basic slot round, take rows in increasing order of these costs, one further row per still active group. They can be taken in full rows, preserving balance at every size.
+
+\newpage
+\subsection{The resulting criterion}
+Let $X$ be the indices of ordinary bands hit in a half. Let $Y$ be the indices of terminal bands hit there, with $CH'$ added to the offsets of Lemma~\ref{terminal}. The following is the whole list criterion before anchors.
+\begin{proposition}\label{criterion}
+For $s=1$ every list works. For $s=0$ the list works exactly when
+\[
+                       X\in\KK\qquad\text{or}\qquad
+                       Y\ne [b-1].
+\]
+In either program, the same computable profile is the true optimum at every size.
+\end{proposition}
+\begin{proof}
+If $s=1$ choose the bypass, identities and every flag true. For $s=0$ and $X\in\KK$ use a witness with the requested flags true and all identities. If a terminal band is missed, the transposition in that band enables $\beta=1$ even at $s=0$, so all ordinary flags may be true. The completion just proved works with any of these hard assignments. Conversely a chain meeting all terminal bands must fix identity lists and $\beta=s$. Earlier flag requests force the same ordinary assignment, so a zero program needs a witness for $X$.
+
+Every single request is feasible in both programs. The common optimum is exactly the bound attained at each step. Its computation uses balanced slots outside the terminal phase, the merged slopes within it and the fixed charge formulas just given.
+\end{proof}
+
+\para{A small logical example.}
+For two flags take the single ordinary triple $\operatorname{NAE}(x_1,x_2,\neg\beta)$. At $\beta=0$ this excludes both flags being one. At $\beta=1$ both can be one, which suffices for the universal family after downward closure. This direct triple is the test case in the executable record. It realizes the same list rules as a bypass circuit even though some unnecessary assignments at $\beta=1$ are unavailable.
+
+\newpage
+\section{Symmetric degree correction}\label{wrap}
+We describe the regularization in some detail. We will need specified permutations of entire groups to respect all added infrastructure, with a precisely described exception at distinguished terminals.
+
+Write $b_i^0$ for the unary value of object $i$ before extra charges, and $d_i^*$ for those charges, which include the program unit. Put $K_0=2(C+1)$. Give object $i$ exactly $t_i^0=K_0-b_i^0$ base anchors and $d_i^*$ extra anchors, each missing its owner alone among the objects. All anchors of the half form a clique. Only the owner of the one program anchor changes with the program. The number $a$ of anchors is fixed, and $C\le t_i^0+d_i^*\le2C$. Set $N=a+m$.
+
+\para{The effect on sets.}
+At size $a$ through $N$ within a half all anchors are forced. If $z>0$ are missing, replacing any $z$ objects by those anchors decreases the number of missing object--anchor pairs by at least $(C-1)z$, since each absent anchor previously removed at most one hole. Missing object--object pairs cannot increase. With all anchors and $d$ objects the score is
+\[
+                         \binom a2+(a-K_0)d+f(S).
+\]
+Below $a$ a clique is available. Thus all bands translate by $a$.
+
+\para{Permutation blocks.}
+In each column use one block for the two values of each unpinned nonspare variable, one for the eight rows of a parity equation, one for all rows of a permutation group, and one for the $b$ terminal labels of each such group. Treat other objects as singletons. A permutation of a block will move each object's base anchors along with it in their fixed serial order. All extra anchors stay in place.
+
+Members of a nonsingleton block have equal base-anchor multiplicity and equal degree within the object graph. For variable rows every ordinary or parity position conflicts with half of its local options. Permutations split evenly by parity. Terminal labels have the same total rank charge and every permutation has the same sum of ranks. Marker deletions affect both values equally. Unary pin charges are only at ordinary pinned variables, which we may and do leave as singletons.
+
+
+\newpage
+\subsection{A common cross graph}
+Take two halves, each with the same ordinary circuit. Use $s=1$ on the second half throughout. Use $s=1$ on the first for $G_+$ and $s=0$ on the first for $G_-$. Target degree $\delta=N-1+2m$. Every object needs $2m$ plus its internal nondegree in cross links, at most $4m$. Every anchor needs $2m+1$.
+
+Use only the base anchors of spare variables as a fixed pool on each side, of size $P$. Their multiplicity is $C+3$ per object. As $20/21$ of the objects are spare,
+\[
+             P\ge Cm/2,\qquad a-P\le P/8 .
+\]
+The second estimate follows by allowing $2C$ anchors per nonspare object. Put no links between objects across the halves.
+
+\para{Object to pool.}
+For each object assign its base demand, calculated without the extra charges. All objects in a block use the same pool subset on the other side. Visit blocks in fixed order, choosing the required number of distinct targets of least current load. Degree contributions at each chosen target rise by the block size. For each external terminal charge supply an additional opposite pool neighbor of that object outside its base neighborhood, using least-loaded available targets. For the program unit use one target outside the common base neighborhood of the two possible owners. Place the extra edge to the actual owner. Use the same assignments on both sides before changing this owner. Denote the complete opposite pool neighborhood by $S_i$.
+
+The maximum load from objects at a pool anchor satisfies
+\[
+                     L_O\le \frac{4m^2}{P-8m}+h_* .
+\]
+Indeed, the total number of placements is at most $4m^2$. At each selection at most $4m$ targets are unavailable and at most $4m$ are needed. Just before a maximum attained by that selection, at least $P-8m$ targets had at least that chosen prior load. A block adds at most $h_*$. In particular $L_O<m/10$, using $m\ge21C$ and $C\ge2001$.
+
+\newpage
+\para{Nonpool anchors to pool.}
+Send all $2m+1$ links of each nonpool anchor into the opposite pool. For base anchors of a block with the same serial number use the same targets. Exclude the union of the $S_i$ for the possible owners of a moving block, over both programs. It has size at most $8m$. The base neighborhoods coincide, and a terminal block adds at most $\binom b2$ extra links in total. A program block has only one extra. An individually fixed extra anchor uses the analogous exclusion for its own possible owners.
+
+Use least-loaded allowed targets as before. The total load from objects and nonpool anchors at a pool anchor is at most
+\[
+                    \frac{4m^2+(a-P)(2m+1)}{P-11m}+h_*<m .
+\]
+Here the possible exclusions and the current demand remove at most $11m$ targets. The inequalities for $P,a$ and $h_*$ give the strict bound. The two residual pool demand sums agree because both directions used the same totals.
+
+\para{Pool to pool.}
+The remaining demands are between $m$ and $3m$. Forbid each left pool anchor from linking to any right pool anchor in its owner's $S_i$. At most $4m$ partners per left anchor are forbidden. On the right the bound is $2C L_O\le 20m$ using the displayed bound for $L_O$, $h_*\le C/60$ and $m\ge21rC$. For clarity, the additive term $2Ch_*$ also uses $m\ge21Ch_*$ since the unpadded row count $r$ includes a largest block.
+
+There is a common integral completion by the cut test. For left and right subsets of sizes $x,y$, a positive excess of their demand sum over the total on one side requires $\max(x,y)>P/6$. The required excess is at most $3m\min(x,y)$. The available capacity is at least $(\max(x,y)-20m)\min(x,y)$, which suffices. This is the ordinary bipartite flow with unit capacities on allowed pairs. None of the residual demands or forbidden pool pairs depends on the program.
+
+\newpage
+\subsection{Consequences}
+The entire graph has $n=2N$ vertices. When $s$ changes, the missing edge at the program anchor and the extra edge at its fixed opposite pool target change owners. These two owners, one on each value row of $s$ in the specified column, have the same base cross neighborhood. Thus the change is exactly one switch.
+
+The degree $\delta>N$ ensures diameter two. For the complement, endpoints of every original edge have a common nonneighbor.
+\begin{itemize}
+\item If on the same side, use an opposite object, available since the maximum load from objects is less than $m/10$.
+\item For a cross object--anchor edge use the anchor's owner on the anchor's side.
+\item For a cross anchor--anchor edge use the owner on the nonpool side when there is one, and the left owner otherwise. The exclusions give the required two absent edges.
+\end{itemize}
+Both the graph and its complement are incomplete.
+
+For $a\le d\le N$ any densest set lies on one side. In a mixed set let the parts have sizes $x\ge y>0$. Move the smaller part into the other half alongside the larger. For each moved vertex the adjacencies into the retained part increase by at least $x-(m+2C)-4m$. Loss among the moved vertices is at most $y(m+2C)/2$. Since $x\ge a/2$ and $a\ge Cm$, the gain is strict. Above $N$ use the identity
+\[
+                         e(S^c)=e(S)+\delta(N-|S|).
+\]
+
+\para{Exact list criterion for $G_-$.}
+Say a side of a request fails if its ordinary labels form a nonface of $\KK$ and all its terminal bands are hit. For lower requests use bands shifted by $a$, including the terminal phase offset. Reflect about $N$ for the upper requests. A list is incompatible exactly when \emph{both} sides fail. Any active lower prefix and upper suffix are disjoint and each contains a whole set of anchors, so they must use different halves. The two possible orientations and Proposition~\ref{criterion} give both directions.
+
+\newpage
+In particular for a proper family $\KK$ with first nonface size $l$,
+\begin{equation}\label{lambda}
+                      \lambda(G_-)=2(l+b-1).
+\end{equation}
+The plus graph always has a perfect order. Take $\KK$ to consist of all proper subsets of $[q]$, encoded by the disjunction of the negated flags. For fixed $b$, a cubic base of order $\Theta(q)$ gives $n=\Theta_b(q)$ and $l=q$. The number of objects and anchors per ordinary gate or base vertex depends only on $b$. This proves the growth and switch parts of Theorem~\ref{main}.
+
+\section{Why the spin data match}
+Here is the symmetry that carries the proof. We first give a family of maps independent of any coloring. Then a choice among those maps will depend on the observed states. This distinction matters because no isomorphism between the two graphs exists.
+
+\begin{lemma}\label{transport}
+Choose any one of the $w$ terminal blocks of the first half and any transposition of two of its labels. There is an involution of the common vertex set from the plus to the minus construction with the following properties.
+\begin{enumerate}
+\item It swaps the corresponding distinguished terminal vertices $u,v$ and fixes every other distinguished terminal in place.
+\item It respects all adjacencies except possibly pairs between $u,v$ and fixed anchors for the external charges. The numbers of their incidences into each such individual anchor, taken together, are unchanged.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first half flip $s$ and the chosen $y_i$ and no other controls. Flip edge bits on a path between their base vertices. At each equation, the indicated changes to its four entries have even parity. Translate the eight local rows by that change vector, and exchange the two rows of each flipped variable. Leave the ordinary circuit and the marker rows unchanged. For permutation block $i$, compose each list on its labels with the transposition and permute the corresponding terminal rows. Thus ranks in the permuted lists are transported exactly, and parity changes with $y_i$.
+
+\newpage
+All maps stay in their columns. They preserve the basic group deletions, the two shifted mismatches per position, and the rank matchings to the terminal rows. Moving base anchors by their owner and serial number preserves every base hole. The common cross neighborhoods preserve the cross edges, including those of the moved anchors. The program hole and balancing link follow the flip of $s$. The opposite half stays fixed.
+
+The only uncovered terms are the extra external label charges of $u,v$ in column zero. Each consists of a missing edge to a fixed extra anchor and a present edge to a fixed opposite pool anchor. At each such anchor any changed incidence exchanges its two positions on $u,v$. Hence the total number is preserved. All described permutations square to the identity, using the same path on return.
+\end{proof}
+
+\begin{theorem}\label{marked}
+For any $k'\le b$ and $p\ge0$ with $p<w(b-k')$, the two graphs have identical $k'$-state data with $p$ individual marks.
+\end{theorem}
+\begin{proof}
+Color the plus graph, distinguishing the $p$ individually marked vertices. In some first-half block fewer than $b-k'$ terminals are marked, so two unmarked distinguished terminals have the same ordinary state. Choose the first such pair in a fixed order over all blocks and pairs. Apply Lemma~\ref{transport}, transporting the colors. All vertex counts and all edge counts by state pair are preserved, since the two endpoints exchanged at any exceptional anchor have the same state.
+
+The entire vector of colors on distinguished terminals stays unchanged. Thus the same pair is chosen in the reverse direction. Fix one path in the base in advance per block, and the mapping is an involutive bijection between colorings with the required weights.
+\end{proof}
+
+For $k'=k=b-1$ the bound is $p<w$. It gives exact polynomial equality at $p=0$. Looking only at equal colors on ordinary terminal labels would be insufficient without the degree corrections in Section~\ref{wrap}, since unrelated incident edges could break the pairing.
+
+
+\newpage
+\subsection{A hidden-label experiment}
+Relabel either graph by one uniform random permutation, used for the entire experiment. An experimenter can name subsets of the relabeled vertices and receive their induced edge counts. The joint distribution for any $r_0$ such queries is identical when $2^{r_0}<b$. Indeed the membership vectors specify at most $2^{r_0}$ states with given counts. Under the hidden permutation all allocations with these counts are equally likely. Every answer is a sum of edge counts by state pair.
+
+A stronger version allows $p<w(b-2^{r_0})$ named vertices to vary arbitrarily in these subsets. For each of the $r_0$ base sets outside the marked points, give the answers for \emph{all} $2^p$ choices of the marked points. Condition on the unmarked membership counts, with one separate state per named point. The marked polynomial gives these entire arrays in law.
+
+This also handles adaptive choices. For a fixed answer transcript a deterministic strategy specifies particular queries and marked positions along that branch. The probability of that transcript is the corresponding joint event for this fixed list. The union of individually named variable positions along the branch is charged to $p$. Random strategies follow by conditioning on their random seeds.
+
+\displaybox{\key{The quantifiers are essential.} For any chosen fixed number of base questions, choose $b>2^{r_0}$ first. The graph order can then grow, and the allowed number of individual marks can grow linearly. Giving all named pair answers would recover the graph. We do not hide the difference from that experiment.}
+
+\subsection{Spectral consequences}
+Use the two ordinary spin values $\{-1,1\}$. In the basis of all spin configurations put
+\[
+  D_G(\sigma)=J\sum_{uv\in E}\sigma_u\sigma_v+h\sum_v\sigma_v,
+  \quad H_G=D_G+zX ,
+\]
+where $D_G$ is diagonal and $X$ changes one spin, with matrix entry one between configurations differing in one position. The parameters are formal variables. We compare the coefficient of each power of $z$ at every trace length.
+
+\newpage
+\begin{proposition}\label{spin}
+For every $d\ge0$ and $0\le j<2w(b-2)$,
+\[
+       [z^j]\Tr H_{G_+}^{\,d}=[z^j]\Tr H_{G_-}^{\,d}
+\]
+as polynomials in $J,h$. In fact each trace word with that many flip factors agrees separately.
+\end{proposition}
+\begin{proof}
+In a closed walk on configurations every spin that changes must change at least twice. At most $\floor{j/2}$ positions are affected by $j$ flips. In at least one block there are three distinguished terminals never flipped. Two have the same initial state and therefore the same state throughout. Choose the first eligible pair. Transport the whole walk by Lemma~\ref{transport}. Every diagonal energy is preserved, as are single-spin steps. The trajectories on distinguished terminals are unchanged. This pairs closed walks involutively and proves the coefficient statement.
+\end{proof}
+
+\para{A sequential observable that does separate the pair.}
+Let $P_i$ denote the diagonal indicator of the configurations whose plus spins form a size-$i$ maximizing set. These projectors are determined by size and energy with the two diagonal statistics retained separately, since the graph is regular. For $S$ the plus set of size $i$,
+\[
+              \sum_{uv\in E}\sigma_u\sigma_v
+                       = |E|-2\delta i+4e(S).
+\]
+Between the all-minus and all-plus vectors the matrix element of
+\[
+                      P_n X P_{n-1} X \cdots X P_1 X P_0
+\]
+counts perfect orders. Every nonzero path increases size by one at every step. Thus this quantity is positive for $G_+$ and zero for $G_-$ whenever $\KK$ is proper. It uses ordered operations and the separate score levels. Nothing in this argument shows that a single uniform-field Hamiltonian has different full spectra for the two graphs. The exact separation in \emph{Eleven} concerns a different pair.
+
+\newpage
+\section{A separate test using counting logic}
+The proof above does not by itself ensure agreement under unbounded rounds of vertex refinement. For this we specify the cubic base and a moving parity discrepancy. This is the Cai--F\"urer--Immerman method adapted to the enlarged graphs.
+
+\para{The game.}
+There are $p$ pairs of pebbles. In each round one pair is lifted, Duplicator announces a bijection of vertices, and Spoiler selects a vertex, placing the pair according to that bijection. Existing pairs must still describe a partial isomorphism, preserving equality, adjacency and nonadjacency. We use a strategy that also respects all retained pebble matches in its announced bijection. By induction on formulas, survival for arbitrarily many rounds gives agreement in counting logic with $p$ variables. For a counting quantifier the bijection pairs the choices for the newly quantified variable and the induction hypothesis applies to each choice.
+
+\subsection{A robust explicit base}
+Start with the degree-eight multigraph on $(\mathbb Z/l\mathbb Z)^2$ obtained from the four permutations
+\[
+   (x,y)\longmapsto(x+2y,y),\ (x+2y+1,y),\
+                            (x,y+2x),\ (x,y+2x+1).
+\]
+Use each directed step as an undirected edge with its multiplicity. A loop has two incidences. By the Margulis--Gabber--Galil bound, the second eigenvalue is at most $5\sqrt2$ in unnormalized adjacency units. We use Theorem 8.2 of Hoory, Linial and Wigderson, \href{https://www.cs.huji.ac.il/~nati/PAPERS/expander_survey.pdf}{\emph{Expander graphs and their applications}}.
+
+Replace each vertex by an eight-cycle with four outgoing and four incoming ports. Each original edge links its indicated ports. Even a loop therefore links distinct ports. This gives a connected loopless cubic multigraph with $w+2=8l^2$ vertices. Subdivide each of its edges once to obtain its incidence graph $R$. Call nodes corresponding to cubic vertices equation nodes, and subdivision nodes edge nodes.
+
+\newpage
+\begin{lemma}\label{giant}
+After deletion of at most $\floor{l^2/200}$ nodes of $R$ there is a unique component containing more than half the equation nodes of the original $R$.
+\end{lemma}
+\begin{proof}
+Discard an entire eight-cycle if an equation node on it or an incident subdivision node is removed. At most $l^2/100$ of the $l^2$ original degree-eight vertices are lost by this rule. Among the remaining original vertices, suppose all components have at most $l^2/2$ vertices. One can take a union with size between $l^2/4$ and $l^2/2$ by choosing one large component if possible or accumulating smaller ones.
+
+For this set of size $s$ the edge boundary in the degree-eight graph is at least
+\[
+            (8-5\sqrt2)s(1-s/l^2)\ \ge\ (8-5\sqrt2)l^2/8
+                       > 8l^2/100 .
+\]
+The first inequality applies the spectral bound to its centered indicator. Every leaving edge must meet a discarded vertex, of total degree at most $8l^2/100$. This contradiction gives a component with more than half the original vertices. Their entire cycles and connecting incidence paths survive. Two components with the asserted size are impossible.
+\end{proof}
+
+Call this component the large component. If more nodes are deleted within the allowed bound, the new large component is contained in the old one, by the common majority.
+
+\subsection{A single discrepancy}
+For this game we flip $s$ but keep every $y_i$ and all ordinary bits unchanged. At each equation node choose one bit per incident edge, with sum modulo two equal to one at the $s$ node and zero elsewhere. Use these bits and the prescribed control flip to translate the local patterns. At an edge node independently choose a single bit, the flip of its variable rows. Call an incidence a discrepancy if the two choices there differ.
+
+A configuration of such changes with a single discrepancy on any chosen incidence exists. Toggle the required parity at its equation endpoint as well as at the $s$ node, solve the resulting even system by the spanning tree, then change only the local entry at the requested incidence.
+
+\newpage
+The resulting bijection preserves every adjacency except possibly between rows of the two incident groups of the discrepancy. This uses the base anchor permutations, the common cross construction and the program flip exactly as before. No terminal permutations are used here.
+
+Assign support to graph vertices as follows. Every moved or potentially moved equation group object and every such base anchor belong to its equation node. Every edge variable object and its corresponding base anchors belong to its edge node. The program variable has a fixed flip independent of the discrepancy. All such objects and their anchors, and all remaining vertices, can be treated as having no support. Thus each pebble blocks at most one node.
+
+At a free equation node two local incidence bits can be toggled, and at a free edge node its common bit can be toggled. Either operation retains the constraints and moves a single discrepancy from one incident edge of $R$ to another. Along a walk in the free subgraph such moves affect no retained pebble. They preserve the prescribed program change.
+
+\begin{proposition}\label{game}
+Duplicator wins with $\floor{l^2/200}$ pairs for arbitrarily many rounds.
+\end{proposition}
+\begin{proof}
+Maintain a global choice of flips realizing all current matches with its one discrepancy inside the large component after deleting the supports. The empty position has such a choice. Lifting a pair can only enlarge that component.
+
+For each prospective new support separately, temporarily delete it. The resulting large component is inside the current one. Move the discrepancy along the current free component to an incidence in the new large component. This supplies a new global choice agreeing at all the old pebbles. If the prospective support is already blocked or absent, no extra deletion is needed.
+
+Announce the union, over possible supports, of the restrictions of these respective bijections to the vertices of that support. This is a bijection because each of the underlying maps preserves each support class setwise between the two copies. Once the vertex is selected, retain the global choice made for its support. It realizes all pebble matches and its only discrepancy avoids all occupied supports. This restores the invariant. The announced union need not itself arise from a single global choice of flips.
+\end{proof}
+
+
+\newpage
+\subsection{Completing the first theorem}
+For at least three pebbles the game implies equal adjacency spectra. Indeed keep the start of a walk pebbled and alternate two further pebbles for its successive vertices. At each step the announced bijection preserves adjacency to the previous position and equality with the start. This gives a bijection of closed walks of each length by following matched choices in the game tree. The power sums of adjacency eigenvalues therefore agree. Newton's identities give identical characteristic polynomials.
+
+To prove Theorem~\ref{main} take the family of proper subsets already specified and let $l=\ceil{\sqrt q}$ for all sufficiently large $q$, so $w\ge b$. The total graph order is $\Theta_b(q)$ since $w=\Theta(q)$ and the controller circuit has size $O(q)$. The marked threshold is $w-1$, the game allows $\floor{l^2/200}$ pebble pairs, transverse powers agree for degrees below $2w(b-2)$, and the shortest incompatible list has size $2(q+b-1)$. A common positive constant $c_k$ follows on shrinking it if necessary. This proves all assertions. \hfill$\square$
+
+\section{Complexity even with the neighboring graph}
+For completeness we give the reduction and its exact arithmetic. For membership in $\Pi_2^{\mathrm P}$, universally quantify the list of sizes and a proposed competing set at each size. Existentially give a permutation whose prefix at each named size meets or beats that competitor. Requiring this for every proposed tuple includes simultaneous actual maxima. With thresholds, quantify just the list and check the guessed permutation. With supplied thresholds counting lists that admit some permutation is in $\CP$.
+
+Start with the quantified circuit question
+\[
+                    \forall u\in\bits^d\quad \exists z:\ A(u,z)=1.
+\]
+Pad the universal input with unused bits until $d$ is at least the original circuit description length and at least $b$. One may further increase $d$ by a constant depending only on $k$. An input string $u$ with a witness is called good. In the counting version the number of good strings is the defining projected circuit count for $\CP$. Padding multiplies that answer by a known power of two.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{hard}]
+Use $q=2d$ ordinary flags in $d$ pairs. The ordinary family accepts every subset missing both members of at least one pair. It also accepts the sets choosing exactly one from each pair when the encoded string is good. This family is downward closed. It has a verifier of size $O(d)$ by adding tests of these alternatives to the circuit. Set $l=\ceil{\sqrt q}$ as above.
+
+If any string is bad, the smallest ordinary nonface has size $d$. Otherwise the first nonface has size $d+1$, since adding the other member of a pair to a complete transversal always gives a nonface. By \eqref{lambda} the two smallest global conflict sizes are
+\[
+                 d'=2(d+b-1)\qquad\text{and}\qquad d'+2.
+\]
+Thus every list through $d'$ works just in the fully accepting case. The graph size is linear in $d$ at fixed $k$. The explicit expansion, bipartite flow and slot procedures are polynomial. A perfect order for $G_+$ is obtained using the bypass, identities and all flags one, with arbitrary unused witnesses and the resulting gate values.
+
+For the counting result put $P_0=2C-1$, and let $e$ be the number of bad strings after padding. Every conflict of length $d'$ hits on each side exactly $d$ ordinary bands encoding a bad string and every terminal band, once each. There are $P_0$ sizes per ordinary band and $C,P_0,\ldots,P_0$ per sequence of terminal bands. Consequently the number $Z$ of compatible lists of that length satisfies
+\[
+          \binom{n+1}{d'}-Z
+                    = e^2\big(P_0^d\,C\,P_0^{b-2}\big)^2 .
+\]
+An integer square root and division recover $e$, and hence the good count before padding. This is a metric reduction. It also works for lists of at most $d'$ sizes by including the known numbers of all shorter lists.
+\end{proof}
+
+\para{A distinction about complexity.}
+These decisions take the graph as input. A player restricted to a uniformly hidden labeling and a small number of aggregate queries faces an information constraint. The two statements use different observation models.
+
+\newpage
+\section{Checks and possible failure modes}
+The full graph sizes are deliberately impractical. At $b=3,w=4$ with the single-triple controller and the indicated spare variables, the construction would have $21{,}763{,}824{,}500$ vertices. Those size calculations use a small connected base, without the asymptotic expansion guarantee. No full-scale dense graph or full-state polynomial of that size was generated.
+
+\subsection{Exact finite tests}
+\sourcefile{code/blind.py} describes the rows, matching shifts, score trajectories, permutation transports, cubic bases and an explicit small version of the wrapper. The tests in \sourcefile{code/check\_blind.py} and \sourcefile{code/pebbles.py} write \sourcefile{evidence/blind.jsonl} and \sourcefile{evidence/pebbles.jsonl}.
+\begin{itemize}
+\item The slope procedure was compared with 2,879,816 possible count vectors up to permutations of ordinary columns in 36 settings. There were 1,440 tied budgets for the distinguished count. The forced intervals and the two tie choices for a missed band agreed in every setting.
+\item All 1,360 control syndromes on four small cubic bases agreed with \eqref{sum}. The rank test examined 4,272 selections and the nine adjacent rank swaps for $b=3,4,5$.
+\item We checked 96 transport permutations and 60 single-discrepancy permutations at every row including their sparse matchings. Another 288 whole object scores use sampled subsets with matching distinguished states. All 29,177 tested marked allocations allowed the required pair. These are finite tests at reduced column counts.
+\item An independent 744-vertex wrapper test checks both diameters, every degree, the single switch and every changed adjacency after each of three equal-state transports. The test identifies only the two chosen terminals and keeps all other vertices individually distinct.
+\item Five prescribed paths on the unpadded 256,128-object graph with $C=2001$ gave 1,280,645 prefix scores. Further reduced-column tests include the spare variables. Reduced columns test formulas for particular paths and symmetries. They do not establish dominance over arbitrary competitors.
+\end{itemize}
+
+\newpage
+The moving discrepancy check tries 3,780 relocations on a small incidence graph, with every current blocked set of size zero or one, every free starting incidence and every next node. On four explicit port expansions through 4,608 cubic vertices, 120 sampled relocations also passed. The spectral proof is what gives the guarantee over all sizes and all plays.
+
+\para{A negative control.}
+Transposing two terminals having \emph{different} states need not preserve the score. In the single-triple test a singleton at label zero transported to label two has unary score two less. This deliberately violates the equality-of-states condition. The degree compensation restores regularity, while the observation argument still needs matching states.
+
+\para{Where independent review should concentrate.}
+Check the comparison between a globally arbitrary subset and its corrected counts, including the extended slopes at both ends of the terminal phase. Verify that the exceptional external edges after a transport all go to fixed anchors. Finally, examine the order of moves in the game. The announced map is formed support by support before a vertex is chosen. A strategy responding with a bijection only after seeing that vertex would establish a weaker assertion.
+
+\section{Literature and boundary of the claims}
+K. Markstr\"om, \arx{1401.6335}, Definition 1.2 and Conjecture 5.2, asks about fixed-state graph homomorphism polynomials. Y. Wang, \href{https://doi.org/10.5281/zenodo.23235574}{\emph{Strict State Hierarchies for Graph Homomorphism Polynomials}} (October 2026), proves fixed-state collisions and strict separation at the next state count using even and odd permutations. The repeated-state argument in our proof is closely related. Wang also proves additional Tutte, girth and treewidth properties. We have not shown those conclusions for the graphs here.
+
+Wang's \href{https://doi.org/10.5281/zenodo.23230667}{\emph{Exact CFI Parity Formulas for Spin Models}} studies spin detection on the original CFI graphs. In particular a homogeneous two-state model can see a parity discrepancy on cubic examples. The ordinary CFI counting argument alone would not justify the spin equality in this work. The terminal transposition is essential.
+
+\newpage
+The game proof uses J. Cai, M. F\"urer and N. Immerman, \href{https://doi.org/10.1007/BF01305232}{\emph{An optimal lower bound on the number of variables for graph identification}}, Combinatorica 12 (1992), 389--410. See also \arx{2103.02972} on Weisfeiler--Leman and spectra. The explicit expansion input is the Margulis--Gabber--Galil bound cited above. The connection between graph homomorphism polynomials and spin models is classical.
+
+For the optimization setting see \arx{2307.05332}, \arx{2307.05289} and \arx{2401.08299}. For the difference between classical and transverse tests see \arx{1307.1114}, \arx{2005.01241} and the separate eleven-vertex calculation in this project.
+
+\displaybox{\key{Specific claim for review.} The proposed contribution is to impose, on the very same pair, one switch, regularity, exact fixed-state and marked identities, resistance to counting tests and a prescribed conflict between optimal orders. The reduction makes that conflict hard to test. Individual ingredients, including the occurrence of a fixed-state collision for every alphabet, have strong prior art.}
+
+We have no proof that this simultaneous result is new. The literature log is a search record. The general construction is not checked by a proof assistant. The project includes separate formal checks on a small graph pair and an incidence construction, neither of which proves Theorems~\ref{main} or \ref{hard}.
+
+\para{Scope of the physical analogy.}
+Equality for arbitrary field and interaction weights on a fixed alphabet refers to homogeneous vertex and pair types. Independently addressable vertex fields change the problem. Ordered projections onto sets of maximizing configurations are mathematical observables. There is no claim that a laboratory can implement them cheaply, or that physical systems hide the same choices without the stated observation restrictions.
+
+\newpage
+\section*{Formal appendix. The observation step}
+Two Lean 4.19.0 modules check the counting implication behind Theorem~\ref{marked} and the closed-history argument. They take the structural certificate in Lemma~\ref{transport} as input.
+
+\para{Certificate.}
+In \sourcefile{proofs/Marked.lean}, \sourcefile{Marked.Moves} has an injection of the distinguished positions into the common vertex type. For each transposition there is an involutive vertex map. At the distinguished positions it respects identity up to the two exchanged terminals. A bijection of arc occurrences respects the two endpoints up to that same identification. Undirected edges can be represented by two directed arcs. At an external charge, pair exceptional arcs by the individual fixed anchor after identifying the two terminals. Elsewhere use the ordinary transported arc.
+
+\para{Conclusion.}
+\sourcefile{Marked.equalCoefficients} proves equality of counts for specified vertex and ordered-edge color frequencies with exactly $p$ vertices outside the ordinary palette. Its numerical condition is $p<w(b-k')$. Specifying one use of each additional color gives the marked case. The proof obtains a repeated state by an injection argument and chooses a transport using only the invariant terminal pattern. Repeating the transport returns the original coloring.
+
+\para{Closed histories.}
+In \sourcefile{proofs/Trajectories.lean}, \sourcefile{Marked.closedHistories} treats a trajectory as a color and sums any observable of vertex and arc trajectory counts. The total number of changes around the closed time list is fixed at $j<2w(b-k')$. The proof checks that each nonconstant trajectory contributes at least two changes. The application to the spin trace uses the fact that the count data determine which steps change exactly one vertex, and all diagonal energies. Interpreting the matrix product as this sum is a paper step.
+
+\displaybox{\key{Boundary.} These theorems check what follows from a local family of transports. They do not construct the large graphs, verify their optimal orders, or prove the complexity reductions. The proof inventory lists the exact exported declarations.}
+\end{document}

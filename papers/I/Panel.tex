@@ -1,0 +1,281 @@
+\documentclass[12pt]{article}
+\usepackage{dx}
+\linespread{1.11}
+\dxmark{Fixed panels}{NONADAPTIVE IDENTIFICATION}
+\hypersetup{pdftitle={The price of an identifying panel through centered even moments},pdfauthor={Michael Jorgensen research project}}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\mF}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\left\|#1\right\|_1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lg}{\log_2}
+\begin{document}
+\dxtitle{BINARY EXPERIMENTS \enspace / \enspace EXTREMAL THEORY}{The price of an identifying panel through centered even moments}{If the tests must be selected in advance, how expensive is it to hide the difference between easy identification and a nearly exhaustive search?}
+
+For a binary table, write $N$ for its number of states, $P$ for the number of available tests, $F$ for the minimum number of fixed tests distinguishing all states, and $D$ for the least worst-case adaptive depth. Matching the row laws of two tables means matching every pattern count over tests for each named list of at most $r$ states.
+
+\displaybox{Suppose $D(B)\ge\alpha N$ and $F(A)\lesssim LH$ with $H=\log_L N$ and $2\le L\le N$. At row orders two and three the sharp order of the common catalogue size is
+\[
+ \boxed{P\asymp N^2/L}\, .
+\]
+At higher orders we give bounds which match when $H\le L^{\floor{r/2}-1}$. A gap remains in part of the other range.}
+
+The proof works first in a single table. A sparse relation on tuples bounds how many large cuts can hide in a small centered moment tensor. We also calculate an exact formula for the tensor of affine hyperplanes. Its size explains a limitation of that construction.
+
+The constructions have balanced tests, no repeated or opposite tests, and matching test laws to any fixed order. We use two ingredients from the companion papers \emph{Price} and \emph{Tensor} and specify them precisely below.
+\reviewline
+
+\newpage
+\section{The bounds}
+Fix $r,s\ge2$. Let $q=\floor{r/2}$, $p=2q$. All logarithms without base in asymptotic notation can be taken in base two.
+
+\begin{theorem}\label{th:pair}
+For binary tables $A,B$ with distinct rows, matching row laws through $r$, $D(B)\ge\alpha N$ and $F(A)\le C LH$, where $2\le L\le N$ and $H=\log_L N$,
+\[
+ P\gtrsim_{\alpha,C,r} N^p
+ \min\left\{\frac{H}{L^{p-1}},\frac1{L^q}\right\}.
+\]
+Conversely, for each sufficiently large $n$ and $2\le L\le n$, there are pairs with $N\asymp_{r,s}n$, $D(B)\gtrsim_{r,s}N$, $F(A)\lesssim_{r,s} L\log_L N$ and
+\[
+ P\lesssim_{r,s} N^p
+ \min\left\{\frac{\log_L N}{L^{p-1}},\frac1L\right\}.
+\]
+The upper examples have balanced tests distinct up to reversal and match both the row laws through $r$ and the analogous transposed laws through $s$.
+\end{theorem}
+
+\para{How to read the budget.}
+A length-$H$ address using $L$ symbols per position needs about $LH$ binary equality tests. The estimates treat this as an upper limit up to constants. They do not prescribe the exact minimum panel size. At fixed $L$ both bounds have order $N^p$, recovering the logarithmic case. With $L=N$ the order is linear.
+
+\para{Where the bounds differ.}
+For $q\ge2$ the upper-to-lower ratio is at most a constant times
+\[
+ \max\{1,\min(H/L^{q-1},L^{q-1})\}.
+\]
+At $r=4$ the lower and upper rates are respectively
+\[
+ N^4\min(H/L^3,L^{-2})\quad\text{and}\quad N^4\min(H/L^3,L^{-1}).
+\] Section 10 gives a sufficient array condition for attaining the smaller price.
+
+\newpage
+\section{The geometry of one catalogue}
+Take binary columns indexed by $j$ on $w$ labels. Write $c_j$ for the column centered by its own mean. Define
+\[
+ \Phi=\Phi_p=\norm{\sum_j c_j^{\otimes p}} .
+\]
+Use the entrywise absolute sum over ordered tuples with repetitions. Negating any column after centering has no effect. If we restrict to some labels and center again, the new price is at most $2^p\Phi$. Indeed restriction followed by mean subtraction acts linearly on each factor with $\ell_1$ operator norm at most two.
+
+\begin{lemma}\label{lem:spread}
+There is a subset $V$ of $n\ge w/2$ labels with the following property. Orient each column so its one set on all $w$ labels is a minority, and let $k_j$ be its number of ones on $V$. For every real $K>0$, either
+\[
+ \Phi\gtrsim_q (nK)^q
+ \quad\text{or}\quad
+ \sum_{j:k_j\ge K} k_j^{2q}\lesssim_q\Phi .
+\]
+The subset is chosen once for all thresholds.
+\end{lemma}
+
+\para{Proof setup.}
+Write $X_j=c_j^{\otimes q}$, with entries indexed by ordered $q$-tuples $I$, and $M=\sum_j X_j X_j^\top$. Let $\lambda_I=\sum_T|M_{I,T}|$. Then
+\[
+ \sum_I\lambda_I=\Phi,\qquad
+ \sum_j(u^\top X_j)^2=u^\top M u\le\sum_I\lambda_I u_I^2
+\]
+for every $u$, using $2|u_Iu_T|\le u_I^2+u_T^2$.
+Keep as $V$ the labels $i$ whose total $\lambda$ over tuples beginning with $i$ is at most $2\Phi/w$. At least half qualify. Fix $K>0$ and suppose $\Phi<\delta(nK)^q$, for a sufficiently small constant $\delta>0$ depending only on $q$.
+
+\newpage
+\section{Descending to sparse relations}
+On $V^q$ define the symmetric relation
+\[
+ R_q=\{I:\lambda_I\ge a K^q\},\qquad a=2^{-2q-2}.
+\]
+For any $j$ with $k=k_j\ge K$, write $S$ for its one set on $V$. A uniform tuple in $S^q$ belongs to $R_q$ with probability at least $1/2$. To see this, take $u$ to be the indicator of $E=S^q\setminus R_q$. The original centered bits on $S$ are at least $1/2$, so
+\[
+ 2^{-2q}|E|^2\le (u^\top X_j)^2\le a K^q |E| .
+\]
+In particular $|E|\le k^q/4$.
+
+Each first-coordinate slice of $R_q$ has at most $(2\delta/a)n^{q-1}$ members. Fix a small $\eta>0$. For $m=q,\ldots,2$, define $R_{m-1}$ on $V^{m-1}$ to consist of tuples having more than $\eta n$ completions into $R_m$. Each relation is symmetric. By counting completions every first-coordinate slice of $R_m$ has at most
+\[
+ (2\delta/a)\eta^{m-q} n^{m-1}
+\]
+members. Choose $\delta$ so that $R_1$ is empty. When $q=1$ this already rules out every $k_j\ge K$.
+
+For $2\le m\le q$ let $U_m$ consist of those tuples of $R_m$ having no projection into $R_{m-1}$ by dropping one entry. Given values in any $m-1$ of its positions, there are at most $\eta n$ completions into $U_m$. By descent any member of $R_q$ contains a subtuple in some $U_m$.
+
+Consequently for each large column there is an $m$ for which a uniform member of $S^m$ lies in $U_m$ with probability at least $\gamma=2^{-q-1}$. This follows by a union bound over the at most $2^q$ subtuples of positions. At no point do we require sampled entries to be different.
+
+\newpage
+\section{Detecting all the large columns at once}
+For each $m=2,\ldots,q$ put
+\[
+ u_m(i_1,\ldots,i_q)=
+ \prod_{b=m}^q\ind_{U_m}(i_1,\ldots,i_{m-1},i_b).
+\]
+This is an indicator on $V^q$ independent of the column. For the $m$ supplied by descent, its mean on $S^q$ is at least $\gamma^{q-m+1}$. Indeed condition on the first $m-1$ entries, take the power of the conditional completion probability, and use Jensen's inequality. If even one position is instead uniform on $V$, with positions still independent, its mean is at most $\eta$. Condition on the other positions in a factor using that position.
+
+Recenter on $V$. The selected column becomes
+\[
+ c'_j=k_j\big(\operatorname{Unif}(S)-\operatorname{Unif}(V)\big).
+\]
+Expanding its $q$-fold tensor power and using the preceding estimates gives
+\[
+ u_m^\top (c'_j)^{\otimes q}
+ \ \ge\ k_j^q\,[\gamma^q-(2^q-1)\eta]
+ \ \ge\ \tfrac12\gamma^q k_j^q
+\]
+by first choosing $\eta$ small enough, then $\delta$ as in Section 3. Squaring and summing over all large columns costs at most a constant times
+\[
+ \sum_{m=2}^q\sum_j
+ \big(u_m^\top(c'_j)^{\otimes q}\big)^2 \le q\,2^p\Phi .
+\]
+For the inequality, $u_m\otimes u_m$ has entries bounded by one and the recentered tensor has price at most $2^p\Phi$. This proves Lemma~\ref{lem:spread}.\hfill$\square$
+
+\displaybox{The same small collection of functions detects every column above the threshold. Testing those columns one at a time would give a maximum where the argument needs a sum.}
+
+\newpage
+\section{From separation to a lower bound}
+Suppose $w\asymp N$ and a fixed panel of $f\le C LH$ tests separates those labels. Use $V$ from Lemma~\ref{lem:spread}, with $n=|V|$. The uniformly random label in $V$ has answer entropy $\Lg n$, so
+\[
+ \Lg n\ \le\sum_{j\text{ in panel}} h_2(k_j/n),
+ \qquad h_2(x)\le x\Lg(\ee/x),
+\]
+with $h_2$ binary entropy. Set $K=\theta n/L$ with a small fixed $\theta>0$. The contribution of $k_j<K$ is at most
+\[
+ C\theta H \Lg(\ee L/\theta)\le\tfrac12\Lg n ,
+\]
+uniformly for large $N$, since $\Lg N=H\Lg L$ and $L\ge2$. Each remaining term is at most $(k_j/n)\Lg(\ee L/\theta)$. Hence $\sum_{k_j\ge K} k_j\gtrsim nH$, and
+\[
+ \sum_{k_j\ge K} k_j^p\gtrsim n^p H/L^{p-1}.
+\]
+Lemma~\ref{lem:spread} yields $\Phi\gtrsim N^p\min(H/L^{p-1},1/L^q)$.
+
+\para{Introducing the partner.}
+By the large-set argument of \emph{Price}, Section 3, there are $w\ge\alpha N/3$ states where every test of $B$ has at most $b=\ceil{3/\alpha}$ exceptions to a constant. Otherwise while at least $\alpha N/3$ states remain we could shrink by more than $b$ on each question, then finish one state at a time, contradicting $D(B)\ge\alpha N$ for large $N$.
+
+Restrict both tables to those states. All entries of the centered order-$p$ tensor coincide, by linear expansion and row-law matching. Each centered $B$ column has $\ell_1$ norm at most $2b$. Thus $\Phi\le P(2b)^p$. This proves the lower bound of Theorem~\ref{th:pair}. It also works if the fixed panel distinguishes only a constant fraction of this difficult set, by restricting to one label for each different answer vector.
+
+\newpage
+\section{A construction at every address length}
+Here are the two ingredients of the upper bounds.
+\begin{enumerate}
+\item Given a separating family of distinct cuts up to reversal with more than $r$ labels on each side, the construction in \emph{Tensor}, Sections 9--10, realizes it on an $n$-state slice. It uses $O_{r,s}(\Phi_p)$ tests and $N\asymp_{r,s} n$ states. A separating panel of size $f$ gives $F(A)\le f+O_{r,s}(\log n)$ and $D(B)\ge(n-1)/r$.
+\item Alternatively correct each desired cut of size $k\ge1$ separately, at cost $O_{r,s}(k^p)$, plus $O_{r,s}(\log n)$ common tests, by \emph{Price}, Sections 5--8. Small desired cuts can occur on both sides. Every test on the difficult slice still has at most $r$ exceptions. Both conversions use reserved addresses as in \emph{Tensor} for unrestricted $n$.
+\end{enumerate}
+These conversions use integer signed cancellation, steering bits and markers. They impose both laws and balance and remove the repeated columns of a raw cancellation.
+
+\para{The digit construction.}
+Take $\ell=2^k$ comparable to $L$, with $4\le\ell\le n$, for example the larger of $4$ and the largest power of two at most $L$. Let $h=\ceil{\log_\ell n}$. Assign $n$ distinct words of length $h$ on $\ell$ symbols by taking orbits under simultaneous cyclic shifts in every position, with at most one partial orbit. Each symbol occurs at most $\ceil{n/\ell}$ times per position.
+
+Use the binary tests of equality to individual symbols in each position. Discard constants, duplicates and opposite duplicates. These $O(\ell h)$ tests separate all labels. Correcting them separately gives
+\[
+ P\lesssim_{r,s} \ell h(n/\ell)^p\asymp \frac{n^p\log_L n}{L^{p-1}} .
+\]
+This also gives $P\lesssim_{r,s}n^p/L$ if $n<\ell^2$. We assume $n\ge\ell^2$ from now on.
+
+\newpage
+\section{A quadratic construction with no size gaps}
+For $q=1$, let $t=2^a$ be the least power of two at least $n/\ell$. Then $t\ge\ell$ and $n\le t\ell<2n$. On the points $(x,y)\in\ff_t\times\ff_2^k$ take the $t\ell$ graph tests
+\[
+ y=P_0(bx)+z,\qquad b\in\ff_t,\quad z\in\ff_2^k ,
+\]
+where $P_0$ is a surjective binary linear map. Each column has mean $1/\ell$. For $x\ne x'$ the graph values at $x,x'$ are independent uniform symbols as $b,z$ vary. At a common $x$ a single symbol is used. Thus the centered second tensor has entries zero between different blocks and
+\[
+ t\big(\ind_{y=y'}-1/\ell\big)
+\]
+within one block. Its price is $2t^2(\ell-1)$.
+
+\para{A short identifying panel.}
+Choose a power basis $1,\beta,\ldots,\beta^{a-1}$ of $\ff_t$ over $\ff_2$ and any nonzero binary linear functional $l_0$. Use
+\[
+ P_0(u)=(l_0(\beta^i u))_{0\le i<k}.
+\]
+The form $(v,u)\mapsto l_0(vu)$ is nondegenerate, so these functionals are independent. Test all shifts $z$ first for $b=0$ to read $y$, and then for $b=\beta^{jk}$, $0\le j<\ceil{a/k}$. The results give $l_0(\beta^i x)$ for $0\le i<a$ and hence $x$. This is $O(\ell\log_\ell n)$ fixed tests.
+
+Restrict to $n$ labels retaining $\floor{n/\ell}$ full $x$ blocks. There are more than $t/\ell$ full blocks for large $n$. Two different slopes can agree on only $t/\ell$ blocks and two distinct shifts of one slope never agree. The tests stay distinct, noncomplementary and large on both sides. Restriction and recentering cost a factor at most four. The first conversion gives $P\lesssim_{r,s}n^2/L$.
+
+\newpage
+\section{The affine tensor exactly}
+For $\ell$ a prime power, $\ell\ge3$, take all affine hyperplanes of $\ff_\ell^h$ with $M=\ell^h$ points. A coordinate equality is a hyperplane, so $\ell h$ tests suffice to separate. Let $T$ be the centered order-$p$ tensor. For an ordered tuple $x=(x_1,\ldots,x_p)$ let $d(x)$ count projective coefficient vectors with
+\[
+ \lambda_i\in\ff_\ell^\times,\quad \sum_i\lambda_i=0,\quad
+ \sum_i \lambda_i x_i=0.
+\]
+Projective means vectors differing by a common nonzero factor are counted once. Let $R$ count the vectors with only the first two requirements. Then
+\begin{equation}\label{eq:aff}
+ R=\frac{(\ell-1)^{p-1}+1}{\ell},\qquad
+ T_x=\ell^{1-p}\big(Md(x)-R\big).
+\end{equation}
+Indeed take a nontrivial additive character $\psi$ of the field. The centered indicator of $a\cdot x=b$ is $\ell^{-1}\sum_{u\ne0}\psi(u(a\cdot x-b))$. Multiply $p$ such indicators and sum over $b$ and $a\ne0$, dividing by $\ell-1$ for repeats. Summing on $b$ forces $\sum u_i=0$, and summing on $a$ gives $M\ind_{\sum u_ix_i=0}-1$. The same character sum counting nonzero $u_i$ summing to zero gives $((\ell-1)^p+(\ell-1)(-1)^p)/\ell$ before projection. This proves \eqref{eq:aff}.
+
+On independent uniform points $\Ex d=R/M$. Hence $\Phi_p\le2\ell^{1-p}R M^p\lesssim M^p/\ell$. For $M\ge R$ the negative entries occur precisely at $d=0$, giving
+\[
+ \Phi_p/M^p=2\ell^{1-p}R\,\Pr(d=0).
+\]
+For $M\ge2R$ this is $\asymp_p 1/\ell$ by Markov. Thus the complete affine family has a genuine cost of this order when it must be realized on the specified slice with only small corrections.
+
+\newpage
+\section{Restricting the affine construction}
+For $q\ge2$, take $\ell,h$ as in Section 6. We have $n\le M<\ell n$. Choose $n$ labels $V$ uniformly without replacement. Estimate the restriction of $T$ before recentering. Every entry is at least $-C_p/\ell$ by \eqref{eq:aff}, so its absolute sum on $V^p$ is at most
+\[
+ 2C_p n^p/\ell+\sum_j\left(\sum_{i\in V} c_j(i)\right)^p .
+\]
+For each hyperplane the inner sum has absolute $p$th moment $O_p(n^q)$. For example, reveal the sample in order using the martingale of conditional expectations of this sum. Two possible next points can be coupled by exchanging them in the rest of the permutation, changing the final sum by at most one. The martingale increments are bounded by one and the initial value is zero. The exponential bound $2\exp(-u^2/(2n))$ for deviations at least $u$ in magnitude, integrated against $p u^{p-1}$, proves the claim.
+
+There are $\ell(M-1)/(\ell-1)=O(M)$ hyperplanes, so the expected second term is $O_p(M n^q)=O_p(n^p/\ell)$ because $n\ge\ell^2$ and $q\ge2$. With probability at least $1/2$ the desired bound holds with a suitable constant.
+
+All the cuts remain large, distinct and noncomplementary with probability tending to one. Indeed a side of a cut, or the agreement or disagreement set of two different cuts, has density at least $1/\ell$. The probability of at most $r$ hits in a given such set is at most $\binom nr(1-1/\ell)^{n-r}$ by choosing positions for all possible hits. Sum over $O(M^2)$ sets and use $n/\ell\ge\sqrt n$.
+
+Fix a successful restriction. After recentering we have $\Phi_p\lesssim_p n^p/\ell$. Apply the first conversion in Section 6. This completes Theorem~\ref{th:pair}.\hfill$\square$
+
+\newpage
+\section{A sufficient condition in the remaining range}
+A linear orthogonal array of strength $p$ over $\ff_\ell$ is a subspace of $\ff_\ell^m$ whose uniform member is uniform on every $p$ positions. Suppose such arrays with $m\ge p$ and $R_0$ rows satisfy
+\[
+ R_0\le C(m\ell)^q
+\]
+with $C$ independent of $m,\ell$ for fixed $p$. For $\ell\ge3$ and $m$ sufficiently large, we show that they give the smaller price $O_{p,s,C}(N^p/\ell^q)$ at those scales, with $F(A)=O_{p,s,C}(\ell\log_\ell N)$.
+
+By averaging, some row is nonzero in at least $(1-1/\ell)m$ coordinates. Keep these and scale so the row becomes constant one. Take the distinct projected array rows. The new linear space still has the required strength, and the constant $C$ changes by a bounded factor. Reuse $m,R_0$ for the new sizes.
+
+On $n=m\ell$ labels $(i,y)$, each array row $u$ gives a cut with one set $\{(i,u_i):1\le i\le m\}$. Constant rows read $y$ by equality tests. Take a basis of array rows, using each with all constant shifts. Once $y$ is known they reveal the basis values at $i$. These identify $i$ since different coordinates are independent. There are $O(\ell\log_\ell n)$ such queries.
+
+Any ordered $p$-tuple with an $i$ occurring just once gives centered tensor entry zero by independence. The remaining tuples use at most $q$ group indices. For each group and each column, the absolute sum over the $\ell$ symbols is at most two. Summing on the $O_p(m^q)$ group lists first gives
+\[
+ \Phi_p\le O_p(R_0m^q)=O_{p,C}(n^p/\ell^q).
+\]
+All cuts are distinct and noncomplementary with both sides large, so Section 6 applies. This is a conditional construction. No existence assertion for these arrays throughout the missing range is used.
+
+\newpage
+\section{Limits and checks}
+\para{Why the condition is demanding.}
+Take the products of nontrivial single-coordinate additive characters over at most $q$ positions in a strength-$2q$ array. Any two different products are orthogonal on the array, including comparison with the constant. Counting dimensions gives the classical Rao lower bound
+\[
+ R_0\ge\sum_{i=0}^q\binom mi(\ell-1)^i .
+\]
+Section 10 requires this order up to a factor depending only on $p$. A polynomial in the Rao bound can be too large. For $q=2$ in the linear case one asks for many points with every four independent in a projective space, a studied finite geometry problem \cite{Pa}. More general array constructions include \cite{KL,HS}. We have no converse from cheap panels to arrays.
+
+\para{Exact checks.}
+The standard Python script \sourcefile{code/affine\_panel.py} counts hyperplane incidences on tuples directly and checks \eqref{eq:aff} independently. It uses translation to make the first point zero and weights the remaining multisets by their permutation counts. Cases include $\ell=4$ as well as prime fields. For $p=4$ and $h=2$ the results include
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\ell$ & Points & Ordered tuples & $\Phi_4$\\
+\midrule
+3&9&6,561&1,024\\
+4&16&65,536&9,030\\
+5&25&390,625&$227,136/5$\\
+7&49&5,764,801&$3,261,696/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The additional script \sourcefile{code/panel\_bridge.py} checks the alternative character-based correction in research note 31 on small polynomial arrays and checks rank-count formulas through $p=12$. The general proofs in this paper have not been machine-verified.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Pa} F. Pavese. On 4-general sets in finite projective spaces. \arx{2305.13838}.
+\bibitem{KL} G. Kuperberg, S. Lovett and R. Peled. Probabilistic existence of regular combinatorial structures. \arx{1302.4295}.
+\bibitem{HS} N. Harvey and A. Sahami. Explicit orthogonal arrays and universal hashing with arbitrary parameters. \arx{2405.08787}.
+\end{thebibliography}
+\endgroup
+\end{document}
