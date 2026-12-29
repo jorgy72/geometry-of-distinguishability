@@ -8,6 +8,8 @@
 #include <iostream>
 #include <fstream>
 #include <numeric>
+#include <string>
+#include <stdexcept>
 #include <vector>
 using namespace std;
 using Z=mpz_class;
@@ -37,6 +39,39 @@ int rank_over_Q(vector<Vec>& a){
     }
     return r;
 }
+// Given an echelon matrix of nullity one, recover a primitive integral
+// generator by rational back substitution. Used for the complement example.
+void kernel_line(const vector<Vec>& a, int rank) {
+    const int n = a.front().size();
+    if (rank + 1 != n) throw invalid_argument("expected a one-dimensional kernel");
+    vector<int> pivot(rank);
+    int free_col = 0;
+    for (int i = 0; i < rank; ++i) {
+        int j = 0;
+        while (j < n && a[i][j] == 0) ++j;
+        if (j == n || (i && j <= pivot[i - 1])) throw logic_error("bad echelon form");
+        pivot[i] = j;
+        if (j == free_col) ++free_col;
+    }
+    vector<mpq_class> x(n);
+    x[free_col] = 1;
+    for (int i = rank - 1; i >= 0; --i) {
+        const int j = pivot[i];
+        mpq_class sum = 0;
+        for (int k = j + 1; k < n; ++k) {
+            if (a[i][k] != 0 && x[k] != 0) sum += a[i][k] * x[k];
+        }
+        x[j] = -sum / a[i][j];
+    }
+    Z scale = 1;
+    for (const auto& q : x) {
+        mpz_lcm(scale.get_mpz_t(), scale.get_mpz_t(), q.get_den_mpz_t());
+    }
+    cout << "kernel";
+    for (const auto& q : x) cout << " " << q * scale;
+    cout << endl;
+}
+
 U mix(U x){
     x+=0x9e3779b97f4a7c15ULL;
     x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
@@ -70,6 +105,11 @@ int main(int argc,char** argv){
     }
     cout<<argv[1]<<" dimension "<<m<<" by "<<n<<endl;
     if(argc==2)cout<<"rank "<<rank_over_Q(a)<<endl;
+    else if (argc == 3 && string(argv[2]) == "--kernel") {
+        int rank = rank_over_Q(a);
+        cout << "rank " << rank << endl;
+        kernel_line(a, rank);
+    }
     else if(argc==3)check(key,stoi(argv[2]));
     else{
         ifstream g(argv[3]);
