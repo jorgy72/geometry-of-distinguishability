@@ -51,6 +51,17 @@ python3 scripts/formal.py
 
 The Lake project pins Lean and Mathlib 4.19.0. The [verification guide](verification/README.md) covers setup, finite checks, PDF builds and independent proof replay. The [index](docs/THEOREMS.md) links to 266 named theorems, including supporting lemmas. The [scope notes](docs/EVIDENCE.md) distinguish the formal statements from arguments on paper, computer calculations and empirical reports.
 
-This is a research collection from Michael Jorgensen, developed with substantial AI assistance. It is open for independent scrutiny. The results have no claim to publication, priority or peer review. No reuse license has been chosen. See [how to contribute](CONTRIBUTING.md) and [citation information](CITATION.cff).
+## Credit and reuse
+
+Michael Jorgensen developed this collection with substantial AI assistance. The manuscripts are working drafts. No claim of priority or peer review is made. To cite a result, name the manuscript, Lean declaration or certificate and include the version or commit you checked. See the [citation record](CITATION.cff) and [contribution guide](CONTRIBUTING.md).
+
+Copyright © 2026 Michael Jorgensen. Two licenses apply to different parts of this collection.
+
+| Material | License |
+| --- | --- |
+| Lean proofs, programs, interactive demos, TeX style files, build and verification tools | [Apache License 2.0](LICENSE) |
+| Manuscripts, documentation, figures, research data and certificates | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
+
+For example, if you adapt a figure, credit Michael Jorgensen, link to this repository and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and describe your changes. The licenses apply only where rights exist. Mathematical facts remain free to use. Third-party material and dependencies retain their own terms.
 
 The single-file entry point takes inspiration from [constantterm/gln](https://github.com/constantterm/gln). No affiliation is implied.

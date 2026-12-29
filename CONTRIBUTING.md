@@ -29,3 +29,5 @@ git diff --check
 Report the original outcome, the revised outcome, the environment, and any checks you could not run. Keep negative examples. When a calculation strengthens an earlier theorem, retain the earlier scope and make clear which argument gives the stronger claim.
 
 The original project used AI throughout the research process. Please identify substantial automated assistance and describe what you independently checked. Attribution, correct statements and reproducible evidence matter more than the tool used.
+
+Please contribute only work that you can share under the [license for that material](README.md#credit-and-reuse). Identify material from other sources and keep any required notices with it.

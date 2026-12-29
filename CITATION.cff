@@ -1,10 +1,16 @@
 cff-version: 1.2.0
 type: software
 title: Geometry of Distinguishability
-version: 0.1.0
+version: 0.1.1
+repository-code: https://github.com/jorgy72/geometry-of-distinguishability
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 message: >-
   Cite the research collection and the exact commit you used. Identify the
   specific draft, Lean declaration or finite certificate being discussed.
+  Code and Lean proofs use Apache-2.0. Text, figures and research data
+  use CC-BY-4.0. See the README for details.
   The collection was developed with substantial AI assistance.
 authors:
   - family-names: Jorgensen
